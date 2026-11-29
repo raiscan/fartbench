@@ -1,0 +1,33 @@
+{
+  "_comment": "Contestants and judges are OpenRouter slugs. Judges must accept images; use several vendors to dilute self-preference.",
+  "contestants": [
+    "anthropic/claude-opus-5.5",
+    "anthropic/claude-sonnet-5.5",
+    "anthropic/claude-haiku-5.5",
+    "openai/gpt-6.2-sol",
+    "openai/gpt-6-luna",
+    "google/gemini-4-argon",
+    "google/gemini-4-neon",
+    "google/gemini-3.8-flash",
+    "x-ai/grok-4.7",
+    "moonshotai/kimi-k3",
+    "deepseek/deepseek-v4-pro",
+    "qwen/qwen4-max",
+    "z-ai/glm-5.3"
+  ],
+  "judges": [
+    "anthropic/claude-opus-5.5",
+    "openai/gpt-6.2-sol",
+    "google/gemini-4-argon"
+  ],
+  "samples": 3,
+  "maxTokens": 128000,
+  "routing": {
+    "google/gemini-4-neon": {
+      "ignore": [
+        "google-ai-studio"
+      ],
+      "_why": "the default AI Studio endpoint caps output at 65,536 tokens; Vertex allows 943k"
+    }
+  }
+}

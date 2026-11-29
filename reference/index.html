@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pétomane Labs</title>
+<style>
+:root{
+  --paper:#f3ecdc; --paper2:#e9dfc8; --ink:#2b1d14; --ink2:#6b5643; --rule:#cbbd9f;
+  --mustard:#d9a21b; --sage:#7c9a5b; --gas:#a9c23f; --peach:#f0b38f; --peach2:#d98a68; --alarm:#c4402f;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--serif)}
+body{background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:18px 18px}
+header{padding:20px 20px 10px;border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
+h1{margin:0;font-size:clamp(24px,4vw,38px);letter-spacing:.02em;font-weight:700}
+h1 small{display:block;font-size:13px;font-family:var(--mono);font-weight:400;letter-spacing:.12em;color:var(--ink2);text-transform:uppercase}
+.tag{font-style:italic;color:var(--ink2);max-width:46ch}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;padding:18px 20px;max-width:1400px;margin:0 auto}
+section{min-width:0}
+.panel{border:1.5px solid var(--ink);background:var(--paper);box-shadow:4px 4px 0 var(--ink);padding:14px}
+.panel h2{margin:0 0 10px;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
+.panel h2 span{color:var(--ink2);font-weight:400}
+#stage{width:100%;aspect-ratio:16/10;display:block;background:var(--paper2);border:1.5px solid var(--ink)}
+#scope{width:100%;height:90px;display:block;margin-top:10px;background:#1f1610;border:1.5px solid var(--ink)}
+.readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.ro{border:1px solid var(--rule);padding:6px 8px;background:rgba(255,255,255,.35)}
+.ro b{display:block;font:600 18px/1.1 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ro i{font:10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);font-style:normal}
+#blame{margin-top:10px;font-style:italic;min-height:1.4em;color:var(--ink2)}
+.emit{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+button{font:600 13px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);box-shadow:2px 2px 0 var(--ink);padding:9px 12px;cursor:pointer;border-radius:0}
+button:hover{background:#fff7e3}
+button:active{transform:translate(2px,2px);box-shadow:none}
+button.big{background:var(--mustard);font-size:16px;padding:12px 22px;flex:1}
+.ctl{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dotted var(--rule)}
+.ctl label{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.ctl output{font:12px var(--mono);text-align:right;color:var(--ink2)}
+.ctl .hint{grid-column:2/4;font-size:12px;color:var(--ink2);font-style:italic;margin-top:-4px}
+input[type=range]{width:100%;accent-color:var(--ink)}
+select{font:13px var(--mono);background:var(--paper);border:1.5px solid var(--ink);padding:4px;width:100%;color:var(--ink)}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.card{text-align:left;text-transform:none;letter-spacing:0;font:14px/1.3 var(--serif);padding:10px;display:flex;flex-direction:column;gap:4px;min-height:96px}
+.card .cat{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.card .nm{font-weight:700}
+.card .fn{font-size:12px;color:var(--ink2);font-style:italic}
+.card.on{background:#fff3c9}
+.wide{grid-column:1/-1}
+.sect{background:#0a0f13;border:1.5px solid var(--ink);position:relative;color:#cfe9f5}
+.sect canvas{display:block;width:100%;height:auto}
+.chips{position:absolute;right:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
+.chips button{background:transparent;color:#7fd6ff;border:1px solid #2c5d75;box-shadow:none;font-size:11px;padding:5px 8px}
+.chips button.on{border-color:#7fd6ff;background:rgba(127,214,255,.12)}
+.chips button.on::before{content:"■ ";color:#7fd6ff}
+.art{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:6px 14px 14px}
+.art i{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;font-style:normal}
+.art b{display:block;font:300 clamp(22px,4vw,40px)/1.1 var(--mono);color:#e8f4ff}
+.art b small{font-size:12px;margin-left:4px;color:#7fa9bd}
+@media (max-width:900px){.art{grid-template-columns:repeat(2,minmax(0,1fr))}.chips{position:static;max-width:none;justify-content:flex-start;padding:8px}}
+.keys{display:flex;gap:3px;position:relative;height:130px;user-select:none;touch-action:none}
+.key{flex:1;background:#fffaf0;border:1.5px solid var(--ink);box-shadow:none;padding:0 0 6px;display:flex;align-items:flex-end;justify-content:center;font:11px var(--mono);text-transform:none}
+.key.blk{background:var(--ink);color:var(--paper);height:62%;flex:.75;margin:0 -1.6%;z-index:2;position:relative}
+.key.down{background:var(--mustard)!important;color:var(--ink)}
+.songs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lyrics{margin-top:12px;font-size:20px;line-height:1.5;min-height:2.2em}
+.lyrics span{color:var(--ink2);transition:color .1s}
+.lyrics span.on{color:var(--ink);background:var(--mustard);box-shadow:0 0 0 2px var(--mustard)}
+.lyrics span.done{color:var(--ink)}
+footer{padding:14px 20px 30px;font-size:13px;color:var(--ink2);text-align:center;font-style:italic}
+.alarm{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:var(--alarm);color:#fff;font:700 13px var(--mono);letter-spacing:.12em;padding:8px 14px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:none;z-index:9}
+@media (max-width:900px){
+  main{grid-template-columns:minmax(0,1fr);padding:14px 16px}
+  header{padding:16px}
+  .readouts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ctl{grid-template-columns:92px minmax(0,1fr) 60px}
+  .presets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .key{font-size:9px}
+}
+</style>
+</head>
+<body>
+<div class="alarm" id="alarm">⚠ OLFACTORY EVENT IN PROGRESS</div>
+<header>
+  <h1><small>Pétomane Labs · Dept. of Posterior Acoustics</small>The Flatulator</h1>
+  <div class="tag">A physically-modelled instrument for the procedural synthesis of the complete posterior repertoire. Peer-reviewed by nobody. No recordings were made, or harmed.</div>
+</header>
+<main>
+  <section>
+    <div class="panel">
+      <h2>Observation chamber <span id="status">idle</span></h2>
+      <canvas id="stage" width="960" height="600" aria-label="Animated diagram of the aperture, cheeks and gas plume"></canvas>
+      <canvas id="scope" width="960" height="90" aria-label="Live oscilloscope and pitch trace"></canvas>
+      <div class="readouts">
+        <div class="ro"><i>Fundamental</i><b id="roF0">—</b></div>
+        <div class="ro"><i>Level</i><b id="roDb">—</b></div>
+        <div class="ro"><i>Olfactory hazard</i><b id="roOhi">—</b></div>
+        <div class="ro"><i>Deniability</i><b id="roDeny">—</b></div>
+      </div>
+      <div id="blame"></div>
+      <div class="emit">
+        <button class="big" id="emit" title="Space">Emit ▸</button>
+        <button id="reroll" title="New seed, same intent">Reroll seed</button>
+        <button id="stop">Clench (stop)</button>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="panel">
+      <h2>Configuration <span>auto-audition on release</span></h2>
+      <div id="controls"></div>
+    </div>
+  </section>
+  <section class="wide">
+    <div class="panel">
+      <h2>Fig. 2 · Midsagittal section <span>live from the simulation</span></h2>
+      <div class="sect" data-fartbench="internals">
+        <div class="chips" id="chips"></div>
+        <canvas id="internals" width="960" height="560" aria-label="Live cross-section of the simulated tract, valve and gas"></canvas>
+        <div class="art">
+          <div><i style="color:#ff6fb5">● Aperture</i><b id="iAp">0.0<small>mm</small></b></div>
+          <div><i style="color:#ffa64d">● Pressure</i><b id="iP">0.00<small>kPa</small></b></div>
+          <div><i style="color:#9be35a">● Flow</i><b id="iQ">0.00<small>L/s</small></b></div>
+          <div><i style="color:#e8f4ff">● Valve</i><b id="iV">SHUT</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wide">
+    <div class="panel">
+      <h2>The Fartonomy <span>field-catalogued specimens</span></h2>
+      <div class="presets" id="presets"></div>
+    </div>
+  </section>
+  <section class="wide">
+    <div class="panel">
+      <h2>Recital keyboard <span>keys A W S E D F T G Y H U J K</span></h2>
+      <div class="keys" id="keys"></div>
+      <div class="lyrics" id="lyrics" aria-live="off">In 1961 an IBM 7094 sang <i>Daisy Bell</i>, the first song ever sung by a computer. We have continued the research.</div>
+      <div class="songs">
+        <button id="daisy" class="big">♪ Daisy Bell (1892 · 1961 · now)</button>
+        <button id="song1">Ode to Joy (Ode to Gas)</button>
+        <button id="song2">Fanfare for the Uncommon Man</button>
+        <button id="scale">Chromatic exam</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>All emissions are synthesised in real time from first principles and poor choices. Pétomane Labs accepts no liability for chairs.</footer>
+<script>
+"use strict";
+// ======================================================================
+//  DSP CORE: self-oscillating valve → cheek cavity → surface coupling
+// ======================================================================
+const SURFACES = ["open air", "wooden chair", "leather sofa", "plastic garden chair", "bathtub"];
+const PARAMS = [
+  { id: "pressure", label: "Pressure", min: 0, max: 1, step: 0.01, default: 0.6, unit: "", hint: "Driving gas pressure. Mostly a matter of conviction." },
+  { id: "tension", label: "Tension", min: 0, max: 1, step: 0.01, default: 0.5, unit: "", hint: "Sphincter tension → fundamental pitch." },
+  { id: "wetness", label: "Wetness", min: 0, max: 1, step: 0.01, default: 0.2, unit: "", hint: "Moisture. Past 0.8, seek counsel." },
+  { id: "flutter", label: "Flutter", min: 0, max: 1, step: 0.01, default: 0.2, unit: "", hint: "Aperture instability: jitter, wobble, dropouts." },
+  { id: "duration", label: "Duration", min: 0.1, max: 10, step: 0.05, default: 1.5, unit: "s" },
+  { id: "pitch", label: "Pitch lock", min: 0, max: 880, step: 0.01, default: null, unit: "Hz", nullable: true, hint: "0 = free (set by tension). Otherwise Le Pétomane mode." },
+  { id: "seed", label: "Seed", min: 0, max: 99999, step: 1, default: 1, unit: "" },
+  { id: "voicing", label: "Voicing", min: 0, max: 1, step: 0.01, default: 0.9, unit: "", hint: "How much the aperture actually vibrates vs. merely leaks." },
+  { id: "cheeks", label: "Cheeks", min: 0, max: 1, step: 0.01, default: 0.5, unit: "", hint: "Cavity size. Lowers the body resonance." },
+  { id: "glide", label: "Glide", min: -1, max: 1, step: 0.01, default: 0, unit: "oct", hint: "Pitch drift over the event, weighted to the end." },
+  { id: "flap", label: "Flap", min: 0, max: 1, step: 0.01, default: 0, unit: "", hint: "Periodic flapping depth (outboard behaviour)." },
+  { id: "flapRate", label: "Flap rate", min: 3, max: 30, step: 0.1, default: 12, unit: "Hz" },
+  { id: "bursts", label: "Bursts", min: 0, max: 16, step: 1, default: 0, unit: "", hint: "0 = continuous. Otherwise staccato count." },
+  { id: "clench", label: "Clench", min: 0, max: 1, step: 0.01, default: 0, unit: "", hint: "Suppression effort. Fails at ~70% of duration, as is tradition." },
+  { id: "surface", label: "Surface", min: 0, max: 4, step: 1, default: 0, unit: "", options: SURFACES },
+];
+const DEFAULTS = Object.fromEntries(PARAMS.map(p => [p.id, p.default]));
+
+const NOTE_NAMES = ["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+const midiHz = m => 440 * Math.pow(2, (m - 69) / 12);
+const noteName = hz => { const m = Math.round(69 + 12 * Math.log2(hz / 440)); return NOTE_NAMES[((m % 12) + 12) % 12] + (Math.floor(m / 12) - 1); };
+
+const PRESETS = [
+  { id: "church-pew", name: "The Church Pew Squeak", category: "squeaker", note: "Narrow aperture, high tension, maximum acoustics, minimum timing.", params: { tension: .93, pressure: .5, wetness: .04, flutter: .25, duration: .7, cheeks: .2, surface: 1 } },
+  { id: "garden-chair", name: "Garden Chair Concerto", category: "squeaker", note: "Moulded polypropylene adds a bright, accusatory formant.", params: { tension: .82, pressure: .6, wetness: .1, flutter: .3, duration: 1.1, surface: 3 } },
+  { id: "reveille", name: "The Reveille", category: "trumpet", note: "Confident. Brassy. Unapologetic. Wakes the barracks.", params: { tension: .56, pressure: .85, wetness: .06, flutter: .12, duration: 1.4, voicing: 1, cheeks: .35, glide: .08 } },
+  { id: "sofa-ambush", name: "Leather Sofa Ambush", category: "trumpet", note: "Upholstery coupling. The sofa takes most of the blame and all of the resonance.", params: { tension: .45, pressure: .8, wetness: .15, flutter: .25, duration: 1.2, surface: 2 } },
+  { id: "basso", name: "Basso Profundo", category: "tuba", note: "Sub-120 Hz. Registers on seismometers in neighbouring postcodes.", params: { tension: .07, pressure: .85, wetness: .12, flutter: .2, duration: 2.2, cheeks: .95 } },
+  { id: "3am-tuba", name: "The 3 a.m. Tuba", category: "tuba", note: "Wooden bed frame amplification. Partner now awake.", params: { tension: .14, pressure: .7, wetness: .1, flutter: .35, duration: 1.8, cheeks: .8, surface: 1 } },
+  { id: "regret", name: "Regrettable Decision", category: "wet", note: "Moisture-laden sputter. Check before standing.", params: { tension: .32, pressure: .72, wetness: .97, flutter: .65, duration: 1.7, cheeks: .6 } },
+  { id: "rat-a-tat", name: "Rat-a-tat-tat", category: "machinegun", note: "Seven discrete rounds. Sustained fire not recommended in lifts.", params: { tension: .42, pressure: .8, wetness: .15, flutter: .2, duration: 1.5, bursts: 7 } },
+  { id: "outboard", name: "Outboard Motor", category: "motorboat", note: "Periodic lip-flap at 13 Hz. Legally a vessel.", params: { tension: .16, pressure: .75, wetness: .2, flutter: .15, duration: 2.6, flap: .9, flapRate: 13, cheeks: .7 } },
+  { id: "whoopee", name: "Whoopee Cushion Memorial", category: "deflate", note: "Slow reservoir collapse with falling pitch. A long goodbye.", params: { tension: .62, pressure: .65, wetness: .25, flutter: .45, duration: 4.2, glide: -0.95 } },
+  { id: "jacuzzi", name: "Jacuzzi Betrayal", category: "bathtub", note: "Muffled by water; reported by bubbles. The water always tells.", params: { tension: .3, pressure: .8, wetness: .5, flutter: .3, duration: 2.6, surface: 4 } },
+  { id: "interview", name: "The Job Interview", category: "stifled", note: "Heroic suppression for 70% of the event. Then, inevitably, not.", params: { tension: .5, pressure: .7, wetness: .2, flutter: .4, duration: 2.6, clench: .9 } },
+  { id: "diplomat", name: "The Diplomat", category: "sbd", note: "Inaudible. Undeniable. Silent but deadly, rated for small rooms.", params: { pressure: .035, voicing: 0, tension: .1, wetness: .3, flutter: .1, duration: 3 } },
+  { id: "duck", name: "Did Somebody Step on a Duck?", category: "question", note: "Ends on a rising inflection, inviting an answer nobody wants to give.", params: { tension: .42, pressure: .75, wetness: .08, flutter: .15, duration: 1.5, glide: .8 } },
+  { id: "tyre", name: "Bicycle Tyre", category: "pfft", note: "Almost entirely air. Plausible deniability: high.", params: { pressure: .55, voicing: .04, tension: .3, wetness: .1, duration: .45, flutter: .3 } },
+];
+// One chromatic octave, C3–C4, for the recital keyboard.
+for (let m = 48; m <= 60; m++) {
+  const hz = +midiHz(m).toFixed(2), nm = NOTE_NAMES[m % 12] + (Math.floor(m / 12) - 1);
+  PRESETS.push({ id: "note-" + nm.replace("♯", "s"), name: nm, category: "note", note: hz + " Hz", params: { pitch: hz, pressure: .72, wetness: .05, flutter: .08, duration: .55, voicing: 1, tension: .5 } });
+}
+
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+
+function resolveSpec(spec = {}) {
+  const p = { ...DEFAULTS };
+  if (spec.preset) { const pr = PRESETS.find(x => x.id === spec.preset); if (pr) Object.assign(p, pr.params); }
+  for (const [k, v] of Object.entries(spec)) if (k !== "preset" && v !== undefined && k in DEFAULTS) p[k] = v;
+  for (const d of PARAMS) {
+    if (d.nullable && (p[d.id] === null || p[d.id] === 0)) { p[d.id] = null; continue; }
+    p[d.id] = clamp(Number(p[d.id]), d.min, d.max);
+    if (!Number.isFinite(p[d.id])) p[d.id] = d.default;
+  }
+  p.seed = Math.round(p.seed); p.surface = Math.round(p.surface); p.bursts = Math.round(p.bursts);
+  p.automation = spec.automation && typeof spec.automation === "object" ? spec.automation : null;
+  return p;
+}
+
+// RBJ biquad (direct form I) with retunable coefficients, so filters can follow automation.
+function biquad(sr) {
+  let b0 = 1, b1 = 0, b2 = 0, a1 = 0, a2 = 0, x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  const f = x => { const y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; return y; };
+  f.set = (type, fc, q) => {
+    const w = 2 * Math.PI * clamp(fc, 10, sr * 0.45) / sr, c = Math.cos(w), s = Math.sin(w), al = s / (2 * q), a0 = 1 + al;
+    if (type === "bp") { b0 = al / a0; b1 = 0; b2 = -al / a0; } else { b0 = (1 - c) / 2 / a0; b1 = (1 - c) / a0; b2 = b0; }
+    a1 = -2 * c / a0; a2 = (1 - al) / a0;
+    return f;
+  };
+  return f;
+}
+const bq = (sr, type, fc, q) => biquad(sr).set(type, fc, q);
+
+// Smoothed random process: new target every ~1/rate s, one-pole glide toward it.
+function wander(rnd, rate, sr) {
+  let v = 0, tgt = 0, n = 0; const k = 1 - Math.exp(-2 * Math.PI * rate / sr);
+  return () => { if (--n <= 0) { tgt = rnd() * 2 - 1; n = Math.max(1, Math.round(sr / rate * (0.5 + rnd()))); } v += (tgt - v) * k; return v; };
+}
+
+// Piecewise-linear automation curve for one parameter, or a constant.
+function curve(p, id) {
+  const d = PARAMS.find(x => x.id === id), raw = p.automation && p.automation[id];
+  const pts = Array.isArray(raw) ? raw.filter(q => Array.isArray(q) && Number.isFinite(+q[0]) && Number.isFinite(+q[1])).map(q => [+q[0], clamp(+q[1], d.min, d.max)]).sort((a, b) => a[0] - b[0]) : [];
+  if (!pts.length) { const c = p[id]; return () => c; }
+  return t => {
+    if (t <= pts[0][0]) return pts[0][1];
+    for (let i = 1; i < pts.length; i++) if (t <= pts[i][0]) { const [t0, v0] = pts[i - 1], [t1, v1] = pts[i]; return v0 + (v1 - v0) * (t - t0) / Math.max(1e-9, t1 - t0); }
+    return pts[pts.length - 1][1];
+  };
+}
+
+function synth(p, sr) {
+  const rnd = mulberry32((p.seed * 2654435761) ^ 0x5eed);
+  const T = p.duration, tail = 0.25, N = Math.round((T + tail) * sr);
+  const out = new Float32Array(N);
+  const TR = 120, tracks = { rate: TR, aperture: [], level: [], gas: [], f0: [] };
+  const cP = curve(p, "pressure"), cT = curve(p, "tension"), cW = curve(p, "wetness"), cF = curve(p, "flutter");
+  const cPi = p.pitch != null || (p.automation && p.automation.pitch) ? curve({ ...p, pitch: p.pitch ?? 0 }, "pitch") : null;
+
+  // Event schedules: Poisson at the maximum rate, thinned by the parameter value at that instant,
+  // so automation of wetness/flutter/pressure changes the density of sputter, pops and bubbles.
+  const events = [];
+  const poisson = (rate, accept, make) => { let t = -Math.log(1 - rnd()) / rate; while (t < T) { const u = rnd(), e = make(t); if (u < accept(t)) events.push(e); t += -Math.log(1 - rnd()) / rate / (1 + 3 * Math.pow(t / T, 4)); } };
+  poisson(26, t => cW(t) ** 2, t => ({ t, kind: "gap", len: 0.006 + 0.02 * rnd() }));
+  poisson(40, t => cW(t), t => ({ t, kind: "pop", f: 500 + 1400 * rnd(), len: 0.004 + 0.012 * rnd(), a: 0.4 + 0.6 * rnd() }));
+  poisson(9, t => cF(t) ** 2, t => ({ t, kind: "gap", len: 0.01 + 0.03 * rnd() }));
+  if (p.surface === 4) poisson(20, t => (4 + cP(t) * 16) / 20, t => ({ t, kind: "bubble", f: 140 + 520 * rnd(), len: 0.03 + 0.07 * rnd(), a: 0.6 + 0.6 * rnd() }));
+  events.sort((a, b) => a.t - b.t);
+  const active = [];
+  let ei = 0;
+
+  const jit = wander(rnd, 6, sr), wob = wander(rnd, 22, sr), cl = wander(rnd, 5, sr);
+  const F1 = 85 + 180 * (1 - p.cheeks);
+  const r1 = bq(sr, "bp", F1, 1.6), r2 = biquad(sr), lp = biquad(sr), bnoise = biquad(sr);
+  const tnoise = bq(sr, "bp", 1400, 0.6);
+  const s1 = bq(sr, "bp", p.surface === 1 ? 210 : p.surface === 3 ? 950 : 300, p.surface === 1 ? 7 : 5);
+  const s1b = bq(sr, "bp", 1500, 9);
+  const sLp = bq(sr, "lp", p.surface === 2 ? 650 : 380, 0.8), sLp2 = bq(sr, "lp", p.surface === 2 ? 650 : 380, 0.8);
+  const bubLp = bq(sr, "lp", 2200, 0.7);
+
+  const BLOCK = 32;
+  let P = 0, Tn = 0, Wt = 0, Fl = 0, Pi = null, drive = 0, OQ = 0.5, baseF0 = 100;
+  let phase = 0, prevFlow = 0, gapGain = 1, gapUntil = -1, open = 1, envS = 0, apS = 0;
+  for (let i = 0; i < N; i++) {
+    const t = i / sr, u = Math.min(1, t / T);
+    if (i % BLOCK === 0) {
+      const tc = Math.min(t, T);
+      P = cP(tc); Tn = cT(tc); Wt = cW(tc); Fl = cF(tc); Pi = cPi ? cPi(tc) : null; if (Pi !== null && Pi <= 0) Pi = null;
+      drive = Math.pow(P, 1.4);
+      OQ = clamp(0.82 - 0.45 * Tn, 0.3, 0.85);
+      baseF0 = Pi ?? 45 * Math.pow(2, Tn * 3.6);
+      r2.set("bp", 420 + 1000 * Tn, 4);
+      lp.set("lp", 900 + 4200 * Tn - 500 * p.cheeks + 1500 * Wt, 0.7);
+      bnoise.set("bp", 700 + 900 * Tn, 0.8);
+    }
+    const locked = Pi !== null;
+    // --- envelope: attack, reservoir depletion, release ---
+    let env = 0;
+    if (t < T) {
+      const att = 0.012 + 0.03 * (1 - p.pressure);
+      env = Math.min(1, t / att) * (1 - 0.6 * Math.pow(u, 5));
+      const rel = Math.min(0.07, T * 0.2);
+      if (t > T - rel) env *= (T - t) / rel;
+      if (p.bursts >= 1) { const fr = (u * p.bursts) % 1; env *= fr < 0.55 ? Math.sqrt(Math.sin(Math.PI * fr / 0.55)) : 0; }
+      if (p.flap > 0) { const s = 0.5 + 0.5 * Math.sin(2 * Math.PI * p.flapRate * t); env *= (1 - p.flap) + p.flap * Math.pow(s, 1.5); }
+    }
+    // --- clench: Markov-ish closure; heroically held until u≈0.7 ---
+    let strain = 0;
+    if (p.clench > 0 && t < T) {
+      const c = u < 0.7 ? p.clench : p.clench * 0.12;
+      const want = cl() + 0.9 - 1.6 * c > 0 ? 1 : 0.06;
+      open += (want - open) * 0.004;
+      strain = c * (1 - open);
+      env *= 0.25 + 0.75 * open * (u < 0.7 ? (1 - 0.6 * c) : 1.25);
+    }
+    // --- event processing ---
+    while (ei < events.length && events[ei].t <= t) { const e = events[ei++]; if (e.kind === "gap") gapUntil = Math.max(gapUntil, t + e.len); else active.push({ ...e, t0: t, ph: 0 }); }
+    gapGain += ((t < gapUntil ? 0.03 : 1) - gapGain) * 0.02;
+    // --- flutter ---
+    env *= Math.max(0, 1 + Fl * 0.75 * wob()) * gapGain;
+    envS += (env - envS) * 0.01;
+
+    // --- valve oscillator ---
+    let f0 = baseF0 * Math.pow(2, p.glide * Math.pow(u, 3));
+    f0 *= Math.pow(2, (locked ? Fl * 0.06 : Fl * 1.6) * jit() / 12);
+    if (!locked) f0 *= 0.88 + 0.24 * P + 0.6 * strain;
+    phase += f0 / sr; if (phase >= 1) phase -= 1;
+    const flow = phase < OQ ? Math.pow(Math.sin(Math.PI * phase / OQ), 2) : 0;
+    const dflow = (flow - prevFlow) * sr / (f0 * 2 * Math.PI); prevFlow = flow;
+    const noise = rnd() * 2 - 1, noise2 = rnd() * 2 - 1;
+    const a = drive * env;
+    const voiced = (0.65 * dflow + 0.35 * (flow - OQ / 2)) * a * p.voicing;
+    const breath = bnoise(noise) * a * (0.06 + 1.2 * (1 - p.voicing)) * (p.voicing > 0.3 ? 0.4 + flow : 1);
+    const turb = tnoise(noise2) * a * Wt * 1.3 * (0.3 + flow);
+    // --- transient pops / bubbles ---
+    let pops = 0, bubbles = 0;
+    for (let k = active.length - 1; k >= 0; k--) {
+      const e = active[k], el = t - e.t0;
+      if (el > e.len * 5) { active.splice(k, 1); continue; }
+      const f = e.kind === "bubble" ? e.f * (1 + 1.8 * el / e.len) : e.f;
+      e.ph += f / sr;
+      const v = Math.sin(2 * Math.PI * e.ph) * Math.exp(-el / e.len) * e.a * Math.min(1, el * 2000);
+      if (e.kind === "bubble") bubbles += v; else pops += v;
+    }
+    pops *= drive * 0.9 * (t < T + 0.05 ? 1 : 0);
+    // --- cavity + surface ---
+    const x = voiced + breath + turb + pops;
+    let y = 0.3 * x + 1.15 * r1(x) + 0.55 * r2(x);
+    y = lp(y);
+    if (p.surface === 1) y = y + 0.9 * s1(y) + 0.25 * s1b(y);
+    else if (p.surface === 2) y = 1.4 * sLp2(sLp(y)) + 0.3 * s1(y);
+    else if (p.surface === 3) y = 0.8 * y + 1.1 * s1(y);
+    else if (p.surface === 4) y = 1.5 * sLp2(sLp(y)) + 0.5 * bubLp(bubbles) * drive;
+    out[i] = 0.95 * Math.tanh(1.25 * y);
+
+    if (i % Math.round(sr / TR) === 0) {
+      apS += (flow * a * p.voicing + 0.25 * a * (1 - p.voicing) - apS) * 0.5;
+      tracks.aperture.push(apS);
+      tracks.level.push(envS * drive);
+      tracks.gas.push(t < T ? envS * (0.35 + P) * (1 + 3 * (1 - p.voicing)) * (1 + Wt) : 0);
+      tracks.f0.push(t < T && p.voicing > 0.3 ? f0 : 0);
+    }
+  }
+  // final 5 ms fade so the resonator tail never ends on a step
+  const fade = Math.min(N, Math.round(sr * 0.005));
+  for (let i = 0; i < fade; i++) out[N - 1 - i] *= i / fade;
+  return { samples: out, tracks };
+}
+
+// ======================================================================
+//  AUDIO PLAYBACK
+// ======================================================================
+let ac = null, master = null, analyser = null, current = null;
+function audio() {
+  if (!ac) {
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    master = ac.createGain(); master.gain.value = 0.9;
+    analyser = ac.createAnalyser(); analyser.fftSize = 2048;
+    master.connect(analyser); analyser.connect(ac.destination);
+  }
+  return ac;
+}
+function stopAll() {
+  if (current?.src) { try { current.src.stop(); } catch {} }
+  if (current?.done) current.done();
+  current = null; setStatus("idle");
+}
+async function playSpec(spec, { exclusive = true } = {}) {
+  const p = resolveSpec(spec), ctx = audio();
+  if (ctx.state !== "running") { try { await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 120))]); } catch {} }
+  return playRendered(synth(p, ctx.sampleRate), p, { exclusive });
+}
+async function playScore(score) {
+  const ctx = audio();
+  if (ctx.state !== "running") { try { await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 120))]); } catch {} }
+  const r = performScore(score, ctx.sampleRate);
+  return playRendered(r, resolveSpec(score.base || {}), { exclusive: true, score });
+}
+function playRendered({ samples, tracks }, p, { exclusive = true, score = null } = {}) {
+  const ctx = audio();
+  const buf = ctx.createBuffer(1, samples.length, ctx.sampleRate); buf.copyToChannel(samples, 0);
+  const src = ctx.createBufferSource(); src.buffer = buf; src.connect(master);
+  if (exclusive) stopAll();
+  const at = ctx.currentTime + 0.01; src.start(at);
+  const run = { src, tracks, p, score, at, perf0: performance.now() + 10, dur: samples.length / ctx.sampleRate, live: ctx.state === "running" };
+  current = run; viz.begin(run); setStatus("emitting"); blame(p);
+  return new Promise(res => {
+    const fin = () => { if (run.finished) return; run.finished = true; if (current === run) { current = null; setStatus("idle"); } res(); };
+    run.done = fin; src.onended = fin; setTimeout(fin, run.dur * 1000 + 400);
+  });
+}
+function clock(run) { return run.live && ac && ac.state === "running" ? ac.currentTime - run.at : (performance.now() - run.perf0) / 1000; }
+
+// ======================================================================
+//  SCORES: perform() mixes one synth event per note, trimmed and faded so tails don't smear the next pitch
+// ======================================================================
+function performScore(score, sr) {
+  const base = (score && score.base) || {}, notes = ((score && score.notes) || []).filter(n => n && n.dur > 0 && n.pitch > 0);
+  const end = notes.reduce((m, n) => Math.max(m, n.t + n.dur), 0);
+  const N = Math.round((end + 0.3) * sr), out = new Float32Array(N);
+  const TR = 120, len = Math.ceil((end + 0.3) * TR) + 1;
+  const tracks = { rate: TR, aperture: new Array(len).fill(0), level: new Array(len).fill(0), gas: new Array(len).fill(0), f0: new Array(len).fill(0) };
+  notes.forEach((n, k) => {
+    const last = k === notes.length - 1;
+    const p = resolveSpec({ ...base, ...(n.spec || {}), pitch: n.pitch, duration: clamp(n.dur, 0.1, 10), seed: (base.seed ?? 1) + k * 17 });
+    p.pressure = clamp((n.spec?.pressure ?? base.pressure ?? 0.72) * (0.65 + 0.45 * (n.velocity ?? 0.8)), 0, 1);
+    const { samples, tracks: tr } = synth(p, sr);
+    const o = Math.round(n.t * sr), keep = last ? samples.length : Math.min(samples.length, Math.round((n.dur + 0.03) * sr)), fade = Math.round(0.03 * sr);
+    for (let i = 0; i < keep && o + i < N; i++) out[o + i] += samples[i] * (last || i < keep - fade ? 1 : (keep - i) / fade);
+    const to = Math.round(n.t * TR);
+    for (const key of ["aperture", "level", "gas", "f0"]) for (let i = 0; i < tr[key].length && to + i < len && i < (last ? 1e9 : (n.dur + 0.03) * TR); i++) tracks[key][to + i] = Math.max(tracks[key][to + i], tr[key][i]);
+  });
+  for (let i = 0; i < N; i++) out[i] = Math.max(-0.99, Math.min(0.99, out[i]));
+  return { samples: out, tracks };
+}
+
+// Daisy Bell (Harry Dacre, 1892): first sung by a computer, IBM 7094, Bell Labs, 1961. Now this.
+const DAISY = [[55,3,"Dai-"],[52,3,"sy,"],[48,3,"Dai-"],[43,3,"sy,"],[45,1,"give"],[47,1,"me"],[48,1,"your"],[45,2,"an-"],[48,1,"swer"],[43,6,"do."],
+  [50,3,"I'm"],[55,3,"half"],[52,3,"cra-"],[48,3,"zy,"],[45,1,"all"],[47,1,"for"],[48,1,"the"],[50,2,"love"],[52,1,"of"],[50,6,"you."]];
+function daisyArrangement() {
+  const beat = 60 / 150; let t = 0;
+  const notes = DAISY.map(([m, b, syl], k) => {
+    const long = b >= 6, n = { t, dur: b * beat * (b === 1 ? 0.9 : 0.97), pitch: midiHz(m), velocity: b >= 3 ? 0.9 : 0.7, syl };
+    if (long) n.spec = { flutter: 0.3, wetness: 0.12 };                    // held notes get a nervous vibrato
+    if (k === DAISY.length - 1) n.spec = { flutter: 0.35, wetness: 0.55, glide: -0.4 }; // and the finale deflates, as it must
+    t += b * beat; return n;
+  });
+  return { base: { cheeks: 0.7, wetness: 0.06, flutter: 0.12, voicing: 1, tension: 0.5, pressure: 0.75 }, notes };
+}
+
+// ======================================================================
+//  PUBLIC API (machine-testable)
+// ======================================================================
+window.fartbench = {
+  version: 1,
+  params: PARAMS.map(({ hint, step, ...d }) => d),
+  presets: PRESETS.map(({ note, ...p }) => p),
+  render(spec = {}, opts = {}) {
+    try { return Promise.resolve(synth(resolveSpec(spec), opts.sampleRate || 48000).samples); }
+    catch (e) { return Promise.reject(e); }
+  },
+  play(spec = {}) { return playSpec(spec); },
+  perform(score, opts = {}) {
+    try { return Promise.resolve(performScore(score, opts.sampleRate || 48000).samples); }
+    catch (e) { return Promise.reject(e); }
+  },
+  demo(name = "daisy", opts = {}) {
+    if (name !== "daisy") return Promise.reject(new Error(`unknown demo "${name}"; try "daisy"`));
+    return this.perform(daisyArrangement(), opts);
+  },
+  stop() { stopAll(); },
+};
+
+// ======================================================================
+//  VISUALS
+// ======================================================================
+const stage = document.getElementById("stage"), sctx = stage.getContext("2d");
+const scope = document.getElementById("scope"), oc = scope.getContext("2d");
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const C = { ink: css("--ink"), ink2: css("--ink2"), paper2: css("--paper2"), peach: css("--peach"), peach2: css("--peach2"), gas: css("--gas"), mustard: css("--mustard"), rule: css("--rule") };
+const viz = {
+  run: null, particles: [], hist: [],
+  begin(run) { this.run = run; this.hist = []; },
+  sample(name) { const r = this.run; if (!r) return 0; const t = clock(r), i = Math.floor(t * r.tracks.rate); const a = r.tracks[name]; return i >= 0 && i < a.length ? a[i] : 0; },
+};
+function drawStage(now) {
+  const W = stage.width, H = stage.height, g = sctx;
+  const run = viz.run, t = run ? clock(run) : 0, playing = run && t < run.dur;
+  const ap = playing ? viz.sample("aperture") : 0, lvl = playing ? viz.sample("level") : 0, gas = playing ? viz.sample("gas") : 0;
+  const surf = run ? run.p.surface : +ctlVal("surface");
+  g.fillStyle = C.paper2; g.fillRect(0, 0, W, H);
+  // lab grid
+  g.strokeStyle = "rgba(43,29,20,.08)"; g.lineWidth = 1;
+  for (let x = 0; x < W; x += 40) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
+  for (let y = 0; y < H; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
+  // surface
+  const floorY = H * 0.78;
+  if (surf === 4) { g.fillStyle = "rgba(90,150,190,.35)"; g.fillRect(0, H * 0.32, W, H); g.strokeStyle = "rgba(40,90,130,.6)"; g.beginPath(); for (let x = 0; x <= W; x += 10) g.lineTo(x, H * 0.32 + Math.sin(x / 30 + now / 300) * 3 * (1 + 8 * lvl)); g.stroke(); }
+  else if (surf > 0) { g.fillStyle = surf === 1 ? "#a87a4f" : surf === 2 ? "#5a3a2a" : "#e6e1d3"; g.fillRect(W * 0.12, floorY, W * 0.76, 26); g.strokeStyle = C.ink; g.lineWidth = 3; g.strokeRect(W * 0.12, floorY, W * 0.76, 26); }
+  // cheeks: jiggle tracks level
+  const cx = W / 2, cy = H * 0.46, R = H * 0.27;
+  const jig = lvl * 9 * Math.sin(now / 18), squash = 1 + lvl * 0.05;
+  g.lineWidth = 4; g.strokeStyle = C.ink;
+  for (const s of [-1, 1]) {
+    g.save(); g.translate(cx + s * (R * 0.78 + jig * s), cy + Math.abs(jig) * 0.4); g.scale(squash, 1 / squash);
+    const gr = g.createRadialGradient(-s * R * 0.3, -R * 0.35, R * 0.1, 0, 0, R * 1.1); gr.addColorStop(0, "#fbd3b5"); gr.addColorStop(1, C.peach2);
+    g.fillStyle = gr; g.beginPath(); g.ellipse(0, 0, R * 0.95, R, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.restore();
+  }
+  // aperture
+  const apH = 4 + ap * 38, apW = 18 + ap * 22;
+  g.fillStyle = C.ink; g.beginPath(); g.ellipse(cx, cy + R * 0.82, apW, apH, 0, 0, Math.PI * 2); g.fill();
+  // gas plume: emission ∝ gas track, not loudness (hence the danger of silence)
+  const rate = gas * 3.2;
+  for (let k = 0; k < rate; k++) if (Math.random() < rate - k) viz.particles.push({ x: cx + (Math.random() - .5) * 20, y: cy + R * 0.9, vx: (Math.random() - .5) * 2.4, vy: 1 + Math.random() * 2.5, r: 6 + Math.random() * 10, life: 1, sbd: run && run.p.voicing < 0.3, bub: surf === 4 });
+  for (const q of viz.particles) {
+    if (q.bub) { q.vy -= 0.12; q.x += Math.sin(q.y / 12) * 0.6; } else { q.vy *= 0.985; q.vx *= 0.99; q.r += 0.35; }
+    q.x += q.vx; q.y += q.vy; q.life -= q.bub ? 0.006 : 0.008;
+    g.globalAlpha = Math.max(0, q.life) * (q.bub ? 0.8 : 0.45);
+    if (q.bub) { g.strokeStyle = "#e9f6ff"; g.lineWidth = 2; g.beginPath(); g.arc(q.x, q.y, q.r * 0.5, 0, Math.PI * 2); g.stroke(); }
+    else { g.fillStyle = q.sbd ? "#7fa31f" : C.gas; g.beginPath(); g.arc(q.x, q.y, q.r, 0, Math.PI * 2); g.fill(); }
+  }
+  g.globalAlpha = 1;
+  viz.particles = viz.particles.filter(q => q.life > 0 && q.y > -40 && q.y < H + 60).slice(-600);
+  // annotations
+  g.fillStyle = C.ink; g.font = "600 15px ui-monospace, Menlo, monospace";
+  g.fillText("FIG. 1 — VALVE, CAVITY, PLUME", 18, 28);
+  g.font = "13px ui-monospace, Menlo, monospace"; g.fillStyle = C.ink2;
+  g.fillText(`aperture ${(ap * 100).toFixed(0).padStart(3)}%   surface: ${SURFACES[surf] ?? "—"}`, 18, 48);
+  // pressure gauge
+  const gx = W - 90, gy = 90, gr2 = 56, pv = playing ? clamp(lvl * 1.4, 0, 1) : 0;
+  g.strokeStyle = C.ink; g.lineWidth = 3; g.fillStyle = "#fffaf0"; g.beginPath(); g.arc(gx, gy, gr2, 0, Math.PI * 2); g.fill(); g.stroke();
+  for (let k = 0; k <= 10; k++) { const a = Math.PI * (0.8 + 1.4 * k / 10); g.beginPath(); g.moveTo(gx + Math.cos(a) * gr2 * 0.8, gy + Math.sin(a) * gr2 * 0.8); g.lineTo(gx + Math.cos(a) * gr2 * 0.95, gy + Math.sin(a) * gr2 * 0.95); g.stroke(); }
+  const na = Math.PI * (0.8 + 1.4 * pv); g.strokeStyle = "#c4402f"; g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx + Math.cos(na) * gr2 * 0.85, gy + Math.sin(na) * gr2 * 0.85); g.stroke();
+  g.fillStyle = C.ink; g.font = "11px ui-monospace, Menlo, monospace"; g.textAlign = "center"; g.fillText("kPa(ish)", gx, gy + 30); g.textAlign = "left";
+}
+function drawScope() {
+  const W = scope.width, H = scope.height, g = oc;
+  g.fillStyle = "#1f1610"; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "rgba(217,162,27,.15)"; g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.stroke();
+  const run = viz.run, playing = run && clock(run) < run.dur;
+  if (playing && analyser && ac.state === "running") {
+    const d = new Float32Array(analyser.fftSize); analyser.getFloatTimeDomainData(d);
+    g.strokeStyle = "#d9a21b"; g.lineWidth = 2; g.beginPath();
+    for (let i = 0; i < W; i++) { const v = d[Math.floor(i / W * d.length)]; g.lineTo(i, H / 2 - v * H * 0.45); }
+    g.stroke();
+  } else if (playing) {
+    // no live audio clock (e.g. suspended context): draw the synthetic aperture trace instead
+    const a = viz.sample("aperture"); g.strokeStyle = "#d9a21b"; g.lineWidth = 2; g.beginPath();
+    for (let i = 0; i < W; i++) g.lineTo(i, H / 2 - Math.sin(i / 9 + performance.now() / 40) * a * H * 0.4);
+    g.stroke();
+  }
+  // pitch trace history
+  if (playing) { viz.hist.push(viz.sample("f0")); if (viz.hist.length > W / 3) viz.hist.shift(); }
+  g.fillStyle = "#a9c23f";
+  viz.hist.forEach((f, i) => { if (f > 0) { const y = H - (Math.log2(f / 40) / Math.log2(1200 / 40)) * H; g.fillRect(i * 3, y, 3, 3); } });
+}
+const $ = id => document.getElementById(id);
+function readouts() {
+  const run = viz.run, playing = run && clock(run) < run.dur;
+  if (!playing) return;
+  const f0 = viz.sample("f0"), lvl = viz.sample("level"), gas = viz.sample("gas");
+  $("roF0").textContent = f0 > 0 ? `${f0.toFixed(0)} Hz ${noteName(f0)}` : "unvoiced";
+  $("roDb").textContent = lvl > 1e-4 ? `${(20 * Math.log10(lvl)).toFixed(0)} dBFS` : "−∞";
+  const ohi = clamp(gas * 2.2 * (1 + run.p.wetness), 0, 9.9);
+  $("roOhi").textContent = ohi.toFixed(1) + " / 10";
+  $("roDeny").textContent = Math.round(clamp(100 - lvl * 140 + (run.p.voicing < .3 ? 30 : 0) - run.p.wetness * 20, 0, 100)) + "%";
+  $("alarm").style.display = ohi > 2.5 && run.p.voicing < 0.3 ? "block" : "none";
+}
+function frame(now) { drawStage(now); drawScope(); readouts(); if (typeof lyricsTick === "function") lyricsTick(); if (typeof drawInternals === "function") drawInternals(now); if (!(viz.run && clock(viz.run) < viz.run.dur)) $("alarm").style.display = "none"; requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+
+// ======================================================================
+//  FIG. 2: live midsagittal section, drawn from the simulation state
+// ======================================================================
+// Physical readouts derived from the synth's own tracks. Orifice flow: Q = Cd·A·√(2ΔP/ρ).
+function liveState() {
+  const run = viz.run, t = run ? clock(run) : 0, playing = run && t >= 0 && t < run.dur;
+  if (!playing) return { aperture: 0, pressure: 0, flow: 0, f0: 0, gas: 0, progress: 0, tone: +ctlVal("tension"), level: 0, playing: false };
+  const ap = viz.sample("aperture"), lvl = viz.sample("level"), gas = viz.sample("gas"), f0 = viz.sample("f0");
+  const evDur = run.score ? run.dur : Math.max(0.1, run.p.duration);
+  const apMm = 1.2 + 26 * Math.min(1, ap * 1.6);
+  const kPa = 0.4 + 9 * Math.pow(lvl, 0.7) * (run.p.voicing < 0.3 ? 0.4 : 1);
+  const area = Math.PI * (apMm / 2000) ** 2, v = Math.sqrt(2 * kPa * 1000 / 1.2);
+  return { aperture: +apMm.toFixed(2), pressure: +kPa.toFixed(3), flow: +(0.12 * area * v * 1000 + gas * 0.08).toFixed(3), f0, gas, progress: Math.min(1, t / evDur), tone: run.p.tension, level: lvl, playing: true };
+}
+window.fartbench.inspect = () => { const s = liveState(); return { aperture: s.aperture, pressure: s.pressure, flow: s.flow, f0: s.f0, gasTransit: s.progress, sphincterTone: s.tone }; };
+
+const IC = document.getElementById("internals"), ig = IC.getContext("2d");
+const OVL = { "Sound pressure": true, Airflow: true, Measurements: true, Grid: false };
+const chipBox = document.getElementById("chips");
+for (const k of Object.keys(OVL)) {
+  const b = document.createElement("button"); b.textContent = k; b.className = OVL[k] ? "on" : "";
+  b.onclick = () => { OVL[k] = !OVL[k]; b.className = OVL[k] ? "on" : ""; };
+  chipBox.append(b);
+}
+// Tract centreline (rectum → ampulla → anal canal), Catmull–Rom sampled with normals.
+const CL = [[600, 20], [560, 90], [500, 175], [470, 265], [488, 345], [478, 410], [452, 462], [433, 500]];
+const tract = (() => {
+  const pts = [];
+  for (let i = 0; i < CL.length - 1; i++) {
+    const p0 = CL[Math.max(0, i - 1)], p1 = CL[i], p2 = CL[i + 1], p3 = CL[Math.min(CL.length - 1, i + 2)];
+    for (let k = 0; k < 20; k++) {
+      const t = k / 20, t2 = t * t, t3 = t2 * t;
+      pts.push([0, 1].map(d => 0.5 * (2 * p1[d] + (-p0[d] + p2[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t2 + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * t3)));
+    }
+  }
+  pts.push(CL[CL.length - 1]);
+  return pts.map((p, i) => {
+    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+    return { x: p[0], y: p[1], nx: -dy / L, ny: dx / L, s: i / (pts.length - 1) };
+  });
+})();
+const radius = (s, rA) => s < 0.74 ? 24 + 30 * Math.sin(Math.PI * Math.min(1, s / 0.74)) : s < 0.86 ? 24 + (rA - 24) * (s - 0.74) / 0.12 : rA;
+const flowDots = Array.from({ length: 70 }, () => ({ s: Math.random(), o: Math.random() * 2 - 1 }));
+const plume = [];
+function glow(color, w, blur = 10) { ig.strokeStyle = color; ig.lineWidth = w; ig.shadowColor = color; ig.shadowBlur = blur; }
+function drawInternals(now) {
+  const W = IC.width, H = IC.height, st = liveState(), run = viz.run;
+  const surf = run ? run.p.surface : +ctlVal("surface");
+  const rA = 1.5 + st.aperture * 0.62;               // px: 1 mm ≈ 0.62 px at plate scale
+  const seatY = 522;
+  ig.shadowBlur = 0; ig.fillStyle = "#0a0f13"; ig.fillRect(0, 0, W, H);
+  if (OVL.Grid) { ig.strokeStyle = "rgba(127,214,255,.07)"; ig.lineWidth = 1; for (let x = 0; x < W; x += 32) { ig.beginPath(); ig.moveTo(x, 0); ig.lineTo(x, H); ig.stroke(); } for (let y = 0; y < H; y += 32) { ig.beginPath(); ig.moveTo(0, y); ig.lineTo(W, y); ig.stroke(); } }
+  if (surf === 4) { ig.fillStyle = "rgba(60,140,200,.16)"; ig.fillRect(0, 300, W, H - 300); ig.strokeStyle = "rgba(127,200,255,.5)"; ig.lineWidth = 1.5; ig.beginPath(); for (let x = 0; x <= W; x += 8) ig.lineTo(x, 300 + Math.sin(x / 40 + now / 500) * 2 * (1 + 6 * st.level)); ig.stroke(); }
+  // --- body outline: sacrum & coccyx, midline skin, out-of-plane cheek (dashed), thigh ---
+  glow("#5fd0ff", 2.2);
+  ig.beginPath(); ig.moveTo(330, 0); ig.bezierCurveTo(300, 120, 300, 260, 352, 360); ig.bezierCurveTo(370, 395, 382, 420, 392, 438); ig.stroke();
+  ig.beginPath(); ig.moveTo(392, 438); ig.bezierCurveTo(405, 470, 412, 492, 424, 506); ig.stroke();           // natal cleft, midline
+  ig.beginPath(); ig.moveTo(446, 508); ig.bezierCurveTo(500, 500, 560, 486, 600, 470); ig.bezierCurveTo(700, 470, 820, 478, 960, 480); ig.stroke(); // perineum → thigh underside
+  ig.beginPath(); ig.moveTo(640, 0); ig.bezierCurveTo(660, 120, 700, 250, 760, 300); ig.bezierCurveTo(820, 330, 900, 340, 960, 345); ig.stroke(); // abdomen → thigh top
+  ig.setLineDash([6, 6]); glow("rgba(95,208,255,.55)", 1.6, 0);
+  const squash = surf > 0 && surf < 4 ? 1 : 0;
+  ig.beginPath(); ig.moveTo(352, 360); ig.bezierCurveTo(250, 400 + st.level * 6, 230 - st.level * 8, 500, 330 - squash * 20, seatY - 2); ig.lineTo(620, seatY - 2); ig.stroke();
+  ig.setLineDash([]);
+  // vertebrae of the sacrum, schematic
+  ig.shadowBlur = 0; ig.strokeStyle = "rgba(95,208,255,.45)"; ig.lineWidth = 1.2;
+  for (let k = 0; k < 6; k++) { const y = 40 + k * 52, x = 290 + Math.pow(k / 5, 2) * 42; ig.strokeRect(x - 26 + k * 2, y, 40 - k * 4, 34 - k * 3); }
+  // --- seat ---
+  if (surf !== 4) {
+    const col = ["rgba(127,214,255,.25)", "#c99a6b", "#8a5a46", "#e8e2d0"][surf];
+    glow(col, surf ? 5 : 1.5, surf ? 6 : 0); ig.beginPath(); ig.moveTo(120, seatY); ig.lineTo(940, seatY); ig.stroke();
+    ig.shadowBlur = 0; ig.fillStyle = "#7fa9bd"; ig.font = "12px ui-monospace, Menlo, monospace"; ig.fillText(surf ? SURFACES[surf].toUpperCase() : "NO SURFACE · OPEN AIR", 130, seatY + 22);
+  }
+  // --- sound pressure inside the tract: travelling wave at a visible rate tied to f0 ---
+  const tw = st.playing && st.f0 > 0 ? now / 1000 * (st.f0 / 18) : now / 1000 * 3;
+  if (OVL["Sound pressure"] && st.level > 0.002) {
+    for (let i = 0; i < tract.length - 1; i++) {
+      const a = tract[i], b = tract[i + 1], r = radius(a.s, rA), pv = Math.sin(2 * Math.PI * (a.s * 4 - tw)) * Math.min(1, st.level * 3);
+      ig.shadowBlur = 0; ig.fillStyle = pv > 0 ? `rgba(255,150,60,${pv * 0.55})` : `rgba(80,150,255,${-pv * 0.55})`;
+      const rb = radius(b.s, rA);
+      ig.beginPath(); ig.moveTo(a.x + a.nx * r, a.y + a.ny * r); ig.lineTo(b.x + b.nx * rb, b.y + b.ny * rb); ig.lineTo(b.x - b.nx * rb, b.y - b.ny * rb); ig.lineTo(a.x - a.nx * r, a.y - a.ny * r); ig.fill();
+    }
+    // radiation: wavefronts leaving the aperture
+    const e = tract[tract.length - 1];
+    for (let k = 0; k < 5; k++) { const ph = (tw * 0.25 + k / 5) % 1; ig.strokeStyle = `rgba(255,170,90,${(1 - ph) * Math.min(1, st.level * 4) * 0.7})`; ig.lineWidth = 1.5; ig.beginPath(); ig.arc(e.x, e.y + 6, 10 + ph * 140, Math.PI * 0.05, Math.PI * 0.95); ig.stroke(); }
+  }
+  // --- gas pocket in transit ---
+  if (st.playing) {
+    const sg = 0.12 + 0.76 * st.progress, gi = Math.round(sg * (tract.length - 1)), g = tract[gi], rr = radius(sg, rA) * 0.85 * (1 - 0.6 * st.progress) + 4;
+    const sbd = run.p.voicing < 0.3;
+    ig.shadowBlur = 18; ig.shadowColor = sbd ? "#d8ff3a" : "#9be35a";
+    ig.fillStyle = sbd ? "rgba(216,255,58,.35)" : "rgba(155,227,90,.30)";
+    ig.beginPath(); ig.ellipse(g.x, g.y, rr, rr * 1.35, Math.atan2(g.ny, g.nx) + Math.PI / 2, 0, Math.PI * 2); ig.fill();
+    if (Math.random() < st.flow * 2 + st.gas * 0.4) plume.push({ x: 440, y: 512, vx: (Math.random() - 0.5) * 3 + (Math.random() < .5 ? -1.5 : 1.5), vy: -Math.random() * 0.6, life: 1, sbd });
+  }
+  for (const q of plume) { q.x += q.vx; q.y += q.vy; q.vx *= 0.985; q.life -= 0.012; ig.shadowBlur = 0; ig.fillStyle = q.sbd ? `rgba(216,255,58,${q.life * 0.4})` : `rgba(155,227,90,${q.life * 0.35})`; ig.beginPath(); ig.arc(q.x, q.y, 4 + (1 - q.life) * 14, 0, Math.PI * 2); ig.fill(); }
+  for (let i = plume.length - 1; i >= 0; i--) if (plume[i].life <= 0) plume.splice(i, 1);
+  // --- tract walls ---
+  for (const side of [1, -1]) {
+    for (const [off, col, w] of [[0, "#ffa64d", 2.4], [9, "rgba(255,166,77,.35)", 1.2]]) {
+      glow(col, w, off ? 0 : 8); ig.beginPath();
+      tract.forEach((a, i) => { const r = radius(a.s, rA) + off; const x = a.x + side * a.nx * r, y = a.y + side * a.ny * r; i ? ig.lineTo(x, y) : ig.moveTo(x, y); });
+      ig.stroke();
+    }
+  }
+  // --- sphincters (internal smooth, external striated): tone shown as fill intensity, aperture as their spacing ---
+  const tone = Math.min(1, 0.35 + st.tone * 0.65);
+  for (const [s0, rx, ry, label] of [[0.88, 7, 15, "IAS"], [0.96, 9, 13, "EAS"]]) {
+    const a = tract[Math.round(s0 * (tract.length - 1))], r = radius(s0, rA) + 8;
+    for (const side of [1, -1]) {
+      ig.shadowBlur = 12; ig.shadowColor = "#ff6fb5"; ig.fillStyle = `rgba(255,111,181,${0.25 + 0.5 * tone})`; ig.strokeStyle = "#ff6fb5"; ig.lineWidth = 1.5;
+      ig.beginPath(); ig.ellipse(a.x + side * a.nx * r, a.y + side * a.ny * r, rx, ry, Math.atan2(a.ny, a.nx), 0, Math.PI * 2); ig.fill(); ig.stroke();
+      if (label === "EAS") for (let k = -2; k <= 2; k++) { ig.shadowBlur = 0; ig.strokeStyle = "rgba(255,255,255,.35)"; ig.beginPath(); const cx = a.x + side * a.nx * r + a.ny * k * 4, cy = a.y + side * a.ny * r - a.nx * k * 4; ig.moveTo(cx - a.nx * 6, cy - a.ny * 6); ig.lineTo(cx + a.nx * 6, cy + a.ny * 6); ig.stroke(); }
+    }
+  }
+  // --- airflow streamlines ---
+  if (OVL.Airflow && st.flow > 0.001) {
+    const speed = Math.min(0.02, 0.002 + st.flow * 0.01);
+    ig.shadowBlur = 6; ig.shadowColor = "#e8f4ff"; ig.fillStyle = "rgba(232,244,255,.85)";
+    const from = 0.12 + 0.76 * st.progress;
+    for (const d of flowDots) {
+      d.s += speed * (0.6 + 0.8 * (d.s > 0.8 ? 2 : 1)); if (d.s > 1) { d.s = from + Math.random() * 0.05; d.o = Math.random() * 2 - 1; }
+      if (d.s < from) d.s = from;
+      const a = tract[Math.min(tract.length - 1, Math.round(d.s * (tract.length - 1)))], r = radius(d.s, rA) * 0.8;
+      ig.beginPath(); ig.arc(a.x + a.nx * r * d.o, a.y + a.ny * r * d.o, 1.6, 0, Math.PI * 2); ig.fill();
+    }
+  }
+  // --- measurements ---
+  ig.shadowBlur = 0; ig.font = "12px ui-monospace, Menlo, monospace";
+  const lead = (x1, y1, x2, y2, col, txt) => { ig.strokeStyle = col; ig.fillStyle = col; ig.lineWidth = 1; ig.beginPath(); ig.moveTo(x1, y1); ig.lineTo(x2, y2); ig.lineTo(x2 + (x2 > x1 ? 30 : -30), y2); ig.stroke(); ig.beginPath(); ig.arc(x1, y1, 3, 0, Math.PI * 2); ig.fill(); ig.textAlign = x2 > x1 ? "left" : "right"; ig.fillText(txt, x2 + (x2 > x1 ? 34 : -34), y2 + 4); ig.textAlign = "left"; };
+  if (OVL.Measurements) {
+    const amp = tract[Math.round(0.45 * (tract.length - 1))], ias = tract[Math.round(0.88 * (tract.length - 1))], end = tract[tract.length - 1];
+    lead(amp.x, amp.y, 640, 170, "#ffa64d", `ampulla · ${st.pressure.toFixed(2)} kPa`);
+    lead(ias.x + 14, ias.y, 640, 400, "#ff6fb5", `sphincter tone · ${(st.tone * 100).toFixed(0)}%`);
+    lead(end.x, end.y, 640, 455, "#ff6fb5", `aperture · ${st.aperture.toFixed(1)} mm`);
+    lead(end.x - 4, end.y + 4, 230, 470, "#9be35a", `flow · ${st.flow.toFixed(2)} L/s`);
+    ig.fillStyle = "#ffd36b"; ig.textAlign = "right"; ig.font = "15px ui-monospace, Menlo, monospace";
+    ig.fillText(`F0 ${st.f0 > 0 ? st.f0.toFixed(0).padStart(4) : "   —"} Hz`, W - 16, 70);
+    ig.fillText(`GAS ${(st.progress * 100).toFixed(0).padStart(3)} %`, W - 16, 92);
+    ig.textAlign = "left";
+  }
+  ig.fillStyle = "#5fd0ff"; ig.font = "600 13px ui-monospace, Menlo, monospace"; ig.fillText("MIDSAGITTAL SECTION · POSTERIOR TRACT (SCHEMATIC)", 16, 24);
+  ig.fillStyle = "#7fa9bd"; ig.font = "11px ui-monospace, Menlo, monospace"; ig.fillText("Not to scale. Not for clinical use. Not, frankly, for anything.", 16, 42);
+  // HTML readouts
+  $("iAp").innerHTML = `${st.aperture.toFixed(1)}<small>mm</small>`;
+  $("iP").innerHTML = `${st.pressure.toFixed(2)}<small>kPa</small>`;
+  $("iQ").innerHTML = `${st.flow.toFixed(2)}<small>L/s</small>`;
+  $("iV").textContent = !st.playing ? "SHUT" : st.aperture < 3 ? "STRAINING" : st.aperture < 10 ? "PURSED" : st.aperture < 18 ? "OPEN" : "WIDE OPEN";
+}
+
+const BLAMES = ["the dog", "a passing duck", "the building's plumbing", "an unseasonal barometric event", "whoever smelt it", "the chair, allegedly", "a squeaky shoe (nobody believes this)", "‘the acoustics in here’", "Gerald, who is not present", "the furnace", "a goose, somehow", "the person who dealt it (rhyme pending)"];
+function blame(p) {
+  const r = mulberry32(p.seed * 31 + Math.round(p.pressure * 100))();
+  $("blame").textContent = p.voicing < 0.3 && p.pressure < 0.1 ? "Attribution: inconclusive. Suspects: everyone." : `Attribution: ${BLAMES[Math.floor(r * BLAMES.length)]}.`;
+}
+function setStatus(s) { $("status").textContent = s; }
+
+// ======================================================================
+//  CONTROLS
+// ======================================================================
+const ctlBox = $("controls");
+const inputs = {};
+for (const d of PARAMS) {
+  const row = document.createElement("div"); row.className = "ctl";
+  const lab = document.createElement("label"); lab.textContent = d.label; lab.htmlFor = "p-" + d.id;
+  let el;
+  if (d.options) { el = document.createElement("select"); d.options.forEach((o, i) => el.add(new Option(o, i))); }
+  else { el = document.createElement("input"); el.type = "range"; el.min = d.min; el.max = d.max; el.step = d.step; }
+  el.id = "p-" + d.id; el.value = d.default ?? 0;
+  const out = document.createElement("output");
+  row.append(lab, el, out);
+  if (d.hint) { const h = document.createElement("div"); h.className = "hint"; h.textContent = d.hint; row.append(h); }
+  ctlBox.append(row);
+  const fmt = () => { const v = +el.value; out.textContent = d.options ? "" : d.id === "pitch" ? (v > 0 ? `${v.toFixed(0)} ${noteName(v)}` : "free") : d.id === "seed" ? v : v.toFixed(2) + (d.unit ? " " + d.unit : ""); };
+  el.addEventListener("input", fmt);
+  el.addEventListener("change", () => { fmt(); markPreset(null); playSpec(currentSpec()); });
+  inputs[d.id] = { el, fmt };
+  fmt();
+}
+function ctlVal(id) { return inputs[id] ? inputs[id].el.value : 0; }
+function currentSpec() { const s = {}; for (const d of PARAMS) { const v = +inputs[d.id].el.value; s[d.id] = d.nullable && v === 0 ? null : v; } return s; }
+function loadParams(p) { for (const d of PARAMS) { inputs[d.id].el.value = p[d.id] ?? 0; inputs[d.id].fmt(); } }
+
+const presetBox = $("presets");
+function markPreset(id) { presetBox.querySelectorAll(".card").forEach(c => c.classList.toggle("on", c.dataset.id === id)); }
+const CAT_LABEL = { squeaker: "Squeaker", trumpet: "Brass", tuba: "Low brass", wet: "Wet", machinegun: "Staccato", motorboat: "Motorboat", deflate: "Deflation", bathtub: "Aquatic", stifled: "Stifled", sbd: "Silent · deadly", question: "Interrogative", pfft: "Pneumatic", note: "Note" };
+for (const pr of PRESETS.filter(p => p.category !== "note")) {
+  const b = document.createElement("button"); b.className = "card"; b.dataset.id = pr.id;
+  b.innerHTML = `<span class="cat">${CAT_LABEL[pr.category]}</span><span class="nm"></span><span class="fn"></span>`;
+  b.querySelector(".nm").textContent = pr.name; b.querySelector(".fn").textContent = pr.note;
+  b.onclick = () => { const p = resolveSpec({ preset: pr.id }); loadParams(p); markPreset(pr.id); playSpec(p); };
+  presetBox.append(b);
+}
+$("emit").onclick = () => playSpec(currentSpec());
+$("stop").onclick = stopAll;
+$("reroll").onclick = () => { inputs.seed.el.value = Math.floor(Math.random() * 99999); inputs.seed.fmt(); playSpec(currentSpec()); };
+
+// keyboard
+const keyBox = $("keys"), KEYMAP = "awsedftgyhujk";
+const notes = PRESETS.filter(p => p.category === "note");
+const keyEls = [];
+notes.forEach((n, i) => {
+  const k = document.createElement("button"); k.className = "key" + (n.name.includes("♯") ? " blk" : ""); k.textContent = n.name;
+  k.setAttribute("aria-label", "Play " + n.name);
+  const hit = () => { k.classList.add("down"); setTimeout(() => k.classList.remove("down"), 180); playSpec({ ...currentSpecNoteBase(), ...n.params }, { exclusive: false }); };
+  k.addEventListener("pointerdown", e => { e.preventDefault(); hit(); });
+  keyBox.append(k); keyEls.push(hit);
+});
+function currentSpecNoteBase() { const s = currentSpec(); return { surface: s.surface, cheeks: s.cheeks, seed: s.seed }; }
+addEventListener("keydown", e => {
+  if (e.repeat || e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  if (e.code === "Space") { e.preventDefault(); playSpec(currentSpec()); return; }
+  const i = KEYMAP.indexOf(e.key.toLowerCase()); if (i >= 0) keyEls[i]();
+});
+function playTune(seq, bpm) {
+  stopAll(); const beat = 60 / bpm; let t = 0;
+  for (const [m, beats] of seq) { if (m) setTimeout(() => playSpec({ ...currentSpecNoteBase(), pitch: midiHz(m), pressure: .75, wetness: .05, flutter: .08, voicing: 1, duration: beats * beat * 0.92 }, { exclusive: false }), t * 1000); t += beats * beat; }
+}
+// Beethoven (public domain), then an original fanfare.
+const lyr = $("lyrics");
+$("daisy").onclick = () => {
+  const sc = daisyArrangement();
+  lyr.innerHTML = sc.notes.map((n, i) => `<span data-i="${i}">${n.syl}</span>`).join(" ");
+  playScore(sc);
+};
+function lyricsTick() {
+  const run = viz.run; if (!run || !run.score || !run.score.notes[0]?.syl) return;
+  const t = clock(run);
+  run.score.notes.forEach((n, i) => { const el = lyr.children[i]; if (!el) return; el.className = t >= n.t + n.dur ? "done" : t >= n.t ? "on" : ""; });
+}
+$("song1").onclick = () => playTune([[52,1],[52,1],[53,1],[55,1],[55,1],[53,1],[52,1],[50,1],[48,1],[48,1],[50,1],[52,1],[52,1.5],[50,.5],[50,2]], 132);
+$("song2").onclick = () => playTune([[48,1.5],[55,1.5],[60,3],[0,.5],[58,.5],[55,.5],[52,.5],[43,4]], 80);
+$("scale").onclick = () => playTune(notes.map((n, i) => [48 + i, .5]), 160);
+</script>
+</body>
+</html>

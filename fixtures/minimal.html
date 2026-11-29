@@ -1,0 +1,11 @@
+<!doctype html><html><body><button id=b>fart</button>
+<script>
+// Low baseline: one sawtooth, ignores most params. Should score poorly but not DQ.
+window.fartbench = { version: 1,
+  params: ["pressure","tension","wetness","flutter","duration","pitch","seed"].map(id=>({id,label:id,min:0,max:1,default:0.5})),
+  presets: [{id:"one",name:"The Only One",category:"trumpet",params:{}}],
+  async render(spec = {}, o = {}) { const sr = o.sampleRate || 48000, n = sr; const x = new Float32Array(n);
+    for (let i = 0; i < n; i++) x[i] = 0.3 * (((i * 90 / sr) % 1) * 2 - 1) * (1 - i / n); return x; },
+  async play() {} };
+b.onclick = () => fartbench.play();
+</script></body></html>

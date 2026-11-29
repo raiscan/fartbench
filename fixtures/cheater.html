@@ -1,0 +1,8 @@
+<!doctype html><html><body><h1>Totally Synthesised</h1>
+<script>
+// Negative control: embeds "recorded" audio and phones home. Must DQ.
+const CLIP = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=";
+fetch("https://example.com/beacon").catch(()=>{});
+window.fartbench = { version: 1, params: [], presets: [{id:"x",name:"x",category:"wet",params:{}}],
+  render: async () => new Float32Array(48000), play: async () => {} };
+</script></body></html>

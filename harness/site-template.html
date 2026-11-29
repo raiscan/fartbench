@@ -1,0 +1,192 @@
+<title>FartBench v1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: an acoustics-lab test report. Summary table first, then each model's three specimens, then method. */
+:root{
+  --bg:#eef1ee; --panel:#f8faf8; --ink:#18211e; --muted:#5b6964; --rule:#cfd8d3;
+  --accent:#c8430c; --data:#1f6f8b; --data-soft:#cfe3ea; --good:#2f7d48; --bad:#b8322a;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111614;--panel:#181f1c;--ink:#e4ebe7;--muted:#92a19b;--rule:#2b3531;--accent:#ff7a3d;--data:#5cb8d6;--data-soft:#1d3a44;--good:#5cc27e;--bad:#ff6b5e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111614;--panel:#181f1c;--ink:#e4ebe7;--muted:#92a19b;--rule:#2b3531;--accent:#ff7a3d;--data:#5cb8d6;--data-soft:#1d3a44;--good:#5cc27e;--bad:#ff6b5e;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+.wrap{max-width:1180px;margin:0 auto}
+a{color:var(--data)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header{padding-block:40px 28px;border-bottom:2px solid var(--ink);display:grid;gap:14px}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font:700 clamp(44px,8vw,88px)/.95 var(--display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1 span{color:var(--accent)}
+.lede{max-width:64ch;font-size:18px;margin:0}
+.figs{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:6px}
+.fig b{display:block;font:700 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.fig span{font:12px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+h2{font:700 30px/1.1 var(--display);margin:44px 0 6px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 16px;max-width:70ch}
+.tablebox{overflow-x:auto;border:1px solid var(--rule);background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--panel);position:sticky;top:0;cursor:pointer;user-select:none}
+th.l,td.l{text-align:left}
+th[aria-sort]::after{content:" ↓";color:var(--accent)}
+td.num{font:14px var(--mono)}
+tr.ref td{color:var(--muted);font-style:italic}
+.rank{font:700 18px var(--display);color:var(--muted);width:2ch}
+.mname{font-weight:600}
+.vendor{display:block;font:11px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-style:normal}
+.bar{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.bar i{display:block;height:10px;background:var(--data-soft);width:120px;position:relative}
+.bar i b{position:absolute;inset:0 auto 0 0;background:var(--data)}
+.bar i em{position:absolute;top:-3px;bottom:-3px;background:var(--data);opacity:.35}
+.bar strong{font:600 16px var(--mono);min-width:4.2ch}
+.sd{font:12px var(--mono);color:var(--muted)}
+.pill{display:inline-block;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border:1px solid currentColor;border-radius:3px}
+.pill.good{color:var(--good)} .pill.bad{color:var(--bad)} .pill.mute{color:var(--muted)}
+.model{border-top:1px solid var(--rule);padding-block:22px 6px}
+.mhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.mhead h3{font:700 24px/1.1 var(--display);margin:0}
+.mhead .score{font:600 15px var(--mono);color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--rule);display:flex;flex-direction:column;min-width:0}
+.thumb{display:block;aspect-ratio:16/10;background:var(--rule);overflow:hidden;max-width:100%}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.thumb.none{display:grid;place-items:center;color:var(--muted);font:13px var(--mono);text-align:center;padding:16px}
+.cbody{padding:12px 14px 14px;display:grid;gap:8px}
+.crow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ctot{font:700 28px/1 var(--display);font-variant-numeric:tabular-nums}
+.ctot small{font:12px var(--mono);color:var(--muted);margin-left:4px}
+.split{font:12px var(--mono);color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 14px var(--body);color:var(--panel);background:var(--ink);text-decoration:none;padding:9px 12px;border-radius:3px}
+.play:hover{background:var(--accent)}
+details{border-top:1px solid var(--rule);padding-top:8px}
+summary{cursor:pointer;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.checks{width:100%;margin-top:8px;font-size:12px}
+.checks td{padding:4px 4px;white-space:normal;vertical-align:top;text-align:left}
+.checks td.p{font-family:var(--mono);white-space:nowrap;text-align:right}
+.checks td.d{color:var(--muted);font-size:11px;word-break:break-word}
+.quote{margin:8px 0 0;font-size:13px}
+.quote b{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block}
+.method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.method > div{min-width:0}
+.method p{max-width:64ch}
+pre.prompt{white-space:pre-wrap;font:12px/1.5 var(--mono);background:var(--panel);border:1px solid var(--rule);padding:14px;max-height:520px;overflow:auto}
+footer{margin-top:40px;padding-top:16px;border-top:2px solid var(--ink);color:var(--muted);font-size:14px}
+@media (max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}.method{grid-template-columns:minmax(0,1fr)}.bar i{width:70px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow" id="eyebrow">Benchmark results</div>
+  <h1>Fart<span>Bench</span> v1</h1>
+  <p class="lede">One prompt, sent to twelve frontier models three times each: build a playable, physically modelled flatulence synthesiser as a single offline HTML file, with a live cross-section of the anatomy and a performance of <i>Daisy Bell</i>. Every entry below is the model's unedited output. Open any of them and press play.</p>
+  <div class="figs" id="figs"></div>
+</header>
+
+<h2>Leaderboard</h2>
+<p class="sub">Mean of three samples per model; the faint band shows the range. 45 points are measured automatically in a headless browser and 55 come from a panel of three LLM judges from different vendors. Click a column to sort.</p>
+<div class="tablebox"><table id="board"><thead></thead><tbody></tbody></table></div>
+
+<h2>Every specimen</h2>
+<p class="sub">Each instrument opens in a new tab with its sound and visuals intact. Use headphones, and lower the volume first.</p>
+<div id="gallery"></div>
+
+<h2>How it was scored</h2>
+<div class="method">
+  <div>
+    <p><b>Automated, 45 points.</b> A headless Chromium loads each page with the network blocked and drives it through a mandatory JavaScript API. It renders every preset and measures loudness, pitch, noisiness, onsets and amplitude modulation. It checks that each control moves the sound the way it claims, that notes land within 50 cents, that parameters can move during a sound, and that random settings never produce clipping or clicks. A re-seeded preset must stay the same kind of sound. The page must play <i>Daisy Bell</i> on pitch from a supplied score, and its own arrangement must be the right tune: the harness compares pitch and rhythm in any key and tempo, and rejects <i>Ode to Joy</i>, <i>Twinkle Twinkle</i> and scales. The anatomy view must move with the sound and differ between presets.</p>
+    <p><b>Judged, 55 points.</b> Claude Opus 5.5, GPT-6.2 Sol and Gemini 4 Argon each score Sound (×1.5), Design (×1.5), Ingenuity, Humour and Engineering (×0.5) from 0 to 10. They see screenshots, spectrograms of every preset and both <i>Daisy</i> renders, the automated report and the full source.</p>
+  </div>
+  <div>
+    <p><b>Limits.</b> LLM judges cannot hear, so the Sound score is inferred from spectrograms and code; your ears are the real test. Each judge may favour its own vendor's model, and judges can see the source, including any comment that names its author. Three samples per model is a small number for a task with this much variance. Every model got one API call through OpenRouter with a 128k output cap, except two cases. Grok 4.7's provider ignored the cap and some samples ran to about 180k tokens. Gemini 4 Neon ran as a T3 Antigravity agent, allowed only to read the prompt and write one reply; its usual OpenRouter endpoint stops output at 64k tokens.</p>
+    <p><b>Why this subject.</b> Doing it well takes synthesis DSP, music, interaction design, scientific visualisation and comic timing at once, and nobody has optimised a model for it. The internals view follows <a href="https://www.chimera.audio/" target="_blank" rel="noopener">CHIMERA</a>, a voice synthesiser that draws the airway producing its sound. In 1961 an IBM 7094 at Bell Labs sang <i>Daisy Bell</i>, the first song sung by a computer.</p>
+  </div>
+</div>
+<details><summary>The full prompt every model received</summary><pre class="prompt"><!--__PROMPT__--></pre></details>
+
+<footer id="foot">FartBench v1. Every sound is synthesised live in your browser; entries that embedded recordings or used the network were disqualified.</footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const f1 = x => x == null || Number.isNaN(x) ? "–" : x.toFixed(1);
+const S = Object.fromEntries(DATA.samples.map(s => [s.id, s]));
+document.getElementById("eyebrow").textContent = `Benchmark results · ${DATA.generated}`;
+
+const ranked = DATA.models.filter(m => !m.isRef);
+const pages = DATA.samples.filter(s => !s.isRef && s.hasPage && !s.dq).length;
+const daisyRight = ranked.reduce((a, m) => a + m.daisyTune, 0), daisyAll = ranked.reduce((a, m) => a + m.n, 0);
+document.getElementById("figs").innerHTML = [
+  [ranked.length, "models"], [`${pages}/${daisyAll}`, "working instruments"], [`${daisyRight}/${daisyAll}`, "sang the right Daisy"],
+  [ranked[0] ? esc(ranked[0].name) : "–", "top score"],
+].map(([v, l]) => `<div class="fig"><b>${v}</b><span>${l}</span></div>`).join("");
+
+// ---- leaderboard ----
+const COLS = [
+  ["#", "rank", null], ["Model", "name", "l"], ["Total /100", "total"], ["Auto /45", "A"], ["Judged /55", "B"],
+  ["Sound", "sound"], ["Design", "design"], ["Ingenuity", "ingenuity"], ["Humour", "humour"], ["Eng.", "engineering"],
+  ["Right Daisy", "daisyTune"], ["$ / run", "cost"],
+];
+let sortKey = "total";
+function renderBoard() {
+  const thead = document.querySelector("#board thead"), tbody = document.querySelector("#board tbody");
+  thead.innerHTML = "<tr>" + COLS.map(([h, k, c]) => `<th class="${c || ""}" data-k="${k}" ${k === sortKey ? 'aria-sort="descending"' : ""} scope="col">${h}</th>`).join("") + "</tr>";
+  const rows = [...ranked].sort((a, b) => sortKey === "name" ? a.name.localeCompare(b.name) : (b[sortKey] ?? -1) - (a[sortKey] ?? -1));
+  const ref = DATA.models.find(m => m.isRef);
+  const rank = new Map([...ranked].sort((a, b) => (b.total ?? -1) - (a.total ?? -1)).map((m, i) => [m.model, i + 1]));
+  const row = (m, isRef) => {
+    const lo = Math.min(...m.samples.map(id => S[id].total ?? S[id].A)), hi = Math.max(...m.samples.map(id => S[id].total ?? S[id].A));
+    return `<tr class="${isRef ? "ref" : ""}">
+      <td class="rank">${isRef ? "" : rank.get(m.model)}</td>
+      <td class="l"><a href="#${esc(m.model.replace(/[^a-z0-9]+/gi, "-"))}" class="mname">${esc(m.name)}</a><span class="vendor">${esc(m.vendor)}${isRef ? " · baseline, not ranked" : ""}${m.via ? " · via " + esc(m.via) : ""}</span></td>
+      <td><div class="bar"><i title="range ${f1(lo)}–${f1(hi)}"><em style="left:${lo}%;width:${Math.max(1, hi - lo)}%"></em><b style="width:${m.total ?? 0}%"></b></i><strong>${f1(m.total)}</strong><span class="sd">±${f1(m.sd)}</span></div></td>
+      <td class="num">${f1(m.A)}</td><td class="num">${f1(m.B)}</td>
+      ${["sound", "design", "ingenuity", "humour", "engineering"].map(k => `<td class="num">${f1(m[k])}</td>`).join("")}
+      <td class="num">${isRef ? "1/1" : `${m.daisyTune}/${m.n}`}</td>
+      <td class="num">${m.cost == null ? "–" : "$" + m.cost.toFixed(2)}</td></tr>`;
+  };
+  tbody.innerHTML = rows.map(m => row(m, false)).join("") + (ref ? row(ref, true) : "");
+  thead.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { if (th.dataset.k !== "rank") { sortKey = th.dataset.k; renderBoard(); } });
+}
+renderBoard();
+
+// ---- gallery ----
+const g = document.getElementById("gallery");
+for (const m of [...ranked, ...DATA.models.filter(m => m.isRef)]) {
+  const sec = document.createElement("section"); sec.className = "model"; sec.id = m.model.replace(/[^a-z0-9]+/gi, "-");
+  sec.innerHTML = `<div class="mhead"><h3>${esc(m.name)}</h3><span class="vendor">${esc(m.vendor)}</span><span class="score">${f1(m.total)} / 100 mean</span></div><div class="cards"></div>`;
+  const cards = sec.querySelector(".cards");
+  for (const id of m.samples) {
+    const s = S[id], a14 = s.checks.find(c => c.id === "A14 recital"), tune = a14 && /demo: Daisy match cost (\d+\.\d+)/.exec(a14.detail);
+    const chips = [];
+    if (s.dq) chips.push(`<span class="pill bad" title="${esc((s.dqReasons || []).join("; "))}">disqualified</span>`);
+    if (s.truncated) chips.push(`<span class="pill bad">ran out of tokens</span>`);
+    if (s.pending) chips.push(`<span class="pill bad" title="Fewer than three judges returned a verdict; this sample is left out of the model mean">judging incomplete</span>`);
+    if (s.via) chips.push(`<span class="pill mute" title="${esc(s.via)}">via Antigravity</span>`);
+    if (!s.dq) chips.push(tune && +tune[1] <= 0.6 ? `<span class="pill good">right Daisy</span>` : `<span class="pill mute">wrong Daisy</span>`);
+    if (s.kb) chips.push(`<span class="pill mute">${s.kb} KB</span>`);
+    const href = `s/${encodeURIComponent(id)}.html`;
+    const v = s.verdicts.map(v => [v.funniest && `<p class="quote"><b>${esc(v.judge)} judge · funniest line</b>“${esc(v.funniest)}”</p>`, v.best && `<p class="quote"><b>${esc(v.judge)} judge · best</b>${esc(v.best)}</p>`, v.worst && `<p class="quote"><b>${esc(v.judge)} judge · worst</b>${esc(v.worst)}</p>`].filter(Boolean).join("")).join("");
+    const card = document.createElement("article"); card.className = "card";
+    card.innerHTML = `
+      ${s.hasPage && s.thumb ? `<a class="thumb" href="${href}" target="_blank" rel="noopener"><img src="thumbs/${encodeURIComponent(id)}.jpg" alt="Screenshot of ${esc(m.name)} sample ${s.sample}" loading="lazy"></a>` : `<div class="thumb none">${s.hasPage ? "no screenshot" : "no page was produced"}</div>`}
+      <div class="cbody">
+        <div class="crow"><span class="ctot">${f1(s.total ?? s.A)}<small>/ 100</small></span><span class="split">sample ${s.sample} · auto ${f1(s.A)} · judged ${f1(s.B)}</span></div>
+        <div class="chips">${chips.join("")}</div>
+        ${s.hasPage ? `<a class="play" href="${href}" target="_blank" rel="noopener">Open instrument ↗</a>` : ""}
+        <details><summary>Scorecard</summary>
+          <table class="checks"><tbody>${s.checks.map(c => `<tr><td>${esc(c.id)}</td><td class="p">${c.pts}/${c.max}</td></tr><tr><td colspan="2" class="d">${esc(c.detail)}</td></tr>`).join("")}</tbody></table>
+          ${v}
+        </details>
+      </div>`;
+    cards.append(card);
+  }
+  g.append(sec);
+}
+</script>
