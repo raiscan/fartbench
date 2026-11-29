@@ -110,3 +110,7 @@ Melody-matcher controls: a correct *Daisy*, transposed and re-tempo'd, scores 0.
 - **Submissions are untrusted code.** Evaluation blocks all network requests. The arena serves each submission in a sandboxed iframe (no same-origin access) with a CSP that blocks every connection, and binds to localhost by default.
 - **Variance is high**, so report mean ± sd over k ≥ 3 samples.
 - **CHIMERA** (chimera.audio, open source at github.com/jamesondh/chimera-vocal-synth) is cited as inspiration only. The prompt tells models to make their own visual identity rather than clone it.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
