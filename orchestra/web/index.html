@@ -718,6 +718,14 @@ html, body {
 .guest-banner b { font: 700 clamp(20px, 4vw, 34px)/1.1 Georgia, serif; letter-spacing: 0.14em; }
 .guest-banner i { font: 11px/1.3 ui-monospace, Menlo, monospace; color: rgba(243, 230, 255, 0.7); font-style: normal; }
 @media (prefers-reduced-motion: reduce) { .guest-banner { transition: none; } }
+/* portrait phones: the HUD fills the top of the short stage, so the banner sits below it */
+@media (max-width: 560px) {
+  .guest-banner { top: auto; bottom: 8px; transform: translate(-50%, 8px); padding: 6px 14px; max-width: calc(100% - 24px); }
+  .guest-banner.show { transform: translate(-50%, 0); }
+  .guest-banner span { font-size: 9px; }
+  .guest-banner b { font-size: 20px; }
+  .guest-banner i { font-size: 9px; white-space: nowrap; }
+}
 
 /* ---------- Footer Credits ---------- */
 .credits {
@@ -1706,8 +1714,8 @@ async function init() {
     const beatNum = Math.floor((((barFloat % 1) + 1) % 1) * 4) + 1;
     $("barNum").textContent = String(barNum);
     $("beatNum").textContent = String(beatNum);
-    $("valvesChip").innerHTML = `<b>${activeValves}</b> / ${roster.length} VALVES`;
-    $("mobileActiveCount").textContent = `${activeValves} ACTIVE`;
+    $("valvesChip").innerHTML = started ? `<b>${activeValves}</b> / ${roster.length} VALVES` : `<b>—</b> / ${roster.length} VALVES`;
+    $("mobileActiveCount").textContent = started ? `${activeValves} ACTIVE` : "STANDBY";
 
     // Update scrubber & time readout
     const pct = (t / duration) * 100;
