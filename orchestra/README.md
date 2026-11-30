@@ -29,7 +29,7 @@ The page uses ES modules, so it needs http, not file://.
 
 ## Credits
 
-- Recital groundwork: dom ([StrafingDog](https://github.com/StrafingDog)), Wistaria Group.
+- Recital groundwork: dom ([StrafingDog](https://github.com/StrafingDog)).
 - Special guests: [CHIMERA](https://www.chimera.audio/) by Jameson Hodge (MIT). Its renderer and engine are bundled in `web/chimera-heads.js` and `web/media/chimera.wasm`; see `tools/chimera-heads/CHIMERA-LICENSE`.
 - The Fig. 2 plate started from the FartBench reference site.
 - Three.js r160 (MIT), loaded from cdnjs.

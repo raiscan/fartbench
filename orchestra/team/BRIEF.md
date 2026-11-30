@@ -20,7 +20,7 @@ Let `W=/home/farrell/scratch/agent-tmp/runtime/task-S3sXQcwj`.
 | Per-stem instrument summary | `$W/analysis.json` |
 | Beat and downbeat grid (beat_this): `{bpm, beats[], downbeats[]}`. Being computed by the coordinator; it may appear a little after you start. dom's transcription gives 123 bpm for the first choral statement. | `$W/beat-grid.json` |
 | Andrés Soto's full scores (2008: 13 pp; 2016 edition with piano: 21 pp). Render pages with `pdftoppm -r 100 -png -f N -l N file.pdf out` and read them. The arrangement may differ in places from this recording; **the recording wins**. | `/home/farrell/Downloads/Telegram Desktop/one-winged-ange-full-score_compress.pdf`, `/home/farrell/Downloads/Telegram Desktop/one-winged-angel-v2-pdf_compress.pdf` |
-| dom's transcription of the first choral statement (soprano, 8 bars, two octaves down; published with his permission) | `gh api "repos/Wistaria-Group/Ether-vision/contents/config/recital.json?ref=fartbench" -q .content \| base64 -d` |
+| dom's transcription of the first choral statement (soprano, 8 bars, two octaves down; published with his permission) | dom's recital fork (`config/recital.json`, private repository) |
 | Lyrics (Carmina Burana texts + "Sephiroth") | below |
 
 Python: `/home/farrell/scratch/agent-tmp/runtime/task-Abp1PiG1/ymt3/bin/python` has numpy, scipy, librosa, soundfile, pretty_midi, torch (ROCm GPU), mt3_infer and beat_this. Your own scratch files go in `$W/team-<your name>/`.

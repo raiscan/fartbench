@@ -718,10 +718,10 @@
     }
     // travelling wave along the buttock's back/lower contour: only a thin band + the outline are redrawn
     drawRipple(g, surf, bath, u, tw, st) {
-      const P = cheekContour(surf, bath, this.lite).pts, amp = this.rip * (1.4 + 3.6 * clamp(st.level, 0, 1) + 1.2 * clamp(st.pressure / 5, 0, 1)) * (this.lite ? 1.5 : 1), ins = 2.8 * u;
+      const P = cheekContour(surf, bath, this.lite).pts, amp = this.rip * (4 + 11 * clamp(st.level, 0, 1) + 4 * clamp(st.pressure / 5, 0, 1)) * (this.lite ? 2.2 : 1.2), ins = 2.8 * u; // amp ≈ 10 px peak on a 256-px card
       if (!this.ripC || this.ripC.a !== this.accent) this.ripC = { a: this.accent, dry: rimColour(this.accent, false), wet: rimColour(this.accent, true) };
       const wTop = this.lite ? WATER_Y - 1 : WATER_Y + 5, xs = this.rx || (this.rx = new Float32Array(P.length * 2));
-      for (let i = 0; i < P.length; i++) { const p = P[i], dd = amp * p.w * (0.55 + 0.45 * Math.sin(2 * Math.PI * (3 * p.f - tw))); xs[i * 2] = p.x + p.nx * dd; xs[i * 2 + 1] = p.y + p.ny * dd; }
+      for (let i = 0; i < P.length; i++) { const p = P[i], dd = amp * p.w * (0.5 + 0.5 * Math.sin(2 * Math.PI * ((this.lite ? 2 : 3) * p.f - tw))); xs[i * 2] = p.x + p.nx * dd; xs[i * 2 + 1] = p.y + p.ny * dd; }
       // the band between the displaced contour and an inset copy of the rest contour, split at the water line
       let k = P.length; if (bath) { k = 0; while (k < P.length && P[k].y <= wTop) k++; }
       const seg = (i0, i1, col) => { if (i1 - i0 < 1) return; g.beginPath(); for (let i = i0; i <= i1; i++) i === i0 ? g.moveTo(xs[i * 2], xs[i * 2 + 1]) : g.lineTo(xs[i * 2], xs[i * 2 + 1]); for (let i = i1; i >= i0; i--) { const p = P[i]; g.lineTo(p.x - p.nx * ins, p.y - p.ny * ins); } g.closePath(); g.fillStyle = col; g.fill(); };

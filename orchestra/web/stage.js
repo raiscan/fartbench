@@ -2,7 +2,8 @@
 // Pinned CDN import per brief; manages 24 live Fig. 2 member cards with frustum-culled ~20 fps updates.
 
 import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js";
-import { SEATING, GUEST_SEATS } from "./layout.js";
+import { SEATING, GUEST_SEATS, BATH } from "./layout.js";
+window.ORCH_BATH = new Set(BATH);
 
 const SECTION_COLORS = {
   choir: "#ff8fc8",

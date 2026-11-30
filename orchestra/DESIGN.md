@@ -7,7 +7,7 @@ Branch `orchestra/one-winged-angel`. Not part of the benchmark. Public, with cre
 - Sound: the Opus 5.5 s1 FartBench engine, one voice per orchestra member.
 - Visual: every member is a copy of the reference's Fig. 2 (midsagittal section), driven by that member's own synth trace.
 - Source analysis: stems from the user's FLAC via OpenSMPS-Deck's bake-off tools (vocal cascade + BS-RoFormer SW), notes and instrument labels from YourMT3+, cross-checked against Andrés Soto's full score. The FLAC, stems and score PDFs are never published.
-- Credit dom ([StrafingDog](https://github.com/StrafingDog), Wistaria Group) for the One-Winged Angel recital work; he has agreed to it being public.
+- Credit dom ([StrafingDog](https://github.com/StrafingDog)) for the One-Winged Angel recital work; he has agreed to it being public.
 
 ## Layout
 - Centre: a 3D group shot (Three.js) of the whole orchestra in standard seating, each member a card textured with its live Fig. 2. A scripted "battle camera" moves with the score: slow orbits, whip-pan + push-in on the melody section, low hero angle + shake on "Sephiroth!", spinning sweep through "Veni, veni, venias", pull back for the finale.

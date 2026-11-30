@@ -34,3 +34,6 @@ export function riserHeight(x, z) {
   for (const t of TIERS) if (t.h && r >= t.r0 - 0.03 && r <= t.r1 + 0.03) return t.h + 0.03;
   return 0;
 }
+
+// the bubbly members sit in a bathtub (the clarinet's voice is set on bathwater; the others are the wettest voices)
+export const BATH = ["cl", "cym", "vc", "vla", "picc"];

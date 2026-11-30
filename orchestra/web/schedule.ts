@@ -7,6 +7,7 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { BATH } from "./layout.js";
 
 interface Member {
   id: string;
@@ -229,6 +230,14 @@ function openSlot(i: number, member: string, t: number) {
   slots[i].lastDesiredT = t;
 }
 
+// Featured: a low, pitched member sitting in a bathtub (the bubbling is the joke) always gets its own tile while it
+// plays, never folded into a 4-up section tile, and it outranks ordinary members for a slot.
+const FEATURED = new Set(roster.filter((m) => BATH.includes(m.id) && m.range && (() => {
+  const ms = (JSON.parse(readFileSync(join(import.meta.dir, "../parts", m.id + ".json"), "utf8")).notes as any[]).map((n) => n.midi).filter((x) => x != null).sort((a, b) => a - b);
+  return ms.length && ms[ms.length >> 1] < 55;
+})()).map((m) => m.id));
+const FEATURE_BONUS = 3.0;
+
 // Track collapsed sections for hysteresis so we don't oscillate expand/collapse at boundary counts
 const collapsedSince: Record<string, number> = {};
 
@@ -245,7 +254,8 @@ for (let step = 0; step <= steps; step++) {
   // Group active members by section
   const activeBySec: Record<string, string[]> = {};
   for (const s of SECTIONS_ORDER) activeBySec[s] = [];
-  for (const id of activeIds) activeBySec[memberMap[id].section].push(id);
+  const featuredActive = activeIds.filter((id) => FEATURED.has(id));
+  for (const id of activeIds) if (!FEATURED.has(id)) activeBySec[memberMap[id].section].push(id);
 
   // Determine which sections to collapse in tutti (when activeIds.length > K)
   // Keep hysteresis: sections already collapsed stay collapsed while total active >= K - 1 or dwell < 5.5 s
@@ -271,7 +281,7 @@ for (let step = 0; step <= steps; step++) {
   }
 
   const currentEntityCount = () => {
-    let n = 0;
+    let n = featuredActive.length;
     for (const s of SECTIONS_ORDER) {
       if (collapsed.has(s)) n += 1;
       else n += activeBySec[s].length;
@@ -321,6 +331,8 @@ for (let step = 0; step <= steps; step++) {
     }
   }
 
+  for (const id of featuredActive) desiredMap.set(id, prios[id] + FEATURE_BONUS);
+
   // Sort desired entities descending by priority; keep top K
   const desiredSorted = Array.from(desiredMap.entries())
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
@@ -349,7 +361,7 @@ for (let step = 0; step <= steps; step++) {
       const secKey = m.slice(8);
       stillSounding = activeBySec[secKey].length >= 2 && collapsed.has(secKey);
     } else {
-      stillSounding = activeIds.includes(m) && !collapsed.has(memberMap[m].section);
+      stillSounding = activeIds.includes(m) && (FEATURED.has(m) || !collapsed.has(memberMap[m].section));
     }
     if (!stillSounding) {
       closeSlot(i, t);
@@ -482,6 +494,7 @@ const scoreMeta = {
 writeFileSync(join(MEDIA_DIR, "score-meta.json"), JSON.stringify(scoreMeta));
 
 console.log(
+  `featured (own tile while playing): ${[...FEATURED].join(", ") || "none"}\n` +
   `schedule.json: ${K} slots, ${merged.length} assignments (${sectionTileCount} section-collapse tiles), min dwell=${minDur.toFixed(2)}s (under 3s: ${shortCount})`,
 );
 console.log(
