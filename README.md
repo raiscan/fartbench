@@ -22,6 +22,12 @@ Two set pieces raise the ceiling:
 
 There are also deliberate traps. The silent-but-deadly preset must be **inaudible** (below −40 dBFS) yet **visibly react**. A re-seeded tuba must not turn into a squeaker. Pitch must hold while the model is spluttering.
 
+## Spin-off: Shrillfarttonic Orcharsetra
+
+Twenty-four copies of Claude Opus 5.5's FartBench entry perform *One-Winged Angel* in full, with a Latin choir, a battle camera and special guests from CHIMERA. Each player is a live midsagittal plate.
+
+**Watch:** https://claude.ai/artifact/9ThmYniYR27M4dRhKY3MGg · **Source:** [`shrillfarttonic` branch](https://github.com/raiscan/fartbench/tree/shrillfarttonic) · Recital groundwork by dom ([StrafingDog](https://github.com/StrafingDog)).
+
 ## Layout
 
 ```
