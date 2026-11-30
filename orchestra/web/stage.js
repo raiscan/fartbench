@@ -30,8 +30,11 @@ const SECTION_ANCHORS = {
 
 const CARD_W = 1.76;
 const CARD_H = 0.99; // exact 16:9
-const TEX_W = 256;
-const TEX_H = 144;
+const RTS = (typeof window !== "undefined" && window.ORCH_RENDER) || { on: false, ts: 1 };
+// card textures: 1.5× the tile scale in render mode, since the camera pushes in close at 4K
+const CTS = RTS.on ? RTS.ts * 1.5 : 1;
+const TEX_W = 256 * CTS;
+const TEX_H = 144 * CTS;
 
 function clamp(x, a, b) {
   return x < a ? a : x > b ? b : x;
@@ -77,7 +80,8 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     powerPreference: "high-performance",
     alpha: false,
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(RTS.on ? window.devicePixelRatio || 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+  const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
   renderer.domElement.style.width = "100%";
@@ -272,9 +276,12 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
 
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
-    texture.minFilter = THREE.LinearFilter;
+    // mipmaps + anisotropy: cards are mostly drawn smaller than their texture, and at a slant; without them the
+    // line art and labels alias into stair-steps
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
     texture.magFilter = THREE.LinearFilter;
-    texture.generateMipmaps = false;
+    texture.generateMipmaps = true;
+    texture.anisotropy = maxAniso;
 
     const screenMat = new THREE.MeshBasicMaterial({
       map: texture,
@@ -334,10 +341,10 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     const pivot = new THREE.Group(); group.add(pivot);
     const glowMat = new THREE.MeshBasicMaterial({ color: 0xc77dff, transparent: true, opacity: 0.35 });
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(GUEST_W + 0.16, GUEST_H + 0.16), glowMat); glow.position.z = -0.004; pivot.add(glow);
-    const canvas = document.createElement("canvas"); canvas.width = 384; canvas.height = 216;
+    const canvas = document.createElement("canvas"); canvas.width = 384 * CTS; canvas.height = 216 * CTS;
     const plate = new window.GuestPlate(canvas, { title: gst.name.replace(/^CHIMERA · /, "").toUpperCase(), subtitle: "SPECIAL GUEST · CHIMERA", ranges: gst.ranges, body: gst.body });
     plate.draw(0, null);
-    const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace; texture.generateMipmaps = false; texture.minFilter = THREE.LinearFilter;
+    const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace; texture.generateMipmaps = true; texture.minFilter = THREE.LinearMipmapLinearFilter; texture.anisotropy = maxAniso;
     const screenMat = new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity: 1 });
     const screen = new THREE.Mesh(new THREE.PlaneGeometry(GUEST_W, GUEST_H), screenMat); screen.position.z = 0.005; pivot.add(screen);
     // a small plinth so they read as soloists at the front of the stage
@@ -684,7 +691,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     }
 
     // Staggered canvas + texture updates (up to MAX_UPDATES_PER_FRAME, or all visible on seek jump)
-    const budget = jumped ? cards.length : MAX_UPDATES_PER_FRAME;
+    const budget = jumped || RTS.on ? cards.length : MAX_UPDATES_PER_FRAME;
     let updated = 0;
     for (let step = 0; step < cards.length && updated < budget; step++) {
       const i = (updateCursor + step) % cards.length;
@@ -694,8 +701,8 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
       const st = states[i];
       const active = !!(st && st.playing);
       const needsTransitionDraw = !active && (card.wasActive || card.idleTailFrames > 0);
-      if (!active && !needsTransitionDraw && !jumped) continue;
-      if (!jumped && nowMs - card.lastDrawMs < 48) continue; // ~20 fps cap per card
+      if (!active && !needsTransitionDraw && !jumped && !RTS.on) continue;
+      if (!jumped && !RTS.on && nowMs - card.lastDrawMs < 48) continue; // ~20 fps cap per card
 
       if (active) {
         card.fig.draw(nowMs, st);
@@ -724,7 +731,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
       c.glowMat.opacity = 0.2 + c.smooth * 0.8;
       if (!c.group.visible) continue;
       const active = !!(st && st.a && st.level > 0.02);
-      if ((active || c.wasActive || jumped) && (jumped || nowMs - c.lastDrawMs >= 40)) {
+      if ((active || c.wasActive || jumped) && (jumped || RTS.on || nowMs - c.lastDrawMs >= 40)) {
         c.plate.draw(nowMs, active ? st : null); c.texture.needsUpdate = true; c.lastDrawMs = nowMs; c.wasActive = active;
       }
     }

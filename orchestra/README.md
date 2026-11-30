@@ -8,7 +8,7 @@ The site is Cloudflare Pages serving `orchestra/web` from this branch; every pus
 
 A spin-off of [FartBench](https://github.com/raiscan/fartbench), the one-shot flatulence-synthesiser benchmark ([results](https://claude.ai/artifact/ExzwPue2Bzwq9pM2zMWGoM)). The orchestra plays on Claude Opus 5.5's FartBench entry.
 
-A parody homage, non-commercial. It uses no original audio recordings. *One-Winged Angel* is composed by Nobuo Uematsu (*Final Fantasy VII*, Square Enix); the orchestration follows Andrés Soto.
+A parody homage, non-commercial. It uses no original audio recordings. *One-Winged Angel* is composed by Nobuo Uematsu (*Final Fantasy VII*, Square (Squaresoft), 1997); the orchestration follows Andrés Soto.
 
 ## What's here
 

@@ -155,6 +155,10 @@ html, body {
   align-items: stretch;
 }
 
+/* render mode (video): the U-frame spans the whole width */
+.render-mode .perf-shell { max-width: none; }
+.render-mode footer { display: none; }
+
 /* Explicit placement for U-frame: 3 left (0-2), 3 right (3-5), 5 bottom (6-10) */
 .slot-0  { grid-column: 1; grid-row: 1; }
 .slot-1  { grid-column: 1; grid-row: 2; }
@@ -952,7 +956,7 @@ body.reduced-motion .edge-tile {
 <footer class="credits">
   <p>
     <strong>Parody notice:</strong> Non-commercial satirical homage; no original audio recordings are used.
-    <em>One-Winged Angel</em> composed by <strong>Nobuo Uematsu</strong> (<em>Final Fantasy VII</em>, <strong>Square Enix</strong>);
+    <em>One-Winged Angel</em> composed by <strong>Nobuo Uematsu</strong> (<em>Final Fantasy VII</em>, <strong>Square</strong> (Squaresoft), 1997);
     orchestration after <strong>Andrés Soto</strong>.
     Synthesis engine: <strong>Claude Opus 5.5</strong>'s entry in <a href="https://github.com/raiscan/fartbench" target="_blank" rel="noopener"><strong>FartBench</strong></a>, the flatulence-synthesiser benchmark (<a href="https://claude.ai/artifact/ExzwPue2Bzwq9pM2zMWGoM" target="_blank" rel="noopener">results</a>).
     Fig. 2 midsagittal plate: the <strong>FartBench reference</strong>.
@@ -965,12 +969,18 @@ body.reduced-motion .edge-tile {
   </p>
 </footer>
 
+<script>
+// Offline render mode (?render&ts=2): a virtual clock stepped by the recorder, every tile and card redrawn every
+// frame, canvases at ts× resolution, no audio. Used by orchestra/tools/record.ts for the video.
+(() => { const q = new URLSearchParams(location.search); window.ORCH_RENDER = { on: q.has("render"), ts: q.has("render") ? Math.max(1, +(q.get("ts") || 2)) : 1 }; })();
+</script>
 <script src="fig2.js"></script>
 
 <script src="chimera-plate.js"></script>
 <script type="module">
 import { createStage } from "./stage.js";
 
+const RENDER = window.ORCH_RENDER.on, TS = window.ORCH_RENDER.ts;
 const SECTION_COLORS = {
   choir: "#ff8fc8",
   strings: "#ffb35c",
@@ -1128,8 +1138,8 @@ class EdgeTile {
       for (const id of ids) {
         const m = this.rosterById.get(id);
         const cv = document.createElement("canvas");
-        cv.width = 192;
-        cv.height = 108;
+        cv.width = 192 * TS;
+        cv.height = 108 * TS;
         layer.host.appendChild(cv);
         const fig = new window.Fig2(cv, {
           lite: true,
@@ -1148,8 +1158,8 @@ class EdgeTile {
       if (!m) return;
       const accent = SECTION_COLORS[m.section] || "#5fd0ff";
       const cv = document.createElement("canvas");
-      cv.width = 320;
-      cv.height = 180;
+      cv.width = 320 * TS;
+      cv.height = 180 * TS;
       layer.host.appendChild(cv);
       const fig = new window.Fig2(cv, {
         lite: true,
@@ -1244,8 +1254,8 @@ class EdgeTile {
         : "HOLD";
     }
 
-    if (!forceDraw && nowMs - this.lastDrawMs < 50) return false;
-    if (!forceDraw && !sounding && !this.wasSounding) return false;
+    if (!forceDraw && !RENDER && nowMs - this.lastDrawMs < 50) return false;
+    if (!forceDraw && !RENDER && !sounding && !this.wasSounding) return false;
 
     for (const item of layer.figs) {
       const st = stateById.get(item.id);
@@ -1518,7 +1528,8 @@ async function init() {
   const mediaPill = $("mediaModePill");
   const muteBtn = $("muteBtn");
 
-  if (!tracesMeta.standIn) {
+  if (RENDER) { document.body.classList.add("render-mode"); mediaPill.textContent = "AUDIO SYNC"; mediaPill.className = "pill live"; }
+  if (!tracesMeta.standIn && !RENDER) {
     audioEl = document.createElement("audio");
     audioEl.preload = "auto";
     const sOgg = document.createElement("source");
@@ -1538,7 +1549,7 @@ async function init() {
     audioEl.load();
     mediaPill.textContent = "AUDIO READY";
     mediaPill.className = "pill live";
-  } else {
+  } else if (!RENDER) {
     mediaPill.textContent = "STAND-IN CLOCK";
     mediaPill.className = "pill standin";
   }
@@ -1642,6 +1653,8 @@ async function init() {
     const hdt = t - heatT, heatReset = heatT < 0 || hdt < 0 || hdt > 0.5; heatT = t;
     const cool = heatReset ? 0 : Math.exp(-hdt / HEAT_TAU);
     const frameBase = f * nTM * nTF;
+    // render mode: blend toward the next 30 fps trace frame so 60 fps motion is smooth (pitch stays stepped)
+    const fr = RENDER && f < totalFrames - 1 ? clamp(t * fps - f, 0, 1) : 0, nextBase = frameBase + nTM * nTF;
     let activeValves = 0;
 
     for (const s of SECTION_LIST) { secEnergies[s.key] = 0; secPressures[s.key] = 0; }
@@ -1656,11 +1669,12 @@ async function init() {
       if (ti < 0) continue;
 
       const off = frameBase + ti * nTF;
-      const bAp = tracesBin[off + iAp];
-      const bP = tracesBin[off + iP];
-      const bFlow = tracesBin[off + iFlow];
+      const offN = nextBase + ti * nTF, mix = (j) => (fr ? tracesBin[off + j] + (tracesBin[offN + j] - tracesBin[off + j]) * fr : tracesBin[off + j]);
+      const bAp = mix(iAp);
+      const bP = mix(iP);
+      const bFlow = mix(iFlow);
       const bF0 = tracesBin[off + iF0];
-      const bLvl = tracesBin[off + iLvl];
+      const bLvl = mix(iLvl);
 
       const lvl = (bLvl / 255) * sc.level;
       const soundingNow = lvl > 0.008 || bP > 2;
@@ -1763,7 +1777,7 @@ async function init() {
       const ent = started ? scheduledMemberAt(i, t) : null;
       tiles[i].setEntity(ent, nowMs, stateById);
     }
-    const tileBudget = forceAll ? tiles.length : 4;
+    const tileBudget = forceAll || RENDER ? tiles.length : 4;
     let redrawn = 0;
     for (let step = 0; step < tiles.length && redrawn < tileBudget; step++) {
       const i = (tileCursor + step) % tiles.length;
@@ -1792,10 +1806,29 @@ async function init() {
 
   // Initial paint at t = 0
   setTime(0);
-  requestAnimationFrame(loop);
+  if (!RENDER) requestAnimationFrame(loop);
+  // Render mode: CSS transitions run on the virtual clock too (paused, then stepped by dt each frame)
+  const animClock = new WeakMap();
+  function stepCssAnimations(dtMs) {
+    for (const a of document.getAnimations()) {
+      if (!animClock.has(a)) { a.pause(); animClock.set(a, 0); continue; } // a new transition starts at 0 this frame
+      const ct = animClock.get(a) + dtMs; animClock.set(a, ct);
+      const end = a.effect && a.effect.getComputedTiming().endTime;
+      if (end != null && ct >= end) a.finish(); else a.currentTime = ct;
+    }
+  }
 
   // Diagnostic & verification hook
   window.__orchestra = {
+    // Render mode: draw frame k of the video at `vfps`; t = k / vfps − pre (standby before 0)
+    renderStep: (k, vfps = 60, pre = 0) => {
+      const dt = 1 / vfps, t = clamp(k / vfps - pre, 0, duration), on = k / vfps >= pre;
+      if (on !== isPlaying) { isPlaying = on; $("playBtn").textContent = on ? "❚❚ Pause" : "▶ Play"; }
+      started = on; clockT = t;
+      renderFrame(100000 + k * 1000 * dt, dt, false);
+      stepCssAnimations(1000 * dt);
+      return t;
+    },
     play,
     pause,
     seek: (t) => setTime(t),
