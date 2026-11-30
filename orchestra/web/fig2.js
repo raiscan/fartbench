@@ -735,12 +735,14 @@
       // the wave loses energy as it travels (soft tissue is lossy; higher notes damp faster): ~5% left at the top at 55 Hz
       const kDamp = clamp(3 + 1.2 * Math.log2(f / 55), 2.5, 7);
       const amp = (2.5 + 7 * clamp(st.level, 0, 1) + 2.5 * clamp(st.pressure / 5, 0, 1)) * pAmp * (this.lite ? 1.8 : 1);
+      const ampC = Math.min(amp, 0.32 * lambda, this.lite ? 26 : 22); // extreme notes can't fold the outline over itself
       if (!this.ripC || this.ripC.a !== this.accent) this.ripC = { a: this.accent, dry: rimColour(this.accent, false), wet: rimColour(this.accent, true) };
       const wTop = this.lite ? WATER_Y - 1 : WATER_Y + 5, xs = this.rx || (this.rx = new Float32Array(P.length * 2));
       for (let i = 0; i < P.length; i++) {
         // the shockwave leaves the aperture (s = 0) and runs out along the underside and up the back, fading with distance
         const p = P[i], bot = p.bot, ph = 2 * Math.PI * (nCyc * p.s - tw), wave = 0.5 + 0.5 * Math.sin(ph), fall = Math.exp(-kDamp * p.s);
-        const dd = amp * fall * wave * (this.rip * p.w * (1 - bot) + this.ripB * 0.55 * bot);
+        const pin = smooth(0, 0.05, p.s); // both ends stay attached: the top joint (p.w) and the leg/body at the aperture (pin)
+        const dd = ampC * fall * wave * pin * (this.rip * p.w * (1 - bot) + this.ripB * 0.55 * bot);
         xs[i * 2] = p.x + p.nx * dd; xs[i * 2 + 1] = p.y + p.ny * dd;
       }
       // the band between the displaced contour and an inset copy of the rest contour, split at the water line

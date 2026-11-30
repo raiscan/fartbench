@@ -692,7 +692,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
       if (!frustum.intersectsSphere(card.boundingSphere)) continue;
 
       const st = states[i];
-      const active = !!(st && st.playing && st.level > 0.005);
+      const active = !!(st && st.playing);
       const needsTransitionDraw = !active && (card.wasActive || card.idleTailFrames > 0);
       if (!active && !needsTransitionDraw && !jumped) continue;
       if (!jumped && nowMs - card.lastDrawMs < 48) continue; // ~20 fps cap per card

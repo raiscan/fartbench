@@ -1192,7 +1192,7 @@ class EdgeTile {
 
     for (const item of layer.figs) {
       const st = stateById.get(item.id);
-      if (st && st.playing && st.level > 0.005) {
+      if (st && st.playing) {
         activeCount++;
         if (st.level > peakLvl) {
           peakLvl = st.level;
@@ -1211,7 +1211,7 @@ class EdgeTile {
       let secAct = 0;
       for (const id of this.bySection[secKey] || []) {
         const st = stateById.get(id);
-        if (st && st.playing && st.level > 0.005) secAct++;
+        if (st && st.playing) secAct++;
       }
       this.statEl.textContent = secAct > 0 ? `${secAct}/${total} · ${peakP.toFixed(1)} kPa` : "HOLD";
     } else {
@@ -1225,7 +1225,7 @@ class EdgeTile {
 
     for (const item of layer.figs) {
       const st = stateById.get(item.id);
-      item.fig.draw(nowMs, st && st.playing && st.level > 0.005 ? st : null);
+      item.fig.draw(nowMs, st && st.playing ? st : null);
     }
     this.wasSounding = sounding;
     this.lastDrawMs = nowMs;
@@ -1605,8 +1605,16 @@ async function init() {
   const frameTimes = new Float32Array(120);
   let frameCount = 0;
 
+  // Heat: each member's activity envelope. A note sets it to 1; it cools with a ~0.4 s time constant. While a member
+  // is warm it counts as active and its plate holds the last valve state, fading with the heat, so rapid staccato
+  // (the opening violin II figures) reads as one busy stretch instead of flickering back to idle between notes.
+  const HEAT_TAU = 0.4, HEAT_ON = 0.12;
+  const heat = new Float32Array(roster.length), lastOn = roster.map(() => ({ ap: 0, P: 0, flow: 0, f0: 0, level: 0 }));
+  let heatT = -1;
   function sampleTraces(t) {
     const f = clamp(Math.floor(t * fps), 0, totalFrames - 1);
+    const hdt = t - heatT, heatReset = heatT < 0 || hdt < 0 || hdt > 0.5; heatT = t;
+    const cool = heatReset ? 0 : Math.exp(-hdt / HEAT_TAU);
     const frameBase = f * nTM * nTF;
     let activeValves = 0;
 
@@ -1629,13 +1637,21 @@ async function init() {
       const bLvl = tracesBin[off + iLvl];
 
       const lvl = (bLvl / 255) * sc.level;
-      const playing = lvl > 0.008 || bP > 2;
-
-      st.aperture = (bAp / 255) * sc.ap;
-      st.pressure = (bP / 255) * sc.P;
-      st.flow = (bFlow / 255) * sc.flow;
-      st.f0 = bF0 === 0 ? 0 : 20 * Math.pow(LOG_RATIO, bF0 / 255);
-      st.level = lvl;
+      const soundingNow = lvl > 0.008 || bP > 2;
+      const L = lastOn[i];
+      if (soundingNow) {
+        heat[i] = 1;
+        L.ap = (bAp / 255) * sc.ap; L.P = (bP / 255) * sc.P; L.flow = (bFlow / 255) * sc.flow;
+        L.f0 = bF0 === 0 ? L.f0 : 20 * Math.pow(LOG_RATIO, bF0 / 255); L.level = lvl;
+      } else heat[i] *= cool;
+      const h = heat[i], playing = soundingNow || h > HEAT_ON;
+      const k = soundingNow ? 1 : h; // between notes: the last valve state, fading with the heat
+      st.aperture = soundingNow ? L.ap : L.ap * k;
+      st.pressure = soundingNow ? L.P : L.P * (0.4 + 0.6 * k);
+      st.flow = soundingNow ? L.flow : L.flow * k;
+      st.f0 = playing ? L.f0 : 0;
+      st.level = soundingNow ? lvl : L.level * k;
+      st.heat = h;
       st.playing = playing;
       st.progress = playing ? noteProgressAt(meta.noteSpans[m.id], t) : 0;
 
