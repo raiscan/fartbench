@@ -58,7 +58,7 @@ await page.evaluate(([a, b, fps, pre]) => { const o = (window as any).__orchestr
 const ff = Bun.spawn({
   cmd: ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", String(FPS), "-c:v", "png", "-i", "-",
     "-c:v", "libx264", "-preset", "slow", "-crf", CRF, "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
-    "-x264-params", "keyint=120:min-keyint=60", OUT],
+    "-threads", process.env.X264_THREADS || "8", "-x264-params", "keyint=120:min-keyint=60", OUT],
   stdin: "pipe", stdout: "inherit", stderr: "inherit",
 });
 const cdp = await page.context().newCDPSession(page);
