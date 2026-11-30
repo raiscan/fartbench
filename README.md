@@ -77,7 +77,7 @@ Mean of 3 samples, out of 100 (45 automated + 55 judged by Claude Opus 5.5, GPT-
 
 | # | Model | Total | ±sd | Notes |
 |---|---|---|---|---|
-| | *Reference (hand-built)* | *85.9* | | baseline, not ranked |
+| | *Reference (hand-built), v1.1* | *87.9* | | baseline, not ranked; see below |
 | 1 | GPT-6.2 Sol | **85.0** | 1.1 | |
 | 2 | Gemini 4 Neon | **84.3** | 0.7 | run as a T3 Antigravity agent (see below) |
 | 3 | Gemini 4 Argon | 78.8 | 2.6 | |
@@ -102,6 +102,8 @@ The 128k output cap decided as much as skill did. Opus, Sonnet and GLM spent mos
 | `fixtures/minimal.html` | 9.6 | One sawtooth ignoring its parameters: the floor |
 | Claude Haiku 5.5 (1 sample, ~$0.05) | 41.7 | Its *Daisy Bell* from memory is the wrong tune (it opens G–C–G–C), and `perform()` drifts off pitch; weak pressure automation; two presets drift under re-seeding |
 | `reference/` (hand-built) | 44.2 | Two near-twin presets; three drift under re-seeding; 2 of 40 recital probes off pitch |
+
+**Reference v1.1 (30 November 2026).** The reference's Fig. 2 plate was replaced with the anatomically re-drawn plate from the [Shrillfarttonic Orcharsetra](https://github.com/raiscan/fartbench/tree/shrillfarttonic) spin-off. It adds a seated midsagittal pelvis with the spine and coccyx in their true positions, layered tissues, and pressure, flow and turbulence overlays, all driven by the same `inspect()` state. The models never see the reference, so the benchmark itself is unchanged. The reference alone was re-run: the automated score is unchanged at 44.2/45, and the same three-judge panel moved it from 41.7 to 43.7/55 (Design 7.8 → 8.7, Ingenuity 6.6 → 7.3). Its total goes from 85.9 to 87.9.
 
 Melody-matcher controls: a correct *Daisy*, transposed and re-tempo'd, scores 0.12 (pass ≤ 0.6), while *Ode to Joy*, *Twinkle Twinkle* and a chromatic scale score 1.12–1.17.
 
