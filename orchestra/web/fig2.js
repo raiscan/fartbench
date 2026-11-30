@@ -169,9 +169,14 @@
     const k = `${surf}|${bath ? 1 : 0}|${lite ? 1 : 0}`; let c = CONTOUR.get(k); if (c) return c;
     const air = surf === 0 && !bath, B = air ? 512 : SEAT_Y - 1, sink = surf === 2 ? 6 : surf === 3 ? 4 : 0, x0 = POST_X[262];
     const segs = air ? [[x0, 262], [250, 288, 190, 350, 186, 425], [184, 486, 232, 514, 300, 514], [360, 514, 400, 510, 424, 506]]
-                     : [[x0, 262], [250, 288, 190, 350, 186, 425], [184, 480 + sink * 0.5, 212, B, 266 - sink * 3, B]];
-    const pts = sampleBez(segs, lite ? 14 : 24); pts.forEach((p, i) => { p.f = i / (pts.length - 1); p.w = Math.pow(Math.sin(Math.PI * p.f), 0.8); });
-    c = { pts }; CONTOUR.set(k, c); return c;
+                     : [[x0, 262], [250, 288, 190, 350, 186, 425], [184, 480 + sink * 0.5, 212, B, 266 - sink * 3, B], [320, B, 380, B, 424, B]];
+    const pts = sampleBez(segs, lite ? 14 : 24);
+    // s: arc length from the aperture end (0) back to the top joint (1), so waves can start at the aperture.
+    // bot: the seat-contact underside (compressed); w: the back is pinned at the top joint only.
+    const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+    const Ltot = cum[cum.length - 1] || 1, yB = pts[pts.length - 1].y;
+    pts.forEach((p, i) => { p.f = i / (pts.length - 1); p.s = 1 - cum[i] / Ltot; p.bot = air ? clamp((p.y - 490) / 14, 0, 1) : clamp((p.y - (yB - 20)) / 14, 0, 1); p.w = clamp((1 - p.s) / 0.12, 0, 1); });
+    c = { pts, len: Ltot }; CONTOUR.set(k, c); return c;
   }
   const RHO = 1.2, NU = 1.5e-5, CD = 0.6, SLIT_MM = 8, UPMM = 1.24; // UPMM: plate units per mm (aperture scale)
   // physical estimates from the state (see header)
@@ -724,15 +729,16 @@
       // Ripple follows the note: the wave count along the contour rises with pitch (shorter wavelength) and the
       // amplitude falls with pitch, as a soft-tissue surface driven at f0 would. Back contour: pinned at both ends.
       // Underside (seat contact): compressed, so a third of the amplitude and its own near-instant envelope.
-      const P = cheekContour(surf, bath, this.lite).pts, f = clamp(this.ripF0 || 100, 30, 2000), ins = 2.8 * u;
-      const nCyc = clamp(1.2 + 2.2 * Math.log2(f / 40), 1.2, this.lite ? 6 : 9), pAmp = clamp(Math.pow(80 / f, 0.75), 0.15, 1.4);
+      const CT = cheekContour(surf, bath, this.lite), P = CT.pts, f = clamp(this.ripF0 || 100, 30, 2000), ins = 2.8 * u;
+      // wavelength along the contour (plate units) shortens with pitch: ~110 at 55 Hz, ~27 at 220 Hz
+      const lambda = clamp(6000 / f, this.lite ? 34 : 18, 150), nCyc = CT.len / lambda, pAmp = clamp(Math.pow(80 / f, 0.75), 0.15, 1.4);
       const amp = (2.5 + 7 * clamp(st.level, 0, 1) + 2.5 * clamp(st.pressure / 5, 0, 1)) * pAmp * (this.lite ? 1.8 : 1);
-      const yB = P[P.length - 1].y;
       if (!this.ripC || this.ripC.a !== this.accent) this.ripC = { a: this.accent, dry: rimColour(this.accent, false), wet: rimColour(this.accent, true) };
       const wTop = this.lite ? WATER_Y - 1 : WATER_Y + 5, xs = this.rx || (this.rx = new Float32Array(P.length * 2));
       for (let i = 0; i < P.length; i++) {
-        const p = P[i], bot = clamp((p.y - (yB - 26)) / 18, 0, 1), ph = 2 * Math.PI * (nCyc * p.f - tw);
-        const dd = amp * (this.rip * p.w * (1 - bot) * (0.5 + 0.5 * Math.sin(ph)) + this.ripB * 0.33 * bot * Math.sin(ph * 1.3));
+        // the shockwave leaves the aperture (s = 0) and runs out along the underside and up the back, fading with distance
+        const p = P[i], bot = p.bot, ph = 2 * Math.PI * (nCyc * p.s - tw), wave = 0.5 + 0.5 * Math.sin(ph), fall = 0.45 + 0.55 * Math.exp(-2.2 * p.s);
+        const dd = amp * fall * wave * (this.rip * p.w * (1 - bot) + this.ripB * 0.55 * bot);
         xs[i * 2] = p.x + p.nx * dd; xs[i * 2 + 1] = p.y + p.ny * dd;
       }
       // the band between the displaced contour and an inset copy of the rest contour, split at the water line
