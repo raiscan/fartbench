@@ -1,0 +1,11 @@
+# Round 3 · Bassoons (`bsn`)
+
+1. **Opus CHANGES #1 — Chorus 1, 69.21–77.21 s (+ reprise 241.71–249.71 s & Outro 414.21–422.21 s): FIXED (cut).**
+   - Removed all 16 bassoon notes per pass in Chorus 1 Estuans (`69.23–76.98 s`), which duplicated `tbn` in exact unison and sat on `timp`'s `D3` hits. Soto p. 6 (bars 39–46) has Bsn 1–2 resting throughout Chorus 1 Estuans, entering only on the Chorus 1 Sephiroth shouts at `77.23` and `81.23 s` (Soto p. 7 bars 43 & 45), which are retained (and faded in the Outro).
+2. **Sol CHANGES #1 — 181.25–189.75 s & reprise (Bars 100–101 octave & 6/8 bars 102–104): FIXED.**
+   - **Bars 100–101 (`181.25–185.25 s`):** Raised bassoon eighths up one octave from `C3/C#3 (48/49)` to **`C4/C#4 (60/61)`**, matching the printed ledger-line concert bassoon staff on Soto p. 15 and `other.wav` (`C4/C3 = 0.172/0.004`, `C#4/C#3 = 0.301/0.004`).
+   - **Bars 102–104 (`185.25–189.75 s`, 6/8):** Replaced the 12 held/re-attacked notes with Soto p. 15's exact six detached eighth notes on beats 1 & 4 (`dur = 0.16 s`, rests on beats 2–3 & 5–6): `D3(50)` at `185.25`, `C3(48)` at `186.00`, `Eb3(51)` at `186.75`, `D3(50)` at `187.50`, `C3(48)` at `188.25`, `F3(53)` at `189.00` (unison with `B.Cl` and `vc` pizzicato).
+3. **Sol CHANGES #2 — 201.75–233.75 s & reprise (Veni/Gloriosa D2/C#2 ostinato) + Outro fade: FIXED.**
+   - Averaged the `bass.wav` CQT across all eight 2-bar Veni/Gloriosa pairs: confirmed a sharp gap at `dt = 2.375 s` (`204.125 s`: `D2 = 0.27`, matching sol's weak `204.05 s` reading). Removed the false `+2.25 s` (`204.00 s`) `D2` re-attack and fitted all eight pulse lengths to the measured `bass.wav` envelope (`(0.00, 0.28, 38), (0.50, 0.24, 37), (1.00, 0.28, 38), (1.50, 0.44, 37), (2.00, 0.22, 38), (2.50, 0.44, 38), (3.00, 0.28, 38), (3.50, 0.44, 37)`), preserving the exact `+172.500 s` repeat.
+   - Applied the agreed linear outro fade (`1.0` at `<= 415.27 s`, `0.078` at `422.30 s`, `0.016` at `426.30 s`) without the `0.10` floor to `bsn`'s surviving Outro Sephiroth hits (`422.27–426.77 s`, decaying cleanly to `0.011`).
+4. **Grid & P3.** Aligned Opening (`0.00 + 0.50·n`), bars 5–8 (`8.00 + 0.50·n`), bar 24 (`45.23 + 0.50·n`), Sors bar 62 ascending turnaround (`116.23 + 0.25·n`), and post-Gloriosa Sephiroth (`233.75/237.75 + 0.25·n`). Range `[34, 75]`, 0 overlaps, exact `506/506` `+172.500 s` repeat.

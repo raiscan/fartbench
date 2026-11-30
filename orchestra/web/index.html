@@ -1,0 +1,1800 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrillfarttonic Orcharsetra · One-Winged Angel</title>
+<style>
+:root {
+  --bg: #05090d;
+  --bg-deep: #030608;
+  --panel: #0a1116;
+  --panel-hi: #0f1920;
+  --line: #1b2a34;
+  --line-bright: #2c4554;
+  --ink: #dce8ee;
+  --muted: #7fa9bd;
+  --dim: #4c6d7e;
+  --accent: #5fd0ff;
+  --ember: #ff6e42;
+  --choir: #ff8fc8;
+  --strings: #ffb35c;
+  --brass: #ffd36b;
+  --woodwinds: #9be35a;
+  --keys: #b9a3ff;
+  --percussion: #5fd0ff;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.4 var(--sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---------- Top Header ---------- */
+.topbar {
+  height: 44px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: linear-gradient(180deg, #0b1319 0%, #070c10 100%);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+.brand h1 {
+  margin: 0;
+  font: 700 14px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.brand h1 em {
+  font-style: normal;
+  color: var(--brass);
+}
+/* the name as a concert marquee: each piece of the pun in its own colour, stacked */
+.brand h1 { display: flex; align-items: center; gap: 12px; }
+.brand h1 .marquee { display: inline-block; font: 800 15px/1.02 var(--mono); letter-spacing: 0.09em; }
+.mq-c { color: #5fd0ff; } .mq-y { color: #ffd36b; } .mq-g { color: #9be35a; } .mq-p { color: #ff8fc8; }
+.brand .sub {
+  font: 500 11px/1 var(--mono);
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.pill {
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 3px;
+  border: 1px solid var(--line-bright);
+  background: #0b141a;
+  color: var(--muted);
+}
+.pill.live {
+  color: var(--woodwinds);
+  border-color: color-mix(in srgb, var(--woodwinds) 55%, var(--line));
+}
+.pill.standin {
+  color: var(--strings);
+  border-color: color-mix(in srgb, var(--strings) 50%, var(--line));
+}
+.top-controls select,
+.top-controls button,
+.top-controls a {
+  font: 500 11px/1 var(--mono);
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line-bright);
+  border-radius: 4px;
+  padding: 5px 8px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.top-controls select:hover,
+.top-controls button:hover,
+.top-controls a:hover {
+  border-color: var(--accent);
+}
+.top-controls button[aria-pressed="true"] {
+  border-color: var(--brass);
+  color: var(--brass);
+  background: #1a1810;
+}
+
+/* ---------- Performance U-Frame Grid (Desktop) ---------- */
+.perf-shell {
+  padding: 8px 12px 10px;
+  max-width: 1680px;
+  margin: 0 auto;
+}
+.perf-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, auto));
+  gap: 8px;
+  align-items: stretch;
+}
+
+/* Explicit placement for U-frame: 3 left (0-2), 3 right (3-5), 5 bottom (6-10) */
+.slot-0  { grid-column: 1; grid-row: 1; }
+.slot-1  { grid-column: 1; grid-row: 2; }
+.slot-2  { grid-column: 1; grid-row: 3; }
+.slot-3  { grid-column: 5; grid-row: 1; }
+.slot-4  { grid-column: 5; grid-row: 2; }
+.slot-5  { grid-column: 5; grid-row: 3; }
+.slot-6  { grid-column: 1; grid-row: 4; }
+.slot-7  { grid-column: 2; grid-row: 4; }
+.slot-8  { grid-column: 3; grid-row: 4; }
+.slot-9  { grid-column: 4; grid-row: 4; }
+.slot-10 { grid-column: 5; grid-row: 4; }
+
+.stage-panel {
+  grid-column: 2 / 5;
+  grid-row: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-deep);
+  border: 1px solid var(--line-bright);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  min-height: 480px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- 3D Stage Viewport & Overlays ---------- */
+.stage-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 360px;
+  background: #05090d;
+  overflow: hidden;
+}
+.stage-canvas-host {
+  position: absolute;
+  inset: 0;
+}
+
+/* Top HUD */
+.hud-top {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 4;
+}
+.hud-sec {
+  background: rgba(6, 12, 17, 0.78);
+  border: 1px solid rgba(95, 208, 255, 0.25);
+  border-left: 3px solid var(--brass);
+  backdrop-filter: blur(5px);
+  padding: 6px 10px;
+  border-radius: 3px;
+}
+.hud-sec-name {
+  font: 700 12px/1.2 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f4f8fa;
+}
+.hud-sec-meta {
+  font: 500 10px/1.2 var(--mono);
+  color: var(--muted);
+  margin-top: 2px;
+  letter-spacing: 0.06em;
+}
+.hud-sec-meta b {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.hud-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+.hud-chip {
+  background: rgba(6, 12, 17, 0.78);
+  border: 1px solid rgba(95, 208, 255, 0.22);
+  backdrop-filter: blur(5px);
+  padding: 4px 8px;
+  border-radius: 3px;
+  font: 600 10px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hud-chip b { color: var(--ink); }
+.hud-chip.seph {
+  border-color: rgba(255, 110, 66, 0.75);
+  color: #ffbe8a;
+  background: rgba(42, 12, 8, 0.84);
+}
+
+/* Bottom Stage Dock: RPG Telemetry Box + Karaoke Lyrics */
+.hud-bottom {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 54px;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 10px;
+  align-items: end;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Original RPG-Style Acoustic Telemetry Box (Clinical Slate + Brass Hairlines, NOT FF7) */
+.rpg-box {
+  background: rgba(7, 13, 18, 0.86);
+  border: 1px solid #294150;
+  border-radius: 3px;
+  padding: 7px 9px 8px;
+  backdrop-filter: blur(6px);
+  position: relative;
+  font-family: var(--mono);
+  box-shadow: inset 0 0 0 1px rgba(95, 208, 255, 0.07), 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+.rpg-box::before,
+.rpg-box::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--brass);
+  border-style: solid;
+  pointer-events: none;
+}
+.rpg-box::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.rpg-box::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+.rpg-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid #1c2e39;
+  padding-bottom: 4px;
+  margin-bottom: 5px;
+}
+.rpg-head span:last-child { color: var(--brass); }
+
+.rpg-rows {
+  display: grid;
+  gap: 3px;
+}
+.rpg-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 1fr;
+  gap: 5px;
+  align-items: center;
+  font-size: 9px;
+}
+.rpg-sec {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.rpg-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--c);
+  flex-shrink: 0;
+}
+.meter {
+  height: 6px;
+  background: #111d24;
+  border: 1px solid #1d313d;
+  border-radius: 1px;
+  overflow: hidden;
+  position: relative;
+}
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  transition: width 70ms linear;
+}
+.meter-fill.p-bar { background: var(--c); }
+.meter-fill.d-bar { background: linear-gradient(90deg, #4b8ea8, #8be0ff); }
+.meter-fill.d-bar.low { background: linear-gradient(90deg, #b84a32, #ff8f5c); }
+
+.rpg-cols {
+  display: grid;
+  grid-template-columns: 44px 1fr 1fr;
+  gap: 5px;
+  font-size: 8px;
+  letter-spacing: 0.09em;
+  color: var(--dim);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.rpg-limit {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid #1c2e39;
+}
+.rpg-limit-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.rpg-limit-head span:first-child { color: var(--muted); }
+.rpg-limit-head b { color: var(--brass); font-weight: 700; }
+.limit-track {
+  height: 8px;
+  background: #12181d;
+  border: 1px solid #354754;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.limit-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #5fd0ff 0%, #ffd36b 62%, #ff6b42 100%);
+  transition: width 120ms linear;
+}
+.rpg-limit.full .limit-track {
+  border-color: #ff8c52;
+  box-shadow: 0 0 12px rgba(255, 110, 66, 0.55);
+}
+.rpg-limit.full .rpg-limit-head b {
+  color: #ff9c6e;
+}
+
+/* Karaoke Lyrics Banner */
+.karaoke-dock {
+  justify-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 62px;
+}
+.karaoke-box {
+  width: 100%;
+  max-width: 540px;
+  min-height: 54px;
+  padding: 8px 14px;
+  background: rgba(6, 11, 15, 0.8);
+  border: 1px solid rgba(95, 208, 255, 0.22);
+  border-radius: 4px;
+  backdrop-filter: blur(6px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.karaoke-box.instrumental {
+  opacity: 0.72;
+}
+.karaoke-box.sephiroth {
+  border-color: rgba(255, 120, 72, 0.85);
+  background: rgba(34, 10, 8, 0.88);
+  box-shadow: 0 0 26px rgba(255, 92, 52, 0.35);
+}
+.lyric-line {
+  font: 600 18px/1.25 var(--mono);
+  letter-spacing: 0.04em;
+  color: #5b7888;
+  min-height: 1.25em;
+}
+.lyric-line.secondary {
+  font-size: 14px;
+  color: #5a7280;
+}
+.karaoke-box.sephiroth .lyric-line {
+  font-size: 24px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.syl {
+  display: inline-block;
+  transition: color 80ms linear, transform 90ms ease;
+}
+.syl.sung {
+  color: #c8dce6;
+}
+.syl.now {
+  color: var(--choir);
+  text-shadow: 0 0 12px rgba(255, 143, 200, 0.65);
+  transform: translateY(-1px) scale(1.06);
+}
+.karaoke-box.sephiroth .syl.now,
+.karaoke-box.sephiroth .syl.sung {
+  color: #ffd36b;
+  text-shadow: 0 0 16px rgba(255, 110, 66, 0.85);
+}
+.lyric-sub {
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ---------- Transport Controls ---------- */
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #081016;
+  border-top: 1px solid var(--line);
+}
+.btn-play {
+  font: 700 12px/1 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--accent);
+  color: #031118;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 7px 12px;
+  min-width: 84px;
+  cursor: pointer;
+}
+.btn-play:hover { filter: brightness(1.08); }
+.btn-icon {
+  font: 600 12px/1 var(--mono);
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line-bright);
+  border-radius: 4px;
+  padding: 6px 9px;
+  cursor: pointer;
+}
+.btn-icon:hover { border-color: var(--accent); }
+
+.scrubber-wrap {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.scrubber {
+  position: relative;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+.scrubber-track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  background: #132029;
+  border-radius: 3px;
+  overflow: visible;
+}
+.scrubber-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--brass));
+  border-radius: 3px;
+}
+.scrubber-ticks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tick-sec {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: rgba(127, 169, 189, 0.35);
+}
+.tick-seph {
+  position: absolute;
+  top: -4px;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  background: var(--ember);
+  transform: rotate(45deg);
+  opacity: 0.78;
+}
+.scrubber-thumb {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 8px rgba(95, 208, 255, 0.7);
+  pointer-events: none;
+}
+.time-readout {
+  font: 600 11px/1 var(--mono);
+  color: var(--ink);
+  white-space: nowrap;
+  min-width: 92px;
+  text-align: right;
+}
+.time-readout span { color: var(--muted); font-weight: 400; }
+
+/* ---------- Edge Tiles (Active Members & Section Collapse) ---------- */
+.edge-tile {
+  --c: #365060;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.3s ease;
+}
+.edge-tile.occupied {
+  border-color: color-mix(in srgb, var(--c) 45%, var(--line));
+}
+.edge-tile.sounding {
+  border-color: var(--c);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 65%, transparent), 0 0 18px color-mix(in srgb, var(--c) 24%, transparent);
+}
+.edge-tile.idle {
+  opacity: 0.56;
+}
+
+.tile-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #080d11;
+  overflow: hidden;
+}
+.tile-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  display: block;
+}
+.tile-layer.visible {
+  opacity: 1;
+}
+.tile-layer canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.tile-layer.section-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1px;
+  background: #13212a;
+}
+.tile-layer.section-grid canvas {
+  background: #0a0f13;
+}
+.tile-standby {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font: 500 10px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #36505f;
+  background:
+    linear-gradient(90deg, transparent 49.6%, rgba(95, 208, 255, 0.05) 50%, transparent 50.4%),
+    linear-gradient(0deg, transparent 49.4%, rgba(95, 208, 255, 0.05) 50%, transparent 50.6%),
+    #070c10;
+  transition: opacity 0.4s ease;
+}
+.edge-tile.occupied .tile-standby {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tile-foot {
+  height: 26px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: #091015;
+  border-top: 1px solid #15222b;
+  font: 600 10px/1.35 var(--mono);
+}
+.tile-name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+  padding: 2px 0;
+}
+.tile-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #273b47;
+  flex-shrink: 0;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.edge-tile.sounding .tile-led {
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+}
+.tile-stat {
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mobile-strip-head {
+  display: none;
+}
+
+/* ---------- Special guest banner ---------- */
+.guest-banner {
+  position: absolute; left: 50%; top: 18%; transform: translate(-50%, -8px); pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 22px;
+  background: rgba(20, 8, 34, 0.78); border: 1px solid #c77dff; border-radius: 6px;
+  color: #f3e6ff; text-align: center; opacity: 0; transition: opacity 0.6s ease, transform 0.6s ease;
+  box-shadow: 0 0 24px rgba(199, 125, 255, 0.35);
+}
+.guest-banner.show { opacity: 1; transform: translate(-50%, 0); }
+.guest-banner span { font: 600 11px/1.2 ui-monospace, Menlo, monospace; letter-spacing: 0.2em; text-transform: uppercase; color: #c77dff; }
+.guest-banner b { font: 700 clamp(20px, 4vw, 34px)/1.1 Georgia, serif; letter-spacing: 0.14em; }
+.guest-banner i { font: 11px/1.3 ui-monospace, Menlo, monospace; color: rgba(243, 230, 255, 0.7); font-style: normal; }
+@media (prefers-reduced-motion: reduce) { .guest-banner { transition: none; } }
+
+/* ---------- Footer Credits ---------- */
+.credits {
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 10px 14px 24px;
+  border-top: 1px solid #111c23;
+  color: var(--muted);
+  font: 11px/1.6 var(--mono);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+.credits p { margin: 0; max-width: 115ch; }
+.credits strong { color: var(--ink); font-weight: 600; }
+.credits a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--muted); }
+.credits a:hover { border-bottom-style: solid; }
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tile-layer, .syl, .meter-fill, .limit-fill, .edge-tile {
+    transition-duration: 0.01ms !important;
+  }
+}
+body.reduced-motion .tile-layer,
+body.reduced-motion .syl,
+body.reduced-motion .edge-tile {
+  transition-duration: 0.12s !important;
+}
+
+/* ---------- Responsive: Tablet & Phone (down to 390px) ---------- */
+@media (max-width: 1080px) {
+  .perf-shell { padding: 8px; }
+  .perf-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .stage-panel {
+    order: 1;
+    min-height: 0;
+  }
+  .stage-viewport {
+    height: 270px;
+    min-height: 250px;
+    flex: none;
+  }
+  .hud-bottom {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px 8px;
+    background: #070d12;
+    border-top: 1px solid var(--line);
+    pointer-events: auto;
+  }
+  .karaoke-dock {
+    order: 1;
+    min-height: 0;
+    width: 100%;
+  }
+  .karaoke-box {
+    max-width: none;
+    min-height: 44px;
+    padding: 6px 10px;
+  }
+  .lyric-line { font-size: 15px; }
+  .karaoke-box.sephiroth .lyric-line { font-size: 19px; }
+  .rpg-box {
+    order: 2;
+    width: 100%;
+  }
+  .rpg-rows {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+  }
+  .rpg-cols { display: none; }
+
+  .mobile-strip-head {
+    order: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 2px 0;
+    font: 600 10px/1 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .mobile-tiles-wrap {
+    order: 3;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mobile-tiles-wrap .edge-tile {
+    flex: 0 0 184px;
+    scroll-snap-align: start;
+  }
+  .mobile-tiles-wrap .edge-tile.idle {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    height: auto;
+    padding: 8px 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .brand .sub { display: none; }
+  .brand h1 { font-size: 12px; letter-spacing: 0.07em; }
+  .top-controls { width: 100%; justify-content: space-between; gap: 5px; }
+  .top-controls select { flex: 1 1 120px; min-width: 0; }
+  .stage-viewport { height: 224px; min-height: 215px; }
+  .hud-sec { padding: 4px 7px; max-width: 55%; }
+  .hud-sec-name { font-size: 10px; }
+  .hud-sec-meta { font-size: 9px; }
+  .hud-chip { font-size: 9px; padding: 3px 6px; }
+  .transport { padding: 7px 8px; gap: 7px; flex-wrap: nowrap; }
+  .btn-play { min-width: 68px; padding: 6px 8px; font-size: 11px; }
+  .time-readout { font-size: 10px; min-width: 74px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1 aria-label="Shrillfarttonic Orcharsetra: One-Winged Angel"><span class="marquee" aria-hidden="true"><span class="mq-c">Shrill</span><span class="mq-y">Fart</span><span class="mq-g">Tonic</span><br><span class="mq-c">Orch</span><span class="mq-p">Arse</span><span class="mq-g">Tra</span></span><em aria-hidden="true">One-Winged Angel</em></h1>
+    <span class="sub">24 physically modelled valves · 7:11 full performance</span>
+  </div>
+  <div class="top-controls">
+    <span class="pill standin" id="mediaModePill">LOADING…</span>
+    <select id="sectionJump" aria-label="Jump to section"></select>
+    <button id="motionBtn" type="button" aria-pressed="false" title="Toggle reduced camera motion">Motion: Full</button>
+    <a href="audition.html">Auditions</a>
+  </div>
+</header>
+
+<main class="perf-shell">
+  <div class="perf-grid" id="perfGrid">
+    <!-- Centre 3D Stage Panel -->
+    <section class="stage-panel" aria-label="Orchestra stage">
+      <div class="stage-viewport">
+        <div class="stage-canvas-host" id="stageHost"></div>
+        <div class="guest-banner" id="guestBanner" aria-live="polite"><span>Special guest</span><b>CHIMERA</b><i>physically modelled voices · chimera.audio</i></div>
+
+        <div class="hud-top">
+          <div class="hud-sec">
+            <div class="hud-sec-name" id="secName">OPENING</div>
+            <div class="hud-sec-meta">BAR <b id="barNum">1</b> · BEAT <b id="beatNum">1</b> · <span id="bpmReadout">120</span> BPM</div>
+          </div>
+          <div class="hud-right">
+            <div class="hud-chip" id="valvesChip"><b>0</b> / 24 VALVES</div>
+            <div class="hud-chip" id="camChip">CAM · ESTABLISHING</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-bottom" id="hudBottom">
+        <!-- Original RPG-Style Acoustic Telemetry Box -->
+        <aside class="rpg-box" aria-label="Ensemble status">
+          <div class="rpg-head">
+            <span>VALVE TELEMETRY</span>
+            <span id="rpgRank">NOMINAL</span>
+          </div>
+          <div class="rpg-cols">
+            <span>SEC</span>
+            <span>PRESSURE</span>
+            <span>DIGNITY</span>
+          </div>
+          <div class="rpg-rows" id="rpgRows"></div>
+          <div class="rpg-limit" id="rpgLimitWrap">
+            <div class="rpg-limit-head">
+              <span>LIMIT · OVERPRESSURE</span>
+              <b id="limitPct">0%</b>
+            </div>
+            <div class="limit-track"><div class="limit-fill" id="limitFill"></div></div>
+          </div>
+        </aside>
+
+        <!-- Karaoke Lyrics Banner -->
+        <div class="karaoke-dock">
+          <div class="karaoke-box instrumental" id="karaokeBox">
+            <div class="lyric-line" id="lyricPrimary">—</div>
+            <div class="lyric-line secondary" id="lyricSecondary" hidden></div>
+            <div class="lyric-sub" id="lyricSub">INSTRUMENTAL</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Playback Transport -->
+      <div class="transport">
+        <button class="btn-play" id="playBtn" type="button">▶ Play</button>
+        <div class="scrubber-wrap">
+          <div class="scrubber" id="scrubber" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" aria-valuemax="431.1" aria-valuenow="0">
+            <div class="scrubber-track">
+              <div class="scrubber-fill" id="scrubFill"></div>
+              <div class="scrubber-ticks" id="scrubTicks"></div>
+              <div class="scrubber-thumb" id="scrubThumb"></div>
+            </div>
+          </div>
+        </div>
+        <div class="time-readout" id="timeReadout">0:00 <span>/ 7:11</span></div>
+        <button class="btn-icon" id="muteBtn" type="button" title="Toggle audio mute" hidden>🔊</button>
+      </div>
+    </section>
+
+    <div class="mobile-strip-head">
+      <span>ACTIVE VALVES</span>
+      <span id="mobileActiveCount">0 ACTIVE</span>
+    </div>
+    <!-- Edge tiles injected here (desktop U-frame grid cells; mobile scrollable strip) -->
+  </div>
+</main>
+
+<footer class="credits">
+  <p>
+    <strong>Parody notice:</strong> Non-commercial satirical homage; no original audio recordings are used.
+    <em>One-Winged Angel</em> composed by <strong>Nobuo Uematsu</strong> (<em>Final Fantasy VII</em>, <strong>Square Enix</strong>);
+    orchestration after <strong>Andrés Soto</strong>.
+    Synthesis engine: <strong>Claude Opus 5.5</strong>'s FartBench entry.
+    Fig. 2 midsagittal plate: the <strong>FartBench reference</strong>.
+    Score transcription: the three-model team (<strong>Claude Opus 5.5</strong>, <strong>GPT-6.2 Sol</strong>, <strong>Gemini 4 Neon</strong>).
+    Recital groundwork: <a href="https://github.com/StrafingDog" target="_blank" rel="noopener"><strong>dom (StrafingDog)</strong></a>, Wistaria Group.
+    Source: <a href="https://github.com/raiscan/fartbench/tree/shrillfarttonic" target="_blank" rel="noopener"><strong>raiscan/fartbench · shrillfarttonic</strong></a> (MIT).
+    Special guests: four singers of <a href="https://www.chimera.audio/" target="_blank" rel="noopener"><strong>CHIMERA</strong></a>, Jameson Hodge's physically modelled voice synthesiser (MIT), singing the choir lines in Latin from IPA.
+  </p>
+</footer>
+
+<script src="fig2.js"></script>
+<script>
+  // the bubbly members sit in a bathtub: the clarinet's voice is set on bathwater, the others are the wettest voices
+  window.ORCH_BATH = new Set(["cl", "cym", "vc", "vla", "picc"]);
+</script>
+<script src="chimera-plate.js"></script>
+<script type="module">
+import { createStage } from "./stage.js";
+
+const SECTION_COLORS = {
+  choir: "#ff8fc8",
+  strings: "#ffb35c",
+  brass: "#ffd36b",
+  woodwinds: "#9be35a",
+  keys: "#b9a3ff",
+  percussion: "#5fd0ff",
+};
+
+const SECTION_LIST = [
+  { key: "choir", label: "CHOIR", short: "CHR" },
+  { key: "strings", label: "STRINGS", short: "STR" },
+  { key: "brass", label: "BRASS", short: "BRS" },
+  { key: "woodwinds", label: "WOODWINDS", short: "WND" },
+  { key: "keys", label: "KEYS", short: "KEY" },
+  { key: "percussion", label: "PERCUSSION", short: "PRC" },
+];
+
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+const fmtTime = (s) => {
+  const sec = Math.max(0, Math.floor(s));
+  return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+};
+
+// Reduced-motion detection + manual toggle
+const motionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
+let reducedMotion = motionMQ.matches;
+function syncMotionUI() {
+  document.body.classList.toggle("reduced-motion", reducedMotion);
+  const btn = $("motionBtn");
+  btn.setAttribute("aria-pressed", String(reducedMotion));
+  btn.textContent = reducedMotion ? "Motion: Reduced" : "Motion: Full";
+}
+motionMQ.addEventListener("change", (e) => { reducedMotion = e.matches; syncMotionUI(); });
+$("motionBtn").addEventListener("click", () => { reducedMotion = !reducedMotion; syncMotionUI(); });
+syncMotionUI();
+
+// ---------- Load Media Contract Assets ----------
+async function loadAssets() {
+  const [meta, schedule, tracesMeta, tracesBuf] = await Promise.all([
+    fetch("media/score-meta.json").then((r) => r.json()),
+    fetch("media/schedule.json").then((r) => r.json()),
+    fetch("media/traces.json").then((r) => r.json()),
+    fetch("media/traces.bin").then((r) => {
+      if (r.ok && !(r.headers.get("content-type") || "").includes("text/html")) return r.arrayBuffer();
+      // Hosts that won't serve .bin get a base64 copy (media/traces.b64.txt).
+      return fetch("media/traces.b64.txt").then((b) => b.text()).then((t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)).buffer);
+    }),
+  ]);
+  // the special guests (optional: the page still plays without them)
+  const guests = (await Promise.all(["sop", "alto", "ten", "bass_ch"].map((id) =>
+    fetch(`media/chimera-${id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)))).filter(Boolean);
+  for (const gst of guests) {
+    gst.first = gst.syl.length ? gst.syl[0][0] : Infinity;
+    gst.ranges = Object.fromEntries(gst.keys.map((k, i) => [k, [gst.lo[i], gst.hi[i]]]));
+  }
+  return { meta, schedule, tracesMeta, tracesBin: new Uint8Array(tracesBuf), guests };
+}
+
+// ---------- Build Lyric Phrases for Karaoke ----------
+function buildKaraokePhrases(lyrics) {
+  // Group syllables into phrases by `line` and temporal continuity (gap <= 1.35 s).
+  // Handles simultaneous overlapping lines (Gloriosa/Generosa + Veni/Ne me).
+  const activeByLine = new Map();
+  const phrases = [];
+  for (const syl of lyrics) {
+    const key = syl.line || syl.text;
+    let cur = activeByLine.get(key);
+    if (!cur || syl.t - cur.end > 1.35) {
+      cur = { line: key, start: syl.t, end: syl.t + syl.dur, syls: [] };
+      phrases.push(cur);
+      activeByLine.set(key, cur);
+    }
+    cur.syls.push(syl);
+    cur.end = Math.max(cur.end, syl.t + syl.dur);
+  }
+  phrases.sort((a, b) => a.start - b.start);
+  return phrases;
+}
+
+// ---------- Gas-Pocket Progress from Note Spans ----------
+function noteProgressAt(spans, t) {
+  // spans = flat [t0, dur0, t1, dur1, ...] sorted by t
+  const n = spans.length >> 1;
+  if (!n) return 0;
+  let lo = 0, hi = n - 1, idx = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (spans[mid * 2] <= t) {
+      idx = mid;
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  // Check idx and a couple preceding notes in case of polyphonic overlap
+  let best = 0;
+  for (let k = idx; k >= Math.max(0, idx - 3); k--) {
+    const t0 = spans[k * 2];
+    const dur = spans[k * 2 + 1];
+    if (t >= t0 && t <= t0 + dur + 0.08) {
+      const p = clamp((t - t0) / Math.max(dur, 0.05), 0, 1);
+      if (p > best) best = p;
+    }
+  }
+  return best;
+}
+
+// ---------- Edge Tile Component with Crossfade Layers & Section Collapse ----------
+class EdgeTile {
+  constructor(slotIndex, rosterById, bySection) {
+    this.slot = slotIndex;
+    this.rosterById = rosterById;
+    this.bySection = bySection;
+    this.currentEntity = null;
+    this.frontIdx = 0;
+    this.lastDrawMs = -999;
+    this.wasSounding = false;
+
+    const el = document.createElement("article");
+    el.className = `edge-tile idle slot-${slotIndex}`;
+    el.innerHTML = `
+      <div class="tile-stage">
+        <div class="tile-layer layer-a"></div>
+        <div class="tile-layer layer-b"></div>
+        <div class="tile-standby"><span>SLOT ${String(slotIndex + 1).padStart(2, "0")}</span><span>STANDBY</span></div>
+      </div>
+      <div class="tile-foot">
+        <span class="tile-name"><i class="tile-led"></i><span class="tile-label">Standby</span></span>
+        <span class="tile-stat">—</span>
+      </div>`;
+    this.el = el;
+    this.layers = [
+      { host: el.querySelector(".layer-a"), figs: [], entity: null },
+      { host: el.querySelector(".layer-b"), figs: [], entity: null },
+    ];
+    this.labelEl = el.querySelector(".tile-label");
+    this.statEl = el.querySelector(".tile-stat");
+  }
+
+  _populateLayer(layer, entity) {
+    layer.host.innerHTML = "";
+    layer.figs = [];
+    layer.entity = entity;
+    layer.host.classList.remove("section-grid");
+
+    if (!entity) return;
+
+    if (entity.startsWith("section:")) {
+      const secKey = entity.slice(8);
+      const accent = SECTION_COLORS[secKey] || "#5fd0ff";
+      const ids = (this.bySection[secKey] || []).slice(0, 4);
+      layer.host.classList.add("section-grid");
+      for (const id of ids) {
+        const m = this.rosterById.get(id);
+        const cv = document.createElement("canvas");
+        cv.width = 192;
+        cv.height = 108;
+        layer.host.appendChild(cv);
+        const fig = new window.Fig2(cv, {
+          lite: true,
+          title: m.id.toUpperCase(),
+          subtitle: "",
+          accent,
+          overlays: { "Sound pressure": true, Airflow: true, Measurements: false, Grid: false },
+          bath: window.ORCH_BATH.has(id),
+          surface: m.surface,
+        });
+        fig.draw(0, null);
+        layer.figs.push({ id, fig });
+      }
+    } else {
+      const m = this.rosterById.get(entity);
+      if (!m) return;
+      const accent = SECTION_COLORS[m.section] || "#5fd0ff";
+      const cv = document.createElement("canvas");
+      cv.width = 320;
+      cv.height = 180;
+      layer.host.appendChild(cv);
+      const fig = new window.Fig2(cv, {
+        lite: true,
+        title: m.name.toUpperCase(),
+        subtitle: m.section.toUpperCase(),
+        accent,
+        bath: window.ORCH_BATH.has(m.id),
+        surface: m.surface,
+      });
+      fig.draw(0, null);
+      layer.figs.push({ id: m.id, fig });
+    }
+  }
+
+  setEntity(entity, nowMs, stateById) {
+    if (entity === this.currentEntity) return;
+    const prevLayer = this.layers[this.frontIdx];
+    this.frontIdx = 1 - this.frontIdx;
+    const nextLayer = this.layers[this.frontIdx];
+
+    this.currentEntity = entity;
+    this._populateLayer(nextLayer, entity);
+
+    // Draw initial state on incoming layer before crossfade
+    if (entity) {
+      for (const item of nextLayer.figs) {
+        const st = stateById.get(item.id);
+        item.fig.draw(nowMs, st && st.playing ? st : null);
+      }
+      const secKey = entity.startsWith("section:")
+        ? entity.slice(8)
+        : (this.rosterById.get(entity)?.section || "percussion");
+      this.el.style.setProperty("--c", SECTION_COLORS[secKey] || "#5fd0ff");
+      this.el.classList.add("occupied");
+      this.el.classList.remove("idle");
+
+      if (entity.startsWith("section:")) {
+        const count = (this.bySection[secKey] || []).length;
+        const secMeta = SECTION_LIST.find((s) => s.key === secKey);
+        this.labelEl.textContent = `${secMeta ? secMeta.label : secKey.toUpperCase()} · ${count} VALVES`;
+      } else {
+        this.labelEl.textContent = this.rosterById.get(entity)?.name || entity;
+      }
+      nextLayer.host.classList.add("visible");
+      prevLayer.host.classList.remove("visible");
+    } else {
+      this.el.classList.remove("occupied", "sounding");
+      this.el.classList.add("idle");
+      this.labelEl.textContent = "Standby";
+      this.statEl.textContent = "—";
+      prevLayer.host.classList.remove("visible");
+      nextLayer.host.classList.remove("visible");
+    }
+    this.lastDrawMs = nowMs;
+  }
+
+  update(nowMs, stateById, forceDraw) {
+    if (!this.currentEntity) return false;
+    const layer = this.layers[this.frontIdx];
+    let peakLvl = 0;
+    let peakP = 0;
+    let peakF0 = 0;
+    let activeCount = 0;
+
+    for (const item of layer.figs) {
+      const st = stateById.get(item.id);
+      if (st && st.playing && st.level > 0.005) {
+        activeCount++;
+        if (st.level > peakLvl) {
+          peakLvl = st.level;
+          peakP = st.pressure;
+          peakF0 = st.f0;
+        }
+      }
+    }
+
+    const sounding = peakLvl > 0.01;
+    this.el.classList.toggle("sounding", sounding);
+
+    if (this.currentEntity.startsWith("section:")) {
+      const secKey = this.currentEntity.slice(8);
+      const total = (this.bySection[secKey] || []).length;
+      let secAct = 0;
+      for (const id of this.bySection[secKey] || []) {
+        const st = stateById.get(id);
+        if (st && st.playing && st.level > 0.005) secAct++;
+      }
+      this.statEl.textContent = secAct > 0 ? `${secAct}/${total} · ${peakP.toFixed(1)} kPa` : "HOLD";
+    } else {
+      this.statEl.textContent = sounding
+        ? (peakF0 > 0 ? `${Math.round(peakF0)} Hz · ${peakP.toFixed(1)} kPa` : `${peakP.toFixed(1)} kPa`)
+        : "HOLD";
+    }
+
+    if (!forceDraw && nowMs - this.lastDrawMs < 50) return false;
+    if (!forceDraw && !sounding && !this.wasSounding) return false;
+
+    for (const item of layer.figs) {
+      const st = stateById.get(item.id);
+      item.fig.draw(nowMs, st && st.playing && st.level > 0.005 ? st : null);
+    }
+    this.wasSounding = sounding;
+    this.lastDrawMs = nowMs;
+    return true;
+  }
+}
+
+// ---------- Main Boot ----------
+async function init() {
+  const { meta, schedule, tracesMeta, tracesBin, guests } = await loadAssets();
+  // CHIMERA's own head renderer for the guest plates (falls back to our sketch if it can't load)
+  if (guests.length) {
+    try { const { loadHeads } = await import("./chimera-heads.js"); window.__chimeraMakeHead = await loadHeads("media/chimera.wasm"); }
+    catch (e) { console.warn("CHIMERA heads unavailable:", e); }
+  }
+  const duration = meta.duration || 431.1;
+  const roster = meta.roster;
+  const rosterById = new Map(roster.map((m) => [m.id, m]));
+  const bySection = {};
+  for (const s of SECTION_LIST) bySection[s.key] = [];
+  for (const m of roster) bySection[m.section].push(m.id);
+
+  // Build trace field indices from traces.json contract
+  const fps = tracesMeta.fps || 30;
+  const totalFrames = tracesMeta.frames;
+  const traceMembers = tracesMeta.members;
+  const traceFields = tracesMeta.fields;
+  const nTM = traceMembers.length;
+  const nTF = traceFields.length;
+  const fIdx = Object.fromEntries(traceFields.map((f, i) => [f, i]));
+  const sc = tracesMeta.scale;
+  const LOG_RATIO = 4000 / 20;
+
+  // Map roster index -> traces member index
+  const memberTraceIdx = roster.map((m) => traceMembers.indexOf(m.id));
+  const states = roster.map((m) => ({
+    aperture: 0, pressure: 0, flow: 0, f0: 0, level: 0,
+    progress: 0, tone: m.tone, surface: m.surface, sbd: m.sbd, playing: false,
+  }));
+  const stateById = new Map(roster.map((m, i) => [m.id, states[i]]));
+
+  // Precompute cumulative ensemble energy curve for the RPG Limit Break bar (0 -> 100% by final Sephiroth/Outro)
+  const limitCurve = new Float32Array(totalFrames);
+  {
+    let acc = 0;
+    const iL = fIdx.level;
+    const iP = fIdx.P;
+    for (let f = 0; f < totalFrames; f++) {
+      let frameE = 0;
+      const base = f * nTM * nTF;
+      for (let m = 0; m < nTM; m++) {
+        frameE += tracesBin[base + m * nTF + iL] + tracesBin[base + m * nTF + iP] * 0.5;
+      }
+      acc += frameE;
+      limitCurve[f] = acc;
+    }
+    // Hit 100% at the start of the Outro / final Sephiroth climax (~412 s)
+    const peakFrame = Math.min(totalFrames - 1, Math.floor(412 * fps));
+    const norm = Math.max(1, limitCurve[peakFrame]);
+    for (let f = 0; f < totalFrames; f++) limitCurve[f] = clamp(limitCurve[f] / norm, 0, 1);
+  }
+
+  // ---------- Build RPG Telemetry Rows ----------
+  const rpgRowsEl = $("rpgRows");
+  const rpgEls = {};
+  for (const s of SECTION_LIST) {
+    const row = document.createElement("div");
+    row.className = "rpg-row";
+    row.style.setProperty("--c", SECTION_COLORS[s.key]);
+    row.innerHTML = `
+      <span class="rpg-sec"><i class="rpg-dot"></i>${s.short}</span>
+      <div class="meter"><div class="meter-fill p-bar"></div></div>
+      <div class="meter"><div class="meter-fill d-bar" style="width:100%"></div></div>`;
+    rpgRowsEl.appendChild(row);
+    rpgEls[s.key] = {
+      pBar: row.querySelector(".p-bar"),
+      dBar: row.querySelector(".d-bar"),
+      dignity: 1.0,
+      smoothP: 0,
+    };
+  }
+
+  // ---------- Build Section Jump Select & Scrubber Ticks ----------
+  const secSelect = $("sectionJump");
+  const ticksEl = $("scrubTicks");
+  meta.sections.forEach((sec, i) => {
+    const opt = document.createElement("option");
+    opt.value = String(sec.start);
+    opt.textContent = `${fmtTime(sec.start)} · ${sec.name}`;
+    secSelect.appendChild(opt);
+    if (i > 0) {
+      const tick = document.createElement("div");
+      tick.className = "tick-sec";
+      tick.style.left = `${(sec.start / duration) * 100}%`;
+      ticksEl.appendChild(tick);
+    }
+  });
+  for (const hit of meta.sephirothHits) {
+    const mark = document.createElement("div");
+    mark.className = "tick-seph";
+    mark.style.left = `${(hit / duration) * 100}%`;
+    ticksEl.appendChild(mark);
+  }
+
+  // ---------- Build Edge Tiles (U-frame on desktop, scrollable strip on phone) ----------
+  const perfGrid = $("perfGrid");
+  const mobileWrap = document.createElement("div");
+  mobileWrap.className = "mobile-tiles-wrap";
+  const tiles = [];
+  for (let i = 0; i < schedule.slots; i++) {
+    const tile = new EdgeTile(i, rosterById, bySection);
+    tiles.push(tile);
+  }
+
+  // Responsive placement: on desktop tiles are direct grid items in perfGrid; on <=1080px inside mobileWrap
+  let isMobileLayout = null;
+  function syncTilePlacement() {
+    const mobile = window.innerWidth <= 1080;
+    if (mobile === isMobileLayout) return;
+    isMobileLayout = mobile;
+    if (mobile) {
+      perfGrid.appendChild(mobileWrap);
+      for (const tile of tiles) mobileWrap.appendChild(tile.el);
+    } else {
+      if (mobileWrap.parentNode) mobileWrap.parentNode.removeChild(mobileWrap);
+      for (const tile of tiles) perfGrid.appendChild(tile.el);
+    }
+  }
+  syncTilePlacement();
+  window.addEventListener("resize", () => { syncTilePlacement(); stage.resize(); });
+
+  // Index schedule assignments per slot for fast lookup
+  const slotSchedule = Array.from({ length: schedule.slots }, () => []);
+  for (const a of schedule.assignments) {
+    if (a.slot >= 0 && a.slot < schedule.slots) slotSchedule[a.slot].push(a);
+  }
+  for (const arr of slotSchedule) arr.sort((a, b) => a.t0 - b.t0);
+
+  function scheduledMemberAt(slot, t) {
+    const arr = slotSchedule[slot];
+    let lo = 0, hi = arr.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      const a = arr[mid];
+      if (t < a.t0) hi = mid - 1;
+      else if (t >= a.t1) lo = mid + 1;
+      else return a.member;
+    }
+    return null;
+  }
+
+  // ---------- Create 3D Stage ----------
+  const stage = createStage({
+    container: $("stageHost"),
+    roster,
+    sections: meta.sections,
+    sephirothHits: meta.sephirothHits,
+    getReducedMotion: () => reducedMotion,
+    guests,
+  });
+  // per-frame guest state: CHIMERA's articulators in its own units, loudness, and the syllable being sung
+  const guestCursor = guests.map(() => 0);
+  function guestStatesAt(t) {
+    return guests.map((gst, j) => {
+      const f = Math.floor(t * gst.fps);
+      if (f < 0 || f >= gst.frames.length) return null;
+      const q = gst.frames[f], level = gst.level[f] / 255, a = {};
+      gst.keys.forEach((k, i) => { a[k] = gst.lo[i] + (q[i] / 255) * (gst.hi[i] - gst.lo[i]); });
+      let c = guestCursor[j]; const sy = gst.syl;
+      if (c >= sy.length || sy[c][0] > t) c = 0;
+      while (c + 1 < sy.length && sy[c + 1][0] <= t) c++;
+      guestCursor[j] = c;
+      const syl = sy[c] && t >= sy[c][0] && t < sy[c][1] + 0.15 ? sy[c][2] : "";
+      return { a, level, syl };
+    });
+  }
+  const guestEntry = guests.length ? Math.min(...guests.map((gst) => gst.first)) : Infinity;
+
+  // ---------- Karaoke Setup ----------
+  const phrases = buildKaraokePhrases(meta.lyrics);
+  const karaokeBox = $("karaokeBox");
+  const lyricPrimary = $("lyricPrimary");
+  const lyricSecondary = $("lyricSecondary");
+  const lyricSub = $("lyricSub");
+  let renderedPhraseKeys = "";
+
+  function renderPhraseSpans(el, phrase, t) {
+    let html = "";
+    for (let i = 0; i < phrase.syls.length; i++) {
+      const s = phrase.syls[i];
+      const nextT = i + 1 < phrase.syls.length ? phrase.syls[i + 1].t : s.t + s.dur + 0.15;
+      const isNow = t >= s.t - 0.04 && t < Math.max(s.t + s.dur, Math.min(nextT, s.t + s.dur + 0.25));
+      const isSung = t >= s.t + s.dur;
+      const cls = isNow ? "syl now" : isSung ? "syl sung" : "syl";
+      const glue = s.text.endsWith("-") ? "" : " ";
+      html += `<span class="${cls}">${s.text}</span>${glue}`;
+    }
+    el.innerHTML = html;
+  }
+
+  function updateKaraoke(t, sec) {
+    // 1. Find phrases currently sounding (strict overlap: start - 0.08 <= t <= end + 0.06)
+    let active = [];
+    for (const p of phrases) {
+      if (p.start > t + 0.08) break;
+      if (p.end >= t - 0.06) active.push(p);
+    }
+
+    // 2. If nothing is actively sounding right now, look for an imminent upcoming phrase (within 0.55 s)
+    //    or a very recently ended phrase (within 0.65 s)
+    if (!active.length) {
+      let best = null;
+      for (const p of phrases) {
+        if (p.start > t && p.start - t <= 0.55) { best = p; break; }
+        if (p.end < t && t - p.end <= 0.65) best = p;
+      }
+      if (best) active = [best];
+    } else if (active.length > 1) {
+      // Keep two lines ONLY if they truly overlap in time (counterpoint like Gloriosa × Veni);
+      // otherwise prefer the newly started phrase over the finishing one
+      active.sort((a, b) => b.start - a.start);
+      const newest = active[0];
+      const overlapping = active.filter((p) => p === newest || (p.start < newest.end - 0.08 && newest.start < p.end - 0.08));
+      active = overlapping.slice(0, 2);
+    }
+
+    if (!active.length) {
+      const instKey = `INST:${sec ? sec.name : ""}`;
+      if (renderedPhraseKeys !== instKey) {
+        renderedPhraseKeys = instKey;
+        karaokeBox.classList.add("instrumental");
+        karaokeBox.classList.remove("sephiroth");
+        lyricPrimary.textContent = sec ? sec.name : "One-Winged Angel";
+        lyricSecondary.hidden = true;
+        lyricSub.textContent = "INSTRUMENTAL PASSAGE";
+      }
+      return;
+    }
+
+    // Prioritize Gloriosa/Generosa on upper line when overlapping Veni/Ne me
+    active.sort((a, b) => {
+      const aTop = /gloriosa|generosa|sephiroth/i.test(a.line) ? 0 : 1;
+      const bTop = /gloriosa|generosa|sephiroth/i.test(b.line) ? 0 : 1;
+      return aTop - bTop || a.start - b.start;
+    });
+
+    const isSeph = active.some((p) => /sephiroth/i.test(p.line));
+    karaokeBox.classList.remove("instrumental");
+    karaokeBox.classList.toggle("sephiroth", isSeph);
+
+    renderPhraseSpans(lyricPrimary, active[0], t);
+    if (active.length > 1) {
+      lyricSecondary.hidden = false;
+      renderPhraseSpans(lyricSecondary, active[1], t);
+      lyricSub.textContent = "COUNTERPOINT · SOPRANO/ALTO × TENOR/BASS";
+    } else {
+      lyricSecondary.hidden = true;
+      lyricSub.textContent = isSeph ? "CHORUS TUTTI" : "CARMINA BURANA · CHOIR";
+    }
+    renderedPhraseKeys = active.map((p) => `${p.line}@${p.start}`).join("|");
+  }
+
+  // ---------- Master Clock: Real Audio (when non-standIn) or Silent Clock ----------
+  let audioEl = null;
+  let useAudio = false;
+  const mediaPill = $("mediaModePill");
+  const muteBtn = $("muteBtn");
+
+  if (!tracesMeta.standIn) {
+    audioEl = document.createElement("audio");
+    audioEl.preload = "auto";
+    const sOgg = document.createElement("source");
+    sOgg.src = "media/mix.ogg";
+    sOgg.type = "audio/ogg; codecs=opus";
+    const sMp3 = document.createElement("source");
+    sMp3.src = "media/mix.mp3";
+    sMp3.type = "audio/mpeg";
+    audioEl.append(sOgg, sMp3);
+    audioEl.addEventListener("canplay", () => {
+      useAudio = true;
+      muteBtn.hidden = false;
+      mediaPill.textContent = "AUDIO SYNC";
+      mediaPill.className = "pill live";
+    });
+    audioEl.addEventListener("ended", () => pause());
+    audioEl.load();
+    mediaPill.textContent = "AUDIO READY";
+    mediaPill.className = "pill live";
+  } else {
+    mediaPill.textContent = "STAND-IN CLOCK";
+    mediaPill.className = "pill standin";
+  }
+
+  let isPlaying = false;
+  let clockT = 0;
+  let lastPerfMs = performance.now();
+
+  function getTime() {
+    if (useAudio && audioEl && Number.isFinite(audioEl.currentTime)) {
+      return clamp(audioEl.currentTime, 0, duration);
+    }
+    return clockT;
+  }
+
+  function setTime(t) {
+    clockT = clamp(t, 0, duration);
+    if (useAudio && audioEl) {
+      try { audioEl.currentTime = clockT; } catch {}
+    }
+    // Reset section dignities deterministically for seek position
+    const f = clamp(Math.floor(clockT * fps), 0, totalFrames - 1);
+    const lim = limitCurve[f];
+    for (const s of SECTION_LIST) {
+      rpgEls[s.key].dignity = clamp(1 - lim * 0.62, 0.14, 1.0);
+    }
+    renderFrame(performance.now(), 0.016, true);
+  }
+
+  function play() {
+    if (clockT >= duration - 0.1) setTime(0);
+    isPlaying = true;
+    lastPerfMs = performance.now();
+    if (useAudio && audioEl) {
+      audioEl.currentTime = clockT;
+      audioEl.play().catch(() => {});
+    }
+    $("playBtn").textContent = "❚❚ Pause";
+  }
+
+  function pause() {
+    isPlaying = false;
+    if (useAudio && audioEl) audioEl.pause();
+    $("playBtn").textContent = "▶ Play";
+  }
+
+  $("playBtn").addEventListener("click", () => (isPlaying ? pause() : play()));
+  muteBtn.addEventListener("click", () => {
+    if (!audioEl) return;
+    audioEl.muted = !audioEl.muted;
+    muteBtn.textContent = audioEl.muted ? "🔇" : "🔊";
+  });
+  secSelect.addEventListener("change", () => setTime(parseFloat(secSelect.value) || 0));
+
+  // Scrubber interaction
+  const scrubber = $("scrubber");
+  let scrubbing = false;
+  function scrubFromClientX(clientX) {
+    const rect = scrubber.getBoundingClientRect();
+    const frac = clamp((clientX - rect.left) / Math.max(1, rect.width), 0, 1);
+    setTime(frac * duration);
+  }
+  scrubber.addEventListener("pointerdown", (e) => {
+    scrubbing = true;
+    scrubber.setPointerCapture(e.pointerId);
+    scrubFromClientX(e.clientX);
+  });
+  scrubber.addEventListener("pointermove", (e) => { if (scrubbing) scrubFromClientX(e.clientX); });
+  scrubber.addEventListener("pointerup", () => { scrubbing = false; });
+  scrubber.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") setTime(getTime() + 5);
+    else if (e.key === "ArrowLeft") setTime(getTime() - 5);
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.code === "Space" && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement?.tagName || "")) {
+      e.preventDefault();
+      isPlaying ? pause() : play();
+    }
+  });
+
+  // ---------- Frame Decode & Render Loop ----------
+  const secEnergies = {};
+  const secPressures = {};
+  let tileCursor = 0;
+  let lastSecName = "";
+
+  // Frame-time telemetry ring buffer for performance verification
+  const frameTimes = new Float32Array(120);
+  let frameCount = 0;
+
+  function sampleTraces(t) {
+    const f = clamp(Math.floor(t * fps), 0, totalFrames - 1);
+    const frameBase = f * nTM * nTF;
+    let activeValves = 0;
+
+    for (const s of SECTION_LIST) { secEnergies[s.key] = 0; secPressures[s.key] = 0; }
+    const secCounts = { choir: 0, strings: 0, brass: 0, woodwinds: 0, keys: 0, percussion: 0 };
+
+    const iAp = fIdx.ap, iP = fIdx.P, iFlow = fIdx.flow, iF0 = fIdx.f0, iLvl = fIdx.level;
+
+    for (let i = 0; i < roster.length; i++) {
+      const m = roster[i];
+      const st = states[i];
+      const ti = memberTraceIdx[i];
+      if (ti < 0) continue;
+
+      const off = frameBase + ti * nTF;
+      const bAp = tracesBin[off + iAp];
+      const bP = tracesBin[off + iP];
+      const bFlow = tracesBin[off + iFlow];
+      const bF0 = tracesBin[off + iF0];
+      const bLvl = tracesBin[off + iLvl];
+
+      const lvl = (bLvl / 255) * sc.level;
+      const playing = lvl > 0.008 || bP > 2;
+
+      st.aperture = (bAp / 255) * sc.ap;
+      st.pressure = (bP / 255) * sc.P;
+      st.flow = (bFlow / 255) * sc.flow;
+      st.f0 = bF0 === 0 ? 0 : 20 * Math.pow(LOG_RATIO, bF0 / 255);
+      st.level = lvl;
+      st.playing = playing;
+      st.progress = playing ? noteProgressAt(meta.noteSpans[m.id], t) : 0;
+
+      if (playing) activeValves++;
+      secEnergies[m.section] += lvl;
+      secPressures[m.section] += st.pressure;
+      secCounts[m.section]++;
+    }
+
+    for (const s of SECTION_LIST) {
+      const c = Math.max(1, secCounts[s.key]);
+      secEnergies[s.key] /= c;
+      secPressures[s.key] /= c;
+    }
+
+    return { frame: f, activeValves };
+  }
+
+  function renderFrame(nowMs, dtSec, forceAll = false) {
+    const t0Perf = performance.now();
+    const t = getTime();
+
+    const { frame, activeValves } = sampleTraces(t);
+    const sec = meta.sections.find((s) => t >= s.start && t < s.end) || meta.sections[meta.sections.length - 1];
+
+    // Update section HUD + Bar/Beat counter (bar 39 = 69.21 s, 2.000 s/bar at 120 bpm)
+    if (sec && sec.name !== lastSecName) {
+      lastSecName = sec.name;
+      $("secName").textContent = sec.name;
+      secSelect.value = String(sec.start);
+    }
+    const barFloat = 39 + (t - meta.bar39Time) / (240 / meta.bpm);
+    const barNum = Math.max(1, Math.floor(barFloat));
+    const beatNum = Math.floor((((barFloat % 1) + 1) % 1) * 4) + 1;
+    $("barNum").textContent = String(barNum);
+    $("beatNum").textContent = String(beatNum);
+    $("valvesChip").innerHTML = `<b>${activeValves}</b> / ${roster.length} VALVES`;
+    $("mobileActiveCount").textContent = `${activeValves} ACTIVE`;
+
+    // Update scrubber & time readout
+    const pct = (t / duration) * 100;
+    $("scrubFill").style.width = `${pct}%`;
+    $("scrubThumb").style.left = `${pct}%`;
+    scrubber.setAttribute("aria-valuenow", t.toFixed(1));
+    $("timeReadout").innerHTML = `${fmtTime(t)} <span>/ ${fmtTime(duration)}</span>`;
+
+    // Update RPG-Style Telemetry Box
+    let avgDignity = 0;
+    for (const s of SECTION_LIST) {
+      const ui = rpgEls[s.key];
+      const pNorm = clamp(secPressures[s.key] / 4.2, 0, 1);
+      ui.smoothP += (pNorm - ui.smoothP) * (forceAll ? 1 : 0.22);
+      // Dignity erodes with flatulent pressure, recovers gently during silence
+      if (isPlaying && !forceAll) {
+        if (pNorm > 0.08) ui.dignity = Math.max(0.06, ui.dignity - pNorm * dtSec * 0.028);
+        else ui.dignity = Math.min(1.0, ui.dignity + dtSec * 0.014);
+      }
+      avgDignity += ui.dignity;
+      ui.pBar.style.width = `${Math.round(ui.smoothP * 100)}%`;
+      ui.dBar.style.width = `${Math.round(ui.dignity * 100)}%`;
+      ui.dBar.classList.toggle("low", ui.dignity < 0.35);
+    }
+    avgDignity /= SECTION_LIST.length;
+
+    const limPct = Math.round(limitCurve[frame] * 100);
+    $("limitFill").style.width = `${limPct}%`;
+    $("limitPct").textContent = limPct >= 99 ? "MAX · 100%" : `${limPct}%`;
+    $("rpgLimitWrap").classList.toggle("full", limPct >= 98);
+    $("rpgRank").textContent = limPct >= 98 ? "CRITICAL" : avgDignity < 0.4 ? "COMPROMISED" : activeValves >= 14 ? "TUTTI" : "NOMINAL";
+
+    // Update Karaoke Lyrics
+    updateKaraoke(t, sec);
+
+    // Update 3D Stage & Battle Camera
+    const stageRes = stage.update({ nowMs, dtSec, t, section: sec, states, secEnergies, guestStates: guestStatesAt(t) });
+    $("guestBanner").classList.toggle("show", t >= guestEntry - 1.2 && t < guestEntry + 4.5);
+    const camChip = $("camChip");
+    camChip.textContent = `CAM · ${stageRes.camCueLabel}`;
+    camChip.classList.toggle("seph", /SEPHIROTH/i.test(stageRes.camCueLabel));
+
+    // Update Edge Tiles (stagger canvas redraws to at most 4 tiles/frame unless seek jump)
+    for (let i = 0; i < tiles.length; i++) {
+      const ent = scheduledMemberAt(i, t);
+      tiles[i].setEntity(ent, nowMs, stateById);
+    }
+    const tileBudget = forceAll ? tiles.length : 4;
+    let redrawn = 0;
+    for (let step = 0; step < tiles.length && redrawn < tileBudget; step++) {
+      const i = (tileCursor + step) % tiles.length;
+      if (tiles[i].update(nowMs, stateById, forceAll)) redrawn++;
+    }
+    tileCursor = (tileCursor + Math.max(1, redrawn)) % tiles.length;
+
+    const elapsedMs = performance.now() - t0Perf;
+    frameTimes[frameCount % frameTimes.length] = elapsedMs;
+    frameCount++;
+  }
+
+  function loop(nowMs) {
+    const dtSec = clamp((nowMs - lastPerfMs) / 1000, 0, 0.1);
+    lastPerfMs = nowMs;
+    if (isPlaying && !useAudio) {
+      clockT += dtSec;
+      if (clockT >= duration) {
+        clockT = duration;
+        pause();
+      }
+    }
+    renderFrame(nowMs, dtSec, false);
+    requestAnimationFrame(loop);
+  }
+
+  // Initial paint at t = 0
+  setTime(0);
+  requestAnimationFrame(loop);
+
+  // Diagnostic & verification hook
+  window.__orchestra = {
+    play,
+    pause,
+    seek: (t) => setTime(t),
+    // Simulate the battle camera over the whole piece at `fps` and return one row per frame (see stage.auditStep)
+    auditCamera: (fpsA = 30) => {
+      const rows = [], was = getTime();
+      for (let k = 0, n = Math.floor(duration * fpsA); k < n; k++) {
+        const t = k / fpsA; sampleTraces(t);
+        const sec = meta.sections.find((x) => t >= x.start && t < x.end) || meta.sections[meta.sections.length - 1];
+        const r = stage.auditStep({ t, dtSec: 1 / fpsA, section: sec, states, secEnergies, guestStates: guestStatesAt(t), reset: k === 0 });
+        rows.push([+t.toFixed(3), sec.name, r.label, +r.lookJump.toFixed(3), +r.turnDegPerSec.toFixed(1), r.active, +r.inView.toFixed(3), +r.centred.toFixed(3), +r.singersInView.toFixed(3)]);
+      }
+      setTime(was);
+      return rows;
+    },
+    getTime,
+    setReducedMotion: (v) => { reducedMotion = !!v; syncMotionUI(); renderFrame(performance.now(), 0.016, true); },
+    getStats: () => {
+      const n = Math.min(frameCount, frameTimes.length);
+      const arr = Array.from(frameTimes.subarray(0, n)).sort((a, b) => a - b);
+      const avg = n ? arr.reduce((a, b) => a + b, 0) / n : 0;
+      const p95 = n ? arr[Math.floor(n * 0.95)] : 0;
+      return {
+        t: getTime(),
+        frames: frameCount,
+        avgMs: +avg.toFixed(2),
+        p95Ms: +p95.toFixed(2),
+        cue: stage.getCueLabel(),
+        standIn: !!tracesMeta.standIn,
+        activeSlots: tiles.filter((x) => !!x.currentEntity).map((x) => `${x.slot}:${x.currentEntity}`),
+      };
+    },
+  };
+}
+
+init().catch((err) => {
+  console.error("Orchestra boot failed:", err);
+  $("mediaModePill").textContent = "LOAD ERROR";
+});
+</script>
+</body>
+</html>

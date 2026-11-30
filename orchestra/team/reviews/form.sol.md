@@ -1,0 +1,11 @@
+CHANGES
+
+1. **Keep the section boundaries as the working musical grid and qualify the loop claim.** The reprise starts consistently at +172.5 s as a musical repeat. At 81.25 and 194.00 s the mix correlations against the shifted pass are above 0.9995 in 280 ms probes. The two sides of the 69.21/241.71 s splice differ. At 69.5 → 242.0 s the mix/drums correlations are 0.858/0.643. Across 201.8–231 s multiple 380 ms Veni probes correlate around 0.995–0.999 above 68 Hz but poorly in 25–68 Hz. Around 174.71 → 347.21 s the 140–250 Hz mix is 7.1 dB lower on reprise, while the strongest B-region pitches persist. Describe this as a repeat with local audio differences and keep local exceptions where note attacks, pitches or dynamics require them. The third chorus at +345 s correlates around 0.999 at 74–84 s before accounting for the gain change. Its relative RMS falls to 0.078 at 422 s and 0.016 at 426 s. Keep the Outro label and use that envelope for an audible fade.
+2. **Normalize the reprise lyric timing and sort the parallel lines.** Both 227-event lyric blocks have the same phrase structure, yet only 103 events match exactly after shifting by +172.5 s. For example “Se-” is 81.27 and 253.78 s, where the vocals match at 0.999 at the nominal lag. Derive the reprise from the reviewed first lyric block, then sort by time with stable order for simultaneous lyrics. The current list jumps back from 233.29 to 217.80 s and from 405.79 to 390.31 s when the Gloriosa answers are appended. Preserve both lines through the overlaps at 217.8–225.8 and 390.3–398.3 s. Every currently tagged choir note matches a lyric onset and text. Update the form and four parts together.
+3. **227.69–229.44 s and 400.19–401.94 s.** Recheck the “Ne me” onsets jointly with tenor and bass before generating the reprise. The late male-vowel probes show poor agreement with their charted pitches, and choir chroma drops to 0.665 over 223.7–231.6 s. Check whether the disagreement comes from timing, pitch or both. Keeping the omission at 225.75 s is reasonable. The vocal stem at 225.80 s is roughly 20–25 dB below the adjacent sung phrases and the printed p. 18 b. 123 instrumental entry can account for residual tones there.
+
+## Re-review (round 3)
+
+No remaining items in the form data.
+
+VERDICT: APPROVE

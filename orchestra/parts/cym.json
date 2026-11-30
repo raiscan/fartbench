@@ -1,0 +1,479 @@
+{
+ "id": "cym",
+ "owner": "opus",
+ "range": null,
+ "status": "approved",
+ "method": "Round 3. Drums stem (BS-RoFormer SW). Round-1 detections (librosa onsets classified by band attack/level/decay) revised with short-window stem features: band levels and attack rises in 28-66 Hz (sub), 69-120 Hz (pitched D), 120-250, 250-2200 and 5-11 kHz; a 69-120 Hz waveform template of the 8.011 s hit (normalised correlation, +/-30 ms); FFT low peaks. One pass (P3): for 69.21-241.71 s the two passes were merged (events in both within 40 ms kept at their mean time; events in only one pass kept only if the class test holds at t and t+172.5 s), corrected once, and copied exactly to +172.5 s; the splice second (241.71-242.21 s) was checked and its 241.77 s hit is present at 69.27 s too. Outro 414.21-431.1 s = chorus 1 copied at +345 s with velocity scaled by the measured drums-stem fade (gain 0.73 at 414 s, 0.20 at 419 s, 0.06 at 422 s; events below vel 0.02 dropped). Percussion is judged as a 4-part section on onsetF1 (P2). Cymbals: crash (49) where the 5-11 kHz band jumps >= 6 dB to >= -36 dBFS and rings. Sephiroth: the crash is on the late accent ('roth', Se- + 0.5 s; +11..+12 dB at 77.78, 81.78, 93.78, 97.78, 125.78, 129.78, 234.28, 238.28 s), as in Soto p.10 bb.67/69; the round-1 crashes at 93.275/97.257 s were the Se- onset rising out of silence and are removed. 225.74-233.70 s: suspended-cymbal roll (52, art roll): a sharp onset (-111 to -48 dBFS in 40 ms) then a flat -41..-44 dBFS for 8 s with no decay, identical in the reprise; a gong would decay, so not 'gong'. 54-68 s Prelude hits stay crash 49 (27 dB attack in 0.1 s, ~1 s decay; no swell). Weak spot: the score's gong (b.123) has no separate decaying event in the recording.",
+ "notes": [
+  {
+   "t": 28.026,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.99
+  },
+  {
+   "t": 40.02,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.97
+  },
+  {
+   "t": 54.288,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.96
+  },
+  {
+   "t": 56.285,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.97
+  },
+  {
+   "t": 58.282,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.97
+  },
+  {
+   "t": 60.291,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.95
+  },
+  {
+   "t": 62.288,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.95
+  },
+  {
+   "t": 64.284,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.95
+  },
+  {
+   "t": 66.293,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.98
+  },
+  {
+   "t": 68.29,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.95
+  },
+  {
+   "t": 69.266,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.96
+  },
+  {
+   "t": 77.78,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 81.78,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 85.008,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.75
+  },
+  {
+   "t": 93.78,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 97.78,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 101.263,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.93
+  },
+  {
+   "t": 117.273,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.93
+  },
+  {
+   "t": 125.78,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 129.78,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.99
+  },
+  {
+   "t": 145.776,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.82
+  },
+  {
+   "t": 146.763,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.74
+  },
+  {
+   "t": 157.769,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 158.767,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 159.777,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 161.774,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.99
+  },
+  {
+   "t": 162.772,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 163.77,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 164.769,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 165.767,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.99
+  },
+  {
+   "t": 166.777,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 167.776,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 168.774,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 169.774,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 170.772,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 171.77,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 172.769,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.99
+  },
+  {
+   "t": 175.264,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.95
+  },
+  {
+   "t": 195.786,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.91
+  },
+  {
+   "t": 199.785,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.91
+  },
+  {
+   "t": 225.74,
+   "dur": 7.96,
+   "midi": 52,
+   "vel": 0.5,
+   "art": "roll"
+  },
+  {
+   "t": 234.28,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 238.28,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 241.766,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.96
+  },
+  {
+   "t": 250.28,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 254.28,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 257.508,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.75
+  },
+  {
+   "t": 266.28,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 270.28,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 273.763,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.93
+  },
+  {
+   "t": 289.773,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.93
+  },
+  {
+   "t": 298.28,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 302.28,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.99
+  },
+  {
+   "t": 318.276,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.82
+  },
+  {
+   "t": 319.263,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.74
+  },
+  {
+   "t": 330.269,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 331.267,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 332.277,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 334.274,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.99
+  },
+  {
+   "t": 335.272,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 336.27,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 337.269,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 338.267,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.99
+  },
+  {
+   "t": 339.277,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 340.276,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 341.274,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 342.274,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 343.272,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 344.27,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 345.269,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.99
+  },
+  {
+   "t": 347.764,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.95
+  },
+  {
+   "t": 368.286,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.91
+  },
+  {
+   "t": 372.285,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.91
+  },
+  {
+   "t": 398.24,
+   "dur": 7.96,
+   "midi": 52,
+   "vel": 0.5,
+   "art": "roll"
+  },
+  {
+   "t": 406.78,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 410.78,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 1.0
+  },
+  {
+   "t": 414.266,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.7
+  },
+  {
+   "t": 422.78,
+   "dur": 1.5,
+   "midi": 49,
+   "vel": 0.06
+  }
+ ]
+}

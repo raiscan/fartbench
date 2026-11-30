@@ -1,0 +1,1673 @@
+{
+ "slots": 11,
+ "assignments": [
+  {
+   "slot": 0,
+   "member": "hn",
+   "t0": 0,
+   "t1": 16
+  },
+  {
+   "slot": 1,
+   "member": "vln1",
+   "t0": 0,
+   "t1": 69.5
+  },
+  {
+   "slot": 2,
+   "member": "vln2",
+   "t0": 0,
+   "t1": 69.5
+  },
+  {
+   "slot": 3,
+   "member": "tbn",
+   "t0": 0,
+   "t1": 69.5
+  },
+  {
+   "slot": 4,
+   "member": "bsn",
+   "t0": 0,
+   "t1": 4
+  },
+  {
+   "slot": 5,
+   "member": "vc",
+   "t0": 0,
+   "t1": 16
+  },
+  {
+   "slot": 6,
+   "member": "vla",
+   "t0": 0,
+   "t1": 16
+  },
+  {
+   "slot": 7,
+   "member": "tba",
+   "t0": 0,
+   "t1": 18
+  },
+  {
+   "slot": 8,
+   "member": "cb",
+   "t0": 0,
+   "t1": 4
+  },
+  {
+   "slot": 9,
+   "member": "snare",
+   "t0": 0.5,
+   "t1": 4
+  },
+  {
+   "slot": 10,
+   "member": "timp",
+   "t0": 1,
+   "t1": 4.5
+  },
+  {
+   "slot": 4,
+   "member": "tpt",
+   "t0": 4,
+   "t1": 12
+  },
+  {
+   "slot": 8,
+   "member": "section:percussion",
+   "t0": 4,
+   "t1": 20.5
+  },
+  {
+   "slot": 9,
+   "member": "section:woodwinds",
+   "t0": 4,
+   "t1": 16
+  },
+  {
+   "slot": 10,
+   "member": "cb",
+   "t0": 4.5,
+   "t1": 16
+  },
+  {
+   "slot": 0,
+   "member": "ob",
+   "t0": 16,
+   "t1": 19.5
+  },
+  {
+   "slot": 4,
+   "member": "fl",
+   "t0": 16,
+   "t1": 19.5
+  },
+  {
+   "slot": 5,
+   "member": "cl",
+   "t0": 16,
+   "t1": 19.5
+  },
+  {
+   "slot": 6,
+   "member": "bsn",
+   "t0": 16,
+   "t1": 19.5
+  },
+  {
+   "slot": 9,
+   "member": "vla",
+   "t0": 16.5,
+   "t1": 49.5
+  },
+  {
+   "slot": 7,
+   "member": "hn",
+   "t0": 18,
+   "t1": 69.5
+  },
+  {
+   "slot": 10,
+   "member": "tpt",
+   "t0": 18,
+   "t1": 40.5
+  },
+  {
+   "slot": 0,
+   "member": "section:woodwinds",
+   "t0": 19.5,
+   "t1": 51.5
+  },
+  {
+   "slot": 4,
+   "member": "vc",
+   "t0": 19.5,
+   "t1": 54.5
+  },
+  {
+   "slot": 5,
+   "member": "tba",
+   "t0": 19.5,
+   "t1": 23
+  },
+  {
+   "slot": 6,
+   "member": "timp",
+   "t0": 20.5,
+   "t1": 28
+  },
+  {
+   "slot": 8,
+   "member": "bd",
+   "t0": 20.5,
+   "t1": 28
+  },
+  {
+   "slot": 5,
+   "member": "snare",
+   "t0": 23,
+   "t1": 28
+  },
+  {
+   "slot": 5,
+   "member": "section:percussion",
+   "t0": 28,
+   "t1": 34
+  },
+  {
+   "slot": 5,
+   "member": "snare",
+   "t0": 34,
+   "t1": 40
+  },
+  {
+   "slot": 6,
+   "member": "timp",
+   "t0": 34,
+   "t1": 40
+  },
+  {
+   "slot": 8,
+   "member": "bd",
+   "t0": 34,
+   "t1": 40
+  },
+  {
+   "slot": 5,
+   "member": "section:percussion",
+   "t0": 40,
+   "t1": 49.5
+  },
+  {
+   "slot": 6,
+   "member": "cb",
+   "t0": 40,
+   "t1": 53.5
+  },
+  {
+   "slot": 8,
+   "member": "tba",
+   "t0": 43.5,
+   "t1": 50
+  },
+  {
+   "slot": 10,
+   "member": "tpt",
+   "t0": 45.5,
+   "t1": 51.5
+  },
+  {
+   "slot": 5,
+   "member": "timp",
+   "t0": 49.5,
+   "t1": 54
+  },
+  {
+   "slot": 9,
+   "member": "bd",
+   "t0": 49.5,
+   "t1": 54
+  },
+  {
+   "slot": 0,
+   "member": "fl",
+   "t0": 51.5,
+   "t1": 55
+  },
+  {
+   "slot": 8,
+   "member": "bsn",
+   "t0": 51.5,
+   "t1": 55
+  },
+  {
+   "slot": 10,
+   "member": "picc",
+   "t0": 51.5,
+   "t1": 55
+  },
+  {
+   "slot": 6,
+   "member": "cl",
+   "t0": 53.5,
+   "t1": 57
+  },
+  {
+   "slot": 5,
+   "member": "ob",
+   "t0": 54,
+   "t1": 57.5
+  },
+  {
+   "slot": 9,
+   "member": "section:percussion",
+   "t0": 54,
+   "t1": 63.5
+  },
+  {
+   "slot": 4,
+   "member": "tpt",
+   "t0": 54.5,
+   "t1": 69.5
+  },
+  {
+   "slot": 0,
+   "member": "section:woodwinds",
+   "t0": 55,
+   "t1": 73.5
+  },
+  {
+   "slot": 8,
+   "member": "vc",
+   "t0": 55,
+   "t1": 63.5
+  },
+  {
+   "slot": 10,
+   "member": "vla",
+   "t0": 55,
+   "t1": 63.5
+  },
+  {
+   "slot": 6,
+   "member": "tba",
+   "t0": 57,
+   "t1": 65
+  },
+  {
+   "slot": 5,
+   "member": "timp",
+   "t0": 63.5,
+   "t1": 67
+  },
+  {
+   "slot": 8,
+   "member": "cym",
+   "t0": 63.5,
+   "t1": 67
+  },
+  {
+   "slot": 9,
+   "member": "bd",
+   "t0": 63.5,
+   "t1": 67
+  },
+  {
+   "slot": 10,
+   "member": "snare",
+   "t0": 63.5,
+   "t1": 67
+  },
+  {
+   "slot": 6,
+   "member": "section:percussion",
+   "t0": 65,
+   "t1": 69.5
+  },
+  {
+   "slot": 5,
+   "member": "vla",
+   "t0": 67,
+   "t1": 70.5
+  },
+  {
+   "slot": 8,
+   "member": "vc",
+   "t0": 67,
+   "t1": 70.5
+  },
+  {
+   "slot": 9,
+   "member": "tba",
+   "t0": 67,
+   "t1": 70.5
+  },
+  {
+   "slot": 10,
+   "member": "cb",
+   "t0": 67,
+   "t1": 70.5
+  },
+  {
+   "slot": 1,
+   "member": "ten",
+   "t0": 69.5,
+   "t1": 134.5
+  },
+  {
+   "slot": 2,
+   "member": "sop",
+   "t0": 69.5,
+   "t1": 134.5
+  },
+  {
+   "slot": 3,
+   "member": "alto",
+   "t0": 69.5,
+   "t1": 134.5
+  },
+  {
+   "slot": 4,
+   "member": "bass_ch",
+   "t0": 69.5,
+   "t1": 134.5
+  },
+  {
+   "slot": 6,
+   "member": "section:strings",
+   "t0": 69.5,
+   "t1": 108
+  },
+  {
+   "slot": 7,
+   "member": "section:brass",
+   "t0": 69.5,
+   "t1": 74.5
+  },
+  {
+   "slot": 5,
+   "member": "timp",
+   "t0": 70.5,
+   "t1": 78
+  },
+  {
+   "slot": 8,
+   "member": "cym",
+   "t0": 70.5,
+   "t1": 75
+  },
+  {
+   "slot": 9,
+   "member": "snare",
+   "t0": 70.5,
+   "t1": 78
+  },
+  {
+   "slot": 10,
+   "member": "bd",
+   "t0": 70.5,
+   "t1": 74
+  },
+  {
+   "slot": 0,
+   "member": "tbn",
+   "t0": 74.5,
+   "t1": 185.5
+  },
+  {
+   "slot": 10,
+   "member": "tba",
+   "t0": 74.5,
+   "t1": 85.5
+  },
+  {
+   "slot": 7,
+   "member": "hn",
+   "t0": 77.5,
+   "t1": 185.5
+  },
+  {
+   "slot": 8,
+   "member": "section:woodwinds",
+   "t0": 77.5,
+   "t1": 82.5
+  },
+  {
+   "slot": 5,
+   "member": "section:percussion",
+   "t0": 78,
+   "t1": 86
+  },
+  {
+   "slot": 8,
+   "member": "cl",
+   "t0": 82.5,
+   "t1": 86
+  },
+  {
+   "slot": 9,
+   "member": "bsn",
+   "t0": 82.5,
+   "t1": 86
+  },
+  {
+   "slot": 10,
+   "member": "section:woodwinds",
+   "t0": 85.5,
+   "t1": 105.5
+  },
+  {
+   "slot": 5,
+   "member": "snare",
+   "t0": 86,
+   "t1": 89.5
+  },
+  {
+   "slot": 8,
+   "member": "tba",
+   "t0": 86,
+   "t1": 93.5
+  },
+  {
+   "slot": 9,
+   "member": "cym",
+   "t0": 86,
+   "t1": 89.5
+  },
+  {
+   "slot": 5,
+   "member": "section:percussion",
+   "t0": 89.5,
+   "t1": 93
+  },
+  {
+   "slot": 9,
+   "member": "timp",
+   "t0": 91.5,
+   "t1": 95
+  },
+  {
+   "slot": 5,
+   "member": "snare",
+   "t0": 93,
+   "t1": 96.5
+  },
+  {
+   "slot": 8,
+   "member": "tpt",
+   "t0": 93.5,
+   "t1": 137.5
+  },
+  {
+   "slot": 9,
+   "member": "section:percussion",
+   "t0": 95,
+   "t1": 108
+  },
+  {
+   "slot": 5,
+   "member": "tba",
+   "t0": 96.5,
+   "t1": 102.5
+  },
+  {
+   "slot": 5,
+   "member": "bsn",
+   "t0": 105.5,
+   "t1": 109
+  },
+  {
+   "slot": 10,
+   "member": "cl",
+   "t0": 105.5,
+   "t1": 109
+  },
+  {
+   "slot": 6,
+   "member": "section:woodwinds",
+   "t0": 108,
+   "t1": 134.5
+  },
+  {
+   "slot": 9,
+   "member": "timp",
+   "t0": 108,
+   "t1": 116.5
+  },
+  {
+   "slot": 5,
+   "member": "section:strings",
+   "t0": 109,
+   "t1": 161.5
+  },
+  {
+   "slot": 10,
+   "member": "bd",
+   "t0": 109,
+   "t1": 116.5
+  },
+  {
+   "slot": 9,
+   "member": "section:percussion",
+   "t0": 116.5,
+   "t1": 137
+  },
+  {
+   "slot": 10,
+   "member": "tba",
+   "t0": 116.5,
+   "t1": 137
+  },
+  {
+   "slot": 1,
+   "member": "fl",
+   "t0": 134.5,
+   "t1": 161.5
+  },
+  {
+   "slot": 2,
+   "member": "ob",
+   "t0": 134.5,
+   "t1": 202
+  },
+  {
+   "slot": 3,
+   "member": "cl",
+   "t0": 134.5,
+   "t1": 202
+  },
+  {
+   "slot": 4,
+   "member": "picc",
+   "t0": 134.5,
+   "t1": 138
+  },
+  {
+   "slot": 6,
+   "member": "bsn",
+   "t0": 134.5,
+   "t1": 193
+  },
+  {
+   "slot": 9,
+   "member": "timp",
+   "t0": 137,
+   "t1": 146
+  },
+  {
+   "slot": 10,
+   "member": "snare",
+   "t0": 137,
+   "t1": 146
+  },
+  {
+   "slot": 8,
+   "member": "tpt",
+   "t0": 142,
+   "t1": 149.5
+  },
+  {
+   "slot": 4,
+   "member": "tba",
+   "t0": 142.5,
+   "t1": 149.5
+  },
+  {
+   "slot": 9,
+   "member": "section:percussion",
+   "t0": 146,
+   "t1": 151
+  },
+  {
+   "slot": 4,
+   "member": "snare",
+   "t0": 151,
+   "t1": 157.5
+  },
+  {
+   "slot": 8,
+   "member": "cym",
+   "t0": 151,
+   "t1": 154.5
+  },
+  {
+   "slot": 10,
+   "member": "timp",
+   "t0": 151,
+   "t1": 157.5
+  },
+  {
+   "slot": 9,
+   "member": "tpt",
+   "t0": 154,
+   "t1": 161.5
+  },
+  {
+   "slot": 8,
+   "member": "tba",
+   "t0": 154.5,
+   "t1": 164.5
+  },
+  {
+   "slot": 4,
+   "member": "section:percussion",
+   "t0": 157.5,
+   "t1": 163.5
+  },
+  {
+   "slot": 1,
+   "member": "vln2",
+   "t0": 161.5,
+   "t1": 165
+  },
+  {
+   "slot": 5,
+   "member": "vla",
+   "t0": 161.5,
+   "t1": 165
+  },
+  {
+   "slot": 9,
+   "member": "vc",
+   "t0": 161.5,
+   "t1": 165
+  },
+  {
+   "slot": 10,
+   "member": "vln1",
+   "t0": 161.5,
+   "t1": 165
+  },
+  {
+   "slot": 4,
+   "member": "section:strings",
+   "t0": 163.5,
+   "t1": 185.5
+  },
+  {
+   "slot": 8,
+   "member": "fl",
+   "t0": 164.5,
+   "t1": 189.5
+  },
+  {
+   "slot": 1,
+   "member": "tpt",
+   "t0": 165,
+   "t1": 206
+  },
+  {
+   "slot": 5,
+   "member": "tba",
+   "t0": 165,
+   "t1": 185.5
+  },
+  {
+   "slot": 9,
+   "member": "picc",
+   "t0": 165,
+   "t1": 189.5
+  },
+  {
+   "slot": 10,
+   "member": "section:percussion",
+   "t0": 165,
+   "t1": 185
+  },
+  {
+   "slot": 10,
+   "member": "bells",
+   "t0": 185,
+   "t1": 189.5
+  },
+  {
+   "slot": 0,
+   "member": "timp",
+   "t0": 185.5,
+   "t1": 190
+  },
+  {
+   "slot": 4,
+   "member": "vc",
+   "t0": 185.5,
+   "t1": 193
+  },
+  {
+   "slot": 5,
+   "member": "snare",
+   "t0": 185.5,
+   "t1": 190
+  },
+  {
+   "slot": 0,
+   "member": "vla",
+   "t0": 190,
+   "t1": 193.5
+  },
+  {
+   "slot": 5,
+   "member": "cb",
+   "t0": 190,
+   "t1": 193.5
+  },
+  {
+   "slot": 7,
+   "member": "vln1",
+   "t0": 190,
+   "t1": 193.5
+  },
+  {
+   "slot": 8,
+   "member": "tbn",
+   "t0": 190,
+   "t1": 206
+  },
+  {
+   "slot": 9,
+   "member": "section:percussion",
+   "t0": 190,
+   "t1": 195
+  },
+  {
+   "slot": 10,
+   "member": "vln2",
+   "t0": 190,
+   "t1": 193.5
+  },
+  {
+   "slot": 4,
+   "member": "fl",
+   "t0": 193,
+   "t1": 202
+  },
+  {
+   "slot": 6,
+   "member": "section:strings",
+   "t0": 193,
+   "t1": 205.5
+  },
+  {
+   "slot": 0,
+   "member": "bsn",
+   "t0": 193.5,
+   "t1": 202
+  },
+  {
+   "slot": 5,
+   "member": "picc",
+   "t0": 193.5,
+   "t1": 202
+  },
+  {
+   "slot": 7,
+   "member": "hn",
+   "t0": 194,
+   "t1": 206
+  },
+  {
+   "slot": 10,
+   "member": "tba",
+   "t0": 194,
+   "t1": 218
+  },
+  {
+   "slot": 9,
+   "member": "timp",
+   "t0": 195,
+   "t1": 198.5
+  },
+  {
+   "slot": 9,
+   "member": "section:percussion",
+   "t0": 198.5,
+   "t1": 202
+  },
+  {
+   "slot": 0,
+   "member": "ten",
+   "t0": 202,
+   "t1": 307
+  },
+  {
+   "slot": 2,
+   "member": "pno",
+   "t0": 202,
+   "t1": 246
+  },
+  {
+   "slot": 3,
+   "member": "bass_ch",
+   "t0": 202,
+   "t1": 307
+  },
+  {
+   "slot": 4,
+   "member": "timp",
+   "t0": 202,
+   "t1": 226.5
+  },
+  {
+   "slot": 5,
+   "member": "section:woodwinds",
+   "t0": 202,
+   "t1": 206
+  },
+  {
+   "slot": 9,
+   "member": "cym",
+   "t0": 202,
+   "t1": 205.5
+  },
+  {
+   "slot": 6,
+   "member": "cb",
+   "t0": 205.5,
+   "t1": 218
+  },
+  {
+   "slot": 9,
+   "member": "bsn",
+   "t0": 206,
+   "t1": 218
+  },
+  {
+   "slot": 1,
+   "member": "vln1",
+   "t0": 210,
+   "t1": 215
+  },
+  {
+   "slot": 5,
+   "member": "tbn",
+   "t0": 210,
+   "t1": 218
+  },
+  {
+   "slot": 7,
+   "member": "vln1",
+   "t0": 217.5,
+   "t1": 221
+  },
+  {
+   "slot": 1,
+   "member": "alto",
+   "t0": 218,
+   "t1": 230
+  },
+  {
+   "slot": 5,
+   "member": "section:brass",
+   "t0": 218,
+   "t1": 246
+  },
+  {
+   "slot": 6,
+   "member": "section:strings",
+   "t0": 218,
+   "t1": 280.5
+  },
+  {
+   "slot": 8,
+   "member": "sop",
+   "t0": 218,
+   "t1": 230
+  },
+  {
+   "slot": 9,
+   "member": "section:woodwinds",
+   "t0": 218,
+   "t1": 223
+  },
+  {
+   "slot": 7,
+   "member": "bsn",
+   "t0": 223,
+   "t1": 227.5
+  },
+  {
+   "slot": 10,
+   "member": "ob",
+   "t0": 223,
+   "t1": 234
+  },
+  {
+   "slot": 9,
+   "member": "cym",
+   "t0": 226,
+   "t1": 229.5
+  },
+  {
+   "slot": 4,
+   "member": "section:percussion",
+   "t0": 226.5,
+   "t1": 231.5
+  },
+  {
+   "slot": 7,
+   "member": "cl",
+   "t0": 227.5,
+   "t1": 234
+  },
+  {
+   "slot": 9,
+   "member": "bsn",
+   "t0": 229.5,
+   "t1": 234
+  },
+  {
+   "slot": 1,
+   "member": "fl",
+   "t0": 230,
+   "t1": 234
+  },
+  {
+   "slot": 4,
+   "member": "cym",
+   "t0": 231.5,
+   "t1": 235
+  },
+  {
+   "slot": 8,
+   "member": "timp",
+   "t0": 231.5,
+   "t1": 235
+  },
+  {
+   "slot": 1,
+   "member": "sop",
+   "t0": 234,
+   "t1": 307
+  },
+  {
+   "slot": 7,
+   "member": "alto",
+   "t0": 234,
+   "t1": 307
+  },
+  {
+   "slot": 9,
+   "member": "section:woodwinds",
+   "t0": 234,
+   "t1": 246
+  },
+  {
+   "slot": 10,
+   "member": "section:percussion",
+   "t0": 234,
+   "t1": 237.5
+  },
+  {
+   "slot": 4,
+   "member": "timp",
+   "t0": 237,
+   "t1": 250.5
+  },
+  {
+   "slot": 8,
+   "member": "cym",
+   "t0": 237,
+   "t1": 247.5
+  },
+  {
+   "slot": 10,
+   "member": "snare",
+   "t0": 237.5,
+   "t1": 250.5
+  },
+  {
+   "slot": 2,
+   "member": "tbn",
+   "t0": 246,
+   "t1": 358
+  },
+  {
+   "slot": 5,
+   "member": "tba",
+   "t0": 246,
+   "t1": 258
+  },
+  {
+   "slot": 8,
+   "member": "section:woodwinds",
+   "t0": 250,
+   "t1": 255
+  },
+  {
+   "slot": 9,
+   "member": "hn",
+   "t0": 250,
+   "t1": 358
+  },
+  {
+   "slot": 4,
+   "member": "section:percussion",
+   "t0": 250.5,
+   "t1": 258.5
+  },
+  {
+   "slot": 8,
+   "member": "cl",
+   "t0": 255,
+   "t1": 258.5
+  },
+  {
+   "slot": 10,
+   "member": "bsn",
+   "t0": 255,
+   "t1": 258.5
+  },
+  {
+   "slot": 5,
+   "member": "section:woodwinds",
+   "t0": 258,
+   "t1": 278
+  },
+  {
+   "slot": 4,
+   "member": "snare",
+   "t0": 258.5,
+   "t1": 262
+  },
+  {
+   "slot": 8,
+   "member": "tba",
+   "t0": 258.5,
+   "t1": 266
+  },
+  {
+   "slot": 10,
+   "member": "cym",
+   "t0": 258.5,
+   "t1": 262
+  },
+  {
+   "slot": 4,
+   "member": "section:percussion",
+   "t0": 262,
+   "t1": 265.5
+  },
+  {
+   "slot": 10,
+   "member": "timp",
+   "t0": 264,
+   "t1": 267.5
+  },
+  {
+   "slot": 4,
+   "member": "snare",
+   "t0": 265.5,
+   "t1": 269
+  },
+  {
+   "slot": 8,
+   "member": "tpt",
+   "t0": 266,
+   "t1": 310
+  },
+  {
+   "slot": 10,
+   "member": "section:percussion",
+   "t0": 267.5,
+   "t1": 280.5
+  },
+  {
+   "slot": 4,
+   "member": "tba",
+   "t0": 269,
+   "t1": 275
+  },
+  {
+   "slot": 4,
+   "member": "bsn",
+   "t0": 278,
+   "t1": 281.5
+  },
+  {
+   "slot": 5,
+   "member": "cl",
+   "t0": 278,
+   "t1": 281.5
+  },
+  {
+   "slot": 6,
+   "member": "section:woodwinds",
+   "t0": 280.5,
+   "t1": 307
+  },
+  {
+   "slot": 10,
+   "member": "timp",
+   "t0": 280.5,
+   "t1": 289
+  },
+  {
+   "slot": 4,
+   "member": "section:strings",
+   "t0": 281.5,
+   "t1": 334
+  },
+  {
+   "slot": 5,
+   "member": "bd",
+   "t0": 281.5,
+   "t1": 289
+  },
+  {
+   "slot": 5,
+   "member": "section:percussion",
+   "t0": 289,
+   "t1": 309.5
+  },
+  {
+   "slot": 10,
+   "member": "tba",
+   "t0": 289,
+   "t1": 309.5
+  },
+  {
+   "slot": 0,
+   "member": "fl",
+   "t0": 307,
+   "t1": 334
+  },
+  {
+   "slot": 1,
+   "member": "ob",
+   "t0": 307,
+   "t1": 374.5
+  },
+  {
+   "slot": 3,
+   "member": "cl",
+   "t0": 307,
+   "t1": 374.5
+  },
+  {
+   "slot": 6,
+   "member": "picc",
+   "t0": 307,
+   "t1": 310.5
+  },
+  {
+   "slot": 7,
+   "member": "bsn",
+   "t0": 307,
+   "t1": 365.5
+  },
+  {
+   "slot": 5,
+   "member": "timp",
+   "t0": 309.5,
+   "t1": 318.5
+  },
+  {
+   "slot": 10,
+   "member": "snare",
+   "t0": 309.5,
+   "t1": 318.5
+  },
+  {
+   "slot": 8,
+   "member": "tpt",
+   "t0": 314.5,
+   "t1": 322
+  },
+  {
+   "slot": 6,
+   "member": "tba",
+   "t0": 315,
+   "t1": 322
+  },
+  {
+   "slot": 5,
+   "member": "section:percussion",
+   "t0": 318.5,
+   "t1": 323.5
+  },
+  {
+   "slot": 6,
+   "member": "snare",
+   "t0": 323.5,
+   "t1": 330
+  },
+  {
+   "slot": 8,
+   "member": "cym",
+   "t0": 323.5,
+   "t1": 327
+  },
+  {
+   "slot": 10,
+   "member": "timp",
+   "t0": 323.5,
+   "t1": 330
+  },
+  {
+   "slot": 5,
+   "member": "tpt",
+   "t0": 326.5,
+   "t1": 334
+  },
+  {
+   "slot": 8,
+   "member": "tba",
+   "t0": 327,
+   "t1": 337
+  },
+  {
+   "slot": 6,
+   "member": "section:percussion",
+   "t0": 330,
+   "t1": 336
+  },
+  {
+   "slot": 0,
+   "member": "vln2",
+   "t0": 334,
+   "t1": 337.5
+  },
+  {
+   "slot": 4,
+   "member": "vla",
+   "t0": 334,
+   "t1": 337.5
+  },
+  {
+   "slot": 5,
+   "member": "vc",
+   "t0": 334,
+   "t1": 337.5
+  },
+  {
+   "slot": 10,
+   "member": "vln1",
+   "t0": 334,
+   "t1": 337.5
+  },
+  {
+   "slot": 6,
+   "member": "section:strings",
+   "t0": 336,
+   "t1": 358
+  },
+  {
+   "slot": 8,
+   "member": "fl",
+   "t0": 337,
+   "t1": 362
+  },
+  {
+   "slot": 0,
+   "member": "tpt",
+   "t0": 337.5,
+   "t1": 378.5
+  },
+  {
+   "slot": 4,
+   "member": "tba",
+   "t0": 337.5,
+   "t1": 358
+  },
+  {
+   "slot": 5,
+   "member": "picc",
+   "t0": 337.5,
+   "t1": 362
+  },
+  {
+   "slot": 10,
+   "member": "section:percussion",
+   "t0": 337.5,
+   "t1": 357.5
+  },
+  {
+   "slot": 10,
+   "member": "bells",
+   "t0": 357.5,
+   "t1": 362
+  },
+  {
+   "slot": 2,
+   "member": "timp",
+   "t0": 358,
+   "t1": 362.5
+  },
+  {
+   "slot": 4,
+   "member": "vc",
+   "t0": 358,
+   "t1": 365.5
+  },
+  {
+   "slot": 6,
+   "member": "snare",
+   "t0": 358,
+   "t1": 362.5
+  },
+  {
+   "slot": 2,
+   "member": "vla",
+   "t0": 362.5,
+   "t1": 366
+  },
+  {
+   "slot": 5,
+   "member": "tbn",
+   "t0": 362.5,
+   "t1": 378.5
+  },
+  {
+   "slot": 6,
+   "member": "cb",
+   "t0": 362.5,
+   "t1": 366
+  },
+  {
+   "slot": 8,
+   "member": "section:percussion",
+   "t0": 362.5,
+   "t1": 367.5
+  },
+  {
+   "slot": 9,
+   "member": "vln1",
+   "t0": 362.5,
+   "t1": 366
+  },
+  {
+   "slot": 10,
+   "member": "vln2",
+   "t0": 362.5,
+   "t1": 366
+  },
+  {
+   "slot": 4,
+   "member": "fl",
+   "t0": 365.5,
+   "t1": 374.5
+  },
+  {
+   "slot": 7,
+   "member": "section:strings",
+   "t0": 365.5,
+   "t1": 378
+  },
+  {
+   "slot": 2,
+   "member": "bsn",
+   "t0": 366,
+   "t1": 374.5
+  },
+  {
+   "slot": 6,
+   "member": "picc",
+   "t0": 366,
+   "t1": 374.5
+  },
+  {
+   "slot": 9,
+   "member": "hn",
+   "t0": 366.5,
+   "t1": 378.5
+  },
+  {
+   "slot": 10,
+   "member": "tba",
+   "t0": 366.5,
+   "t1": 390.5
+  },
+  {
+   "slot": 8,
+   "member": "timp",
+   "t0": 367.5,
+   "t1": 371
+  },
+  {
+   "slot": 8,
+   "member": "section:percussion",
+   "t0": 371,
+   "t1": 374.5
+  },
+  {
+   "slot": 1,
+   "member": "ten",
+   "t0": 374.5,
+   "t1": 431.1
+  },
+  {
+   "slot": 2,
+   "member": "pno",
+   "t0": 374.5,
+   "t1": 418.5
+  },
+  {
+   "slot": 3,
+   "member": "bass_ch",
+   "t0": 374.5,
+   "t1": 431.1
+  },
+  {
+   "slot": 4,
+   "member": "timp",
+   "t0": 374.5,
+   "t1": 399
+  },
+  {
+   "slot": 6,
+   "member": "section:woodwinds",
+   "t0": 374.5,
+   "t1": 378.5
+  },
+  {
+   "slot": 8,
+   "member": "cym",
+   "t0": 374.5,
+   "t1": 378
+  },
+  {
+   "slot": 7,
+   "member": "cb",
+   "t0": 378,
+   "t1": 390.5
+  },
+  {
+   "slot": 8,
+   "member": "bsn",
+   "t0": 378.5,
+   "t1": 390.5
+  },
+  {
+   "slot": 0,
+   "member": "vln1",
+   "t0": 382.5,
+   "t1": 387.5
+  },
+  {
+   "slot": 5,
+   "member": "tbn",
+   "t0": 382.5,
+   "t1": 390.5
+  },
+  {
+   "slot": 6,
+   "member": "vln1",
+   "t0": 390,
+   "t1": 393.5
+  },
+  {
+   "slot": 0,
+   "member": "alto",
+   "t0": 390.5,
+   "t1": 402.5
+  },
+  {
+   "slot": 5,
+   "member": "section:brass",
+   "t0": 390.5,
+   "t1": 418.5
+  },
+  {
+   "slot": 7,
+   "member": "section:strings",
+   "t0": 390.5,
+   "t1": 429
+  },
+  {
+   "slot": 8,
+   "member": "section:woodwinds",
+   "t0": 390.5,
+   "t1": 395.5
+  },
+  {
+   "slot": 9,
+   "member": "sop",
+   "t0": 390.5,
+   "t1": 402.5
+  },
+  {
+   "slot": 6,
+   "member": "bsn",
+   "t0": 395.5,
+   "t1": 400
+  },
+  {
+   "slot": 10,
+   "member": "ob",
+   "t0": 395.5,
+   "t1": 406.5
+  },
+  {
+   "slot": 8,
+   "member": "cym",
+   "t0": 398.5,
+   "t1": 402
+  },
+  {
+   "slot": 4,
+   "member": "section:percussion",
+   "t0": 399,
+   "t1": 404
+  },
+  {
+   "slot": 6,
+   "member": "cl",
+   "t0": 400,
+   "t1": 406.5
+  },
+  {
+   "slot": 8,
+   "member": "bsn",
+   "t0": 402,
+   "t1": 406.5
+  },
+  {
+   "slot": 0,
+   "member": "fl",
+   "t0": 402.5,
+   "t1": 406.5
+  },
+  {
+   "slot": 4,
+   "member": "cym",
+   "t0": 404,
+   "t1": 407.5
+  },
+  {
+   "slot": 9,
+   "member": "timp",
+   "t0": 404,
+   "t1": 407.5
+  },
+  {
+   "slot": 0,
+   "member": "sop",
+   "t0": 406.5,
+   "t1": 431.1
+  },
+  {
+   "slot": 6,
+   "member": "alto",
+   "t0": 406.5,
+   "t1": 431.1
+  },
+  {
+   "slot": 8,
+   "member": "section:woodwinds",
+   "t0": 406.5,
+   "t1": 418.5
+  },
+  {
+   "slot": 10,
+   "member": "section:percussion",
+   "t0": 406.5,
+   "t1": 410
+  },
+  {
+   "slot": 4,
+   "member": "timp",
+   "t0": 409.5,
+   "t1": 423
+  },
+  {
+   "slot": 9,
+   "member": "cym",
+   "t0": 409.5,
+   "t1": 420
+  },
+  {
+   "slot": 10,
+   "member": "snare",
+   "t0": 410,
+   "t1": 423
+  },
+  {
+   "slot": 2,
+   "member": "tbn",
+   "t0": 418.5,
+   "t1": 431.1
+  },
+  {
+   "slot": 5,
+   "member": "tba",
+   "t0": 418.5,
+   "t1": 431.1
+  },
+  {
+   "slot": 8,
+   "member": "hn",
+   "t0": 422.5,
+   "t1": 431.1
+  },
+  {
+   "slot": 9,
+   "member": "section:woodwinds",
+   "t0": 422.5,
+   "t1": 427.5
+  },
+  {
+   "slot": 4,
+   "member": "section:percussion",
+   "t0": 423,
+   "t1": 427
+  },
+  {
+   "slot": 10,
+   "member": "cym",
+   "t0": 427,
+   "t1": 430.5
+  },
+  {
+   "slot": 4,
+   "member": "bsn",
+   "t0": 427.5,
+   "t1": 431.1
+  },
+  {
+   "slot": 9,
+   "member": "cl",
+   "t0": 427.5,
+   "t1": 431
+  }
+ ]
+}

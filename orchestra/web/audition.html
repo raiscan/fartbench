@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrillfarttonic Orcharsetra Auditions</title>
+<style>
+:root {
+  --bg: #070b0e; --panel: #0d1418; --line: #1d2b33; --ink: #d9e6ec; --muted: #7fa9bd; --accent: #5fd0ff; --warn: #ffb35c;
+  --choir: #ff8fc8; --strings: #ffb35c; --brass: #ffd36b; --woodwinds: #9be35a; --keys: #b9a3ff; --percussion: #5fd0ff;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+header { padding: 28px 20px 8px; max-width: 1400px; margin: 0 auto; }
+h1 { font: 600 26px/1.15 var(--mono); letter-spacing: .02em; margin: 0 0 6px; }
+h1 small { color: var(--muted); font-weight: 400; font-size: 15px; display: block; margin-top: 6px; }
+.lede { color: var(--muted); max-width: 76ch; margin: 10px 0 0; }
+.bar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.bar > div { max-width: 1400px; margin: 0 auto; padding: 10px 20px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+button, select { font: 500 13px var(--mono); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 7px 11px; cursor: pointer; }
+button:hover, select:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: #031018; border-color: var(--accent); font-weight: 700; }
+button:disabled { opacity: .5; cursor: progress; }
+.status { font: 13px var(--mono); color: var(--muted); }
+.lyric { font: 600 18px var(--mono); color: var(--choir); min-height: 1.4em; }
+main { max-width: 1400px; margin: 0 auto; padding: 8px 20px 60px; }
+section.sec { margin-top: 26px; }
+section.sec h2 { font: 600 14px var(--mono); text-transform: uppercase; letter-spacing: .14em; margin: 0 0 10px; color: var(--c); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, box-shadow .2s; }
+.tile.playing { border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 0 24px color-mix(in srgb, var(--c) 30%, transparent); }
+.tile canvas { width: 100%; aspect-ratio: 16 / 9; display: block; background: #0a0f13; }
+.tile .body { padding: 10px 12px 12px; display: grid; gap: 6px; }
+.tile h3 { margin: 0; font: 600 16px var(--mono); display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.tile h3 span { font: 12px var(--mono); color: var(--muted); }
+.meta { font: 12px var(--mono); color: var(--muted); }
+.chip { display: inline-block; font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; }
+.chip.draft { color: var(--strings); } .chip.approved { color: var(--woodwinds); } .chip.missing { color: #ff6f6f; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.row select { flex: 1 1 140px; min-width: 0; }
+footer { max-width: 1400px; margin: 0 auto; padding: 0 20px 40px; color: var(--muted); font: 12px/1.6 var(--mono); }
+textarea { width: 100%; min-height: 140px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; font: 12px var(--mono); padding: 10px; }
+@media (max-width: 420px) { header, main, .bar > div, footer { padding-left: 16px; padding-right: 16px; } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>FART ORCHESTRA · AUDITIONS<small>One-Winged Angel · 24 members · each one a physically modelled valve with its own midsagittal plate</small></h1>
+  <p class="lede"><b>▶ Fart</b> plays eight seconds of that member's own line from the team's draft score, through the FartBench engine with the voice in the roster. The plate is drawn from the same simulation that makes the sound. Change a voice with its preset menu; <b>Copy voices</b> gives the coordinator your choices as JSON. <b>▶ Stem</b> and <b>▶ Mix</b> play the same eight seconds of the original recording (the separated stem around that register, and the full mix) so you can compare; they only appear on this machine and are never published.</p>
+</header>
+<div class="bar"><div>
+  <button class="primary" id="tuttiBtn">▶ Tutti: first chorus (12 s)</button>
+  <button id="stopBtn">■ Stop</button>
+  <button id="exportBtn">Copy voices</button>
+  <span class="status" id="status">Ready. Nothing renders until you press play.</span>
+  <span class="lyric" id="lyric"></span>
+</div></div>
+<main id="main"></main>
+<footer>
+  <div id="exportBox" hidden><textarea id="exportText" readonly></textarea></div>
+  <p>Synthesis: Claude Opus 5.5's FartBench v1 entry (engine verbatim). Fig. 2 plate: the FartBench reference. Score: the fart orchestra team (Claude Opus 5.5, GPT-6.2 Sol, Gemini 4 Neon), draft. <i>One-Winged Angel</i> by Nobuo Uematsu (Final Fantasy VII, Square Enix); orchestration after Andrés Soto. Parody; no recordings are used.</p>
+</footer>
+<script src="engine.js"></script>
+<script src="fig2.js"></script>
+<script src="audition-data.js"></script>
+<script>
+(function () {
+  "use strict";
+  const E = window.FartEngine, D = window.ORCH, $ = (id) => document.getElementById(id);
+  const SECTIONS = [["choir", "Choir"], ["strings", "Strings"], ["brass", "Brass"], ["woodwinds", "Woodwinds"], ["keys", "Keys"], ["percussion", "Percussion"]];
+  const COLORS = { choir: "#ff8fc8", strings: "#ffb35c", brass: "#ffd36b", woodwinds: "#9be35a", keys: "#b9a3ff", percussion: "#5fd0ff" };
+  const PRESET_CHOICES = E.PRESETS.filter((p) => p.category !== "note");
+  const names = (m) => { const n = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"]; return n[m % 12] + (Math.floor(m / 12) - 1); };
+  const members = D.roster.map((m) => Object.assign({}, m, { voice: Object.assign({}, m.voice), ex: D.excerpts[m.id], cache: null }));
+  let ctx = null, playing = null, raf = 0;
+
+  // ---------- build tiles ----------
+  const main = $("main");
+  for (const [key, label] of SECTIONS) {
+    const ms = members.filter((m) => m.section === key); if (!ms.length) continue;
+    const sec = document.createElement("section"); sec.className = "sec"; sec.style.setProperty("--c", COLORS[key]);
+    sec.innerHTML = `<h2>${label}</h2><div class="grid"></div>`; main.append(sec);
+    for (const m of ms) {
+      const tile = document.createElement("article"); tile.className = "tile"; tile.style.setProperty("--c", COLORS[key]);
+      const ex = m.ex, range = m.range ? `${names(m.range[0])}–${names(m.range[1])}` : "unpitched";
+      const when = ex.t0 == null ? "no part yet · in-range figure" : `${fmt(ex.t0)}–${fmt(ex.t1)} · ${ex.section || ""}`;
+      tile.innerHTML = `<canvas width="480" height="270"></canvas><div class="body">
+        <h3>${m.name}<span class="chip ${ex.status}">${ex.status === "missing" ? "not drafted" : ex.status}</span></h3>
+        <div class="meta">${range} · owner ${ex.owner || m.owner} · ${when}</div>
+        <div class="row"><button class="play">▶ Fart</button><button class="ref" data-k="stem" hidden title="The separated stem around this member's register, at the same moment (local file, never published)">▶ Stem</button><button class="ref" data-k="mix" hidden title="The original mix at the same moment (local file, never published)">▶ Mix</button></div><div class="row"><select aria-label="Voice for ${m.name}"></select></div></div>`;
+      const sel = tile.querySelector("select");
+      for (const p of PRESET_CHOICES) { const o = document.createElement("option"); o.value = p.id; o.textContent = p.name; if (p.id === m.voice.preset) o.selected = true; sel.append(o); }
+      sel.onchange = () => { m.voice = { preset: sel.value }; m.cache = null; if (playing && playing.ids.includes(m.id)) stop(); };
+      tile.querySelector(".play").onclick = () => auditionOne(m);
+      for (const b of tile.querySelectorAll(".ref")) {
+        const src = `local/${m.id}.${b.dataset.k}.mp3`, probe = new Audio(); probe.preload = "metadata";
+        probe.onloadedmetadata = () => { b.hidden = false; }; probe.src = src;
+        b.onclick = () => playRef(m, src, b.dataset.k);
+      }
+      sec.querySelector(".grid").append(tile);
+      m.tile = tile; m.fig = new Fig2(tile.querySelector("canvas"), { lite: true, title: m.name.toUpperCase(), subtitle: (E.PRESET_MAP[m.voice.preset] || {}).name || "", accent: COLORS[key] });
+      m.fig.draw(0, null);
+    }
+  }
+  function fmt(t) { const m = Math.floor(t / 60), s = (t % 60).toFixed(0).padStart(2, "0"); return `${m}:${s}`; }
+
+  // ---------- rendering: one member's notes through its voice ----------
+  const PERC_FIXED = new Set(["timp", "snare", "bd", "cym", "bells"]);
+  function renderNotes(m, notes, sr) {
+    const voices = [], pitched = !!m.range;
+    notes.forEach((n, i) => {
+      const sp = Object.assign({}, m.voice);
+      let dur = n.dur;
+      if (PERC_FIXED.has(m.id) && m.voice.duration && n.art !== "roll") dur = m.voice.duration;
+      if (n.art === "roll") sp.burst = 14, sp.duty = 0.5;
+      sp.duration = E.clamp(dur, 0.05, 10);
+      if (pitched) sp.pitch = E.clamp(E.midiHz(n.midi), 20, 2000);
+      const S = E.resolveSpec(sp); S.v.duration = E.clamp(dur, 0.03, 10); if (pitched) S.v.pitch = E.clamp(E.midiHz(n.midi), 20, 4000);
+      S.v.seed = (S.v.seed + i * 7919) >>> 0; const vel = E.clamp(n.vel ?? 0.8, 0, 1);
+      S.pmul = 0.55 + 0.45 * vel; S.tail = 0.12;
+      voices.push({ t: n.t, S, gain: vel });
+    });
+    return mix(voices, sr, notes);
+  }
+  // like the engine's mixVoices, but with a per-note gain (vel is linear in level) and a per-block note-progress track
+  function mix(voices, sr, notes) {
+    let end = 0.5; for (const v of voices) end = Math.max(end, v.t + v.S.v.duration);
+    const N = Math.ceil((end + 0.4) * sr), out = E.F32(N), B = 256, nb = Math.ceil(N / B);
+    const T = { B, sr, n: nb, ap: E.F32(nb), P: E.F32(nb), flow: E.F32(nb), f0: E.F32(nb), level: E.F32(nb), voice: E.F32(nb), prog: E.F32(nb), tone: E.F32(nb) }, W = E.F32(nb);
+    for (const v of voices) {
+      const r = E.synthVoice(v.S, sr), b = r.buf, off = Math.round(v.t * sr), lim = Math.min(b.length, N - off), g = v.gain;
+      for (let j = 0; j < lim; j++) out[off + j] += b[j] * g;
+      const ob = Math.floor(off / B), tr = r.trace, nDur = Math.max(1, Math.round(v.S.v.duration * sr / B));
+      for (let k = 0; k < tr.n && ob + k < nb; k++) {
+        const w = tr.level[k] * g + 1e-4 * tr.flow[k];
+        if (w > W[ob + k]) { W[ob + k] = w; T.ap[ob + k] = tr.ap[k]; T.P[ob + k] = tr.P[k] * (0.4 + 0.6 * g); T.flow[ob + k] = tr.flow[k] * g; T.f0[ob + k] = tr.f0[k]; T.level[ob + k] = tr.level[k] * g; T.voice[ob + k] = tr.voice[k]; T.prog[ob + k] = Math.min(1, k / nDur); T.tone[ob + k] = v.S.v.tension; }
+      }
+    }
+    E.master(out, sr, voices.length ? voices[0].S.v.room * 0.6 : 0.2);
+    return { buf: out, trace: T, dur: N / sr, surface: voices.length ? voices[0].S.v.surface : 0, sbd: voices.length ? voices[0].S.v.stealth > 0.5 : false };
+  }
+
+  // ---------- playback ----------
+  function ensureCtx() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === "suspended") ctx.resume(); return ctx; }
+  function stop() {
+    if (playing) { for (const s of playing.srcs) try { s.stop(); } catch (e) {} for (const id of playing.ids) { const m = byId(id); m.tile.classList.remove("playing"); m.fig.draw(0, null); } }
+    playing = null; cancelAnimationFrame(raf); $("lyric").textContent = ""; setStatus("Stopped.");
+  }
+  const byId = (id) => members.find((m) => m.id === id);
+  function setStatus(s) { $("status").textContent = s; }
+  const nextFrame = () => new Promise((r) => setTimeout(r, 0));
+
+  async function auditionOne(m) {
+    stop(); const ac = ensureCtx(), sr = ac.sampleRate;
+    if (!m.cache || m.cache.sr !== sr) { setStatus(`Rendering ${m.name}…`); await nextFrame(); const t0 = performance.now(); m.cache = Object.assign(renderNotes(m, m.ex.notes, sr), { sr }); setStatus(`${m.name}: rendered ${m.cache.dur.toFixed(1)} s in ${((performance.now() - t0) / 1000).toFixed(2)} s.`); }
+    start([[m, m.cache]], null);
+  }
+  async function tutti() {
+    stop(); const ac = ensureCtx(), sr = ac.sampleRate, renders = [];
+    $("tuttiBtn").disabled = true; const t0 = performance.now();
+    for (const m of members) {
+      const notes = D.tutti.notes[m.id] || []; if (!notes.length) continue;
+      setStatus(`Rendering tutti: ${m.name}…`); await nextFrame();
+      renders.push([m, renderNotes(m, notes, sr)]);
+    }
+    $("tuttiBtn").disabled = false;
+    setStatus(`Tutti: ${renders.length} members rendered in ${((performance.now() - t0) / 1000).toFixed(1)} s. ${D.tutti.section}.`);
+    start(renders, D.tutti.lyrics);
+  }
+  function start(renders, lyrics) {
+    const ac = ensureCtx(), when = ac.currentTime + 0.08, bus = ac.createGain(); bus.gain.value = renders.length > 1 ? 1 / Math.sqrt(renders.length) * 1.6 : 1; bus.connect(ac.destination);
+    const srcs = renders.map(([m, r]) => { const b = ac.createBuffer(1, r.buf.length, r.trace.sr); b.copyToChannel(r.buf, 0); const s = ac.createBufferSource(); s.buffer = b; s.connect(bus); s.start(when); m.tile.classList.add("playing"); return s; });
+    const dur = Math.max(...renders.map(([, r]) => r.dur));
+    playing = { ids: renders.map(([m]) => m.id), srcs, when, dur, renders, lyrics };
+    const loop = (now) => {
+      if (!playing) return; const t = ac.currentTime - playing.when;
+      if (t > playing.dur) { stop(); setStatus("Done."); return; }
+      for (const [m, r] of playing.renders) {
+        const tr = r.trace, b = Math.floor(Math.max(0, t) * tr.sr / tr.B), on = t >= 0 && b < tr.n && tr.level[b] > 1e-4;
+        m.fig.draw(now, on ? { aperture: tr.ap[b], pressure: tr.P[b], flow: tr.flow[b], f0: tr.f0[b], level: Math.min(1, tr.level[b] * 3), progress: tr.prog[b], tone: tr.tone[b], surface: r.surface, sbd: r.sbd, playing: true } : null);
+      }
+      if (playing.lyrics) { let cur = ""; for (const l of playing.lyrics) if (l.t <= t) cur = l.line || l.text; $("lyric").textContent = cur; }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+  }
+  // Reference clips (stem / original mix at the same 8 s), local only: they exist on the coordinator's machine, never online.
+  let refAudio = null;
+  function playRef(m, src, kind) {
+    stop(); refAudio = new Audio(src); refAudio.play();
+    m.tile.classList.add("playing"); setStatus(`${m.name}: original ${kind} (${fmt(m.ex.t0)}–${fmt(m.ex.t1)})`);
+    refAudio.onended = () => { m.tile.classList.remove("playing"); setStatus("Done."); };
+    playing = { ids: [m.id], srcs: [{ stop: () => { refAudio.pause(); } }], when: 0, dur: 9, renders: [] };
+  }
+  $("tuttiBtn").onclick = tutti; $("stopBtn").onclick = stop;
+  $("exportBtn").onclick = async () => {
+    const out = Object.fromEntries(members.map((m) => [m.id, m.voice]));
+    const txt = JSON.stringify(out, null, 1); $("exportBox").hidden = false; $("exportText").value = txt;
+    try { await navigator.clipboard.writeText(txt); setStatus("Voices copied to the clipboard (also shown at the bottom)."); } catch (e) { setStatus("Voices shown at the bottom of the page."); }
+  };
+  window.__audition = { members, renderNotes, tutti, auditionOne, stop };
+})();
+</script>
+</body>
+</html>

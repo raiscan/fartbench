@@ -1,0 +1,5059 @@
+{
+ "_readme": "Fitted FartBench voices per member (orchestra/tools/fit_voices.ts). spec: engine params (preset = roster starting point; swell = orchestra extension, a pressure ramp in s). gain: linear level from render.ts --levels. fit: fingerprint distance to the stem at exposed notes (1 ≈ clearly audible difference), before = roster voice, after = fitted.",
+ "_pairs": [
+  {
+   "a": "sop",
+   "b": "alto",
+   "before": 0.516,
+   "after": 0.421
+  },
+  {
+   "a": "sop",
+   "b": "ten",
+   "before": 0.641,
+   "after": 0.912
+  },
+  {
+   "a": "alto",
+   "b": "ten",
+   "before": 0.216,
+   "after": 0.639
+  },
+  {
+   "a": "alto",
+   "b": "bass_ch",
+   "before": 0.479,
+   "after": 0.912
+  },
+  {
+   "a": "ten",
+   "b": "bass_ch",
+   "before": 0.63,
+   "after": 0.574
+  },
+  {
+   "a": "vln1",
+   "b": "vln2",
+   "before": 0.003,
+   "after": 1.88
+  },
+  {
+   "a": "vln1",
+   "b": "vla",
+   "before": 0.296,
+   "after": 1.391
+  },
+  {
+   "a": "vln1",
+   "b": "vc",
+   "before": 0.564,
+   "after": 0.752
+  },
+  {
+   "a": "vln1",
+   "b": "tpt",
+   "before": 0.228,
+   "after": 1.496
+  },
+  {
+   "a": "vln1",
+   "b": "hn",
+   "before": 0.522,
+   "after": 1.19
+  },
+  {
+   "a": "vln1",
+   "b": "tbn",
+   "before": 0.507,
+   "after": 0.724
+  },
+  {
+   "a": "vln1",
+   "b": "picc",
+   "before": 0,
+   "after": 0.427
+  },
+  {
+   "a": "vln1",
+   "b": "fl",
+   "before": 0.388,
+   "after": 0.453
+  },
+  {
+   "a": "vln1",
+   "b": "ob",
+   "before": 0.346,
+   "after": 1.657
+  },
+  {
+   "a": "vln1",
+   "b": "cl",
+   "before": 0.232,
+   "after": 1.707
+  },
+  {
+   "a": "vln1",
+   "b": "bsn",
+   "before": null,
+   "after": null
+  },
+  {
+   "a": "vln2",
+   "b": "vla",
+   "before": 0.3,
+   "after": 0.3
+  },
+  {
+   "a": "vln2",
+   "b": "vc",
+   "before": 0.382,
+   "after": 0.634
+  },
+  {
+   "a": "vln2",
+   "b": "tpt",
+   "before": 0.329,
+   "after": 0.273
+  },
+  {
+   "a": "vln2",
+   "b": "hn",
+   "before": 0.382,
+   "after": 0.664
+  },
+  {
+   "a": "vln2",
+   "b": "tbn",
+   "before": 0.695,
+   "after": 0.467
+  },
+  {
+   "a": "vln2",
+   "b": "picc",
+   "before": 0.003,
+   "after": 1.142
+  },
+  {
+   "a": "vln2",
+   "b": "fl",
+   "before": 0.845,
+   "after": 0.788
+  },
+  {
+   "a": "vln2",
+   "b": "ob",
+   "before": 0.372,
+   "after": 0.43
+  },
+  {
+   "a": "vln2",
+   "b": "cl",
+   "before": 0.267,
+   "after": 1.407
+  },
+  {
+   "a": "vln2",
+   "b": "bsn",
+   "before": 0.359,
+   "after": 0.468
+  },
+  {
+   "a": "vla",
+   "b": "vc",
+   "before": 0.387,
+   "after": 0.663
+  },
+  {
+   "a": "vla",
+   "b": "tpt",
+   "before": 0.246,
+   "after": 0.314
+  },
+  {
+   "a": "vla",
+   "b": "hn",
+   "before": 0.387,
+   "after": 0.702
+  },
+  {
+   "a": "vla",
+   "b": "tbn",
+   "before": 0.739,
+   "after": 0.305
+  },
+  {
+   "a": "vla",
+   "b": "picc",
+   "before": 0.413,
+   "after": 0.876
+  },
+  {
+   "a": "vla",
+   "b": "fl",
+   "before": 1.297,
+   "after": 0.623
+  },
+  {
+   "a": "vla",
+   "b": "ob",
+   "before": 0.824,
+   "after": 0.634
+  },
+  {
+   "a": "vla",
+   "b": "cl",
+   "before": 0.266,
+   "after": 1.201
+  },
+  {
+   "a": "vla",
+   "b": "bsn",
+   "before": 0.553,
+   "after": 0.369
+  },
+  {
+   "a": "vc",
+   "b": "tpt",
+   "before": 0.304,
+   "after": 0.499
+  },
+  {
+   "a": "vc",
+   "b": "hn",
+   "before": 0,
+   "after": 0.25
+  },
+  {
+   "a": "vc",
+   "b": "tbn",
+   "before": 0.497,
+   "after": 0.68
+  },
+  {
+   "a": "vc",
+   "b": "fl",
+   "before": 0.626,
+   "after": 1.288
+  },
+  {
+   "a": "vc",
+   "b": "ob",
+   "before": 0.31,
+   "after": 0.318
+  },
+  {
+   "a": "vc",
+   "b": "cl",
+   "before": 0.291,
+   "after": 1.265
+  },
+  {
+   "a": "vc",
+   "b": "bsn",
+   "before": 0.455,
+   "after": 0.745
+  },
+  {
+   "a": "cb",
+   "b": "tba",
+   "before": 0.206,
+   "after": 0.447
+  },
+  {
+   "a": "tpt",
+   "b": "hn",
+   "before": 0.406,
+   "after": 0.808
+  },
+  {
+   "a": "tpt",
+   "b": "tbn",
+   "before": 0.609,
+   "after": 0.517
+  },
+  {
+   "a": "tpt",
+   "b": "picc",
+   "before": 0.577,
+   "after": 1.01
+  },
+  {
+   "a": "tpt",
+   "b": "fl",
+   "before": 0.86,
+   "after": 1.145
+  },
+  {
+   "a": "tpt",
+   "b": "ob",
+   "before": 0.546,
+   "after": 0.577
+  },
+  {
+   "a": "tpt",
+   "b": "cl",
+   "before": 0.287,
+   "after": 1.466
+  },
+  {
+   "a": "tpt",
+   "b": "bsn",
+   "before": 0.557,
+   "after": 0.574
+  },
+  {
+   "a": "hn",
+   "b": "tbn",
+   "before": 0.662,
+   "after": 0.615
+  },
+  {
+   "a": "hn",
+   "b": "fl",
+   "before": 0.898,
+   "after": 0.909
+  },
+  {
+   "a": "hn",
+   "b": "ob",
+   "before": 0.421,
+   "after": 0.273
+  },
+  {
+   "a": "hn",
+   "b": "cl",
+   "before": 0.288,
+   "after": 1.497
+  },
+  {
+   "a": "hn",
+   "b": "bsn",
+   "before": 0.487,
+   "after": 0.659
+  },
+  {
+   "a": "tbn",
+   "b": "fl",
+   "before": 1.366,
+   "after": 0.647
+  },
+  {
+   "a": "tbn",
+   "b": "ob",
+   "before": 0.79,
+   "after": 0.586
+  },
+  {
+   "a": "tbn",
+   "b": "cl",
+   "before": 0.663,
+   "after": 1.176
+  },
+  {
+   "a": "tbn",
+   "b": "bsn",
+   "before": 0.44,
+   "after": 0.447
+  },
+  {
+   "a": "picc",
+   "b": "fl",
+   "before": 0.436,
+   "after": 0.583
+  },
+  {
+   "a": "picc",
+   "b": "ob",
+   "before": 0.386,
+   "after": 1.691
+  },
+  {
+   "a": "picc",
+   "b": "cl",
+   "before": 0.313,
+   "after": 1.691
+  },
+  {
+   "a": "fl",
+   "b": "ob",
+   "before": 0.529,
+   "after": 1.766
+  },
+  {
+   "a": "fl",
+   "b": "cl",
+   "before": 0.303,
+   "after": 1.714
+  },
+  {
+   "a": "fl",
+   "b": "bsn",
+   "before": null,
+   "after": null
+  },
+  {
+   "a": "ob",
+   "b": "cl",
+   "before": 0.433,
+   "after": 1.562
+  },
+  {
+   "a": "ob",
+   "b": "bsn",
+   "before": 0.31,
+   "after": 0.659
+  },
+  {
+   "a": "cl",
+   "b": "bsn",
+   "before": 0.428,
+   "after": 1.559
+  },
+  {
+   "a": "pno",
+   "b": "bells",
+   "before": 0.336,
+   "after": 1.284
+  },
+  {
+   "a": "snare",
+   "b": "bd",
+   "before": 1.52,
+   "after": 1.701
+  },
+  {
+   "a": "snare",
+   "b": "cym",
+   "before": 0.597,
+   "after": 1.379
+  },
+  {
+   "a": "bd",
+   "b": "cym",
+   "before": 1.651,
+   "after": 1.948
+  }
+ ],
+ "sop": {
+  "spec": {
+   "preset": "balloon",
+   "pressure": 0.363,
+   "tension": 0.976,
+   "wetness": 0.06,
+   "flutter": 0.09,
+   "cheeks": 0.209,
+   "breath": 0,
+   "potency": 0.237,
+   "room": 0.7,
+   "decay": 0.072,
+   "surface": 3,
+   "swell": 0.058,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.4454,
+  "fit": {
+   "before": {
+    "d": 1.094,
+    "comp": {
+     "harm": 1.27,
+     "noise": 1.037,
+     "air": 0.674,
+     "attack": 1.056
+    },
+    "pitch": {
+     "medianAbsCents": 7,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -3.4,
+      -12,
+      -22.2,
+      -21.5,
+      -27.3,
+      -26.8,
+      -29.2,
+      -29.1,
+      -30.5
+     ],
+     "nhr": -16.783,
+     "air": -23.961,
+     "attack": 0.044
+    }
+   },
+   "after": {
+    "d": 0.817,
+    "comp": {
+     "harm": 1.084,
+     "noise": 1.215,
+     "air": 0,
+     "attack": 0.215
+    },
+    "pitch": {
+     "medianAbsCents": 1.9,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -3.6,
+      -14.6,
+      -26.3,
+      -29,
+      -37.5,
+      -39.4,
+      -44.6,
+      -46,
+      -48.6
+     ],
+     "nhr": -20.508,
+     "air": -49.322,
+     "attack": 0.141
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      -2.9,
+      -10,
+      -22.1,
+      -20.1,
+      -16,
+      -17,
+      -20.1,
+      -26.4,
+      -26.8,
+      -32
+     ],
+     "nhr": -2.883,
+     "air": -22.072,
+     "attack": 0.172
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "6/10",
+     "t": 77.57,
+     "dur": 0.237,
+     "midi": 77,
+     "idx": 23,
+     "conflict": 3.2,
+     "sal": 5.7
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 81.52,
+     "dur": 0.237,
+     "midi": 77,
+     "idx": 26,
+     "conflict": 3.2,
+     "sal": 5.4
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 69.23,
+     "dur": 0.475,
+     "midi": 69,
+     "idx": 0,
+     "conflict": 3.6,
+     "sal": 3.5
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 70.73,
+     "dur": 0.475,
+     "midi": 69,
+     "idx": 4,
+     "conflict": 3.6,
+     "sal": 4.8
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 397.3,
+     "dur": 0.475,
+     "midi": 74,
+     "idx": 236,
+     "conflict": 1,
+     "sal": 14.7
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 221.29,
+     "dur": 0.475,
+     "midi": 73,
+     "idx": 107,
+     "conflict": 2.05,
+     "sal": 6.1
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 393.79,
+     "dur": 0.475,
+     "midi": 73,
+     "idx": 229,
+     "conflict": 2.05,
+     "sal": 9.6
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 72.73,
+     "dur": 0.475,
+     "midi": 70,
+     "idx": 10,
+     "conflict": 3.6,
+     "sal": 2.1
+    }
+   ],
+   "evals": 174
+  }
+ },
+ "alto": {
+  "spec": {
+   "preset": "reveille",
+   "pressure": 0.905,
+   "tension": 0.578,
+   "wetness": 0.112,
+   "flutter": 0.303,
+   "cheeks": 0.872,
+   "breath": 0.6,
+   "potency": 0.072,
+   "room": 0.076,
+   "decay": 0.072,
+   "surface": 3,
+   "swell": 0.083,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.08692,
+  "fit": {
+   "before": {
+    "d": 1.21,
+    "comp": {
+     "harm": 1.554,
+     "noise": 1.263,
+     "air": 0.267,
+     "attack": 0.97
+    },
+    "pitch": {
+     "medianAbsCents": 0.4,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -6.6,
+      -19.8,
+      -21,
+      -26.4,
+      -28.8,
+      -28.6,
+      -30.8,
+      -31.1,
+      -33.1
+     ],
+     "nhr": -31.979,
+     "air": -25.214,
+     "attack": 0.022
+    }
+   },
+   "after": {
+    "d": 0.8,
+    "comp": {
+     "harm": 1.319,
+     "noise": 0.488,
+     "air": 0.104,
+     "attack": 0.27
+    },
+    "pitch": {
+     "medianAbsCents": 4.9,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -5.2,
+      -17.4,
+      -17.9,
+      -19.7,
+      -21.2,
+      -23.6,
+      -25.5,
+      -28.4,
+      -30.6
+     ],
+     "nhr": -13.869,
+     "air": -26.75,
+     "attack": 0.09
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      -3.8,
+      -14.1,
+      -15,
+      -18.2,
+      -15,
+      -16.6,
+      -19.2,
+      -16,
+      -21.1,
+      -25.3
+     ],
+     "nhr": -2.884,
+     "air": -18.844,
+     "attack": 0.093
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "7/10",
+     "t": 397.3,
+     "dur": 0.475,
+     "midi": 65,
+     "idx": 236,
+     "conflict": 1,
+     "sal": 8.4
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 77.32,
+     "dur": 0.237,
+     "midi": 72,
+     "idx": 22,
+     "conflict": 2.6,
+     "sal": 4.4
+    },
+    {
+     "cleanHarm": "4/10",
+     "t": 106.76,
+     "dur": 0.475,
+     "midi": 64,
+     "idx": 63,
+     "conflict": 3,
+     "sal": 3.7
+    },
+    {
+     "cleanHarm": "4/10",
+     "t": 114.76,
+     "dur": 0.475,
+     "midi": 64,
+     "idx": 71,
+     "conflict": 3,
+     "sal": 5.5
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 102.76,
+     "dur": 0.475,
+     "midi": 66,
+     "idx": 59,
+     "conflict": 3,
+     "sal": 2.1
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 93.56,
+     "dur": 0.237,
+     "midi": 70,
+     "idx": 51,
+     "conflict": 3.6,
+     "sal": 4.6
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 97.56,
+     "dur": 0.237,
+     "midi": 70,
+     "idx": 54,
+     "conflict": 3.6,
+     "sal": 7
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 69.23,
+     "dur": 0.475,
+     "midi": 62,
+     "idx": 0,
+     "conflict": 4,
+     "sal": 5.4
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 73.23,
+     "dur": 0.475,
+     "midi": 62,
+     "idx": 11,
+     "conflict": 4,
+     "sal": 5.4
+    }
+   ],
+   "evals": 247
+  }
+ },
+ "ten": {
+  "spec": {
+   "preset": "chesterfield",
+   "pressure": 0.751,
+   "tension": 0.568,
+   "wetness": 0.323,
+   "flutter": 0.297,
+   "cheeks": 0.1,
+   "breath": 0.277,
+   "potency": 0.292,
+   "room": 0.05,
+   "decay": 0.091,
+   "surface": 2,
+   "swell": 0.067,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.2835,
+  "fit": {
+   "before": {
+    "d": 1.092,
+    "comp": {
+     "harm": 1.225,
+     "air": 0,
+     "attack": 1.139,
+     "noise": 1.23
+    },
+    "pitch": {
+     "medianAbsCents": 0.7,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -6.7,
+      -21.7,
+      -20.4,
+      -27.3,
+      -29.1,
+      -28.7,
+      -31.9,
+      -30.1,
+      -35.4
+     ],
+     "nhr": -31.86,
+     "air": -24.677,
+     "attack": 0.019
+    }
+   },
+   "after": {
+    "d": 0.782,
+    "comp": {
+     "harm": 1.138,
+     "air": 0.082,
+     "attack": 0.364,
+     "noise": 0.581
+    },
+    "pitch": {
+     "medianAbsCents": 1.8,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -4.8,
+      -19.4,
+      -19.7,
+      -23.9,
+      -25.4,
+      -22.4,
+      -25.4,
+      -23.3,
+      -25.9
+     ],
+     "nhr": -18.974,
+     "air": -13.184,
+     "attack": 0.079
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      -10.3,
+      -2.4,
+      -6.7,
+      -9.7,
+      -15.4,
+      -16.8,
+      -22.2,
+      -16.3,
+      -16.1,
+      -15.3
+     ],
+     "nhr": -2.677,
+     "air": -9.621,
+     "attack": 0.123
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "7/10",
+     "t": 70.48,
+     "dur": 0.237,
+     "midi": 57,
+     "idx": 6,
+     "conflict": 4,
+     "sal": 4.8
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 201.76,
+     "dur": 0.237,
+     "midi": 62,
+     "idx": 178,
+     "conflict": 1,
+     "sal": 2.7
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 204.8,
+     "dur": 0.237,
+     "midi": 62,
+     "idx": 189,
+     "conflict": 1,
+     "sal": 6.3
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 209.24,
+     "dur": 0.237,
+     "midi": 61,
+     "idx": 205,
+     "conflict": 1,
+     "sal": 2.4
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 214.56,
+     "dur": 0.237,
+     "midi": 64,
+     "idx": 223,
+     "conflict": 1,
+     "sal": 3.1
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 77.57,
+     "dur": 0.237,
+     "midi": 58,
+     "idx": 45,
+     "conflict": 3.3,
+     "sal": 7.7
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 81.52,
+     "dur": 0.237,
+     "midi": 58,
+     "idx": 50,
+     "conflict": 3.3,
+     "sal": 6.5
+    }
+   ],
+   "evals": 239
+  }
+ },
+ "bass_ch": {
+  "spec": {
+   "preset": "basso",
+   "pressure": 0.616,
+   "tension": 0.082,
+   "wetness": 0.286,
+   "flutter": 0.552,
+   "cheeks": 1,
+   "breath": 0.204,
+   "potency": 0,
+   "room": 0.225,
+   "decay": 0.28,
+   "surface": 2,
+   "swell": 0,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.3861,
+  "fit": {
+   "before": {
+    "d": 1.741,
+    "comp": {
+     "harm": 2.503,
+     "noise": 1.883,
+     "air": 0,
+     "attack": 0.722
+    },
+    "pitch": {
+     "medianAbsCents": 1.2,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -19.5,
+      -23.5,
+      -27.2,
+      -30.3,
+      -33.1,
+      -35,
+      -35.5,
+      -37.4,
+      -38.6
+     ],
+     "nhr": -30.831,
+     "air": -26.423,
+     "attack": 0.058
+    }
+   },
+   "after": {
+    "d": 1.368,
+    "comp": {
+     "harm": 2.198,
+     "noise": 0.99,
+     "air": 0.177,
+     "attack": 0.385
+    },
+    "pitch": {
+     "medianAbsCents": 11.5,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -17.4,
+      -18.6,
+      -21.8,
+      -25.5,
+      -28.1,
+      -27.3,
+      -29.6,
+      -28.7,
+      -29.4
+     ],
+     "nhr": -17.681,
+     "air": -12.052,
+     "attack": 0.086
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      -17.6,
+      -13.4,
+      -8.4,
+      -16,
+      -16.3,
+      -10.2,
+      -22,
+      -18.2,
+      -14.9,
+      -26.6
+     ],
+     "nhr": -7.689,
+     "air": -10.742,
+     "attack": 0.134
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "5/10",
+     "t": 203.26,
+     "dur": 0.237,
+     "midi": 49,
+     "idx": 106,
+     "conflict": 1,
+     "sal": 6.6
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 204.8,
+     "dur": 0.237,
+     "midi": 50,
+     "idx": 111,
+     "conflict": 1,
+     "sal": 6.4
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 215.31,
+     "dur": 0.237,
+     "midi": 49,
+     "idx": 148,
+     "conflict": 1,
+     "sal": 3.1
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 232.04,
+     "dur": 0.237,
+     "midi": 53,
+     "idx": 195,
+     "conflict": 1,
+     "sal": 4.8
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 102.76,
+     "dur": 0.475,
+     "midi": 54,
+     "idx": 59,
+     "conflict": 2.3,
+     "sal": 2.2
+    },
+    {
+     "cleanHarm": "2/10",
+     "t": 400.94,
+     "dur": 0.237,
+     "midi": 57,
+     "idx": 390,
+     "conflict": 1,
+     "sal": 17.7
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 397.04,
+     "dur": 0.237,
+     "midi": 57,
+     "idx": 387,
+     "conflict": 2.29,
+     "sal": 5
+    }
+   ],
+   "evals": 191
+  }
+ },
+ "vln1": {
+  "spec": {
+   "preset": "squeaker",
+   "pressure": 0.35,
+   "tension": 0.58,
+   "wetness": 0.334,
+   "flutter": 0.3,
+   "cheeks": 0.567,
+   "breath": 0.325,
+   "potency": 0.562,
+   "room": 0.3,
+   "decay": 0.036,
+   "surface": 3,
+   "swell": 0.079,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 3.921,
+  "fit": {
+   "before": {
+    "d": 0.868,
+    "comp": {
+     "harm": 0.665,
+     "noise": 1.174,
+     "air": 1.224,
+     "attack": 0.755
+    },
+    "pitch": {
+     "medianAbsCents": 1.5,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -4.3,
+      -13.2,
+      -20.3,
+      -20.9,
+      -26.4,
+      -25.6,
+      -29.3,
+      -27.9,
+      -31.1
+     ],
+     "nhr": -28.067,
+     "air": -28.251,
+     "attack": 0.035
+    }
+   },
+   "after": {
+    "d": 0.457,
+    "comp": {
+     "harm": 0.744,
+     "noise": 0.311,
+     "air": 0,
+     "attack": 0.131
+    },
+    "pitch": {
+     "medianAbsCents": 2.2,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -12.7,
+      -27.1,
+      -33.6,
+      -39.7,
+      -45.3,
+      -47.6,
+      -48.9,
+      -49.8,
+      -50
+     ],
+     "nhr": -20.62,
+     "air": -62.636,
+     "attack": 0.09
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      0,
+      -5.8,
+      -8.5,
+      -15.3,
+      -21.6,
+      -25.6,
+      -27.3,
+      -33.1,
+      -34.5,
+      -35.1
+     ],
+     "nhr": -2.14,
+     "air": -38.041,
+     "attack": 0.088
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "9/10",
+     "t": 382.76,
+     "dur": 0.29,
+     "midi": 89,
+     "idx": 1127,
+     "conflict": 2.88,
+     "sal": 10.3
+    },
+    {
+     "cleanHarm": "9/10",
+     "t": 210.26,
+     "dur": 0.29,
+     "midi": 89,
+     "idx": 719,
+     "conflict": 2.88,
+     "sal": 9.8
+    },
+    {
+     "cleanHarm": "7/10",
+     "t": 363,
+     "dur": 0.23,
+     "midi": 84,
+     "idx": 1108,
+     "conflict": 4.51,
+     "sal": 16.4
+    },
+    {
+     "cleanHarm": "7/10",
+     "t": 190.5,
+     "dur": 0.23,
+     "midi": 84,
+     "idx": 700,
+     "conflict": 4.51,
+     "sal": 16.3
+    },
+    {
+     "cleanHarm": "7/10",
+     "t": 312.75,
+     "dur": 0.36,
+     "midi": 86,
+     "idx": 1029,
+     "conflict": 4.73,
+     "sal": 11.7
+    },
+    {
+     "cleanHarm": "7/10",
+     "t": 140.25,
+     "dur": 0.36,
+     "midi": 86,
+     "idx": 621,
+     "conflict": 4.73,
+     "sal": 11.7
+    },
+    {
+     "cleanHarm": "7/10",
+     "t": 157.25,
+     "dur": 0.24,
+     "midi": 82,
+     "idx": 662,
+     "conflict": 8.45,
+     "sal": 5.3
+    },
+    {
+     "cleanHarm": "7/10",
+     "t": 329.75,
+     "dur": 0.24,
+     "midi": 82,
+     "idx": 1070,
+     "conflict": 8.45,
+     "sal": 5.2
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 158.75,
+     "dur": 0.24,
+     "midi": 78,
+     "idx": 669,
+     "conflict": 8.28,
+     "sal": 8.2
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 331.25,
+     "dur": 0.24,
+     "midi": 78,
+     "idx": 1077,
+     "conflict": 8.28,
+     "sal": 8.4
+    }
+   ],
+   "evals": 204
+  }
+ },
+ "vln2": {
+  "spec": {
+   "preset": "squeaker",
+   "pressure": 0.499,
+   "tension": 0.836,
+   "wetness": 0.258,
+   "flutter": 0.659,
+   "cheeks": 0.658,
+   "breath": 0.031,
+   "potency": 0.884,
+   "room": 0.696,
+   "decay": 0.774,
+   "surface": 1,
+   "swell": 0.138,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 1.511,
+  "fit": {
+   "before": {
+    "d": 0.872,
+    "comp": {
+     "harm": 0.831,
+     "noise": 1.293,
+     "air": 0.047,
+     "attack": 1.22
+    },
+    "pitch": {
+     "medianAbsCents": 1,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -2.9,
+      -10.7,
+      -20.1,
+      -20.4,
+      -25.8,
+      -25.2,
+      -28.7,
+      -27.3,
+      -30
+     ],
+     "nhr": -27.19,
+     "air": -23.646,
+     "attack": 0.026
+    }
+   },
+   "after": {
+    "d": 0.624,
+    "comp": {
+     "harm": 0.736,
+     "noise": 0.988,
+     "air": 0.057,
+     "attack": 0.214
+    },
+    "pitch": {
+     "medianAbsCents": 3.9,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -2.8,
+      -13.6,
+      -18,
+      -22.5,
+      -24.1,
+      -26.5,
+      -26.7,
+      -29,
+      -28.5
+     ],
+     "nhr": -18.979,
+     "air": -23.192,
+     "attack": 0.119
+    },
+    "pair": {
+     "tpt": 0.32
+    }
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      -2.8,
+      -4.4,
+      -10.7,
+      -10.8,
+      -12.6,
+      -12,
+      -16.7,
+      -17.5,
+      -23.5,
+      -22.2
+     ],
+     "nhr": -2.292,
+     "air": -21.357,
+     "attack": 0.115
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "8/10",
+     "t": 303.73,
+     "dur": 1.97,
+     "midi": 69,
+     "idx": 859,
+     "conflict": 6.41,
+     "sal": 12.2
+    },
+    {
+     "cleanHarm": "8/10",
+     "t": 131.23,
+     "dur": 1.97,
+     "midi": 69,
+     "idx": 416,
+     "conflict": 6.41,
+     "sal": 12.2
+    },
+    {
+     "cleanHarm": "8/10",
+     "t": 112.98,
+     "dur": 0.16,
+     "midi": 70,
+     "idx": 349,
+     "conflict": 0.6,
+     "sal": 5.7
+    },
+    {
+     "cleanHarm": "8/10",
+     "t": 285.48,
+     "dur": 0.16,
+     "midi": 70,
+     "idx": 792,
+     "conflict": 0.6,
+     "sal": 5.7
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 161.25,
+     "dur": 2.605,
+     "midi": 71,
+     "idx": 498,
+     "conflict": 10.36,
+     "sal": 11.1
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 333.75,
+     "dur": 2.605,
+     "midi": 71,
+     "idx": 941,
+     "conflict": 10.36,
+     "sal": 11.1
+    },
+    {
+     "cleanHarm": "2/10",
+     "t": 308,
+     "dur": 0.19,
+     "midi": 67,
+     "idx": 868,
+     "conflict": 3.79,
+     "sal": 20.2
+    },
+    {
+     "cleanHarm": "2/10",
+     "t": 135.5,
+     "dur": 0.19,
+     "midi": 67,
+     "idx": 425,
+     "conflict": 3.79,
+     "sal": 20.3
+    },
+    {
+     "cleanHarm": "4/10",
+     "t": 274.23,
+     "dur": 0.48,
+     "midi": 65,
+     "idx": 755,
+     "conflict": 5.75,
+     "sal": 8.3
+    },
+    {
+     "cleanHarm": "4/10",
+     "t": 101.73,
+     "dur": 0.48,
+     "midi": 65,
+     "idx": 312,
+     "conflict": 5.75,
+     "sal": 8.3
+    }
+   ],
+   "evals": 220,
+   "refit": [
+    "tpt"
+   ]
+  }
+ },
+ "vla": {
+  "spec": {
+   "preset": "wasthatyou",
+   "pressure": 0.863,
+   "tension": 0.396,
+   "wetness": 0.434,
+   "flutter": 0.562,
+   "cheeks": 0.1,
+   "breath": 0.205,
+   "potency": 0.232,
+   "room": 0.05,
+   "decay": 0.18,
+   "surface": 1,
+   "swell": 0.131,
+   "bend": 0,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.298,
+  "fit": {
+   "before": {
+    "d": 1.22,
+    "comp": {
+     "harm": 1.277,
+     "noise": 2.015,
+     "air": 0,
+     "attack": 1.015
+    },
+    "pitch": {
+     "medianAbsCents": 1.2,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -13.2,
+      -20.8,
+      -27.4,
+      -29,
+      -31.1,
+      -33.7,
+      -34.4,
+      -35.2,
+      -37.7
+     ],
+     "nhr": -34.339,
+     "air": -27.269,
+     "attack": 0.023
+    }
+   },
+   "after": {
+    "d": 0.721,
+    "comp": {
+     "harm": 1.035,
+     "noise": 0.626,
+     "air": 0.098,
+     "attack": 0.265
+    },
+    "pitch": {
+     "medianAbsCents": 6.8,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -10.5,
+      -19.3,
+      -23.9,
+      -24.7,
+      -26.8,
+      -27.7,
+      -27.6,
+      -28,
+      -28.4
+     ],
+     "nhr": -18.117,
+     "air": -16.212,
+     "attack": 0.104
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      -1.9,
+      -4.9,
+      -9.8,
+      -6.4,
+      -9.8,
+      -8.5,
+      -14.7,
+      -14.4,
+      -20.1,
+      -17
+     ],
+     "nhr": -5.106,
+     "air": -16.566,
+     "attack": 0.099
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "2/10",
+     "t": 250.98,
+     "dur": 0.16,
+     "midi": 65,
+     "idx": 497,
+     "conflict": 2.41,
+     "sal": 11
+    },
+    {
+     "cleanHarm": "2/10",
+     "t": 78.48,
+     "dur": 0.16,
+     "midi": 65,
+     "idx": 122,
+     "conflict": 2.41,
+     "sal": 10.7
+    },
+    {
+     "cleanHarm": "4/10",
+     "t": 44.75,
+     "dur": 0.19,
+     "midi": 64,
+     "idx": 69,
+     "conflict": 10.71,
+     "sal": 21.5
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 39.26,
+     "dur": 0.21,
+     "midi": 60,
+     "idx": 62,
+     "conflict": 8,
+     "sal": 7.7
+    },
+    {
+     "cleanHarm": "0/10",
+     "t": 421.73,
+     "dur": 0.22,
+     "midi": 61,
+     "idx": 867,
+     "conflict": 4.59,
+     "sal": 8
+    },
+    {
+     "cleanHarm": "0/10",
+     "t": 249.23,
+     "dur": 0.22,
+     "midi": 61,
+     "idx": 492,
+     "conflict": 4.59,
+     "sal": 7.9
+    },
+    {
+     "cleanHarm": "2/10",
+     "t": 418.48,
+     "dur": 0.16,
+     "midi": 62,
+     "idx": 854,
+     "conflict": 4.87,
+     "sal": 9.6
+    },
+    {
+     "cleanHarm": "2/10",
+     "t": 73.48,
+     "dur": 0.16,
+     "midi": 62,
+     "idx": 104,
+     "conflict": 4.88,
+     "sal": 9.9
+    },
+    {
+     "cleanHarm": "0/10",
+     "t": 264.48,
+     "dur": 0.22,
+     "midi": 58,
+     "idx": 548,
+     "conflict": 6.73,
+     "sal": 8.2
+    },
+    {
+     "cleanHarm": "0/10",
+     "t": 91.98,
+     "dur": 0.22,
+     "midi": 58,
+     "idx": 173,
+     "conflict": 6.73,
+     "sal": 8.8
+    }
+   ],
+   "evals": 234
+  }
+ },
+ "vc": {
+  "spec": {
+   "preset": "chesterfield",
+   "pressure": 0.961,
+   "tension": 0.97,
+   "wetness": 0.191,
+   "flutter": 0.181,
+   "cheeks": 0.1,
+   "breath": 0.48,
+   "potency": 0.476,
+   "room": 0.361,
+   "decay": 0.319,
+   "surface": 2,
+   "swell": 0.083,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.398,
+  "fit": {
+   "before": {
+    "d": 1.28,
+    "comp": {
+     "harm": 1.618,
+     "noise": 1.456,
+     "air": 0,
+     "attack": 1.151
+    },
+    "pitch": {
+     "medianAbsCents": 2.1,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -4.9,
+      -19.1,
+      -17.9,
+      -24.3,
+      -26.8,
+      -27.1,
+      -27.6,
+      -28.3,
+      -32.2
+     ],
+     "nhr": -30.611,
+     "air": -22.204,
+     "attack": 0.04
+    }
+   },
+   "after": {
+    "d": 0.838,
+    "comp": {
+     "harm": 1.063,
+     "noise": 0.943,
+     "air": 0.028,
+     "attack": 0.605
+    },
+    "pitch": {
+     "medianAbsCents": 2.8,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -1.4,
+      -2.8,
+      -5.1,
+      -11.7,
+      -13.5,
+      -14.1,
+      -15.2,
+      -18,
+      -19
+     ],
+     "nhr": -22.359,
+     "air": -10.614,
+     "attack": 0.097
+    },
+    "pair": {
+     "ob": 0.275
+    }
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      -5.9,
+      -6,
+      -7,
+      -9.3,
+      -11.2,
+      -7.8,
+      -16.1,
+      -14.3,
+      -13.2,
+      -15.1
+     ],
+     "nhr": -10.167,
+     "air": -7.153,
+     "attack": 0.103
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "10/10",
+     "t": 78.28,
+     "dur": 0.16,
+     "midi": 50,
+     "idx": 109,
+     "conflict": 0,
+     "sal": 5.2
+    },
+    {
+     "cleanHarm": "10/10",
+     "t": 250.78,
+     "dur": 0.16,
+     "midi": 50,
+     "idx": 472,
+     "conflict": 0,
+     "sal": 5.4
+    },
+    {
+     "cleanHarm": "8/10",
+     "t": 112.98,
+     "dur": 0.16,
+     "midi": 46,
+     "idx": 241,
+     "conflict": 0.3,
+     "sal": 2.8
+    },
+    {
+     "cleanHarm": "8/10",
+     "t": 285.48,
+     "dur": 0.16,
+     "midi": 46,
+     "idx": 604,
+     "conflict": 0.3,
+     "sal": 2.9
+    },
+    {
+     "cleanHarm": "7/10",
+     "t": 417.23,
+     "dur": 0.16,
+     "midi": 45,
+     "idx": 814,
+     "conflict": 0.86,
+     "sal": 4.7
+    },
+    {
+     "cleanHarm": "7/10",
+     "t": 72.23,
+     "dur": 0.16,
+     "midi": 45,
+     "idx": 88,
+     "conflict": 0.86,
+     "sal": 4.1
+    },
+    {
+     "cleanHarm": "2/10",
+     "t": 337.75,
+     "dur": 2.681,
+     "midi": 48,
+     "idx": 710,
+     "conflict": 8.07,
+     "sal": 6.6
+    },
+    {
+     "cleanHarm": "2/10",
+     "t": 165.25,
+     "dur": 2.681,
+     "midi": 48,
+     "idx": 347,
+     "conflict": 8.07,
+     "sal": 6.8
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 308.5,
+     "dur": 0.19,
+     "midi": 55,
+     "idx": 669,
+     "conflict": 3.56,
+     "sal": 14.7
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 136,
+     "dur": 0.19,
+     "midi": 55,
+     "idx": 306,
+     "conflict": 3.56,
+     "sal": 15
+    }
+   ],
+   "evals": 216,
+   "refit": [
+    "ob"
+   ]
+  }
+ },
+ "cb": {
+  "spec": {
+   "preset": "outboard",
+   "pressure": 0.654,
+   "tension": 0,
+   "wetness": 0.03,
+   "flutter": 0.197,
+   "cheeks": 0.533,
+   "breath": 0,
+   "potency": 0.231,
+   "room": 0.22,
+   "decay": 0,
+   "surface": 2,
+   "swell": 0.064,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.2633,
+  "fit": {
+   "before": {
+    "d": 0.968,
+    "comp": {
+     "harm": 1.036,
+     "noise": 1.144,
+     "air": 0.542,
+     "attack": 0.882
+    },
+    "pitch": {
+     "medianAbsCents": 27.1,
+     "grossFrac": 0.11,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -15.9,
+      -19.6,
+      -25.2,
+      -27.8,
+      -30.3,
+      -32.4,
+      -33,
+      -33,
+      -35.7
+     ],
+     "nhr": -19.081,
+     "air": -21.523,
+     "attack": 0.072
+    }
+   },
+   "after": {
+    "d": 0.804,
+    "comp": {
+     "harm": 0.885,
+     "noise": 1.048,
+     "air": 0.436,
+     "attack": 0.48
+    },
+    "pitch": {
+     "medianAbsCents": 25.4,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -18.3,
+      -22.4,
+      -24.4,
+      -27.5,
+      -30.3,
+      -32.8,
+      -32.7,
+      -34.1,
+      -36
+     ],
+     "nhr": -19.636,
+     "air": -22.213,
+     "attack": 0.155
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      -8.6,
+      -3.1,
+      -19.8,
+      -22.2,
+      -25.4,
+      -33,
+      -36.6,
+      -28.1,
+      -34.9,
+      -33.7
+     ],
+     "nhr": -6.757,
+     "air": -23.722,
+     "attack": 0.106
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "10/10",
+     "t": 109.73,
+     "dur": 0.45,
+     "midi": 34,
+     "idx": 173,
+     "conflict": 0,
+     "sal": 11
+    },
+    {
+     "cleanHarm": "10/10",
+     "t": 282.23,
+     "dur": 0.45,
+     "midi": 34,
+     "idx": 457,
+     "conflict": 0,
+     "sal": 11.5
+    },
+    {
+     "cleanHarm": "10/10",
+     "t": 141.75,
+     "dur": 0.41,
+     "midi": 47,
+     "idx": 246,
+     "conflict": 0,
+     "sal": 4.3
+    },
+    {
+     "cleanHarm": "10/10",
+     "t": 314.25,
+     "dur": 0.41,
+     "midi": 47,
+     "idx": 530,
+     "conflict": 0,
+     "sal": 4.3
+    },
+    {
+     "cleanHarm": "10/10",
+     "t": 297.48,
+     "dur": 0.23,
+     "midi": 46,
+     "idx": 521,
+     "conflict": 0,
+     "sal": 3.3
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 195.07,
+     "dur": 0.29,
+     "midi": 36,
+     "idx": 288,
+     "conflict": 0.97,
+     "sal": 3.3
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 367.57,
+     "dur": 0.29,
+     "midi": 36,
+     "idx": 572,
+     "conflict": 0.97,
+     "sal": 3.3
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 265.73,
+     "dur": 0.19,
+     "midi": 41,
+     "idx": 394,
+     "conflict": 0.79,
+     "sal": 2.4
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 249.73,
+     "dur": 0.22,
+     "midi": 41,
+     "idx": 338,
+     "conflict": 0.82,
+     "sal": 4
+    }
+   ],
+   "evals": 161
+  }
+ },
+ "tpt": {
+  "spec": {
+   "preset": "reveille",
+   "pressure": 0.974,
+   "tension": 0.732,
+   "wetness": 0.139,
+   "flutter": 0.533,
+   "cheeks": 0.206,
+   "breath": 0.181,
+   "potency": 0.332,
+   "room": 0.05,
+   "decay": 0.18,
+   "surface": 2,
+   "swell": 0.115,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.1032,
+  "fit": {
+   "before": {
+    "d": 1.221,
+    "comp": {
+     "harm": 1.324,
+     "noise": 1.821,
+     "air": 0,
+     "attack": 1.057
+    },
+    "pitch": {
+     "medianAbsCents": 0.9,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -8.6,
+      -22.4,
+      -21.9,
+      -27.4,
+      -30.4,
+      -29.9,
+      -33.3,
+      -33.1,
+      -34.8
+     ],
+     "nhr": -33.842,
+     "air": -26.958,
+     "attack": 0.034
+    }
+   },
+   "after": {
+    "d": 0.847,
+    "comp": {
+     "harm": 1.085,
+     "noise": 0.982,
+     "air": 0,
+     "attack": 0.578
+    },
+    "pitch": {
+     "medianAbsCents": 4,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -2.8,
+      -16.6,
+      -17.9,
+      -22.2,
+      -23.7,
+      -25.6,
+      -25.6,
+      -26.5,
+      -26.7
+     ],
+     "nhr": -20.44,
+     "air": -19.202,
+     "attack": 0.101
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      -7,
+      -5.8,
+      -5.6,
+      -5.9,
+      -13.3,
+      -11.5,
+      -19.8,
+      -15.2,
+      -20.9,
+      -19.3
+     ],
+     "nhr": -0.485,
+     "air": -16.189,
+     "attack": 0.094
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "3/10",
+     "t": 277.23,
+     "dur": 0.22,
+     "midi": 58,
+     "idx": 724,
+     "conflict": 2.36,
+     "sal": 6.7
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 104.73,
+     "dur": 0.22,
+     "midi": 58,
+     "idx": 195,
+     "conflict": 2.36,
+     "sal": 6.6
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 142.25,
+     "dur": 0.3,
+     "midi": 78,
+     "idx": 310,
+     "conflict": 9.3,
+     "sal": 5.5
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 314.75,
+     "dur": 0.3,
+     "midi": 78,
+     "idx": 839,
+     "conflict": 9.3,
+     "sal": 5.5
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 17.99,
+     "dur": 0.22,
+     "midi": 70,
+     "idx": 49,
+     "conflict": 4,
+     "sal": 6
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 189.49,
+     "dur": 0.24,
+     "midi": 60,
+     "idx": 544,
+     "conflict": 6,
+     "sal": 7.5
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 361.99,
+     "dur": 0.24,
+     "midi": 60,
+     "idx": 1073,
+     "conflict": 6,
+     "sal": 7.4
+    },
+    {
+     "cleanHarm": "2/10",
+     "t": 40,
+     "dur": 0.24,
+     "midi": 62,
+     "idx": 115,
+     "conflict": 8,
+     "sal": 10.3
+    },
+    {
+     "cleanHarm": "2/10",
+     "t": 112.73,
+     "dur": 0.22,
+     "midi": 70,
+     "idx": 212,
+     "conflict": 2.16,
+     "sal": 12.8
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 296.73,
+     "dur": 0.25,
+     "midi": 57,
+     "idx": 770,
+     "conflict": 7.2,
+     "sal": 5.9
+    }
+   ],
+   "evals": 237
+  }
+ },
+ "hn": {
+  "spec": {
+   "preset": "chesterfield",
+   "pressure": 1,
+   "tension": 0.97,
+   "wetness": 0.323,
+   "flutter": 0.325,
+   "cheeks": 0.146,
+   "breath": 0.565,
+   "potency": 0.072,
+   "room": 0.578,
+   "decay": 0.433,
+   "surface": 2,
+   "swell": 0.075,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.3484,
+  "fit": {
+   "before": {
+    "d": 1.401,
+    "comp": {
+     "harm": 1.687,
+     "noise": 1.858,
+     "air": 0.025,
+     "attack": 1.302
+    },
+    "pitch": {
+     "medianAbsCents": 1.7,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -5.5,
+      -20.7,
+      -19.5,
+      -25.1,
+      -27.1,
+      -28,
+      -30.2,
+      -29.3,
+      -33.4
+     ],
+     "nhr": -29.831,
+     "air": -23.563,
+     "attack": 0.042
+    }
+   },
+   "after": {
+    "d": 0.948,
+    "comp": {
+     "harm": 1.151,
+     "noise": 0.706,
+     "air": 0.793,
+     "attack": 0.871
+    },
+    "pitch": {
+     "medianAbsCents": 7.6,
+     "grossFrac": 0.1,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      -0.7,
+      -1,
+      -8.4,
+      -16.5,
+      -15.4,
+      -17.9,
+      -18.4,
+      -18.3,
+      -18.5,
+      -19.1
+     ],
+     "nhr": -13.857,
+     "air": -8.264,
+     "attack": 0.071
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      -14.1,
+      -0.9,
+      -13.5,
+      -8.1,
+      -14.8,
+      -14.5,
+      -22.4,
+      -16.1,
+      -22.7,
+      -17.3
+     ],
+     "nhr": -7.877,
+     "air": -14.609,
+     "attack": 0.091
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "5/10",
+     "t": 17.99,
+     "dur": 0.22,
+     "midi": 58,
+     "idx": 74,
+     "conflict": 2.6,
+     "sal": 6.2
+    },
+    {
+     "cleanHarm": "4/10",
+     "t": 394.25,
+     "dur": 1.92,
+     "midi": 57,
+     "idx": 1133,
+     "conflict": 5.44,
+     "sal": 9.8
+    },
+    {
+     "cleanHarm": "4/10",
+     "t": 221.75,
+     "dur": 1.92,
+     "midi": 57,
+     "idx": 629,
+     "conflict": 5.44,
+     "sal": 9.5
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 141.25,
+     "dur": 1.9,
+     "midi": 59,
+     "idx": 433,
+     "conflict": 9.37,
+     "sal": 3.8
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 313.75,
+     "dur": 1.9,
+     "midi": 59,
+     "idx": 937,
+     "conflict": 9.37,
+     "sal": 3.8
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 50.5,
+     "dur": 0.95,
+     "midi": 62,
+     "idx": 202,
+     "conflict": 1.92,
+     "sal": 7.6
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 318.5,
+     "dur": 0.24,
+     "midi": 55,
+     "idx": 947,
+     "conflict": 2.63,
+     "sal": 13.1
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 146,
+     "dur": 0.24,
+     "midi": 55,
+     "idx": 443,
+     "conflict": 2.63,
+     "sal": 13
+    },
+    {
+     "cleanHarm": "7/10",
+     "t": 214.75,
+     "dur": 0.9,
+     "midi": 68,
+     "idx": 623,
+     "conflict": 3.63,
+     "sal": 3.8
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 91.23,
+     "dur": 0.96,
+     "midi": 70,
+     "idx": 268,
+     "conflict": 8.97,
+     "sal": 2.6
+    }
+   ],
+   "evals": 234
+  }
+ },
+ "tbn": {
+  "spec": {
+   "preset": "alibi",
+   "pressure": 0.7,
+   "tension": 0.168,
+   "wetness": 0.084,
+   "flutter": 0.202,
+   "cheeks": 0.776,
+   "breath": 0.481,
+   "potency": 0.705,
+   "room": 0.614,
+   "decay": 0,
+   "surface": 3,
+   "swell": 0.021,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.09831,
+  "fit": {
+   "before": {
+    "d": 1.075,
+    "comp": {
+     "harm": 1.429,
+     "noise": 0.859,
+     "air": 0,
+     "attack": 0.976
+    },
+    "pitch": {
+     "medianAbsCents": 1.4,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -14.4,
+      -20.6,
+      -25.8,
+      -29.4,
+      -30,
+      -31.1,
+      -32.9,
+      -35.4,
+      -37.2
+     ],
+     "nhr": -25.953,
+     "air": -31.145,
+     "attack": 0.032
+    }
+   },
+   "after": {
+    "d": 0.892,
+    "comp": {
+     "harm": 1.324,
+     "noise": 0.604,
+     "air": 0,
+     "attack": 0.512
+    },
+    "pitch": {
+     "medianAbsCents": 6.5,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -14.2,
+      -20.3,
+      -25.1,
+      -26.9,
+      -26.7,
+      -28.2,
+      -26.7,
+      -28.5,
+      -28.5
+     ],
+     "nhr": -20.647,
+     "air": -14.754,
+     "attack": 0.06
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      -6.4,
+      -6.2,
+      -7.4,
+      -6,
+      -11,
+      -12.9,
+      -15.6,
+      -13.5,
+      -16.2,
+      -14.8
+     ],
+     "nhr": -9.675,
+     "air": -6.202,
+     "attack": 0.056
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "2/10",
+     "t": 52.76,
+     "dur": 0.26,
+     "midi": 50,
+     "idx": 208,
+     "conflict": 1.69,
+     "sal": 4.2
+    },
+    {
+     "cleanHarm": "0/10",
+     "t": 50.76,
+     "dur": 0.26,
+     "midi": 50,
+     "idx": 204,
+     "conflict": 3.22,
+     "sal": 4.2
+    },
+    {
+     "cleanHarm": "0/10",
+     "t": 47.3,
+     "dur": 0.25,
+     "midi": 47,
+     "idx": 192,
+     "conflict": 4.9,
+     "sal": 7.3
+    },
+    {
+     "cleanHarm": "0/10",
+     "t": 44.75,
+     "dur": 0.24,
+     "midi": 45,
+     "idx": 180,
+     "conflict": 5.88,
+     "sal": 7.5
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 41,
+     "dur": 0.24,
+     "midi": 48,
+     "idx": 156,
+     "conflict": 7,
+     "sal": 3
+    },
+    {
+     "cleanHarm": "0/10",
+     "t": 321.75,
+     "dur": 0.24,
+     "midi": 47,
+     "idx": 1339,
+     "conflict": 5.9,
+     "sal": 17.3
+    },
+    {
+     "cleanHarm": "2/10",
+     "t": 39.5,
+     "dur": 0.48,
+     "midi": 46,
+     "idx": 145,
+     "conflict": 6.2,
+     "sal": 5.6
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 317.75,
+     "dur": 0.24,
+     "midi": 55,
+     "idx": 1316,
+     "conflict": 6.36,
+     "sal": 4.9
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 145.25,
+     "dur": 0.24,
+     "midi": 55,
+     "idx": 604,
+     "conflict": 6.36,
+     "sal": 4.8
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 275.73,
+     "dur": 0.18,
+     "midi": 46,
+     "idx": 1069,
+     "conflict": 5.38,
+     "sal": 4.8
+    }
+   ],
+   "evals": 185
+  }
+ },
+ "tba": {
+  "spec": {
+   "preset": "basso",
+   "pressure": 0.785,
+   "tension": 0.109,
+   "wetness": 0.233,
+   "flutter": 0.58,
+   "cheeks": 1,
+   "breath": 0,
+   "potency": 0,
+   "room": 0.368,
+   "decay": 0.424,
+   "surface": 2,
+   "swell": 0.024,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.1678,
+  "fit": {
+   "before": {
+    "d": 1.381,
+    "comp": {
+     "harm": 0.978,
+     "noise": 1.501,
+     "air": 3,
+     "attack": 0.788
+    },
+    "pitch": {
+     "medianAbsCents": 0.7,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -17.5,
+      -20.9,
+      -18.8,
+      -27.8,
+      -32.1,
+      -34.3,
+      -34.4,
+      -35.4,
+      -36.9
+     ],
+     "nhr": -34.306,
+     "air": -22.484,
+     "attack": 0.158
+    }
+   },
+   "after": {
+    "d": 0.962,
+    "comp": {
+     "harm": 0.594,
+     "noise": 0.729,
+     "air": 3,
+     "attack": 0.377
+    },
+    "pitch": {
+     "medianAbsCents": 1.4,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -19,
+      -17.6,
+      -28.1,
+      -32.5,
+      -36.5,
+      -38.4,
+      -38.3,
+      -39.3,
+      -40.6
+     ],
+     "nhr": -25.22,
+     "air": -24.409,
+     "attack": 0.143
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      -0.2,
+      0,
+      -22.7,
+      -27.2,
+      -44,
+      -33.1,
+      -47.1,
+      -50,
+      -50,
+      -50
+     ],
+     "nhr": -18.033,
+     "air": -70.232,
+     "attack": 0.19
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "5/10",
+     "t": 217.75,
+     "dur": 3.92,
+     "midi": 26,
+     "idx": 187,
+     "conflict": 1,
+     "sal": 1.8
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 221.75,
+     "dur": 3.92,
+     "midi": 26,
+     "idx": 188,
+     "conflict": 1,
+     "sal": 0.9
+    }
+   ],
+   "evals": 210
+  }
+ },
+ "picc": {
+  "spec": {
+   "preset": "squeaker",
+   "pressure": 0.479,
+   "tension": 0.865,
+   "wetness": 0.432,
+   "flutter": 0.253,
+   "cheeks": 0.352,
+   "breath": 0.504,
+   "potency": 1,
+   "room": 0.557,
+   "decay": 0.518,
+   "surface": 3,
+   "swell": 0.074,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.9909,
+  "fit": {
+   "before": {
+    "d": 1.438,
+    "comp": {
+     "harm": 1.427,
+     "noise": 1.184,
+     "air": 1.946,
+     "attack": 1.129
+    },
+    "pitch": {
+     "medianAbsCents": 1.1,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -3.5,
+      -11.7,
+      -19.5,
+      -19.6
+     ],
+     "nhr": -27.052,
+     "air": -38.739,
+     "attack": 0.02
+    }
+   },
+   "after": {
+    "d": 0.706,
+    "comp": {
+     "harm": 0.959,
+     "noise": 0.341,
+     "air": 0.066,
+     "attack": 0.741
+    },
+    "pitch": {
+     "medianAbsCents": 4.2,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -12.7,
+      -28,
+      -37.1,
+      -44.1
+     ],
+     "nhr": -14.747,
+     "air": -71.574,
+     "attack": 0.074
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      0,
+      -7.8,
+      -18.5,
+      -27.8,
+      -33.2
+     ],
+     "nhr": -0.406,
+     "air": -60.126,
+     "attack": 0.096
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "5/9",
+     "t": 168,
+     "dur": 0.2,
+     "midi": 91,
+     "idx": 103,
+     "conflict": 5.93,
+     "sal": 12.1
+    },
+    {
+     "cleanHarm": "5/9",
+     "t": 340.5,
+     "dur": 0.2,
+     "midi": 91,
+     "idx": 232,
+     "conflict": 5.93,
+     "sal": 12.4
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 28,
+     "dur": 0.48,
+     "midi": 90,
+     "idx": 20,
+     "conflict": 6.35,
+     "sal": 29.6
+    },
+    {
+     "cleanHarm": "4/8",
+     "t": 31,
+     "dur": 0.48,
+     "midi": 94,
+     "idx": 32,
+     "conflict": 7.33,
+     "sal": 18.7
+    },
+    {
+     "cleanHarm": "4/8",
+     "t": 35,
+     "dur": 0.48,
+     "midi": 94,
+     "idx": 48,
+     "conflict": 9.1,
+     "sal": 19.7
+    },
+    {
+     "cleanHarm": "2/6",
+     "t": 33,
+     "dur": 0.48,
+     "midi": 98,
+     "idx": 40,
+     "conflict": 9.13,
+     "sal": 19.9
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 342.25,
+     "dur": 0.2,
+     "midi": 90,
+     "idx": 239,
+     "conflict": 11.11,
+     "sal": 22.5
+    },
+    {
+     "cleanHarm": "1/5",
+     "t": 4.54,
+     "dur": 0.16,
+     "midi": 100,
+     "idx": 4,
+     "conflict": 9.78,
+     "sal": 4.7
+    },
+    {
+     "cleanHarm": "1/5",
+     "t": 6.54,
+     "dur": 0.16,
+     "midi": 100,
+     "idx": 14,
+     "conflict": 9.78,
+     "sal": 5.1
+    },
+    {
+     "cleanHarm": "2/10",
+     "t": 354.23,
+     "dur": 0.24,
+     "midi": 81,
+     "idx": 261,
+     "conflict": 3.25,
+     "sal": 18.8
+    }
+   ],
+   "evals": 229
+  }
+ },
+ "fl": {
+  "spec": {
+   "preset": "valve",
+   "pressure": 0.477,
+   "tension": 0.252,
+   "wetness": 0.268,
+   "flutter": 0.339,
+   "cheeks": 0.561,
+   "breath": 0.14,
+   "potency": 0.577,
+   "room": 0.454,
+   "decay": 0.756,
+   "surface": 3,
+   "swell": 0.022,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.8857,
+  "fit": {
+   "before": {
+    "d": 0.894,
+    "comp": {
+     "harm": 0.694,
+     "noise": 0.522,
+     "air": 2.008,
+     "attack": 0.926
+    },
+    "pitch": {
+     "medianAbsCents": 1183.9,
+     "grossFrac": 0.6,
+     "ok": false
+    },
+    "fp": {
+     "H": [
+      0,
+      -10.5,
+      -12.9,
+      -14.2,
+      -15.3,
+      -17.3,
+      -18.4,
+      -19.9,
+      -21.3,
+      -22.8
+     ],
+     "nhr": -7.717,
+     "air": -17.285,
+     "attack": 0.017
+    }
+   },
+   "after": {
+    "d": 0.512,
+    "comp": {
+     "harm": 0.738,
+     "noise": 0.3,
+     "air": 0,
+     "attack": 0.693
+    },
+    "pitch": {
+     "medianAbsCents": 2.7,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -17.8,
+      -26.8,
+      -36.1,
+      -42.3,
+      -46,
+      -48,
+      -49.4,
+      -50,
+      -50
+     ],
+     "nhr": -23.84,
+     "air": -63.131,
+     "attack": 0.031
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      0,
+      -9,
+      -12.3,
+      -16.8,
+      -22.9,
+      -28.5,
+      -28.8,
+      -33.3,
+      -34.7,
+      -37.3
+     ],
+     "nhr": 1.278,
+     "air": -34.226,
+     "attack": 0.038
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "6/10",
+     "t": 117.03,
+     "dur": 0.15,
+     "midi": 89,
+     "idx": 224,
+     "conflict": 7.07,
+     "sal": 7.7
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 289.53,
+     "dur": 0.15,
+     "midi": 89,
+     "idx": 667,
+     "conflict": 7.07,
+     "sal": 7.7
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 63.76,
+     "dur": 0.15,
+     "midi": 78,
+     "idx": 121,
+     "conflict": 5.59,
+     "sal": 4.7
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 394.25,
+     "dur": 1.92,
+     "midi": 79,
+     "idx": 986,
+     "conflict": 6.79,
+     "sal": 10.3
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 221.75,
+     "dur": 1.92,
+     "midi": 79,
+     "idx": 543,
+     "conflict": 6.79,
+     "sal": 7.3
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 38,
+     "dur": 1,
+     "midi": 83,
+     "idx": 86,
+     "conflict": 7.35,
+     "sal": 8.4
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 57.76,
+     "dur": 0.15,
+     "midi": 76,
+     "idx": 106,
+     "conflict": 8.97,
+     "sal": 2.7
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 280.23,
+     "dur": 0.95,
+     "midi": 83,
+     "idx": 657,
+     "conflict": 9.47,
+     "sal": 8.5
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 340.25,
+     "dur": 0.2,
+     "midi": 82,
+     "idx": 864,
+     "conflict": 13.58,
+     "sal": 5.9
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 167.75,
+     "dur": 0.2,
+     "midi": 82,
+     "idx": 421,
+     "conflict": 13.58,
+     "sal": 5.4
+    }
+   ],
+   "evals": 243
+  }
+ },
+ "ob": {
+  "spec": {
+   "preset": "chesterfield",
+   "pressure": 1,
+   "tension": 0.97,
+   "wetness": 0.057,
+   "flutter": 0.8,
+   "cheeks": 0.1,
+   "breath": 0.325,
+   "potency": 0,
+   "room": 0.05,
+   "decay": 0.325,
+   "surface": 1,
+   "swell": 0.103,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.2732,
+  "fit": {
+   "before": {
+    "d": 1.177,
+    "comp": {
+     "harm": 1.317,
+     "noise": 1.112,
+     "air": 0.707,
+     "attack": 1.189
+    },
+    "pitch": {
+     "medianAbsCents": 4.2,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -5.1,
+      -19.7,
+      -17.5,
+      -24.4,
+      -25.3,
+      -27.2,
+      -28.2,
+      -28.7,
+      -31.1
+     ],
+     "nhr": -21.034,
+     "air": -25.186,
+     "attack": 0.046
+    }
+   },
+   "after": {
+    "d": 0.944,
+    "comp": {
+     "harm": 1.124,
+     "noise": 0.652,
+     "air": 1.047,
+     "attack": 0.559
+    },
+    "pitch": {
+     "medianAbsCents": 6.6,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -2.7,
+      -8.4,
+      -17.4,
+      -17.3,
+      -20.2,
+      -23.6,
+      -23.4,
+      -25.4,
+      -24.9
+     ],
+     "nhr": -16.244,
+     "air": -20.102,
+     "attack": 0.118
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      -7,
+      -5.5,
+      -4.6,
+      -9.8,
+      -15.3,
+      -15.7,
+      -23.1,
+      -21.8,
+      -27.6,
+      -26.5
+     ],
+     "nhr": -2.731,
+     "air": -27.864,
+     "attack": 0.111
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "1/10",
+     "t": 189.49,
+     "dur": 0.24,
+     "midi": 60,
+     "idx": 688,
+     "conflict": 6,
+     "sal": 7.5
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 361.99,
+     "dur": 0.24,
+     "midi": 60,
+     "idx": 1382,
+     "conflict": 6,
+     "sal": 7.4
+    },
+    {
+     "cleanHarm": "2/10",
+     "t": 40,
+     "dur": 0.24,
+     "midi": 62,
+     "idx": 119,
+     "conflict": 8,
+     "sal": 10.3
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 15.27,
+     "dur": 0.24,
+     "midi": 76,
+     "idx": 55,
+     "conflict": 2.88,
+     "sal": 5.7
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 28,
+     "dur": 0.48,
+     "midi": 78,
+     "idx": 61,
+     "conflict": 7.15,
+     "sal": 28.5
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 31,
+     "dur": 0.48,
+     "midi": 82,
+     "idx": 76,
+     "conflict": 8.13,
+     "sal": 17.1
+    },
+    {
+     "cleanHarm": "2/10",
+     "t": 43.5,
+     "dur": 0.24,
+     "midi": 78,
+     "idx": 130,
+     "conflict": 8.98,
+     "sal": 18
+    },
+    {
+     "cleanHarm": "2/10",
+     "t": 45,
+     "dur": 0.24,
+     "midi": 77,
+     "idx": 136,
+     "conflict": 9.59,
+     "sal": 14.5
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 35,
+     "dur": 0.48,
+     "midi": 82,
+     "idx": 96,
+     "conflict": 10.69,
+     "sal": 18.4
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 33,
+     "dur": 0.48,
+     "midi": 86,
+     "idx": 86,
+     "conflict": 10.73,
+     "sal": 25
+    }
+   ],
+   "evals": 194
+  }
+ },
+ "cl": {
+  "spec": {
+   "preset": "reveille",
+   "pressure": 0.455,
+   "tension": 0.373,
+   "wetness": 0.03,
+   "flutter": 0.381,
+   "cheeks": 0.828,
+   "breath": 0.096,
+   "potency": 0,
+   "room": 0.7,
+   "decay": 0.566,
+   "surface": 4,
+   "swell": 0.085,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 1.119,
+  "fit": {
+   "before": {
+    "d": 1.822,
+    "comp": {
+     "harm": 2.311,
+     "noise": 2.652,
+     "air": 0,
+     "attack": 0.966
+    },
+    "pitch": {
+     "medianAbsCents": 0.5,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -8.2,
+      -20,
+      -20.7,
+      -25,
+      -29.5,
+      -29.3,
+      -30.8,
+      -32.8,
+      -33.4
+     ],
+     "nhr": -34.658,
+     "air": -23.612,
+     "attack": 0.034
+    }
+   },
+   "after": {
+    "d": 1.443,
+    "comp": {
+     "harm": 2.609,
+     "noise": 0.648,
+     "air": 0,
+     "attack": 0.353
+    },
+    "pitch": {
+     "medianAbsCents": 20.4,
+     "grossFrac": 0.1,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      -0.9,
+      -6.3,
+      -21,
+      -27.4,
+      -29.1,
+      -34.4,
+      -40.2,
+      -43.2,
+      -45,
+      -46.6
+     ],
+     "nhr": -7.518,
+     "air": -61.533,
+     "attack": 0.121
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      -23.2,
+      -3.3,
+      -17.9,
+      -4.2,
+      -17.8,
+      -6.2,
+      -22.8,
+      -6.2,
+      -16.5,
+      -10.6
+     ],
+     "nhr": -9.232,
+     "air": -4.631,
+     "attack": 0.138
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "5/10",
+     "t": 188.99,
+     "dur": 0.24,
+     "midi": 41,
+     "idx": 770,
+     "conflict": 2.5,
+     "sal": 18.2
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 361.49,
+     "dur": 0.24,
+     "midi": 41,
+     "idx": 1524,
+     "conflict": 2.5,
+     "sal": 16.5
+    },
+    {
+     "cleanHarm": "4/10",
+     "t": 185.23,
+     "dur": 0.48,
+     "midi": 38,
+     "idx": 731,
+     "conflict": 2.8,
+     "sal": 4.3
+    },
+    {
+     "cleanHarm": "4/10",
+     "t": 357.73,
+     "dur": 0.48,
+     "midi": 38,
+     "idx": 1485,
+     "conflict": 2.8,
+     "sal": 4.4
+    },
+    {
+     "cleanHarm": "0/10",
+     "t": 211.75,
+     "dur": 1.9,
+     "midi": 50,
+     "idx": 849,
+     "conflict": 3.75,
+     "sal": 4
+    },
+    {
+     "cleanHarm": "0/10",
+     "t": 384.25,
+     "dur": 1.9,
+     "midi": 50,
+     "idx": 1603,
+     "conflict": 3.75,
+     "sal": 4.2
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 28.5,
+     "dur": 0.22,
+     "midi": 40,
+     "idx": 61,
+     "conflict": 6.66,
+     "sal": 2.6
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 31.5,
+     "dur": 0.22,
+     "midi": 40,
+     "idx": 67,
+     "conflict": 6.88,
+     "sal": 8.5
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 382.25,
+     "dur": 1.9,
+     "midi": 61,
+     "idx": 1602,
+     "conflict": 3.95,
+     "sal": 3.1
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 209.75,
+     "dur": 1.9,
+     "midi": 61,
+     "idx": 848,
+     "conflict": 3.95,
+     "sal": 3.3
+    }
+   ],
+   "evals": 203
+  }
+ },
+ "bsn": {
+  "spec": {
+   "preset": "outboard",
+   "pressure": 0.669,
+   "tension": 0.258,
+   "wetness": 0.185,
+   "flutter": 0.167,
+   "cheeks": 0.677,
+   "breath": 0.168,
+   "potency": 0.241,
+   "room": 0.505,
+   "decay": 0.054,
+   "surface": 2,
+   "swell": 0.048,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.472,
+  "fit": {
+   "before": {
+    "d": 1.483,
+    "comp": {
+     "harm": 2.213,
+     "noise": 1.225,
+     "air": 0,
+     "attack": 0.734
+    },
+    "pitch": {
+     "medianAbsCents": 19.7,
+     "grossFrac": 0.2,
+     "ok": false
+    },
+    "fp": {
+     "H": [
+      0,
+      -13.5,
+      -19.4,
+      -25.8,
+      -29.2,
+      -29.8,
+      -30.7,
+      -32.7,
+      -34,
+      -35
+     ],
+     "nhr": -23.323,
+     "air": -22.877,
+     "attack": 0.052
+    }
+   },
+   "after": {
+    "d": 1.39,
+    "comp": {
+     "harm": 2.14,
+     "noise": 1.053,
+     "air": 0,
+     "attack": 0.591
+    },
+    "pitch": {
+     "medianAbsCents": 29.3,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -13.2,
+      -19,
+      -24.2,
+      -28.7,
+      -28.3,
+      -29.4,
+      -30.3,
+      -32.5,
+      -32.4
+     ],
+     "nhr": -22.417,
+     "air": -14.155,
+     "attack": 0.09
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      -16,
+      -4.9,
+      -20.1,
+      -9.5,
+      -14.7,
+      -9.8,
+      -12.9,
+      -13,
+      -18.6,
+      -12.6
+     ],
+     "nhr": -8.257,
+     "air": -1.862,
+     "attack": 0.084
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "3/10",
+     "t": 163.25,
+     "dur": 1.92,
+     "midi": 40,
+     "idx": 437,
+     "conflict": 5.4,
+     "sal": 10.3
+    },
+    {
+     "cleanHarm": "3/10",
+     "t": 335.75,
+     "dur": 1.92,
+     "midi": 40,
+     "idx": 973,
+     "conflict": 5.4,
+     "sal": 10.1
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 340.75,
+     "dur": 0.26,
+     "midi": 36,
+     "idx": 987,
+     "conflict": 7.56,
+     "sal": 4.6
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 168.25,
+     "dur": 0.26,
+     "midi": 36,
+     "idx": 451,
+     "conflict": 7.56,
+     "sal": 4.8
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 181.75,
+     "dur": 0.15,
+     "midi": 48,
+     "idx": 501,
+     "conflict": 3.5,
+     "sal": 2.6
+    },
+    {
+     "cleanHarm": "1/10",
+     "t": 354.25,
+     "dur": 0.15,
+     "midi": 48,
+     "idx": 1037,
+     "conflict": 3.5,
+     "sal": 2.5
+    },
+    {
+     "cleanHarm": "2/10",
+     "t": 52.76,
+     "dur": 0.26,
+     "midi": 50,
+     "idx": 148,
+     "conflict": 1.69,
+     "sal": 4.2
+    },
+    {
+     "cleanHarm": "0/10",
+     "t": 49.76,
+     "dur": 0.26,
+     "midi": 50,
+     "idx": 142,
+     "conflict": 3.06,
+     "sal": 4.3
+    },
+    {
+     "cleanHarm": "0/10",
+     "t": 47.3,
+     "dur": 0.25,
+     "midi": 47,
+     "idx": 133,
+     "conflict": 4.9,
+     "sal": 7.3
+    },
+    {
+     "cleanHarm": "0/10",
+     "t": 44,
+     "dur": 0.24,
+     "midi": 43,
+     "idx": 120,
+     "conflict": 6.21,
+     "sal": 5.3
+    }
+   ],
+   "evals": 217
+  }
+ },
+ "pno": {
+  "spec": {
+   "preset": "valve",
+   "pressure": 0.422,
+   "tension": 0.335,
+   "wetness": 0.177,
+   "flutter": 0.15,
+   "cheeks": 0.626,
+   "breath": 0.6,
+   "potency": 0.1,
+   "room": 0.324,
+   "decay": 0.274,
+   "surface": 2,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 1.143,
+  "fit": {
+   "before": {
+    "d": 1.274,
+    "comp": {
+     "harm": 2.001,
+     "noise": 1.157,
+     "air": 0,
+     "attack": 0.726,
+     "decay": 1.128
+    },
+    "pitch": {
+     "medianAbsCents": 60.3,
+     "grossFrac": 0.1,
+     "ok": false
+    },
+    "fp": {
+     "H": [
+      0,
+      -12.7,
+      -18.4,
+      -24.7,
+      -26.9,
+      -27.3,
+      -30.3,
+      -31.2,
+      -30.9,
+      -30.7
+     ],
+     "nhr": -23.528,
+     "air": -7.059,
+     "attack": 0.023,
+     "decay": 0.107
+    }
+   },
+   "after": {
+    "d": 1.078,
+    "comp": {
+     "harm": 1.945,
+     "noise": 0.917,
+     "air": 0,
+     "attack": 0.633,
+     "decay": 0.602
+    },
+    "pitch": {
+     "medianAbsCents": 21.8,
+     "grossFrac": 0.1,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -13.8,
+      -17.7,
+      -25.6,
+      -28.8,
+      -26.4,
+      -26.9,
+      -28.2,
+      -29.8,
+      -29.2
+     ],
+     "nhr": -19.125,
+     "air": -2.236,
+     "attack": 0.022,
+     "decay": 0.189
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      -11.1,
+      -5.1,
+      -4.1,
+      -14.9,
+      -24.2,
+      -11.5,
+      -23.1,
+      -28.4,
+      -24.2,
+      -22.5
+     ],
+     "nhr": -13.666,
+     "air": 4.533,
+     "attack": 0.041,
+     "decay": 0.318
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "10/10",
+     "t": 233.25,
+     "dur": 0.24,
+     "midi": 49,
+     "idx": 218,
+     "conflict": 0,
+     "sal": 4.1
+    },
+    {
+     "cleanHarm": "10/10",
+     "t": 405.75,
+     "dur": 0.24,
+     "midi": 49,
+     "idx": 441,
+     "conflict": 0,
+     "sal": 4.7
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 401.75,
+     "dur": 0.119,
+     "midi": 37,
+     "idx": 415,
+     "conflict": 0.43,
+     "sal": 6.3
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 399.74,
+     "dur": 0.081,
+     "midi": 37,
+     "idx": 403,
+     "conflict": 0.43,
+     "sal": 5.9
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 227.75,
+     "dur": 0.19,
+     "midi": 38,
+     "idx": 182,
+     "conflict": 0.54,
+     "sal": 10.6
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 231.75,
+     "dur": 0.2,
+     "midi": 38,
+     "idx": 208,
+     "conflict": 0.57,
+     "sal": 13.1
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 230,
+     "dur": 0.16,
+     "midi": 39,
+     "idx": 196,
+     "conflict": 0.74,
+     "sal": 6.6
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 403.5,
+     "dur": 0.16,
+     "midi": 39,
+     "idx": 427,
+     "conflict": 0.74,
+     "sal": 4.9
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 235.75,
+     "dur": 1.9,
+     "midi": 26,
+     "idx": 219,
+     "conflict": 0.86,
+     "sal": 3
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 239.75,
+     "dur": 1.9,
+     "midi": 26,
+     "idx": 221,
+     "conflict": 0.86,
+     "sal": 3.5
+    }
+   ],
+   "evals": 225
+  }
+ },
+ "timp": {
+  "spec": {
+   "preset": "puncture",
+   "pressure": 0.692,
+   "tension": 0.344,
+   "wetness": 0.054,
+   "flutter": 0.718,
+   "cheeks": 0.508,
+   "breath": 0.097,
+   "potency": 0.542,
+   "room": 0.216,
+   "decay": 0.9,
+   "surface": 1,
+   "duration": 0.3,
+   "bend": -1,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 1.335,
+  "fit": {
+   "before": {
+    "d": 0.813,
+    "comp": {
+     "harm": 0.835,
+     "noise": 1.575,
+     "air": 0.034,
+     "attack": 0.473,
+     "decay": 0.759
+    },
+    "pitch": {
+     "medianAbsCents": 4.9,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -7.2,
+      -17.9,
+      -22.2,
+      -25,
+      -29.1,
+      -28.5,
+      -29.6,
+      -31.2,
+      -30.9
+     ],
+     "nhr": -21.347,
+     "air": -18.015,
+     "attack": 0.062,
+     "decay": 0.205
+    }
+   },
+   "after": {
+    "d": 0.661,
+    "comp": {
+     "harm": 0.816,
+     "noise": 1.382,
+     "air": 0.01,
+     "attack": 0.342,
+     "decay": 0.294
+    },
+    "pitch": {
+     "medianAbsCents": 17.7,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -9.1,
+      -17.7,
+      -26.1,
+      -27.7,
+      -28.5,
+      -31,
+      -31.6,
+      -30.1,
+      -33.1
+     ],
+     "nhr": -18.849,
+     "air": -18.495,
+     "attack": 0.034,
+     "decay": 0.122
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      0,
+      -10.2,
+      -18.6,
+      -20.3,
+      -19.7,
+      -17.3,
+      -25,
+      -18.8,
+      -23.5,
+      -26.6
+     ],
+     "nhr": -2.074,
+     "air": -12.437,
+     "attack": 0.028,
+     "decay": 0.108
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "10/10",
+     "t": 138.774,
+     "dur": 0.45,
+     "midi": 47,
+     "idx": 143,
+     "conflict": 0.45,
+     "sal": 5.4
+    },
+    {
+     "cleanHarm": "10/10",
+     "t": 311.274,
+     "dur": 0.45,
+     "midi": 47,
+     "idx": 364,
+     "conflict": 0.45,
+     "sal": 5.4
+    },
+    {
+     "cleanHarm": "10/10",
+     "t": 157.769,
+     "dur": 0.45,
+     "midi": 48,
+     "idx": 171,
+     "conflict": 1.32,
+     "sal": 1.4
+    },
+    {
+     "cleanHarm": "10/10",
+     "t": 104.769,
+     "dur": 0.45,
+     "midi": 46,
+     "idx": 88,
+     "conflict": 0,
+     "sal": 1.4
+    },
+    {
+     "cleanHarm": "10/10",
+     "t": 330.269,
+     "dur": 0.45,
+     "midi": 48,
+     "idx": 392,
+     "conflict": 1.32,
+     "sal": 1.4
+    },
+    {
+     "cleanHarm": "10/10",
+     "t": 277.269,
+     "dur": 0.45,
+     "midi": 46,
+     "idx": 309,
+     "conflict": 0,
+     "sal": 1.4
+    }
+   ],
+   "evals": 177
+  }
+ },
+ "snare": {
+  "spec": {
+   "preset": "morse",
+   "pressure": 0.623,
+   "tension": 0.51,
+   "wetness": 0.03,
+   "flutter": 0.195,
+   "cheeks": 0.452,
+   "breath": 0.121,
+   "potency": 0.292,
+   "room": 0.05,
+   "decay": 0,
+   "surface": 2,
+   "duration": 0.102,
+   "burst": 0,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 1.331,
+  "fit": {
+   "before": {
+    "d": 1.127,
+    "comp": {
+     "bands": 1.534,
+     "cent": 1.171,
+     "attack": 0.466,
+     "decay": 0.601
+    },
+    "pitch": {
+     "ok": true,
+     "medianAbsCents": null,
+     "grossFrac": 0
+    },
+    "fp": {
+     "bands": [
+      -22.9,
+      -1.2,
+      -6.7,
+      -20.9,
+      -24.4,
+      -27.3,
+      -31.8
+     ],
+     "cent": 1.094,
+     "attack": 0.015,
+     "decay": 0.069
+    }
+   },
+   "after": {
+    "d": 0.625,
+    "comp": {
+     "bands": 0.917,
+     "cent": 0.317,
+     "attack": 0.617,
+     "decay": 0.354
+    },
+    "pitch": {
+     "ok": true,
+     "medianAbsCents": null,
+     "grossFrac": 0
+    },
+    "fp": {
+     "bands": [
+      -17.2,
+      -1.1,
+      -8.2,
+      -14.8,
+      -20.2,
+      -20.3,
+      -25.1
+     ],
+     "cent": 1.613,
+     "attack": 0.005,
+     "decay": 0.081
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "bands": [
+      -6,
+      -3.8,
+      -8.4,
+      -13.2,
+      -16,
+      -23.8,
+      -20.5
+     ],
+     "cent": 1.679,
+     "attack": 0.014,
+     "decay": 0.1
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": null,
+     "t": 24.52,
+     "dur": 0.1,
+     "midi": 38,
+     "idx": 20,
+     "conflict": 0,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 8.522,
+     "dur": 0.1,
+     "midi": 38,
+     "idx": 4,
+     "conflict": 0,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 30.523,
+     "dur": 0.1,
+     "midi": 38,
+     "idx": 25,
+     "conflict": 0,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 32.52,
+     "dur": 0.1,
+     "midi": 38,
+     "idx": 27,
+     "conflict": 0,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 133.77,
+     "dur": 0.1,
+     "midi": 38,
+     "idx": 147,
+     "conflict": 0,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 306.27,
+     "dur": 0.1,
+     "midi": 38,
+     "idx": 310,
+     "conflict": 0,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 15.523,
+     "dur": 0.1,
+     "midi": 38,
+     "idx": 11,
+     "conflict": 0,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 143.779,
+     "dur": 0.1,
+     "midi": 38,
+     "idx": 158,
+     "conflict": 0,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 316.279,
+     "dur": 0.1,
+     "midi": 38,
+     "idx": 321,
+     "conflict": 0,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 189.278,
+     "dur": 0.1,
+     "midi": 38,
+     "idx": 200,
+     "conflict": 0,
+     "sal": null
+    }
+   ],
+   "evals": 185
+  }
+ },
+ "bd": {
+  "spec": {
+   "preset": "basso",
+   "pressure": 0.864,
+   "tension": 0.153,
+   "wetness": 0.086,
+   "flutter": 0.237,
+   "cheeks": 1,
+   "breath": 0,
+   "potency": 0.466,
+   "room": 0.358,
+   "decay": 0.234,
+   "surface": 1,
+   "duration": 0.227,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.5001,
+  "fit": {
+   "before": {
+    "d": 0.944,
+    "comp": {
+     "bands": 1.302,
+     "cent": 0.761,
+     "attack": 0.455,
+     "decay": 0.657
+    },
+    "pitch": {
+     "ok": true,
+     "medianAbsCents": null,
+     "grossFrac": 0
+    },
+    "fp": {
+     "bands": [
+      -0.3,
+      -12.5,
+      -21.1,
+      -24.1,
+      -25.6,
+      -25.5,
+      -29.9
+     ],
+     "cent": -0.151,
+     "attack": 0.022,
+     "decay": 0.059
+    }
+   },
+   "after": {
+    "d": 0.779,
+    "comp": {
+     "bands": 1.124,
+     "cent": 0.721,
+     "attack": 0.499,
+     "decay": 0.289
+    },
+    "pitch": {
+     "ok": true,
+     "medianAbsCents": null,
+     "grossFrac": 0
+    },
+    "fp": {
+     "bands": [
+      -0.8,
+      -8.4,
+      -21.9,
+      -25.5,
+      -28,
+      -28.5,
+      -33
+     ],
+     "cent": -0.126,
+     "attack": 0.019,
+     "decay": 0.043
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "bands": [
+      -2.9,
+      -3.9,
+      -13.9,
+      -21,
+      -32.3,
+      -35.2,
+      -33.8
+     ],
+     "cent": 0.229,
+     "attack": 0.043,
+     "decay": 0.045
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": null,
+     "t": 329.78,
+     "dur": 0.4,
+     "midi": 36,
+     "idx": 108,
+     "conflict": 0.8,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 157.28,
+     "dur": 0.4,
+     "midi": 36,
+     "idx": 72,
+     "conflict": 0.8,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 277.768,
+     "dur": 0.4,
+     "midi": 36,
+     "idx": 95,
+     "conflict": 0.8,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 279.765,
+     "dur": 0.4,
+     "midi": 36,
+     "idx": 97,
+     "conflict": 0.8,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 288.762,
+     "dur": 0.4,
+     "midi": 36,
+     "idx": 106,
+     "conflict": 0.8,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 282.772,
+     "dur": 0.4,
+     "midi": 36,
+     "idx": 100,
+     "conflict": 0.8,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 284.768,
+     "dur": 0.4,
+     "midi": 36,
+     "idx": 102,
+     "conflict": 0.8,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 189.772,
+     "dur": 0.4,
+     "midi": 36,
+     "idx": 89,
+     "conflict": 0.8,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 362.272,
+     "dur": 0.4,
+     "midi": 36,
+     "idx": 125,
+     "conflict": 0.8,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 177.76,
+     "dur": 0.4,
+     "midi": 36,
+     "idx": 88,
+     "conflict": 0.8,
+     "sal": null
+    }
+   ],
+   "evals": 156
+  }
+ },
+ "cym": {
+  "spec": {
+   "preset": "gamble",
+   "pressure": 1,
+   "tension": 0.278,
+   "wetness": 0.521,
+   "flutter": 0.763,
+   "cheeks": 0.556,
+   "breath": 0.391,
+   "potency": 0.63,
+   "room": 0.053,
+   "decay": 0.425,
+   "surface": 1,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.1413,
+  "fit": {
+   "before": {
+    "d": 1.679,
+    "comp": {
+     "bands": 1.225,
+     "cent": 3,
+     "attack": 1.695,
+     "decay": 1.256
+    },
+    "pitch": {
+     "ok": true,
+     "medianAbsCents": null,
+     "grossFrac": 0
+    },
+    "fp": {
+     "bands": [
+      -15.9,
+      -0.7,
+      -10.8,
+      -18.6,
+      -20.2,
+      -23.1,
+      -27.8
+     ],
+     "cent": 0.862,
+     "attack": 0.13,
+     "decay": 0.115
+    }
+   },
+   "after": {
+    "d": 0.601,
+    "comp": {
+     "bands": 0.665,
+     "cent": 0.329,
+     "attack": 1.455,
+     "decay": 0.32
+    },
+    "pitch": {
+     "ok": true,
+     "medianAbsCents": null,
+     "grossFrac": 0
+    },
+    "fp": {
+     "bands": [
+      -15.6,
+      -1.3,
+      -12.6,
+      -17.6,
+      -13.1,
+      -11.3,
+      -15.8
+     ],
+     "cent": 3.031,
+     "attack": 0.121,
+     "decay": 0.151
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "bands": [
+      -14.1,
+      -3.7,
+      -8.9,
+      -17.4,
+      -17.8,
+      -13.8,
+      -13.9
+     ],
+     "cent": 3.088,
+     "attack": 0.031,
+     "decay": 0.162
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": null,
+     "t": 199.785,
+     "dur": 1.5,
+     "midi": 49,
+     "idx": 39,
+     "conflict": 0,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 372.285,
+     "dur": 1.5,
+     "midi": 49,
+     "idx": 72,
+     "conflict": 0,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 266.28,
+     "dur": 1.5,
+     "midi": 49,
+     "idx": 47,
+     "conflict": 0.23,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 270.28,
+     "dur": 1.5,
+     "midi": 49,
+     "idx": 48,
+     "conflict": 0.23,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 410.78,
+     "dur": 1.5,
+     "midi": 49,
+     "idx": 75,
+     "conflict": 0.23,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 347.764,
+     "dur": 1.5,
+     "midi": 49,
+     "idx": 70,
+     "conflict": 0.23,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 238.28,
+     "dur": 1.5,
+     "midi": 49,
+     "idx": 42,
+     "conflict": 0.23,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 250.28,
+     "dur": 1.5,
+     "midi": 49,
+     "idx": 44,
+     "conflict": 0.23,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 254.28,
+     "dur": 1.5,
+     "midi": 49,
+     "idx": 45,
+     "conflict": 0.23,
+     "sal": null
+    },
+    {
+     "cleanHarm": null,
+     "t": 175.264,
+     "dur": 1.5,
+     "midi": 49,
+     "idx": 37,
+     "conflict": 0.23,
+     "sal": null
+    }
+   ],
+   "evals": 225
+  }
+ },
+ "bells": {
+  "spec": {
+   "preset": "squeaker",
+   "pressure": 0.597,
+   "tension": 0.636,
+   "wetness": 0.392,
+   "flutter": 0.109,
+   "cheeks": 0.1,
+   "breath": 0.18,
+   "potency": 0.899,
+   "room": 0.7,
+   "decay": 0.615,
+   "surface": 3,
+   "duration": 0.167,
+   "stealth": 0,
+   "clench": 0
+  },
+  "gain": 0.6977,
+  "fit": {
+   "before": {
+    "d": 1.031,
+    "comp": {
+     "harm": 1.214,
+     "noise": 0.535,
+     "air": 2.307,
+     "attack": 1,
+     "decay": 0.466
+    },
+    "pitch": {
+     "medianAbsCents": 0.9,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -6.3,
+      -14.1,
+      -21.7,
+      -22.1,
+      -27.7,
+      -27.1,
+      -30.6
+     ],
+     "nhr": -28.811,
+     "air": -40.434,
+     "attack": 0.02,
+     "decay": 0.223
+    }
+   },
+   "after": {
+    "d": 0.31,
+    "comp": {
+     "harm": 0.602,
+     "noise": 0.125,
+     "air": 0,
+     "attack": 0.5,
+     "decay": 0.036
+    },
+    "pitch": {
+     "medianAbsCents": 1.1,
+     "grossFrac": 0,
+     "ok": true
+    },
+    "fp": {
+     "H": [
+      0,
+      -13.6,
+      -31.6,
+      -37.6,
+      -45.7,
+      -49.2,
+      -50,
+      -50
+     ],
+     "nhr": -24.085,
+     "air": -76.158,
+     "attack": 0.01,
+     "decay": 0.132
+    },
+    "pair": {}
+   },
+   "stem": {
+    "fp": {
+     "H": [
+      0,
+      -9.6,
+      -23.3,
+      -33.6,
+      -43.2,
+      -44,
+      -45.9,
+      -46.9
+     ],
+     "nhr": -6.915,
+     "air": -58.888,
+     "attack": 0.005,
+     "decay": 0.137
+    }
+   },
+   "notes": [
+    {
+     "cleanHarm": "6/8",
+     "t": 15.75,
+     "dur": 0.13,
+     "midi": 94,
+     "idx": 38,
+     "conflict": 0.71,
+     "sal": 12.1
+    },
+    {
+     "cleanHarm": "6/8",
+     "t": 12.75,
+     "dur": 0.12,
+     "midi": 94,
+     "idx": 14,
+     "conflict": 0.77,
+     "sal": 12.2
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 356.5,
+     "dur": 0.13,
+     "midi": 85,
+     "idx": 116,
+     "conflict": 0.8,
+     "sal": 13.8
+    },
+    {
+     "cleanHarm": "6/10",
+     "t": 184,
+     "dur": 0.13,
+     "midi": 85,
+     "idx": 72,
+     "conflict": 0.8,
+     "sal": 13.7
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 355,
+     "dur": 0.25,
+     "midi": 86,
+     "idx": 95,
+     "conflict": 2.46,
+     "sal": 19.3
+    },
+    {
+     "cleanHarm": "5/10",
+     "t": 182.5,
+     "dur": 0.25,
+     "midi": 86,
+     "idx": 51,
+     "conflict": 2.46,
+     "sal": 19.3
+    }
+   ],
+   "evals": 227
+  }
+ },
+ "_levels": {
+  "method": "per-stem weighted NNLS on 0.5 s K-weighted frame energies (render.ts --stage levels); gains are relative to the stems' true levels; the master is then normalised to −14 LUFS",
+  "report": {
+   "sop": {
+    "stem": "vocals",
+    "gain": 0.4454,
+    "prior": 1.782,
+    "activeFrames": 227
+   },
+   "alto": {
+    "stem": "vocals",
+    "gain": 0.08692,
+    "prior": 0.3477,
+    "activeFrames": 225
+   },
+   "ten": {
+    "stem": "vocals",
+    "gain": 0.2835,
+    "prior": 0.3146,
+    "activeFrames": 314
+   },
+   "bass_ch": {
+    "stem": "vocals",
+    "gain": 0.3861,
+    "prior": 0.4955,
+    "activeFrames": 313
+   },
+   "_stem_vocals": {
+    "frames": 343,
+    "logEnergyCorr": 0.868,
+    "totalEnergyErrDb": -3.58
+   },
+   "vln1": {
+    "stem": "other",
+    "gain": 3.921,
+    "prior": 3.254,
+    "activeFrames": 662
+   },
+   "vln2": {
+    "stem": "other",
+    "gain": 1.511,
+    "prior": 1.917,
+    "activeFrames": 660
+   },
+   "vla": {
+    "stem": "other",
+    "gain": 0.298,
+    "prior": 0.5124,
+    "activeFrames": 610
+   },
+   "vc": {
+    "stem": "other",
+    "gain": 0.398,
+    "prior": 0.8022,
+    "activeFrames": 552
+   },
+   "tpt": {
+    "stem": "other",
+    "gain": 0.1032,
+    "prior": 0.1645,
+    "activeFrames": 403
+   },
+   "hn": {
+    "stem": "other",
+    "gain": 0.3484,
+    "prior": 0.2635,
+    "activeFrames": 594
+   },
+   "tbn": {
+    "stem": "other",
+    "gain": 0.09831,
+    "prior": 0.2223,
+    "activeFrames": 668
+   },
+   "picc": {
+    "stem": "other",
+    "gain": 0.9909,
+    "prior": 3.964,
+    "activeFrames": 229
+   },
+   "fl": {
+    "stem": "other",
+    "gain": 0.8857,
+    "prior": 1.865,
+    "activeFrames": 471
+   },
+   "ob": {
+    "stem": "other",
+    "gain": 0.2732,
+    "prior": 0.3666,
+    "activeFrames": 613
+   },
+   "cl": {
+    "stem": "other",
+    "gain": 1.119,
+    "prior": 1.097,
+    "activeFrames": 612
+   },
+   "bsn": {
+    "stem": "other",
+    "gain": 0.472,
+    "prior": 0.5437,
+    "activeFrames": 687
+   },
+   "_stem_other": {
+    "frames": 816,
+    "logEnergyCorr": 0.825,
+    "totalEnergyErrDb": -1.62
+   },
+   "cb": {
+    "stem": "bass",
+    "gain": 0.2633,
+    "prior": 1.027,
+    "activeFrames": 146
+   },
+   "tba": {
+    "stem": "bass",
+    "gain": 0.1678,
+    "prior": 0.4816,
+    "activeFrames": 148
+   },
+   "_stem_bass": {
+    "frames": 148,
+    "logEnergyCorr": 0.087,
+    "totalEnergyErrDb": -10.28
+   },
+   "pno": {
+    "stem": "piano",
+    "gain": 1.143,
+    "prior": 2.089,
+    "activeFrames": 148
+   },
+   "bells": {
+    "stem": "piano",
+    "gain": 0.6977,
+    "prior": 1.256,
+    "activeFrames": 27
+   },
+   "_stem_piano": {
+    "frames": 177,
+    "logEnergyCorr": 0.503,
+    "totalEnergyErrDb": -5.22
+   },
+   "timp": {
+    "stem": "drums",
+    "gain": 1.335,
+    "prior": 1.51,
+    "activeFrames": 649
+   },
+   "snare": {
+    "stem": "drums",
+    "gain": 1.331,
+    "prior": 1.589,
+    "activeFrames": 284
+   },
+   "bd": {
+    "stem": "drums",
+    "gain": 0.5001,
+    "prior": 0.5573,
+    "activeFrames": 130
+   },
+   "cym": {
+    "stem": "drums",
+    "gain": 0.1413,
+    "prior": 0.3637,
+    "activeFrames": 272
+   },
+   "_stem_drums": {
+    "frames": 787,
+    "logEnergyCorr": 0.563,
+    "totalEnergyErrDb": -1.95
+   }
+  }
+ }
+}

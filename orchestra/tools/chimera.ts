@@ -1,0 +1,88 @@
+// The guest appearance: CHIMERA (chimera.audio, MIT, Jameson Hodge) sings the four choir lines in Latin,
+// on top of the fart choir. CHIMERA has no Latin front end, so this writes each note's syllable as IPA
+// (ecclesiastical Latin, sung) and renders it with `chimera render notes … --artic`, which also writes the
+// articulators at 100 Hz for the stage's guest plates.
+//
+//   bun orchestra/tools/chimera.ts --cli <path to chimera binary> [--only sop,alto]   (through agent-run)
+//
+// Output: $SCRATCH/chimera/<id>.wav (mono, 44.1 kHz float) and orchestra/web/media/chimera-<id>.json
+// (articulator tracks, quantised for the page). render.ts --stage mix adds the guests to the mix.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { ROOT, SCRATCH, wavInfo, readWavMono } from "./audio-lib.ts";
+
+export const GUESTS = [
+  { id: "sop", body: "female", name: "CHIMERA · Soprano" },
+  { id: "alto", body: "female", name: "CHIMERA · Alto" },
+  { id: "ten", body: "male", name: "CHIMERA · Tenor" },
+  { id: "bass_ch", body: "male", name: "CHIMERA · Bass" },
+] as const;
+
+type Seg = { ipa: string };
+type Syl = { text: string; onset: Seg[]; nucleus: Seg; coda: Seg[]; wordEnd?: boolean; phraseEnd?: boolean };
+const S = (s: string) => (s ? s.split(" ").map((ipa) => ({ ipa })) : []);
+// Every syllable the choir parts sing, as onset | nucleus | coda. "ri-us" sits on one note: it is split in two.
+const LATIN: Record<string, [string, string, string][]> = {
+  "a": [["", "a", ""]], "as": [["", "a", "s"]], "ci": [["tʃ", "i", ""]], "es": [["", "ɛ", "s"]], "et": [["", "ɛ", "t"]],
+  "fa": [["f", "a", ""]], "ge": [["dʒ", "ɛ", ""]], "glo": [["g l", "ɔ", ""]], "he": [["h", "ɛ", ""]], "i": [["", "i", ""]],
+  "im": [["", "i", "m"]], "in": [["", "i", "n"]], "ma": [["m", "a", ""]], "me": [["m", "ɛ", ""]], "men": [["m", "ɛ", "n"]],
+  "mo": [["m", "ɔ", ""]], "ne": [["n", "ɛ", ""]], "ni": [["n", "i", ""]], "nis": [["n", "i", "s"]], "o": [["", "ɔ", ""]],
+  "phi": [["f", "i", ""]], "ra": [["ɾ", "a", ""]], "ri": [["ɾ", "i", ""]], "ri-us": [["ɾ", "i", ""], ["", "u", "s"]],
+  "ro": [["ɾ", "ɔ", ""]], "roth": [["ɾ", "ɔ", "t"]], "sa": [["z", "a", ""]], "se": [["s", "ɛ", ""]], "sors": [["s", "ɔ", "ɾ s"]],
+  "te": [["t", "ɛ", ""]], "ti": [["t", "i", ""]], "tuans": [["t w", "a", "n s"]], "ve": [["v", "ɛ", ""]],
+};
+const key = (syl: string) => syl.toLowerCase().replace(/-$/, "");
+
+const BPM = 120, BEAT = 60 / BPM, LEGATO_GAP = 0.16; // gaps shorter than this are sung through (a rest would end the phrase)
+export function melody(id: string) {
+  const all = JSON.parse(readFileSync(join(ROOT, "parts", id + ".json"), "utf8")).notes as { t: number; dur: number; midi: number; vel?: number; syl?: string }[];
+  const notes = all.filter((n) => n.syl && n.midi != null).sort((a, b) => a.t - b.t); // divisi: the line that carries the words
+  const raw: [number, number][] = [], syllables: Syl[] = [], vel: [number, number, number][] = [], syls: string[] = [];
+  let t = 0;
+  notes.forEach((n, i) => {
+    const next = notes[i + 1], gap = next ? next.t - (n.t + n.dur) : 9;
+    if (n.t - t > 1e-6) raw.push([0, (n.t - t) / BEAT]);
+    const end = gap < LEGATO_GAP ? next.t : n.t + n.dur, parts = LATIN[key(n.syl!)];
+    if (!parts) throw new Error(`${id}: no IPA for syllable "${n.syl}" at ${n.t}`);
+    const wordEnd = !n.syl!.endsWith("-"), phraseEnd = gap >= LEGATO_GAP;
+    parts.forEach(([o, nu, c], k) => {
+      const d = (end - n.t) / parts.length;
+      raw.push([n.midi, d / BEAT]);
+      const last = k === parts.length - 1;
+      syllables.push({ text: parts.length > 1 ? n.syl!.split("-")[k] : n.syl!, onset: S(o), nucleus: { ipa: nu }, coda: S(c), wordEnd: last && wordEnd, phraseEnd: last && phraseEnd });
+    });
+    vel.push([n.t, end, n.vel ?? 0.8]); syls.push(n.syl!.replace(/-$/, ""));
+    t = end;
+  });
+  return { json: { bpm: BPM, t0: 0, vibrato: 30, notes: raw, syllables }, vel, syls, first: notes[0]?.t ?? 0 };
+}
+
+if (import.meta.main) {
+  const args = process.argv.slice(2), arg = (k: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
+  const cli = arg("--cli"); if (!cli) { console.error("--cli <chimera binary> is required"); process.exit(2); }
+  const only = arg("--only")?.split(","), out = join(SCRATCH, "chimera"), media = join(ROOT, "web/media");
+  mkdirSync(out, { recursive: true });
+  await Promise.all(GUESTS.filter((g) => !only || only.includes(g.id)).map(async (g) => {
+    const m = melody(g.id), inp = join(out, g.id + ".melody.json");
+    writeFileSync(inp, JSON.stringify(m.json)); writeFileSync(join(out, g.id + ".vel.json"), JSON.stringify(m.vel));
+    const t = performance.now();
+    if (args.includes("--force") || !existsSync(join(out, g.id + ".wav")) || !existsSync(join(out, g.id + ".artic.json"))) {
+    const p = Bun.spawn({ cwd: process.env.CHIMERA_REPO ?? process.cwd(), cmd: [cli, "render", "notes", inp, join(out, g.id), g.body, "--artic", join(out, g.id + ".artic.json"), "--float"], stdout: "pipe", stderr: "pipe" });
+    const [so, se, code] = [await new Response(p.stdout).text(), await new Response(p.stderr).text(), await p.exited];
+    if (code !== 0) { console.error(g.id, "FAILED", se || so); process.exitCode = 1; return; }
+    console.log(so.trim());
+    }
+    // quantise the articulators for the page: 25 fps, each key 0..255 over its own range
+    const a = JSON.parse(readFileSync(join(out, g.id + ".artic.json"), "utf8")), step = Math.round(a.rate / 25);
+    const keys: string[] = a.keys, frames: number[][] = a.frames.filter((_: any, i: number) => i % step === 0);
+    const lo = keys.map((_, k) => Math.min(...frames.map((f) => f[k]))), hi = keys.map((_, k) => Math.max(...frames.map((f) => f[k])));
+    const q = frames.map((f) => f.map((x, k) => (hi[k] > lo[k] ? Math.round(255 * (x - lo[k]) / (hi[k] - lo[k])) : 0)));
+    // loudness per frame (RMS × the part's velocity, as the mix applies it), 0..255 of the loudest frame
+    const wav = join(out, g.id + ".wav"), I = wavInfo(wav), x = readWavMono(wav, 0, I.frames / I.sr), hop = I.sr / (a.rate / step);
+    const velAt = (tt: number) => { let v = 0; for (const [s0, s1, vv] of m.vel) { if (s0 > tt) break; if (tt <= s1 + 0.3) v = vv; } return v; };
+    const rms = q.map((_, f) => { let e = 0; const i0 = Math.round(f * hop), i1 = Math.min(x.length, Math.round((f + 1) * hop)); for (let i = i0; i < i1; i++) e += x[i] * x[i]; return Math.sqrt(e / Math.max(1, i1 - i0)) * (velAt(f / (a.rate / step)) > 0 ? velAt(f / (a.rate / step)) : 1); });
+    const mx = Math.max(...rms) || 1, level = rms.map((r) => Math.min(255, Math.round(255 * Math.sqrt(r / mx))));
+    writeFileSync(join(media, `chimera-${g.id}.json`), JSON.stringify({ id: g.id, name: g.name, body: g.body, fps: a.rate / step, keys, lo, hi, frames: q, level, syl: m.vel.map(([s0, s1], j) => [s0, s1, m.syls[j]]) }));
+    console.log(`${g.id} (${g.body}): done in ${((performance.now() - t) / 1000).toFixed(0)} s; ${q.length} artic frames`);
+  }));
+}

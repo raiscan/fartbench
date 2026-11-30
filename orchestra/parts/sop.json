@@ -1,0 +1,1916 @@
+{
+ "id": "sop",
+ "owner": "opus",
+ "range": [
+  60,
+  81
+ ],
+ "status": "approved",
+ "method": "Round 3. Pitches and rhythms from Andres Soto's 2016 score (choir staves read by eye at 300 dpi) as a prior, corrected where the vocals stem disagrees (semitone CQT levels per syllable, 3 bins/semitone centred, plus FFT peak frequencies). Timing: 120 bpm (bar 39 = 69.21 s, 2.000 s/bar). One pass only (P3): the block 69.21-241.71 s is transcribed once, each phrase shifted (Sephiroth up to +/-150 ms, others +/-60 ms) to the best match with the vocals-stem onset envelope summed over BOTH passes, then copied exactly to +172.5 s (241.71-414.21 s; vocals stem probes confirm the same pitches at 400.2-401.7 s and 396.3-405.3 s). The outro (414.21-431.1 s) is chorus 1 copied at +345 s with fading velocity 0.7/0.55/0.35/0.2. Velocity follows stem loudness (choruses 0.8, Sephiroth 0.9, Sors 0.65, Veni 0.7, Gloriosa 0.75). Form departures from the score per the stem: no 'Ah' swell (bars 71-73); 8 Veni pairs from 201.75 s with the 225.75 s Veni bar silent; Gloriosa/Generosa only twice; two Sephiroth shouts at 233.75/237.75 s. Choir is judged as a section (P1); the recording's choir sits up to ~40 cents sharp in places, which splits notes across two yardstick chroma bins. Soprano: Estuans A4 (G#4 on 'te-', Bb4 on 've-'/'ti'); Sephiroth F5-F5-D5 (Se: F5 -18 dB with its F6 harmonic; roth: D5 -14 dB median over 8 shouts); Sors Bb4 (Bb4 -12..-14 dB with Bb5 harmonic on Sors/im/ma) and Et inanis C#5 then C5 (C#5 -12..-15 dB on Et/in/a). Weak spot: the Sors 'nis' Bb4 is 9-17 dB under the alto's F#4 after its onset (102.96 s), and the 'phi' F5 cannot be separated from the tenor F4's second harmonic; both kept from the score. Round 3 re-review (sol): the outro choir now follows the recording's measured fade, the same envelope as the percussion: each outro note takes its first-pass velocity (t-345 s) times a gain interpolated in dB through 1.0 at 415.27 s, 0.078 at 422.3 s and 0.016 at 426.3 s (velocity is linear in level). Applied by the coordinator; pitches and lyric timing unchanged.",
+ "notes": [
+  {
+   "t": 69.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "Es-"
+  },
+  {
+   "t": 69.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "tuans"
+  },
+  {
+   "t": 70.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "in-"
+  },
+  {
+   "t": 70.48,
+   "dur": 0.237,
+   "midi": 68,
+   "vel": 0.8,
+   "syl": "te-"
+  },
+  {
+   "t": 70.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ri-us"
+  },
+  {
+   "t": 71.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "I-"
+  },
+  {
+   "t": 71.48,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ra"
+  },
+  {
+   "t": 71.73,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ve-"
+  },
+  {
+   "t": 72.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "he-"
+  },
+  {
+   "t": 72.48,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "men-"
+  },
+  {
+   "t": 72.73,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ti"
+  },
+  {
+   "t": 73.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "Es-"
+  },
+  {
+   "t": 73.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "tuans"
+  },
+  {
+   "t": 74.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "in-"
+  },
+  {
+   "t": 74.48,
+   "dur": 0.237,
+   "midi": 68,
+   "vel": 0.8,
+   "syl": "te-"
+  },
+  {
+   "t": 74.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ri-us"
+  },
+  {
+   "t": 75.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "I-"
+  },
+  {
+   "t": 75.48,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ra"
+  },
+  {
+   "t": 75.73,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ve-"
+  },
+  {
+   "t": 76.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "he-"
+  },
+  {
+   "t": 76.48,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "men-"
+  },
+  {
+   "t": 76.73,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ti"
+  },
+  {
+   "t": 77.32,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "Se-"
+  },
+  {
+   "t": 77.57,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "phi-"
+  },
+  {
+   "t": 77.82,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.9,
+   "syl": "roth"
+  },
+  {
+   "t": 81.27,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "Se-"
+  },
+  {
+   "t": 81.52,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "phi-"
+  },
+  {
+   "t": 81.77,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.9,
+   "syl": "roth"
+  },
+  {
+   "t": 85.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "Es-"
+  },
+  {
+   "t": 85.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "tuans"
+  },
+  {
+   "t": 86.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "in-"
+  },
+  {
+   "t": 86.48,
+   "dur": 0.237,
+   "midi": 68,
+   "vel": 0.8,
+   "syl": "te-"
+  },
+  {
+   "t": 86.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ri-us"
+  },
+  {
+   "t": 87.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "I-"
+  },
+  {
+   "t": 87.48,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ra"
+  },
+  {
+   "t": 87.73,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ve-"
+  },
+  {
+   "t": 88.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "he-"
+  },
+  {
+   "t": 88.48,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "men-"
+  },
+  {
+   "t": 88.73,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ti"
+  },
+  {
+   "t": 89.24,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "Es-"
+  },
+  {
+   "t": 89.74,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "tuans"
+  },
+  {
+   "t": 90.24,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "in-"
+  },
+  {
+   "t": 90.49,
+   "dur": 0.237,
+   "midi": 68,
+   "vel": 0.8,
+   "syl": "te-"
+  },
+  {
+   "t": 90.74,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ri-us"
+  },
+  {
+   "t": 91.24,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "I-"
+  },
+  {
+   "t": 91.49,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ra"
+  },
+  {
+   "t": 91.74,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ve-"
+  },
+  {
+   "t": 92.24,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "he-"
+  },
+  {
+   "t": 92.49,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "men-"
+  },
+  {
+   "t": 92.74,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ti"
+  },
+  {
+   "t": 93.31,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "Se-"
+  },
+  {
+   "t": 93.56,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "phi-"
+  },
+  {
+   "t": 93.81,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.9,
+   "syl": "roth"
+  },
+  {
+   "t": 97.31,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "Se-"
+  },
+  {
+   "t": 97.56,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "phi-"
+  },
+  {
+   "t": 97.81,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.9,
+   "syl": "roth"
+  },
+  {
+   "t": 101.76,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.65,
+   "syl": "Sors"
+  },
+  {
+   "t": 102.26,
+   "dur": 0.237,
+   "midi": 70,
+   "vel": 0.65,
+   "syl": "im-"
+  },
+  {
+   "t": 102.51,
+   "dur": 0.237,
+   "midi": 70,
+   "vel": 0.65,
+   "syl": "ma-"
+  },
+  {
+   "t": 102.76,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.65,
+   "syl": "nis"
+  },
+  {
+   "t": 105.76,
+   "dur": 0.475,
+   "midi": 73,
+   "vel": 0.65,
+   "syl": "Et"
+  },
+  {
+   "t": 106.26,
+   "dur": 0.237,
+   "midi": 73,
+   "vel": 0.65,
+   "syl": "in-"
+  },
+  {
+   "t": 106.51,
+   "dur": 0.237,
+   "midi": 73,
+   "vel": 0.65,
+   "syl": "a-"
+  },
+  {
+   "t": 106.76,
+   "dur": 0.475,
+   "midi": 72,
+   "vel": 0.65,
+   "syl": "nis"
+  },
+  {
+   "t": 109.77,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.65,
+   "syl": "Sors"
+  },
+  {
+   "t": 110.27,
+   "dur": 0.237,
+   "midi": 70,
+   "vel": 0.65,
+   "syl": "im-"
+  },
+  {
+   "t": 110.52,
+   "dur": 0.237,
+   "midi": 70,
+   "vel": 0.65,
+   "syl": "ma-"
+  },
+  {
+   "t": 110.77,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.65,
+   "syl": "nis"
+  },
+  {
+   "t": 113.76,
+   "dur": 0.475,
+   "midi": 73,
+   "vel": 0.65,
+   "syl": "Et"
+  },
+  {
+   "t": 114.26,
+   "dur": 0.237,
+   "midi": 73,
+   "vel": 0.65,
+   "syl": "in-"
+  },
+  {
+   "t": 114.51,
+   "dur": 0.237,
+   "midi": 73,
+   "vel": 0.65,
+   "syl": "a-"
+  },
+  {
+   "t": 114.76,
+   "dur": 0.475,
+   "midi": 72,
+   "vel": 0.65,
+   "syl": "nis"
+  },
+  {
+   "t": 117.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "Es-"
+  },
+  {
+   "t": 117.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "tuans"
+  },
+  {
+   "t": 118.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "in-"
+  },
+  {
+   "t": 118.48,
+   "dur": 0.237,
+   "midi": 68,
+   "vel": 0.8,
+   "syl": "te-"
+  },
+  {
+   "t": 118.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ri-us"
+  },
+  {
+   "t": 119.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "I-"
+  },
+  {
+   "t": 119.48,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ra"
+  },
+  {
+   "t": 119.73,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ve-"
+  },
+  {
+   "t": 120.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "he-"
+  },
+  {
+   "t": 120.48,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "men-"
+  },
+  {
+   "t": 120.73,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ti"
+  },
+  {
+   "t": 121.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "Es-"
+  },
+  {
+   "t": 121.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "tuans"
+  },
+  {
+   "t": 122.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "in-"
+  },
+  {
+   "t": 122.48,
+   "dur": 0.237,
+   "midi": 68,
+   "vel": 0.8,
+   "syl": "te-"
+  },
+  {
+   "t": 122.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ri-us"
+  },
+  {
+   "t": 123.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "I-"
+  },
+  {
+   "t": 123.48,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ra"
+  },
+  {
+   "t": 123.73,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ve-"
+  },
+  {
+   "t": 124.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "he-"
+  },
+  {
+   "t": 124.48,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "men-"
+  },
+  {
+   "t": 124.73,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ti"
+  },
+  {
+   "t": 125.3,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "Se-"
+  },
+  {
+   "t": 125.55,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "phi-"
+  },
+  {
+   "t": 125.8,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.9,
+   "syl": "roth"
+  },
+  {
+   "t": 129.3,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "Se-"
+  },
+  {
+   "t": 129.55,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "phi-"
+  },
+  {
+   "t": 129.8,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.9,
+   "syl": "roth"
+  },
+  {
+   "t": 217.81,
+   "dur": 0.475,
+   "midi": 74,
+   "vel": 0.75,
+   "syl": "Glo-"
+  },
+  {
+   "t": 218.31,
+   "dur": 0.475,
+   "midi": 73,
+   "vel": 0.75,
+   "syl": "ri-"
+  },
+  {
+   "t": 218.81,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.75,
+   "syl": "o-"
+  },
+  {
+   "t": 219.31,
+   "dur": 0.475,
+   "midi": 72,
+   "vel": 0.75,
+   "syl": "sa"
+  },
+  {
+   "t": 219.79,
+   "dur": 0.475,
+   "midi": 77,
+   "vel": 0.75,
+   "syl": "Ge-"
+  },
+  {
+   "t": 220.29,
+   "dur": 0.475,
+   "midi": 76,
+   "vel": 0.75,
+   "syl": "ne-"
+  },
+  {
+   "t": 220.79,
+   "dur": 0.475,
+   "midi": 74,
+   "vel": 0.75,
+   "syl": "ro-"
+  },
+  {
+   "t": 221.29,
+   "dur": 0.475,
+   "midi": 73,
+   "vel": 0.75,
+   "syl": "sa"
+  },
+  {
+   "t": 221.81,
+   "dur": 0.475,
+   "midi": 74,
+   "vel": 0.75,
+   "syl": "Glo-"
+  },
+  {
+   "t": 222.31,
+   "dur": 0.475,
+   "midi": 73,
+   "vel": 0.75,
+   "syl": "ri-"
+  },
+  {
+   "t": 222.81,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.75,
+   "syl": "o-"
+  },
+  {
+   "t": 223.31,
+   "dur": 0.475,
+   "midi": 72,
+   "vel": 0.75,
+   "syl": "sa"
+  },
+  {
+   "t": 223.8,
+   "dur": 0.475,
+   "midi": 77,
+   "vel": 0.75,
+   "syl": "Ge-"
+  },
+  {
+   "t": 224.3,
+   "dur": 0.475,
+   "midi": 76,
+   "vel": 0.75,
+   "syl": "ne-"
+  },
+  {
+   "t": 224.8,
+   "dur": 0.475,
+   "midi": 74,
+   "vel": 0.75,
+   "syl": "ro-"
+  },
+  {
+   "t": 225.3,
+   "dur": 0.475,
+   "midi": 73,
+   "vel": 0.75,
+   "syl": "sa"
+  },
+  {
+   "t": 233.81,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "Se-"
+  },
+  {
+   "t": 234.06,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "phi-"
+  },
+  {
+   "t": 234.31,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.9,
+   "syl": "roth"
+  },
+  {
+   "t": 237.78,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "Se-"
+  },
+  {
+   "t": 238.03,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "phi-"
+  },
+  {
+   "t": 238.28,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.9,
+   "syl": "roth"
+  },
+  {
+   "t": 241.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "Es-"
+  },
+  {
+   "t": 242.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "tuans"
+  },
+  {
+   "t": 242.73,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "in-"
+  },
+  {
+   "t": 242.98,
+   "dur": 0.237,
+   "midi": 68,
+   "vel": 0.8,
+   "syl": "te-"
+  },
+  {
+   "t": 243.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ri-us"
+  },
+  {
+   "t": 243.73,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "I-"
+  },
+  {
+   "t": 243.98,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ra"
+  },
+  {
+   "t": 244.23,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ve-"
+  },
+  {
+   "t": 244.73,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "he-"
+  },
+  {
+   "t": 244.98,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "men-"
+  },
+  {
+   "t": 245.23,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ti"
+  },
+  {
+   "t": 245.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "Es-"
+  },
+  {
+   "t": 246.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "tuans"
+  },
+  {
+   "t": 246.73,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "in-"
+  },
+  {
+   "t": 246.98,
+   "dur": 0.237,
+   "midi": 68,
+   "vel": 0.8,
+   "syl": "te-"
+  },
+  {
+   "t": 247.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ri-us"
+  },
+  {
+   "t": 247.73,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "I-"
+  },
+  {
+   "t": 247.98,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ra"
+  },
+  {
+   "t": 248.23,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ve-"
+  },
+  {
+   "t": 248.73,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "he-"
+  },
+  {
+   "t": 248.98,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "men-"
+  },
+  {
+   "t": 249.23,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ti"
+  },
+  {
+   "t": 249.82,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "Se-"
+  },
+  {
+   "t": 250.07,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "phi-"
+  },
+  {
+   "t": 250.32,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.9,
+   "syl": "roth"
+  },
+  {
+   "t": 253.77,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "Se-"
+  },
+  {
+   "t": 254.02,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "phi-"
+  },
+  {
+   "t": 254.27,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.9,
+   "syl": "roth"
+  },
+  {
+   "t": 257.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "Es-"
+  },
+  {
+   "t": 258.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "tuans"
+  },
+  {
+   "t": 258.73,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "in-"
+  },
+  {
+   "t": 258.98,
+   "dur": 0.237,
+   "midi": 68,
+   "vel": 0.8,
+   "syl": "te-"
+  },
+  {
+   "t": 259.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ri-us"
+  },
+  {
+   "t": 259.73,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "I-"
+  },
+  {
+   "t": 259.98,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ra"
+  },
+  {
+   "t": 260.23,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ve-"
+  },
+  {
+   "t": 260.73,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "he-"
+  },
+  {
+   "t": 260.98,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "men-"
+  },
+  {
+   "t": 261.23,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ti"
+  },
+  {
+   "t": 261.74,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "Es-"
+  },
+  {
+   "t": 262.24,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "tuans"
+  },
+  {
+   "t": 262.74,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "in-"
+  },
+  {
+   "t": 262.99,
+   "dur": 0.237,
+   "midi": 68,
+   "vel": 0.8,
+   "syl": "te-"
+  },
+  {
+   "t": 263.24,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ri-us"
+  },
+  {
+   "t": 263.74,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "I-"
+  },
+  {
+   "t": 263.99,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ra"
+  },
+  {
+   "t": 264.24,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ve-"
+  },
+  {
+   "t": 264.74,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "he-"
+  },
+  {
+   "t": 264.99,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "men-"
+  },
+  {
+   "t": 265.24,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ti"
+  },
+  {
+   "t": 265.81,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "Se-"
+  },
+  {
+   "t": 266.06,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "phi-"
+  },
+  {
+   "t": 266.31,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.9,
+   "syl": "roth"
+  },
+  {
+   "t": 269.81,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "Se-"
+  },
+  {
+   "t": 270.06,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "phi-"
+  },
+  {
+   "t": 270.31,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.9,
+   "syl": "roth"
+  },
+  {
+   "t": 274.26,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.65,
+   "syl": "Sors"
+  },
+  {
+   "t": 274.76,
+   "dur": 0.237,
+   "midi": 70,
+   "vel": 0.65,
+   "syl": "im-"
+  },
+  {
+   "t": 275.01,
+   "dur": 0.237,
+   "midi": 70,
+   "vel": 0.65,
+   "syl": "ma-"
+  },
+  {
+   "t": 275.26,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.65,
+   "syl": "nis"
+  },
+  {
+   "t": 278.26,
+   "dur": 0.475,
+   "midi": 73,
+   "vel": 0.65,
+   "syl": "Et"
+  },
+  {
+   "t": 278.76,
+   "dur": 0.237,
+   "midi": 73,
+   "vel": 0.65,
+   "syl": "in-"
+  },
+  {
+   "t": 279.01,
+   "dur": 0.237,
+   "midi": 73,
+   "vel": 0.65,
+   "syl": "a-"
+  },
+  {
+   "t": 279.26,
+   "dur": 0.475,
+   "midi": 72,
+   "vel": 0.65,
+   "syl": "nis"
+  },
+  {
+   "t": 282.27,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.65,
+   "syl": "Sors"
+  },
+  {
+   "t": 282.77,
+   "dur": 0.237,
+   "midi": 70,
+   "vel": 0.65,
+   "syl": "im-"
+  },
+  {
+   "t": 283.02,
+   "dur": 0.237,
+   "midi": 70,
+   "vel": 0.65,
+   "syl": "ma-"
+  },
+  {
+   "t": 283.27,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.65,
+   "syl": "nis"
+  },
+  {
+   "t": 286.26,
+   "dur": 0.475,
+   "midi": 73,
+   "vel": 0.65,
+   "syl": "Et"
+  },
+  {
+   "t": 286.76,
+   "dur": 0.237,
+   "midi": 73,
+   "vel": 0.65,
+   "syl": "in-"
+  },
+  {
+   "t": 287.01,
+   "dur": 0.237,
+   "midi": 73,
+   "vel": 0.65,
+   "syl": "a-"
+  },
+  {
+   "t": 287.26,
+   "dur": 0.475,
+   "midi": 72,
+   "vel": 0.65,
+   "syl": "nis"
+  },
+  {
+   "t": 289.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "Es-"
+  },
+  {
+   "t": 290.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "tuans"
+  },
+  {
+   "t": 290.73,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "in-"
+  },
+  {
+   "t": 290.98,
+   "dur": 0.237,
+   "midi": 68,
+   "vel": 0.8,
+   "syl": "te-"
+  },
+  {
+   "t": 291.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ri-us"
+  },
+  {
+   "t": 291.73,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "I-"
+  },
+  {
+   "t": 291.98,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ra"
+  },
+  {
+   "t": 292.23,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ve-"
+  },
+  {
+   "t": 292.73,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "he-"
+  },
+  {
+   "t": 292.98,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "men-"
+  },
+  {
+   "t": 293.23,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ti"
+  },
+  {
+   "t": 293.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "Es-"
+  },
+  {
+   "t": 294.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "tuans"
+  },
+  {
+   "t": 294.73,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "in-"
+  },
+  {
+   "t": 294.98,
+   "dur": 0.237,
+   "midi": 68,
+   "vel": 0.8,
+   "syl": "te-"
+  },
+  {
+   "t": 295.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ri-us"
+  },
+  {
+   "t": 295.73,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "I-"
+  },
+  {
+   "t": 295.98,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "ra"
+  },
+  {
+   "t": 296.23,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ve-"
+  },
+  {
+   "t": 296.73,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "he-"
+  },
+  {
+   "t": 296.98,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "men-"
+  },
+  {
+   "t": 297.23,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.8,
+   "syl": "ti"
+  },
+  {
+   "t": 297.8,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "Se-"
+  },
+  {
+   "t": 298.05,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "phi-"
+  },
+  {
+   "t": 298.3,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.9,
+   "syl": "roth"
+  },
+  {
+   "t": 301.8,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "Se-"
+  },
+  {
+   "t": 302.05,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "phi-"
+  },
+  {
+   "t": 302.3,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.9,
+   "syl": "roth"
+  },
+  {
+   "t": 390.31,
+   "dur": 0.475,
+   "midi": 74,
+   "vel": 0.75,
+   "syl": "Glo-"
+  },
+  {
+   "t": 390.81,
+   "dur": 0.475,
+   "midi": 73,
+   "vel": 0.75,
+   "syl": "ri-"
+  },
+  {
+   "t": 391.31,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.75,
+   "syl": "o-"
+  },
+  {
+   "t": 391.81,
+   "dur": 0.475,
+   "midi": 72,
+   "vel": 0.75,
+   "syl": "sa"
+  },
+  {
+   "t": 392.29,
+   "dur": 0.475,
+   "midi": 77,
+   "vel": 0.75,
+   "syl": "Ge-"
+  },
+  {
+   "t": 392.79,
+   "dur": 0.475,
+   "midi": 76,
+   "vel": 0.75,
+   "syl": "ne-"
+  },
+  {
+   "t": 393.29,
+   "dur": 0.475,
+   "midi": 74,
+   "vel": 0.75,
+   "syl": "ro-"
+  },
+  {
+   "t": 393.79,
+   "dur": 0.475,
+   "midi": 73,
+   "vel": 0.75,
+   "syl": "sa"
+  },
+  {
+   "t": 394.31,
+   "dur": 0.475,
+   "midi": 74,
+   "vel": 0.75,
+   "syl": "Glo-"
+  },
+  {
+   "t": 394.81,
+   "dur": 0.475,
+   "midi": 73,
+   "vel": 0.75,
+   "syl": "ri-"
+  },
+  {
+   "t": 395.31,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.75,
+   "syl": "o-"
+  },
+  {
+   "t": 395.81,
+   "dur": 0.475,
+   "midi": 72,
+   "vel": 0.75,
+   "syl": "sa"
+  },
+  {
+   "t": 396.3,
+   "dur": 0.475,
+   "midi": 77,
+   "vel": 0.75,
+   "syl": "Ge-"
+  },
+  {
+   "t": 396.8,
+   "dur": 0.475,
+   "midi": 76,
+   "vel": 0.75,
+   "syl": "ne-"
+  },
+  {
+   "t": 397.3,
+   "dur": 0.475,
+   "midi": 74,
+   "vel": 0.75,
+   "syl": "ro-"
+  },
+  {
+   "t": 397.8,
+   "dur": 0.475,
+   "midi": 73,
+   "vel": 0.75,
+   "syl": "sa"
+  },
+  {
+   "t": 406.31,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "Se-"
+  },
+  {
+   "t": 406.56,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "phi-"
+  },
+  {
+   "t": 406.81,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.9,
+   "syl": "roth"
+  },
+  {
+   "t": 410.28,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "Se-"
+  },
+  {
+   "t": 410.53,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.9,
+   "syl": "phi-"
+  },
+  {
+   "t": 410.78,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.9,
+   "syl": "roth"
+  },
+  {
+   "t": 414.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "Es-"
+  },
+  {
+   "t": 414.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "tuans"
+  },
+  {
+   "t": 415.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.8,
+   "syl": "in-"
+  },
+  {
+   "t": 415.48,
+   "dur": 0.237,
+   "midi": 68,
+   "vel": 0.741,
+   "syl": "te-"
+  },
+  {
+   "t": 415.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.677,
+   "syl": "ri-us"
+  },
+  {
+   "t": 416.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.565,
+   "syl": "I-"
+  },
+  {
+   "t": 416.48,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.516,
+   "syl": "ra"
+  },
+  {
+   "t": 416.73,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.471,
+   "syl": "ve-"
+  },
+  {
+   "t": 417.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.393,
+   "syl": "he-"
+  },
+  {
+   "t": 417.48,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.359,
+   "syl": "men-"
+  },
+  {
+   "t": 417.73,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.328,
+   "syl": "ti"
+  },
+  {
+   "t": 418.23,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.273,
+   "syl": "Es-"
+  },
+  {
+   "t": 418.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.228,
+   "syl": "tuans"
+  },
+  {
+   "t": 419.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.19,
+   "syl": "in-"
+  },
+  {
+   "t": 419.48,
+   "dur": 0.237,
+   "midi": 68,
+   "vel": 0.174,
+   "syl": "te-"
+  },
+  {
+   "t": 419.73,
+   "dur": 0.475,
+   "midi": 69,
+   "vel": 0.159,
+   "syl": "ri-us"
+  },
+  {
+   "t": 420.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.132,
+   "syl": "I-"
+  },
+  {
+   "t": 420.48,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.121,
+   "syl": "ra"
+  },
+  {
+   "t": 420.73,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.11,
+   "syl": "ve-"
+  },
+  {
+   "t": 421.23,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.092,
+   "syl": "he-"
+  },
+  {
+   "t": 421.48,
+   "dur": 0.237,
+   "midi": 69,
+   "vel": 0.084,
+   "syl": "men-"
+  },
+  {
+   "t": 421.73,
+   "dur": 0.475,
+   "midi": 70,
+   "vel": 0.077,
+   "syl": "ti"
+  },
+  {
+   "t": 422.32,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.07,
+   "syl": "Se-"
+  },
+  {
+   "t": 422.57,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.063,
+   "syl": "phi-"
+  },
+  {
+   "t": 422.82,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.057,
+   "syl": "roth"
+  },
+  {
+   "t": 426.27,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.015,
+   "syl": "Se-"
+  },
+  {
+   "t": 426.52,
+   "dur": 0.237,
+   "midi": 77,
+   "vel": 0.014,
+   "syl": "phi-"
+  },
+  {
+   "t": 426.77,
+   "dur": 0.356,
+   "midi": 74,
+   "vel": 0.013,
+   "syl": "roth"
+  }
+ ]
+}

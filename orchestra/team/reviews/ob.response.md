@@ -1,0 +1,14 @@
+# Round 3 · Oboes & Cor anglais (`ob`)
+
+1. **Opus CHANGES #1 & Sol CHANGES #3 — 217.75–233.75 s & reprise (Gloriosa E.Hn line & Ob 1–2 bars 123–126 runs): FIXED.**
+   - **Ob 1–2 runs (`225.75–233.75 s` and `398.25–406.25 s`):** Verified opus's finding in both passes of `other.wav` CQT (`Ob b124.1` & `b126.1` falling `A5–Ab5–G5–F#5–F5–E5` measure `mean_rel = 0.68` and `0.63`, repeating identically at `+172.5 s`). Transcribed Soto pp. 18–19's Ob 1–2 sextuplet runs on beats 1 & 3 of bars 123, 124, and 126 (resting bar 125 as printed) and retained only notes confirmed in **both** passes (`min(pass1, pass2) >= 0.14` in `other.wav`, 29 upper-register run notes per pass, zero overlap with E.Hn). Interlocking beats 2 & 4 are placed in `cl` as printed.
+   - **E.Hn quarter-note core (`217.75–233.75 s`):** Kept the stem-confirmed `A4/Ab4` core in bars 119–122 (respecting the `218.00/222.00 s` gap before `A4` surges to `1.5–1.8`, where `F5/E5/D5` are still absent from `other.wav`), then switched to Soto pp. 18–19's melodic quarter progression (`D5–C#5–A4–C#5` in bars 123/125, `F5–E5–D5–C#5` in bars 124/126) alongside `A4` once those upper melody pitches surge to `0.80–1.11` at `225.75 s`.
+2. **Sol CHANGES #1 — 181.25–185.25 s & reprise (Bars 100–101 accompaniment voicing): FIXED.**
+   - Re-read Soto p. 15 at 300 dpi and removed unsupported `E4` (`0.003–0.024` in `other.wav`). Revoiced `ob` to the exact printed Ob 1–2 (`G4 + Bb4`) + E.Hn (`C4` in bar 100, `C#4` in bar 101) chord: `[60, 67, 70]` (bar 100) -> `[61, 67, 70]` (bar 101), matching `other.wav` and YourMT3+ (`[61, 67, 70]`).
+3. **Sol CHANGES #2 — 185.25–193.75 s & reprise (6/8 E.Hn separation & bars 105–106): FIXED.**
+   - Separated E.Hn from resting Ob 1–2 across bars 102–104 (`185.25–189.75 s`): `ob` now plays only E.Hn's single line with beats 1 & 4 **resting** and detached paired staccato articulation (`0.10–0.12 s`) matching Soto p. 15 (`F4`, `Eb4` | `F#4`, `F4` | `Eb4`, cadential `Ab4` 16th-16th-8th).
+   - Updated bars 105–106 (`189.75–193.75 s`) Ob 1–2 eighths to Soto pp. 15–16's exact `[67, 70]` (`G4 + Bb4`) voicing alongside returning strings.
+4. **Sol CHANGES #3 & Opus nit #2 — Same-pitch overlaps at 36.00/36.24 s & 54.07–68.07 s: FIXED.**
+   - Played `Bb4 (70)` once cleanly from `36.00 s` (`0.48 s`), removing the redundant `36.24 s` re-attack in `ob`.
+   - In Prelude bars 29–36 (`53.21–69.21 s`), merged the top rising-arpeggio note (`t0 + 0.86 s`) directly into the beat-3 sustain (`dur = 1.05 s`) instead of re-attacking 90 ms later at `t0 + 0.95 s`. Zero same-pitch overlaps across the entire part.
+5. **Grid & P3.** Aligned Opening (`4.00 + 0.25·n`), bars 7–8 (`12.00 + 0.50·n`), bar 24 `fp` (`45.23 s`), and post-Gloriosa Sephiroth (`233.75/237.75 + 0.25·n`). Range `[52, 91]`, 0 overlaps, exact `726/726` `+172.500 s` repeat, silent in Chorus 1 and Outro.

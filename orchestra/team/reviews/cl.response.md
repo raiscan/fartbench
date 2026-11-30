@@ -1,0 +1,16 @@
+# Round 3 · Clarinets (`cl`)
+
+1. **Opus CHANGES #1 & Sol CHANGES #3 — 217.75–233.75 s & reprise (Gloriosa halo removal & bars 123–126 runs): FIXED.**
+   - Removed the unsupported `1.92 s` `A4/G5` blanket halo across bars 119–122 (`217.75–225.75 s`, where Soto pp. 17–18 rests Bb Cl 1–2 and `other.wav` `D2` is `0.007`).
+   - Added Soto pp. 18–19's interlocking Bb Cl 1–2 chromatic runs on beats 2 & 4 of bars 123, 124, and 126 plus the bar 125 downbeat `A5` (`229.75 s`), filtering strictly to notes confirmed in **both** passes of `other.wav` (`min(pass1, pass2) >= 0.14`, 27 run notes per pass; e.g. `b124.2` `Eb5–E5–F5–F#5–G5` at `0.36–0.42`, `b126.2` `E5–F#5–G5–Ab5` at `0.22–0.65`, `b123.4` `A5–Ab5–G5–F#5` at `0.24–0.68`).
+2. **Sol CHANGES #1 — 181.25–189.75 s & reprise (Bars 100–101 voicing & 6/8 bars 102–104): FIXED.**
+   - **Bars 100–101 (`181.25–185.25 s`):** Removed unsupported `E4` (`0.003–0.024` in `other.wav`) and revoiced Bb Cl 1–2 to Soto p. 15's exact concert `[67, 70]` (`G4 + Bb4`, written `A4 + C5`; B.Cl rests).
+   - **Bars 102–104 (`185.25–189.75 s`, 6/8):** Stopped copying every trumpet chord. Separated the two clarinet roles per Soto p. 15: Bb Cl 1–2 play only their detached paired staccato eighths on beats 2–3 & 5–6 (`0.10–0.12 s`: `[65, 69]`, `[63, 67]` | `[66, 70]`, `[65, 69]` | `[63, 67]`, cadential `[67, 68]` at `189.25/189.375/189.50`), while B.Cl plays only its six detached low eighths on beats 1 & 4 (`0.16 s`: `D3(50), C3(48), Eb3(51), D3(50), C3(48), F3(53)`, matching `other.wav` MIDI 48 peak at `186.00 s` alongside `bsn` and `vc` pizzicato).
+   - Updated bars 105–106 (`189.75–193.75 s`) Bb Cl 1–2 eighths to `[67, 70]` (`G4 + Bb4`).
+3. **Sol CHANGES #2 — 209.75–217.75 s & reprise (Late Veni full-bar trombone doubles): FIXED.**
+   - Removed all four `1.90 s` `C#3/C#4` and `D3/D4` chords that duplicated `tbn`. Per Soto p. 17, Bb Cl 1–2 rest here, and in `other.wav` `D2 (38)` measures `0.018` mean (`0.072` max, vs `D3/C#3` `1.28`), with `C#2 (37)` below `cl`'s roster floor `[38, 94]`. Left the midrange `C#3/D3/C#4/D4` articulated pulses cleanly to `tbn` and the low `D2/C#2` ostinato to `bsn`/`cb`/`tba`/`pno`, keeping `cl` silent through `201.75–225.75 s`.
+4. **Coordinator audio-track finding — B.Cl octave at 185.25/189.00 s (+ reprise) & 28–36 s (and 12–16 s): FIXED.**
+   - Confirmed both findings in `other.wav` and Soto pp. 3 & 15: in 6/8 bars 102–104 (`185.25–189.75 s` & reprise), B.Cl is written `E4/D4/F4/E4/D4/G4`, sounding **`D3/C3/Eb3/D3/C3/F3` (50–53)**, now corrected up an octave from `D2/F2`. In `28–36 s` (`31.5 s` etc.) and `12–16 s`, `other.wav` measures `E2 = 0.0010/0.0057` vs `E3 = 0.3631/0.3840` (>35 dB stronger at `E3`), so `cl`'s Intro march pedal is raised to **`E3 (52)`**.
+5. **Sol CHANGES #3 — Outro fade (414.21–426.8 s): FIXED.**
+   - Applied the agreed linear outro fade (`1.0` at `<= 415.27 s`, `0.078` at `422.30 s`, `0.016` at `426.30 s`) without the `0.10` floor (`0.049` at `422.77 s`, decaying to `0.011` at `426.52 s`).
+6. **Grid & P3.** Aligned Opening (`4.00 + 0.25·n`), bars 7–8 (`12.00 + 0.50·n`), bar 24 `fp` (`45.23 s`), and post-Gloriosa Sephiroth (`233.75/237.75 + 0.25·n`). Range `[38, 94]`, 0 overlaps, exact `743/743` `+172.500 s` repeat.

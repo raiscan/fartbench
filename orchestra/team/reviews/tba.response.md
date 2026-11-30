@@ -1,0 +1,11 @@
+# Round 3 · Tuba (`tba`)
+
+1. **Sol CHANGES #1 & Opus nit — 45.23–47.23 s (Bar 24 B1 `fp` overlap): FIXED.**
+   - Shortened the `45.23 s` `B1 (35)` `fp` attack to a single clean `0.45 s` note and removed the unsupported `B1` quarter-note re-attacks at `45.73–48.73 s` (`other.wav` `B1` drops from `0.109` at `45.22 s` to `0.013–0.024` / −58 dB from `45.55 s` onward). The repeated `B2/B3` quarter pulses stay in `tbn` and `bsn` where supported. Zero same-pitch overlaps.
+2. **Sol CHANGES #2 & Opus note — 201.75–233.75 s & reprise (Veni/Gloriosa D1 pedal & bar 123–126 D2 accents): FIXED.**
+   - Kept the recording-led `D1 (26)` pedal across `201.75–233.75 s` beneath `cb`'s `D2`, leaving `C#1 (25)` (below `tba` floor `26`) to `pno` LH and `C#2` to `bsn`.
+   - In bars 123–126 (`225.75–233.75 s`), retained Soto p. 18–19's printed quarter-note `D2 (38)` doubling alongside `timp` (as opus noted) while weighting dynamics and articulation to `bass.wav`: strong accented `D2` (`vel = 0.86`, `dur = 0.22 s`) on the verified D-dominant beats (`+0.00, +1.00, +2.00, +3.00`, where `bass.wav` `D2` jumps to `5.13–6.15` vs `2.35–3.67` in Veni) and softened detached `D2` (`vel = 0.46`, `dur = 0.16 s`) on the `C#2`-dominated intervening beats (`+0.50, +1.50, +2.50, +3.50`, where `C#2` is `6.10–7.81`).
+3. **Sol CHANGES #3 — 235.75/239.75 s & reprise (Sephiroth releases) + Outro fade: FIXED.**
+   - Fitted the pass-1 `239.75 s` `D1+D2` release from `0.85 s` down to **`0.57 s`** (matching `cb`'s `0.57 s` and the measured `bass.wav` decay: `D1/D2` drop to `0.06/0.02` at `dt = 0.60 s`, silent by `0.70 s`). Preserved the verified longer pass-2 release at `412.25 s` as **`1.58 s`** (`D1/D2` still `0.25/0.12` at `dt = 1.50 s`, dropping to `0.09/0.03` at `1.60 s`).
+   - Applied the agreed linear outro fade (`1.0` at `<= 415.27 s`, `0.078` at `422.30 s`, `0.016` at `426.30 s`) without the `0.10` floor, decaying smoothly down to `0.011` at `426.77 s`.
+4. **Grid & P3.** Aligned Opening (`0.00 + 0.50·n`), bars 5–8 (`8.00 + 0.50·n`), bar 24 (`45.23 s`), Sors turnaround (`116.23 + 0.25·n`), and post-Gloriosa Sephiroth (`233.75/237.75 + 0.25·n`). Range `[26, 58]`, 0 overlaps, exact `162/162` `+172.500 s` repeat (only documented duration exception: `239.75 -> 412.25 s`, `0.57 -> 1.58 s`).

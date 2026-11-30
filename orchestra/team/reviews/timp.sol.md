@@ -1,0 +1,12 @@
+CHANGES
+
+1. **8–48 s, 126.27–129.27 s, 137–161 s and 201.75–233.75 s, plus reprises.** Keep the low D-like **pitched percussion** where the attack matches the drum template. At 8.01, 32.01 and 160.27 s the dedicated bass stem is about 78–96 dB below drums in 225 ms probes, and `other` has changing notes (e.g. strong E3 at 32.01 s and C3 at 160.27 s). The drum attack keeps peaks near 76/114/153 Hz, with an additional broader 41–44 Hz band in the march. The 69–120 Hz waveform from 8.011 s matches 32.012 and 160.27 s at 1.000 and 0.999 after small onset alignment. At 209.26 s, when bass and piano sound C-sharp1/C-sharp2 at 34/69 Hz, drums still carry 76/114 Hz and match the same 69–120 Hz template at 0.950. This is strong evidence of a recurring percussion sound independent of contrabass, low brass and piano. Check the broad component separately with `bd`. At 201.77 and 209.26 s it is about 10–13 dB lower at 28–66 Hz than at 8.011 s while the pitched band is within 1.3 dB. Use matched pitched attacks to retain D2 and omit false pitches from coincident low notes.
+2. **101.26–117.21 s.** Resolve the apparent random A-sharp/B-class assignments against the pitched attack template before filling the written A2 half notes. The D-like evidence at 101.262 and 103.271 s is the same 76/114 Hz pair as the intro. The 115–116 Hz B-flat-region pitches in `other` can coincide with that resonance. Soto pp. 8–9, bb. 55–62 give half-note A2, while the recording shows a different attack rate and pitch evidence. Keep only distinct pitch changes supported by a separate onset and series.
+3. **~63.21 s, 137.21–139.21 s, 191.7–199.7 s and reprises.** Compare the written rolls (p. 6 b. 36 and p. 11 b. 73) with the local pitched envelope before replacing quantized hits with `art: roll`. The 63.274/137.288 s attacks substantially match the 8.011 s pitched template, so they alone cannot establish a roll. At 191.7–199.7 s the four-part onsetF1 is 0.256. Recover only pitched events there, such as the 148/223 Hz attack at 194.27 s, and pass the rest to the other percussion desks.
+4. **241.71–414.21 s and 414.21–431.1 s.** Carry over corrected hits at +172.5 s with a seam check. First and second blocks currently have 203 and 208 events. Template the outro from the first chorus with the fade. There are only two timpani hits after 414.21 s now, despite the matching chorus music through the fade.
+
+## Re-review (round 3)
+
+No remaining items.
+
+VERDICT: APPROVE

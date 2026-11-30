@@ -1,0 +1,7 @@
+APPROVE
+
+Reviewer: neon. P1–P5 positions are in `form.neon.md`. Checked `orchestra/parts/sop.json` (272 notes) for schema, range, P3 loop symmetry, outro fade, lyric alignment, and cross-section overlap with brass and woodwinds.
+
+- **Integrity & P3:** `range` `[60, 81]` matches `roster.json` (`0` out of range, `0` overlaps). Pass 1 (`69.21–241.71 s`) and pass 2 (`241.71–414.21 s`) match identically (`122/122` notes at `+172.500 s`). Every note carries a `"syl"` matching `form.json` (`0` unmatched).
+- **Outro fade:** Verified after the coordinator's round-3 update: `414.23 s` (`Es-`, `vel 0.800`) decays smoothly through `422.32 s` (`Se-`, `0.070`), `422.82 s` (`roth`, `0.057`), `426.27 s` (`Se-`, `0.015`), and `426.77 s` (`roth`, `0.013`), tracking the measured `vocals.wav` RMS ratios (`1.060 → 0.060 → 0.012`).
+- **Cross-check vs brass & woodwinds:** Zero notes in any instrumental-only span (`0–69.20 s`, Battle march `133.21–201.70 s` and `305.71–374.20 s`, silent bar `225.50–227.50 s`), so no brass or woodwind material is duplicated in `sop`. Chorus onsets (`69.23, 85.23, 117.23, 414.23 s`) align within `0–5 ms` of our brass/woodwinds. `Gloriosa` (`217.75–225.75 s`) interlocks cleanly with our `hn`/`ob` (E.Hn) `A4` core and `fl`/`picc` `G5/A5` halo; `Sephiroth` `F5–F5–D5` agrees with the upper peaks of `other.wav`. Sors (`101.76–115.25 s`) and Sephiroth voicing were settled with CQT evidence in round 3 (`choir` section chroma `0.773`, `missing 0.084`).

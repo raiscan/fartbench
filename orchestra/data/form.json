@@ -1,0 +1,3000 @@
+{
+ "_note": "opus, round 3. 120 bpm throughout the sung sections (bar = 2.000 s; score bar 39 = 69.21 s). The recording repeats 69.21-241.71 s as a musical repeat at +172.5 s (241.71-414.21 s): every stem's best lag is 172.501 s (log-CQT r 0.97-0.99) and the notes are the same, but the audio is not bit-identical: the splice at 69.21/241.71 s differs (mix/drums correlation 0.858/0.643 at 69.5 -> 242.0 s), the 25-68 Hz band in Veni/Gloriosa differs in phase, and 174.7 -> 347.2 s is 7.1 dB quieter at 140-250 Hz. The outro (414.21-431.1 s) is chorus 1 again (+345 s) under a fade (relative RMS 0.078 at 422 s, 0.016 at 426 s). Section starts in the intro (8.0, 49.21) are from the drums stem and score bar 29; the rest from the vocals stem. Lyrics are per syllable ('line' is the phrase), sorted by time; where Gloriosa/Generosa overlaps Ne me (217.8-225.8 s, 390.3-398.3 s) both lines are present. The reprise and outro lyrics are exact copies of the first pass (+172.5 s, +345 s), matching the choir parts note for note.",
+ "bpm": 120,
+ "sections": [
+  {
+   "name": "Opening",
+   "start": 0.0,
+   "end": 8.0
+  },
+  {
+   "name": "Intro march",
+   "start": 8.0,
+   "end": 49.21
+  },
+  {
+   "name": "Prelude ostinato",
+   "start": 49.21,
+   "end": 69.21
+  },
+  {
+   "name": "Chorus 1 (Estuans interius)",
+   "start": 69.21,
+   "end": 85.21
+  },
+  {
+   "name": "Chorus 2 (Estuans interius)",
+   "start": 85.21,
+   "end": 101.21
+  },
+  {
+   "name": "Sors immanis",
+   "start": 101.21,
+   "end": 117.21
+  },
+  {
+   "name": "Chorus 3 (Estuans interius)",
+   "start": 117.21,
+   "end": 133.21
+  },
+  {
+   "name": "Battle march",
+   "start": 133.21,
+   "end": 201.75
+  },
+  {
+   "name": "Veni, veni, venias",
+   "start": 201.75,
+   "end": 217.75
+  },
+  {
+   "name": "Gloriosa",
+   "start": 217.75,
+   "end": 233.75
+  },
+  {
+   "name": "Sephiroth",
+   "start": 233.75,
+   "end": 241.71
+  },
+  {
+   "name": "Chorus 1 (Estuans interius) - reprise",
+   "start": 241.71,
+   "end": 257.71
+  },
+  {
+   "name": "Chorus 2 (Estuans interius) - reprise",
+   "start": 257.71,
+   "end": 273.71
+  },
+  {
+   "name": "Sors immanis - reprise",
+   "start": 273.71,
+   "end": 289.71
+  },
+  {
+   "name": "Chorus 3 (Estuans interius) - reprise",
+   "start": 289.71,
+   "end": 305.71
+  },
+  {
+   "name": "Battle march - reprise",
+   "start": 305.71,
+   "end": 374.25
+  },
+  {
+   "name": "Veni, veni, venias - reprise",
+   "start": 374.25,
+   "end": 390.25
+  },
+  {
+   "name": "Gloriosa - reprise",
+   "start": 390.25,
+   "end": 406.25
+  },
+  {
+   "name": "Sephiroth - reprise",
+   "start": 406.25,
+   "end": 414.21
+  },
+  {
+   "name": "Outro (Estuans fade-out)",
+   "start": 414.21,
+   "end": 431.1
+  }
+ ],
+ "lyrics": [
+  {
+   "t": 69.23,
+   "dur": 0.5,
+   "text": "Es-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 69.73,
+   "dur": 0.5,
+   "text": "tuans",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 70.23,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 70.48,
+   "dur": 0.25,
+   "text": "te-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 70.73,
+   "dur": 0.5,
+   "text": "ri-us",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 71.23,
+   "dur": 0.25,
+   "text": "I-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 71.48,
+   "dur": 0.25,
+   "text": "ra",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 71.73,
+   "dur": 0.5,
+   "text": "ve-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 72.23,
+   "dur": 0.25,
+   "text": "he-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 72.48,
+   "dur": 0.25,
+   "text": "men-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 72.73,
+   "dur": 0.5,
+   "text": "ti",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 73.23,
+   "dur": 0.5,
+   "text": "Es-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 73.73,
+   "dur": 0.5,
+   "text": "tuans",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 74.23,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 74.48,
+   "dur": 0.25,
+   "text": "te-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 74.73,
+   "dur": 0.5,
+   "text": "ri-us",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 75.23,
+   "dur": 0.25,
+   "text": "I-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 75.48,
+   "dur": 0.25,
+   "text": "ra",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 75.73,
+   "dur": 0.5,
+   "text": "ve-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 76.23,
+   "dur": 0.25,
+   "text": "he-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 76.48,
+   "dur": 0.25,
+   "text": "men-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 76.73,
+   "dur": 0.5,
+   "text": "ti",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 77.32,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 77.57,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 77.82,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 81.27,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 81.52,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 81.77,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 85.23,
+   "dur": 0.5,
+   "text": "Es-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 85.73,
+   "dur": 0.5,
+   "text": "tuans",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 86.23,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 86.48,
+   "dur": 0.25,
+   "text": "te-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 86.73,
+   "dur": 0.5,
+   "text": "ri-us",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 87.23,
+   "dur": 0.25,
+   "text": "I-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 87.48,
+   "dur": 0.25,
+   "text": "ra",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 87.73,
+   "dur": 0.5,
+   "text": "ve-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 88.23,
+   "dur": 0.25,
+   "text": "he-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 88.48,
+   "dur": 0.25,
+   "text": "men-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 88.73,
+   "dur": 0.5,
+   "text": "ti",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 89.24,
+   "dur": 0.5,
+   "text": "Es-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 89.74,
+   "dur": 0.5,
+   "text": "tuans",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 90.24,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 90.49,
+   "dur": 0.25,
+   "text": "te-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 90.74,
+   "dur": 0.5,
+   "text": "ri-us",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 91.24,
+   "dur": 0.25,
+   "text": "I-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 91.49,
+   "dur": 0.25,
+   "text": "ra",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 91.74,
+   "dur": 0.5,
+   "text": "ve-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 92.24,
+   "dur": 0.25,
+   "text": "he-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 92.49,
+   "dur": 0.25,
+   "text": "men-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 92.74,
+   "dur": 0.5,
+   "text": "ti",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 93.31,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 93.56,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 93.81,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 97.31,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 97.56,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 97.81,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 101.76,
+   "dur": 0.5,
+   "text": "Sors",
+   "line": "Sors immanis"
+  },
+  {
+   "t": 102.26,
+   "dur": 0.25,
+   "text": "im-",
+   "line": "Sors immanis"
+  },
+  {
+   "t": 102.51,
+   "dur": 0.25,
+   "text": "ma-",
+   "line": "Sors immanis"
+  },
+  {
+   "t": 102.76,
+   "dur": 0.5,
+   "text": "nis",
+   "line": "Sors immanis"
+  },
+  {
+   "t": 105.76,
+   "dur": 0.5,
+   "text": "Et",
+   "line": "Et inanis"
+  },
+  {
+   "t": 106.26,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Et inanis"
+  },
+  {
+   "t": 106.51,
+   "dur": 0.25,
+   "text": "a-",
+   "line": "Et inanis"
+  },
+  {
+   "t": 106.76,
+   "dur": 0.5,
+   "text": "nis",
+   "line": "Et inanis"
+  },
+  {
+   "t": 109.77,
+   "dur": 0.5,
+   "text": "Sors",
+   "line": "Sors immanis"
+  },
+  {
+   "t": 110.27,
+   "dur": 0.25,
+   "text": "im-",
+   "line": "Sors immanis"
+  },
+  {
+   "t": 110.52,
+   "dur": 0.25,
+   "text": "ma-",
+   "line": "Sors immanis"
+  },
+  {
+   "t": 110.77,
+   "dur": 0.5,
+   "text": "nis",
+   "line": "Sors immanis"
+  },
+  {
+   "t": 113.76,
+   "dur": 0.5,
+   "text": "Et",
+   "line": "Et inanis"
+  },
+  {
+   "t": 114.26,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Et inanis"
+  },
+  {
+   "t": 114.51,
+   "dur": 0.25,
+   "text": "a-",
+   "line": "Et inanis"
+  },
+  {
+   "t": 114.76,
+   "dur": 0.5,
+   "text": "nis",
+   "line": "Et inanis"
+  },
+  {
+   "t": 117.23,
+   "dur": 0.5,
+   "text": "Es-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 117.73,
+   "dur": 0.5,
+   "text": "tuans",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 118.23,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 118.48,
+   "dur": 0.25,
+   "text": "te-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 118.73,
+   "dur": 0.5,
+   "text": "ri-us",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 119.23,
+   "dur": 0.25,
+   "text": "I-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 119.48,
+   "dur": 0.25,
+   "text": "ra",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 119.73,
+   "dur": 0.5,
+   "text": "ve-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 120.23,
+   "dur": 0.25,
+   "text": "he-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 120.48,
+   "dur": 0.25,
+   "text": "men-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 120.73,
+   "dur": 0.5,
+   "text": "ti",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 121.23,
+   "dur": 0.5,
+   "text": "Es-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 121.73,
+   "dur": 0.5,
+   "text": "tuans",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 122.23,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 122.48,
+   "dur": 0.25,
+   "text": "te-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 122.73,
+   "dur": 0.5,
+   "text": "ri-us",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 123.23,
+   "dur": 0.25,
+   "text": "I-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 123.48,
+   "dur": 0.25,
+   "text": "ra",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 123.73,
+   "dur": 0.5,
+   "text": "ve-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 124.23,
+   "dur": 0.25,
+   "text": "he-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 124.48,
+   "dur": 0.25,
+   "text": "men-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 124.73,
+   "dur": 0.5,
+   "text": "ti",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 125.3,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 125.55,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 125.8,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 129.3,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 129.55,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 129.8,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 201.76,
+   "dur": 0.25,
+   "text": "Ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 202.01,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 202.26,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 202.51,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 202.76,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 203.01,
+   "dur": 0.25,
+   "text": "ni-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 203.26,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 203.8,
+   "dur": 0.25,
+   "text": "Ne",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 204.05,
+   "dur": 0.25,
+   "text": "me",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 204.3,
+   "dur": 0.25,
+   "text": "mo-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 204.55,
+   "dur": 0.25,
+   "text": "ri",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 204.8,
+   "dur": 0.25,
+   "text": "fa-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 205.05,
+   "dur": 0.25,
+   "text": "ci-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 205.3,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 205.79,
+   "dur": 0.25,
+   "text": "Ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 206.04,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 206.29,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 206.54,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 206.79,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 207.04,
+   "dur": 0.25,
+   "text": "ni-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 207.29,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 207.74,
+   "dur": 0.25,
+   "text": "Ne",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 207.99,
+   "dur": 0.25,
+   "text": "me",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 208.24,
+   "dur": 0.25,
+   "text": "mo-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 208.49,
+   "dur": 0.25,
+   "text": "ri",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 208.74,
+   "dur": 0.25,
+   "text": "fa-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 208.99,
+   "dur": 0.25,
+   "text": "ci-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 209.24,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 209.81,
+   "dur": 0.25,
+   "text": "Ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 210.06,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 210.31,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 210.56,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 210.81,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 211.06,
+   "dur": 0.25,
+   "text": "ni-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 211.31,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 211.74,
+   "dur": 0.25,
+   "text": "Ne",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 211.99,
+   "dur": 0.25,
+   "text": "me",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 212.24,
+   "dur": 0.25,
+   "text": "mo-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 212.49,
+   "dur": 0.25,
+   "text": "ri",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 212.74,
+   "dur": 0.25,
+   "text": "fa-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 212.99,
+   "dur": 0.25,
+   "text": "ci-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 213.24,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 213.81,
+   "dur": 0.25,
+   "text": "Ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 214.06,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 214.31,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 214.56,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 214.81,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 215.06,
+   "dur": 0.25,
+   "text": "ni-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 215.31,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 215.79,
+   "dur": 0.25,
+   "text": "Ne",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 216.04,
+   "dur": 0.25,
+   "text": "me",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 216.29,
+   "dur": 0.25,
+   "text": "mo-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 216.54,
+   "dur": 0.25,
+   "text": "ri",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 216.79,
+   "dur": 0.25,
+   "text": "fa-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 217.04,
+   "dur": 0.25,
+   "text": "ci-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 217.29,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 217.7,
+   "dur": 0.25,
+   "text": "Ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 217.81,
+   "dur": 0.5,
+   "text": "Glo-",
+   "line": "Gloriosa"
+  },
+  {
+   "t": 217.95,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 218.2,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 218.31,
+   "dur": 0.5,
+   "text": "ri-",
+   "line": "Gloriosa"
+  },
+  {
+   "t": 218.45,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 218.7,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 218.81,
+   "dur": 0.5,
+   "text": "o-",
+   "line": "Gloriosa"
+  },
+  {
+   "t": 218.95,
+   "dur": 0.25,
+   "text": "ni-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 219.2,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 219.31,
+   "dur": 0.5,
+   "text": "sa",
+   "line": "Gloriosa"
+  },
+  {
+   "t": 219.79,
+   "dur": 0.25,
+   "text": "Ne",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 219.79,
+   "dur": 0.5,
+   "text": "Ge-",
+   "line": "Generosa"
+  },
+  {
+   "t": 220.04,
+   "dur": 0.25,
+   "text": "me",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 220.29,
+   "dur": 0.25,
+   "text": "mo-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 220.29,
+   "dur": 0.5,
+   "text": "ne-",
+   "line": "Generosa"
+  },
+  {
+   "t": 220.54,
+   "dur": 0.25,
+   "text": "ri",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 220.79,
+   "dur": 0.25,
+   "text": "fa-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 220.79,
+   "dur": 0.5,
+   "text": "ro-",
+   "line": "Generosa"
+  },
+  {
+   "t": 221.04,
+   "dur": 0.25,
+   "text": "ci-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 221.29,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 221.29,
+   "dur": 0.5,
+   "text": "sa",
+   "line": "Generosa"
+  },
+  {
+   "t": 221.69,
+   "dur": 0.25,
+   "text": "Ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 221.81,
+   "dur": 0.5,
+   "text": "Glo-",
+   "line": "Gloriosa"
+  },
+  {
+   "t": 221.94,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 222.19,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 222.31,
+   "dur": 0.5,
+   "text": "ri-",
+   "line": "Gloriosa"
+  },
+  {
+   "t": 222.44,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 222.69,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 222.81,
+   "dur": 0.5,
+   "text": "o-",
+   "line": "Gloriosa"
+  },
+  {
+   "t": 222.94,
+   "dur": 0.25,
+   "text": "ni-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 223.19,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 223.31,
+   "dur": 0.5,
+   "text": "sa",
+   "line": "Gloriosa"
+  },
+  {
+   "t": 223.79,
+   "dur": 0.25,
+   "text": "Ne",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 223.8,
+   "dur": 0.5,
+   "text": "Ge-",
+   "line": "Generosa"
+  },
+  {
+   "t": 224.04,
+   "dur": 0.25,
+   "text": "me",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 224.29,
+   "dur": 0.25,
+   "text": "mo-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 224.3,
+   "dur": 0.5,
+   "text": "ne-",
+   "line": "Generosa"
+  },
+  {
+   "t": 224.54,
+   "dur": 0.25,
+   "text": "ri",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 224.79,
+   "dur": 0.25,
+   "text": "fa-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 224.8,
+   "dur": 0.5,
+   "text": "ro-",
+   "line": "Generosa"
+  },
+  {
+   "t": 225.04,
+   "dur": 0.25,
+   "text": "ci-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 225.29,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 225.3,
+   "dur": 0.5,
+   "text": "sa",
+   "line": "Generosa"
+  },
+  {
+   "t": 227.69,
+   "dur": 0.25,
+   "text": "Ne",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 227.94,
+   "dur": 0.25,
+   "text": "me",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 228.19,
+   "dur": 0.25,
+   "text": "mo-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 228.44,
+   "dur": 0.25,
+   "text": "ri",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 228.69,
+   "dur": 0.25,
+   "text": "fa-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 228.94,
+   "dur": 0.25,
+   "text": "ci-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 229.19,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 229.81,
+   "dur": 0.25,
+   "text": "Ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 230.06,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 230.31,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 230.56,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 230.81,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 231.06,
+   "dur": 0.25,
+   "text": "ni-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 231.31,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 231.79,
+   "dur": 0.25,
+   "text": "Ne",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 232.04,
+   "dur": 0.25,
+   "text": "me",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 232.29,
+   "dur": 0.25,
+   "text": "mo-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 232.54,
+   "dur": 0.25,
+   "text": "ri",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 232.79,
+   "dur": 0.25,
+   "text": "fa-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 233.04,
+   "dur": 0.25,
+   "text": "ci-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 233.29,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 233.81,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 234.06,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 234.31,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 237.78,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 238.03,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 238.28,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 241.73,
+   "dur": 0.5,
+   "text": "Es-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 242.23,
+   "dur": 0.5,
+   "text": "tuans",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 242.73,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 242.98,
+   "dur": 0.25,
+   "text": "te-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 243.23,
+   "dur": 0.5,
+   "text": "ri-us",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 243.73,
+   "dur": 0.25,
+   "text": "I-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 243.98,
+   "dur": 0.25,
+   "text": "ra",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 244.23,
+   "dur": 0.5,
+   "text": "ve-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 244.73,
+   "dur": 0.25,
+   "text": "he-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 244.98,
+   "dur": 0.25,
+   "text": "men-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 245.23,
+   "dur": 0.5,
+   "text": "ti",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 245.73,
+   "dur": 0.5,
+   "text": "Es-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 246.23,
+   "dur": 0.5,
+   "text": "tuans",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 246.73,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 246.98,
+   "dur": 0.25,
+   "text": "te-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 247.23,
+   "dur": 0.5,
+   "text": "ri-us",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 247.73,
+   "dur": 0.25,
+   "text": "I-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 247.98,
+   "dur": 0.25,
+   "text": "ra",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 248.23,
+   "dur": 0.5,
+   "text": "ve-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 248.73,
+   "dur": 0.25,
+   "text": "he-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 248.98,
+   "dur": 0.25,
+   "text": "men-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 249.23,
+   "dur": 0.5,
+   "text": "ti",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 249.82,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 250.07,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 250.32,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 253.77,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 254.02,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 254.27,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 257.73,
+   "dur": 0.5,
+   "text": "Es-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 258.23,
+   "dur": 0.5,
+   "text": "tuans",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 258.73,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 258.98,
+   "dur": 0.25,
+   "text": "te-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 259.23,
+   "dur": 0.5,
+   "text": "ri-us",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 259.73,
+   "dur": 0.25,
+   "text": "I-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 259.98,
+   "dur": 0.25,
+   "text": "ra",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 260.23,
+   "dur": 0.5,
+   "text": "ve-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 260.73,
+   "dur": 0.25,
+   "text": "he-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 260.98,
+   "dur": 0.25,
+   "text": "men-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 261.23,
+   "dur": 0.5,
+   "text": "ti",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 261.74,
+   "dur": 0.5,
+   "text": "Es-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 262.24,
+   "dur": 0.5,
+   "text": "tuans",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 262.74,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 262.99,
+   "dur": 0.25,
+   "text": "te-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 263.24,
+   "dur": 0.5,
+   "text": "ri-us",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 263.74,
+   "dur": 0.25,
+   "text": "I-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 263.99,
+   "dur": 0.25,
+   "text": "ra",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 264.24,
+   "dur": 0.5,
+   "text": "ve-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 264.74,
+   "dur": 0.25,
+   "text": "he-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 264.99,
+   "dur": 0.25,
+   "text": "men-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 265.24,
+   "dur": 0.5,
+   "text": "ti",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 265.81,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 266.06,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 266.31,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 269.81,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 270.06,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 270.31,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 274.26,
+   "dur": 0.5,
+   "text": "Sors",
+   "line": "Sors immanis"
+  },
+  {
+   "t": 274.76,
+   "dur": 0.25,
+   "text": "im-",
+   "line": "Sors immanis"
+  },
+  {
+   "t": 275.01,
+   "dur": 0.25,
+   "text": "ma-",
+   "line": "Sors immanis"
+  },
+  {
+   "t": 275.26,
+   "dur": 0.5,
+   "text": "nis",
+   "line": "Sors immanis"
+  },
+  {
+   "t": 278.26,
+   "dur": 0.5,
+   "text": "Et",
+   "line": "Et inanis"
+  },
+  {
+   "t": 278.76,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Et inanis"
+  },
+  {
+   "t": 279.01,
+   "dur": 0.25,
+   "text": "a-",
+   "line": "Et inanis"
+  },
+  {
+   "t": 279.26,
+   "dur": 0.5,
+   "text": "nis",
+   "line": "Et inanis"
+  },
+  {
+   "t": 282.27,
+   "dur": 0.5,
+   "text": "Sors",
+   "line": "Sors immanis"
+  },
+  {
+   "t": 282.77,
+   "dur": 0.25,
+   "text": "im-",
+   "line": "Sors immanis"
+  },
+  {
+   "t": 283.02,
+   "dur": 0.25,
+   "text": "ma-",
+   "line": "Sors immanis"
+  },
+  {
+   "t": 283.27,
+   "dur": 0.5,
+   "text": "nis",
+   "line": "Sors immanis"
+  },
+  {
+   "t": 286.26,
+   "dur": 0.5,
+   "text": "Et",
+   "line": "Et inanis"
+  },
+  {
+   "t": 286.76,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Et inanis"
+  },
+  {
+   "t": 287.01,
+   "dur": 0.25,
+   "text": "a-",
+   "line": "Et inanis"
+  },
+  {
+   "t": 287.26,
+   "dur": 0.5,
+   "text": "nis",
+   "line": "Et inanis"
+  },
+  {
+   "t": 289.73,
+   "dur": 0.5,
+   "text": "Es-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 290.23,
+   "dur": 0.5,
+   "text": "tuans",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 290.73,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 290.98,
+   "dur": 0.25,
+   "text": "te-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 291.23,
+   "dur": 0.5,
+   "text": "ri-us",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 291.73,
+   "dur": 0.25,
+   "text": "I-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 291.98,
+   "dur": 0.25,
+   "text": "ra",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 292.23,
+   "dur": 0.5,
+   "text": "ve-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 292.73,
+   "dur": 0.25,
+   "text": "he-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 292.98,
+   "dur": 0.25,
+   "text": "men-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 293.23,
+   "dur": 0.5,
+   "text": "ti",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 293.73,
+   "dur": 0.5,
+   "text": "Es-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 294.23,
+   "dur": 0.5,
+   "text": "tuans",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 294.73,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 294.98,
+   "dur": 0.25,
+   "text": "te-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 295.23,
+   "dur": 0.5,
+   "text": "ri-us",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 295.73,
+   "dur": 0.25,
+   "text": "I-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 295.98,
+   "dur": 0.25,
+   "text": "ra",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 296.23,
+   "dur": 0.5,
+   "text": "ve-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 296.73,
+   "dur": 0.25,
+   "text": "he-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 296.98,
+   "dur": 0.25,
+   "text": "men-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 297.23,
+   "dur": 0.5,
+   "text": "ti",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 297.8,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 298.05,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 298.3,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 301.8,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 302.05,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 302.3,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 374.26,
+   "dur": 0.25,
+   "text": "Ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 374.51,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 374.76,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 375.01,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 375.26,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 375.51,
+   "dur": 0.25,
+   "text": "ni-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 375.76,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 376.3,
+   "dur": 0.25,
+   "text": "Ne",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 376.55,
+   "dur": 0.25,
+   "text": "me",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 376.8,
+   "dur": 0.25,
+   "text": "mo-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 377.05,
+   "dur": 0.25,
+   "text": "ri",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 377.3,
+   "dur": 0.25,
+   "text": "fa-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 377.55,
+   "dur": 0.25,
+   "text": "ci-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 377.8,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 378.29,
+   "dur": 0.25,
+   "text": "Ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 378.54,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 378.79,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 379.04,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 379.29,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 379.54,
+   "dur": 0.25,
+   "text": "ni-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 379.79,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 380.24,
+   "dur": 0.25,
+   "text": "Ne",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 380.49,
+   "dur": 0.25,
+   "text": "me",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 380.74,
+   "dur": 0.25,
+   "text": "mo-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 380.99,
+   "dur": 0.25,
+   "text": "ri",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 381.24,
+   "dur": 0.25,
+   "text": "fa-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 381.49,
+   "dur": 0.25,
+   "text": "ci-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 381.74,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 382.31,
+   "dur": 0.25,
+   "text": "Ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 382.56,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 382.81,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 383.06,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 383.31,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 383.56,
+   "dur": 0.25,
+   "text": "ni-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 383.81,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 384.24,
+   "dur": 0.25,
+   "text": "Ne",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 384.49,
+   "dur": 0.25,
+   "text": "me",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 384.74,
+   "dur": 0.25,
+   "text": "mo-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 384.99,
+   "dur": 0.25,
+   "text": "ri",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 385.24,
+   "dur": 0.25,
+   "text": "fa-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 385.49,
+   "dur": 0.25,
+   "text": "ci-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 385.74,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 386.31,
+   "dur": 0.25,
+   "text": "Ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 386.56,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 386.81,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 387.06,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 387.31,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 387.56,
+   "dur": 0.25,
+   "text": "ni-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 387.81,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 388.29,
+   "dur": 0.25,
+   "text": "Ne",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 388.54,
+   "dur": 0.25,
+   "text": "me",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 388.79,
+   "dur": 0.25,
+   "text": "mo-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 389.04,
+   "dur": 0.25,
+   "text": "ri",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 389.29,
+   "dur": 0.25,
+   "text": "fa-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 389.54,
+   "dur": 0.25,
+   "text": "ci-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 389.79,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 390.2,
+   "dur": 0.25,
+   "text": "Ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 390.31,
+   "dur": 0.5,
+   "text": "Glo-",
+   "line": "Gloriosa"
+  },
+  {
+   "t": 390.45,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 390.7,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 390.81,
+   "dur": 0.5,
+   "text": "ri-",
+   "line": "Gloriosa"
+  },
+  {
+   "t": 390.95,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 391.2,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 391.31,
+   "dur": 0.5,
+   "text": "o-",
+   "line": "Gloriosa"
+  },
+  {
+   "t": 391.45,
+   "dur": 0.25,
+   "text": "ni-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 391.7,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 391.81,
+   "dur": 0.5,
+   "text": "sa",
+   "line": "Gloriosa"
+  },
+  {
+   "t": 392.29,
+   "dur": 0.25,
+   "text": "Ne",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 392.29,
+   "dur": 0.5,
+   "text": "Ge-",
+   "line": "Generosa"
+  },
+  {
+   "t": 392.54,
+   "dur": 0.25,
+   "text": "me",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 392.79,
+   "dur": 0.25,
+   "text": "mo-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 392.79,
+   "dur": 0.5,
+   "text": "ne-",
+   "line": "Generosa"
+  },
+  {
+   "t": 393.04,
+   "dur": 0.25,
+   "text": "ri",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 393.29,
+   "dur": 0.25,
+   "text": "fa-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 393.29,
+   "dur": 0.5,
+   "text": "ro-",
+   "line": "Generosa"
+  },
+  {
+   "t": 393.54,
+   "dur": 0.25,
+   "text": "ci-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 393.79,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 393.79,
+   "dur": 0.5,
+   "text": "sa",
+   "line": "Generosa"
+  },
+  {
+   "t": 394.19,
+   "dur": 0.25,
+   "text": "Ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 394.31,
+   "dur": 0.5,
+   "text": "Glo-",
+   "line": "Gloriosa"
+  },
+  {
+   "t": 394.44,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 394.69,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 394.81,
+   "dur": 0.5,
+   "text": "ri-",
+   "line": "Gloriosa"
+  },
+  {
+   "t": 394.94,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 395.19,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 395.31,
+   "dur": 0.5,
+   "text": "o-",
+   "line": "Gloriosa"
+  },
+  {
+   "t": 395.44,
+   "dur": 0.25,
+   "text": "ni-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 395.69,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 395.81,
+   "dur": 0.5,
+   "text": "sa",
+   "line": "Gloriosa"
+  },
+  {
+   "t": 396.29,
+   "dur": 0.25,
+   "text": "Ne",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 396.3,
+   "dur": 0.5,
+   "text": "Ge-",
+   "line": "Generosa"
+  },
+  {
+   "t": 396.54,
+   "dur": 0.25,
+   "text": "me",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 396.79,
+   "dur": 0.25,
+   "text": "mo-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 396.8,
+   "dur": 0.5,
+   "text": "ne-",
+   "line": "Generosa"
+  },
+  {
+   "t": 397.04,
+   "dur": 0.25,
+   "text": "ri",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 397.29,
+   "dur": 0.25,
+   "text": "fa-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 397.3,
+   "dur": 0.5,
+   "text": "ro-",
+   "line": "Generosa"
+  },
+  {
+   "t": 397.54,
+   "dur": 0.25,
+   "text": "ci-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 397.79,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 397.8,
+   "dur": 0.5,
+   "text": "sa",
+   "line": "Generosa"
+  },
+  {
+   "t": 400.19,
+   "dur": 0.25,
+   "text": "Ne",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 400.44,
+   "dur": 0.25,
+   "text": "me",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 400.69,
+   "dur": 0.25,
+   "text": "mo-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 400.94,
+   "dur": 0.25,
+   "text": "ri",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 401.19,
+   "dur": 0.25,
+   "text": "fa-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 401.44,
+   "dur": 0.25,
+   "text": "ci-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 401.69,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 402.31,
+   "dur": 0.25,
+   "text": "Ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 402.56,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 402.81,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 403.06,
+   "dur": 0.25,
+   "text": "ni",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 403.31,
+   "dur": 0.25,
+   "text": "ve-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 403.56,
+   "dur": 0.25,
+   "text": "ni-",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 403.81,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Veni, veni, venias"
+  },
+  {
+   "t": 404.29,
+   "dur": 0.25,
+   "text": "Ne",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 404.54,
+   "dur": 0.25,
+   "text": "me",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 404.79,
+   "dur": 0.25,
+   "text": "mo-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 405.04,
+   "dur": 0.25,
+   "text": "ri",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 405.29,
+   "dur": 0.25,
+   "text": "fa-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 405.54,
+   "dur": 0.25,
+   "text": "ci-",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 405.79,
+   "dur": 0.25,
+   "text": "as",
+   "line": "Ne me mori facias"
+  },
+  {
+   "t": 406.31,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 406.56,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 406.81,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 410.28,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 410.53,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 410.78,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 414.23,
+   "dur": 0.5,
+   "text": "Es-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 414.73,
+   "dur": 0.5,
+   "text": "tuans",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 415.23,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 415.48,
+   "dur": 0.25,
+   "text": "te-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 415.73,
+   "dur": 0.5,
+   "text": "ri-us",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 416.23,
+   "dur": 0.25,
+   "text": "I-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 416.48,
+   "dur": 0.25,
+   "text": "ra",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 416.73,
+   "dur": 0.5,
+   "text": "ve-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 417.23,
+   "dur": 0.25,
+   "text": "he-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 417.48,
+   "dur": 0.25,
+   "text": "men-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 417.73,
+   "dur": 0.5,
+   "text": "ti",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 418.23,
+   "dur": 0.5,
+   "text": "Es-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 418.73,
+   "dur": 0.5,
+   "text": "tuans",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 419.23,
+   "dur": 0.25,
+   "text": "in-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 419.48,
+   "dur": 0.25,
+   "text": "te-",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 419.73,
+   "dur": 0.5,
+   "text": "ri-us",
+   "line": "Estuans interius"
+  },
+  {
+   "t": 420.23,
+   "dur": 0.25,
+   "text": "I-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 420.48,
+   "dur": 0.25,
+   "text": "ra",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 420.73,
+   "dur": 0.5,
+   "text": "ve-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 421.23,
+   "dur": 0.25,
+   "text": "he-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 421.48,
+   "dur": 0.25,
+   "text": "men-",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 421.73,
+   "dur": 0.5,
+   "text": "ti",
+   "line": "Ira vehementi"
+  },
+  {
+   "t": 422.32,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 422.57,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 422.82,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 426.27,
+   "dur": 0.25,
+   "text": "Se-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 426.52,
+   "dur": 0.25,
+   "text": "phi-",
+   "line": "Sephiroth"
+  },
+  {
+   "t": 426.77,
+   "dur": 0.375,
+   "text": "roth",
+   "line": "Sephiroth"
+  }
+ ]
+}

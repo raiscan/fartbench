@@ -2,3 +2,5 @@ node_modules/
 results/
 runs/
 site/
+orchestra/web/local/
+orchestra/web/media/*.wav

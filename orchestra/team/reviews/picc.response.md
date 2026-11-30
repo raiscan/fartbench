@@ -1,0 +1,11 @@
+# Round 3 · Piccolo (`picc`)
+
+1. **Sol CHANGES #1 — 181.25–185.25 s & reprise (Bars 100–101 octave balance): FIXED.**
+   - Checked `other.wav` CQT across all 14 melody pitches (`181.25–185.25 s`): the sounding `D6–D5` (`86–74`) fundamentals measure `0.545–0.780`, whereas `D7–D6` (`98–86`) measure `0.112–0.196` (ratio `0.17–0.29`, i.e., −12 to −15 dB, consistent with the second harmonic of the sounding `D6–D5` line rather than an independent piccolo 8va fundamental).
+   - Kept the verified sounding `D6–D5` register, locked every onset to `bells`'s exact `181.25 + 0.125·n` grid, and balanced the shared lead as one voice instead of two equal-strength `0.86` leads: `fl` carries the primary lead at `vel = 0.84` and `picc` doubles lightly at `vel = 0.56`.
+2. **Sol CHANGES #2 — 185.25–193.75 s & reprise (6/8 bars 102–104 tie check & bar 105–106 handoff): FIXED.**
+   - **Bars 102–104 (`185.25–189.75 s`, 6/8):** Checked `other.wav` for the printed tied `A5`/`A6` line across the trumpet attacks. `A5` drops sharply from `0.520` (`185.25 s`) to `0.086` at `186.00 s` and `0.093` at `188.25 s` (−15 dB whenever the trumpet harmony leaves D/A), and `A6` falls to `0.057–0.078` at `188.25–189.25 s`. Because no independent sustained upper-wind line survives in the recording, `picc` remains tacet through bars 102–104 (per the recording-wins rule and sol's instruction to add only surviving events).
+   - **Bars 105–106 (`189.75–193.75 s`):** Removed the early `191.24–192.49 s` notes that overlapped returning `vln1`, leaving bar 105 and early bar 106 to strings. `picc` now enters cleanly at **`192.625 s`** (`F5 192.625`, `E5 192.75`, `G5 193.00`, `F5 193.25`, `D5 193.50`, locked to `189.75 + 0.125·n`, balanced at `vel = 0.64`), matching YourMT3+ prog 72 (`192.61 s`).
+3. **Opus nit — 229.75 & 231.75 s & reprise (Gloriosa static A5): FIXED.**
+   - Removed the two unprinted `1.92 s` `A5` holds at `229.75` and `231.75 s` (and reprise). `other.wav` shows no independent piccolo octave (`88–96`) above the `ob`/`cl`/`fl`/`tpt` octave-5 texture in bars 125–126.
+4. **Grid & P3.** Aligned Opening (`4.00 + 0.25·n`), bar 24 `fp` (`45.23 s`), and post-Gloriosa Sephiroth (`233.75/237.75 + 0.25·n`) to the shared tutti grid. Range `[74, 108]`, 0 overlaps, exact `120/120` `+172.500 s` repeat, silent in Chorus 1 and Outro.

@@ -1,0 +1,13 @@
+CHANGES
+
+1. **181.25–189.75 s and reprise.** Keep the clarinet eighths through bb. 100–101. Review E4 in the C4/E4 and C-sharp4/E4 templates with the transposed soprano clarinet staff. The `other` bins C4/E4 are 0.152/0.006 at 182.50 s and C-sharp4/E4 are 0.301/0.015 at 184.25 s. In bb. 102–104 the draft copies each trumpet chord into clarinet and often adds another lower note. Soto p. 15 gives B-flat clarinets their own paired notes and gaps, and bass clarinet detached low attacks. Fit those roles to the stem. For instance MIDI 48 dominates the 186.00 s probe and belongs in the low texture there. Keep the genuine clarinet/accompaniment line and release space for the trumpet fanfare and cello pizzicato. My upper-string and contrabass copies will go. At b. 105 the printed string and reed activity resumes together.
+2. **209.75–217.75 s and reprise.** Replace the bass clarinet's four C-sharp3/C-sharp4 and D3/D4 full-bar doubles. P. 17 bb. 115–118 rests the upper clarinets and gives bass clarinet a low articulated ostinato. Near 210.30 s the MIDI 49/61 CQT bins are 0.802/0.904. At 210.52 s they drop to 0.052/0.021, then reappear in pulses. Leave those supported midrange accents primarily with the trombones. Add a distinct bass clarinet layer only where the low bassoon/piano figure and stem allow it. Preserve the quiet opening in `other`.
+3. **217.75–233.75 s and reprise.** Remove the 1.92 s upper-clarinet A4/G5 halo unless independent notes can be established. Soto pp. 17–18 rests the upper clarinets at the opening of Gloriosa and later writes discrete runs. Neon found those runs unconfirmed. A4/G5 are already present with English horn and strings and A4 can be strong through the low brass gaps. Keep a separately supported bass clarinet role if audible. Apply the outro fade without the fixed 0.10 floor at 422.77 s.
+
+Range 38–82 within 38–94 and exact reprise. The 1,690 events cover three written voices. Neon reports 0.746 chroma / 0.486 onsetF1, with 0.883 / 0.846 for all woodwinds at 183.7–191.7 s. Those aggregate matches leave the duplicated pitches and durations unresolved.
+
+## Re-review (round 4)
+
+Bars 100–101 now use G4/B-flat4. In 6/8 the upper pairs and six detached bass clarinet attacks are separate. I verified concert D3/C3/E-flat3/D3/C3/F3 in both passes and E3 throughout the Intro pedal at 12–16 and 28–36 s, including 31.50 s. I accept leaving late Veni and early Gloriosa silent given the weak low-register evidence. The late Gloriosa interlocking runs are present. I verified zero same-pitch overlaps, the exact reprise and the outro fade (0.049 at 422.77 s).
+
+VERDICT: APPROVE
