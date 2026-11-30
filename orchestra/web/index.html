@@ -859,6 +859,18 @@ body.reduced-motion .edge-tile {
   .btn-play { min-width: 68px; padding: 6px 8px; font-size: 11px; }
   .time-readout { font-size: 10px; min-width: 74px; }
 }
+/* phone video (render mode, portrait): title, stage, lyrics and transport, then every slot in a 3-column grid */
+@media (max-width: 560px) {
+  .render-mode .top-controls, .render-mode .rpg-box, .render-mode .mobile-strip-head, .render-mode .btn-play { display: none; }
+  .render-mode .topbar { padding: 10px 10px 4px; }
+  .render-mode .brand h1 { font-size: 15px; }
+  .render-mode .stage-viewport { height: 282px; }
+  .render-mode .mobile-tiles-wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; overflow: visible; padding-bottom: 0; }
+  .render-mode .mobile-tiles-wrap .edge-tile, .render-mode .mobile-tiles-wrap .edge-tile.idle { display: flex; flex: none; min-width: 0; grid-column: auto; grid-row: auto; }
+  .render-mode .tile-foot { display: none; }
+  .render-badge { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); font: 700 10px/1.15 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; text-align: center; }
+  .render-badge small { font: 600 8px/1 var(--mono); color: var(--muted); letter-spacing: 0.08em; text-transform: none; } /* each plate already carries its name and readout */
+}
 </style>
 </head>
 <body>
@@ -1389,6 +1401,11 @@ async function init() {
     }
   }
   syncTilePlacement();
+  if (RENDER && isMobileLayout) { // phone video: the 12th cell of the 3×4 grid carries the address
+    const badge = document.createElement("div"); badge.className = "render-badge";
+    badge.innerHTML = `<span><span class="mq-c">Shrill</span><span class="mq-y">Fart</span><span class="mq-g">Tonic</span><br><span class="mq-c">Orch</span><span class="mq-p">Arse</span><span class="mq-g">Tra</span></span><small>shrillfarttonic.com</small>`;
+    mobileWrap.appendChild(badge);
+  }
   window.addEventListener("resize", () => { syncTilePlacement(); stage.resize(); });
 
   // Index schedule assignments per slot for fast lookup
@@ -1745,7 +1762,11 @@ async function init() {
       const pNorm = clamp(secPressures[s.key] / 4.2, 0, 1);
       ui.smoothP += (pNorm - ui.smoothP) * (forceAll ? 1 : 0.22);
       // Dignity erodes with flatulent pressure, recovers gently during silence
-      if (isPlaying && !forceAll) {
+      if (RENDER) {
+        // video: dignity follows the overpressure curve with a smooth lag (no history, so chunked renders join seamlessly)
+        const target = clamp(1 - limitCurve[frame] * 0.62, 0.14, 1.0);
+        ui.dignity += (target - ui.dignity) * (1 - Math.exp(-dtSec / 1.5));
+      } else if (isPlaying && !forceAll) {
         if (pNorm > 0.08) ui.dignity = Math.max(0.06, ui.dignity - pNorm * dtSec * 0.028);
         else ui.dignity = Math.min(1.0, ui.dignity + dtSec * 0.014);
       }

@@ -7,7 +7,7 @@
 //
 // --from/--to are video frame numbers (for chunked parallel renders; the clock is pre-run --warm seconds before
 // --from so the camera, heat and ripple state match a straight run). Without them the whole video is rendered.
-// The result is video only; mux.ts-style audio muxing is done by the caller (see VIDEO.md).
+// The result is video only; the caller muxes the master mix (see orchestra/VIDEO.md).
 import { chromium } from "playwright-core";
 import { existsSync, readdirSync } from "node:fs";
 import { join, extname } from "node:path";
