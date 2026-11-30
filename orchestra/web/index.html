@@ -1536,6 +1536,7 @@ async function init() {
   }
 
   let isPlaying = false;
+  let started = false; // every outside slot shows STANDBY until the first play or seek
   let clockT = 0;
   let lastPerfMs = performance.now();
 
@@ -1547,6 +1548,7 @@ async function init() {
   }
 
   function setTime(t) {
+    if (t > 0) started = true;
     clockT = clamp(t, 0, duration);
     if (useAudio && audioEl) {
       try { audioEl.currentTime = clockT; } catch {}
@@ -1562,7 +1564,7 @@ async function init() {
 
   function play() {
     if (clockT >= duration - 0.1) setTime(0);
-    isPlaying = true;
+    isPlaying = true; started = true;
     lastPerfMs = performance.now();
     if (useAudio && audioEl) {
       audioEl.currentTime = clockT;
@@ -1750,7 +1752,7 @@ async function init() {
 
     // Update Edge Tiles (stagger canvas redraws to at most 4 tiles/frame unless seek jump)
     for (let i = 0; i < tiles.length; i++) {
-      const ent = scheduledMemberAt(i, t);
+      const ent = started ? scheduledMemberAt(i, t) : null;
       tiles[i].setEntity(ent, nowMs, stateById);
     }
     const tileBudget = forceAll ? tiles.length : 4;
