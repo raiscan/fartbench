@@ -2,7 +2,9 @@
 
 Twenty-four physically modelled fart synthesisers perform *One-Winged Angel* in full (7:11), with a Latin choir, a battle camera and four special guests from CHIMERA. Each player is a live midsagittal plate, driven by the same simulation that makes its sound.
 
-**Watch:** https://claude.ai/artifact/9ThmYniYR27M4dRhKY3MGg
+**Watch:** https://shrillfarttonic.com
+
+The site is Cloudflare Pages serving `orchestra/web` from this branch; every push redeploys it.
 
 A spin-off of [FartBench](https://github.com/raiscan/fartbench), the one-shot flatulence-synthesiser benchmark ([results](https://claude.ai/artifact/ExzwPue2Bzwq9pM2zMWGoM)). The orchestra plays on Claude Opus 5.5's FartBench entry.
 
