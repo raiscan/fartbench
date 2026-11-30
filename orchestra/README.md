@@ -33,3 +33,4 @@ The page uses ES modules, so it needs http, not file://.
 - Special guests: [CHIMERA](https://www.chimera.audio/) by Jameson Hodge (MIT). Its renderer and engine are bundled in `web/chimera-heads.js` and `web/media/chimera.wasm`; see `tools/chimera-heads/CHIMERA-LICENSE`.
 - The Fig. 2 plate started from the FartBench reference site.
 - Three.js r160 (MIT), loaded from cdnjs.
+- Orchestrated in [T3 Code](https://t3.codes) ([source](https://github.com/pingdotgg/t3code)), written by [Julius](https://github.com/juliusmarminge), [Maria](https://github.com/maria-rcks) and [the other guy](https://github.com/t3dotgg).

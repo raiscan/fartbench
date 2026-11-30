@@ -230,13 +230,15 @@ function openSlot(i: number, member: string, t: number) {
   slots[i].lastDesiredT = t;
 }
 
-// Featured: a low, pitched member sitting in a bathtub (the bubbling is the joke) always gets its own tile while it
-// plays, never folded into a 4-up section tile, and it outranks ordinary members for a slot.
-const FEATURED = new Set(roster.filter((m) => BATH.includes(m.id) && m.range && (() => {
-  const ms = (JSON.parse(readFileSync(join(import.meta.dir, "../parts", m.id + ".json"), "utf8")).notes as any[]).map((n) => n.midi).filter((x) => x != null).sort((a, b) => a - b);
-  return ms.length && ms[ms.length >> 1] < 55;
-})()).map((m) => m.id));
-const FEATURE_BONUS = 3.0;
+// Featured: the low ripplers (pitched, non-keyboard, non-percussion, median note below D3), whose buttock ripple and
+// bubbles read best on screen, always get their own tile while they play (never a 4-up section tile). A low member in
+// a bathtub (the bubbling is the joke) gets the biggest boost; long held notes (the long bubbly stretches) add more.
+const medianMidi = (id: string) => { const ms = (JSON.parse(readFileSync(join(import.meta.dir, "../parts", id + ".json"), "utf8")).notes as any[]).map((n) => n.midi).filter((x) => x != null).sort((a, b) => a - b); return ms.length ? ms[ms.length >> 1] : 99; };
+const FEATURED = new Set(roster.filter((m) => m.range && m.section !== "keys" && m.section !== "percussion" && medianMidi(m.id) <= 50).map((m) => m.id));
+const featureBonus = (id: string, t: number) => {
+  const held = notesInRange(parts[id], t - 0.01, t + 0.01).reduce((mx, n: any) => Math.max(mx, n.dur), 0);
+  return (BATH.includes(id) ? 3.0 : 1.2) + 1.0 * Math.min(1, held / 1.5);
+};
 
 // Track collapsed sections for hysteresis so we don't oscillate expand/collapse at boundary counts
 const collapsedSince: Record<string, number> = {};
@@ -331,7 +333,7 @@ for (let step = 0; step <= steps; step++) {
     }
   }
 
-  for (const id of featuredActive) desiredMap.set(id, prios[id] + FEATURE_BONUS);
+  for (const id of featuredActive) desiredMap.set(id, prios[id] + featureBonus(id, t));
 
   // Sort desired entities descending by priority; keep top K
   const desiredSorted = Array.from(desiredMap.entries())

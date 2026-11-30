@@ -170,7 +170,7 @@
     const air = surf === 0 && !bath, B = air ? 512 : SEAT_Y - 1, sink = surf === 2 ? 6 : surf === 3 ? 4 : 0, x0 = POST_X[262];
     const segs = air ? [[x0, 262], [250, 288, 190, 350, 186, 425], [184, 486, 232, 514, 300, 514], [360, 514, 400, 510, 424, 506]]
                      : [[x0, 262], [250, 288, 190, 350, 186, 425], [184, 480 + sink * 0.5, 212, B, 266 - sink * 3, B]];
-    const pts = sampleBez(segs, lite ? 8 : 16); pts.forEach((p, i) => { p.f = i / (pts.length - 1); p.w = Math.pow(Math.sin(Math.PI * p.f), 0.8); });
+    const pts = sampleBez(segs, lite ? 14 : 24); pts.forEach((p, i) => { p.f = i / (pts.length - 1); p.w = Math.pow(Math.sin(Math.PI * p.f), 0.8); });
     c = { pts }; CONTOUR.set(k, c); return c;
   }
   const RHO = 1.2, NU = 1.5e-5, CD = 0.6, SLIT_MM = 8, UPMM = 1.24; // UPMM: plate units per mm (aperture scale)
@@ -218,7 +218,7 @@
       this.flowDots = Array.from({ length: this.lite ? 16 : 40 }, () => ({ s: Math.random(), o: Math.random() * 2 - 1 }));
       this.plume = []; this.bubbles = []; this.ripples = []; this.splash = []; this.drops = []; this.ghost = [];
       this.maxPlume = this.lite ? 10 : 22; this.maxBubbles = this.lite ? 10 : 30; this.maxRipples = this.lite ? 5 : 10; this.maxDrops = this.lite ? 10 : 28;
-      this.rise = 0; this.chop = 0; this.rip = 0; this.ripG = null;
+      this.rise = 0; this.chop = 0; this.rip = 0; this.ripB = 0; this.ripF0 = 100; this.ripG = null;
       this.spawnAcc = 0; this.last = 0; this.cache = new Map(); this.u = 1;
     }
 
@@ -544,7 +544,10 @@
       // contour ripple envelope: fast attack, ~200 ms smooth release after the note
       const ripOn = state && state.playing && (state.level || 0) > 0.005 ? 1 : 0;
       this.rip += (ripOn - this.rip) * (1 - Math.exp(-dt / (ripOn > this.rip ? 0.04 : 0.06))); if (this.rip < 0.004) this.rip = 0;
-      const idleKey = !state && !bath && !this.plume.length && !this.rip ? `${c.width}x${c.height}|${surf}|${this.accent}` : null;
+      // the seat-contact underside ripples too, but it is compressed: small, and it settles almost at once
+      this.ripB += (ripOn - this.ripB) * (1 - Math.exp(-dt / (ripOn > this.ripB ? 0.02 : 0.012))); if (this.ripB < 0.004) this.ripB = 0;
+      if (ripOn && state.f0 > 0) this.ripF0 = state.f0;
+      const idleKey = !state && !bath && !this.plume.length && !this.rip && !this.ripB ? `${c.width}x${c.height}|${surf}|${this.accent}` : null;
       if (idleKey && idleKey === this.idleKey) return;
       this.idleKey = idleKey;
       g.setTransform(1, 0, 0, 1, 0, 0); g.shadowBlur = 0; g.globalAlpha = 1;
@@ -554,7 +557,7 @@
       // tension: high tone pinches the canal (the "squeak" regime) and fattens the sphincters
       const sq = smooth(0.68, 0.95, st.tone), rA = (1.5 + Math.min(40, st.aperture) * 0.62) * (1 - 0.62 * sq) + 0.4 * sq;
       const tw = f0 > 0 && playing ? t * Math.min(1.6, 0.35 + f0 / 300) : t * 0.5; // rate-limited phase
-      if (this.rip > 0) this.drawRipple(g, surf, bath, u, tw, st);
+      if (this.rip > 0 || this.ripB > 0) this.drawRipple(g, surf, bath, u, tw, st);
       const ph = physics(st), end = TRACT[TN], iD = Math.round(0.86 * TN), tx = end.ny, ty = -end.nx;
       // live anal canal (tracks aperture), joined to the skin at the verge
       this.paintRectum(g, u, SPLIT - 2, TN, rA, true);
@@ -718,10 +721,20 @@
     }
     // travelling wave along the buttock's back/lower contour: only a thin band + the outline are redrawn
     drawRipple(g, surf, bath, u, tw, st) {
-      const P = cheekContour(surf, bath, this.lite).pts, amp = this.rip * (4 + 11 * clamp(st.level, 0, 1) + 4 * clamp(st.pressure / 5, 0, 1)) * (this.lite ? 2.2 : 1.2), ins = 2.8 * u; // amp ≈ 10 px peak on a 256-px card
+      // Ripple follows the note: the wave count along the contour rises with pitch (shorter wavelength) and the
+      // amplitude falls with pitch, as a soft-tissue surface driven at f0 would. Back contour: pinned at both ends.
+      // Underside (seat contact): compressed, so a third of the amplitude and its own near-instant envelope.
+      const P = cheekContour(surf, bath, this.lite).pts, f = clamp(this.ripF0 || 100, 30, 2000), ins = 2.8 * u;
+      const nCyc = clamp(1.2 + 2.2 * Math.log2(f / 40), 1.2, this.lite ? 6 : 9), pAmp = clamp(Math.pow(80 / f, 0.75), 0.15, 1.4);
+      const amp = (2.5 + 7 * clamp(st.level, 0, 1) + 2.5 * clamp(st.pressure / 5, 0, 1)) * pAmp * (this.lite ? 1.8 : 1);
+      const yB = P[P.length - 1].y;
       if (!this.ripC || this.ripC.a !== this.accent) this.ripC = { a: this.accent, dry: rimColour(this.accent, false), wet: rimColour(this.accent, true) };
       const wTop = this.lite ? WATER_Y - 1 : WATER_Y + 5, xs = this.rx || (this.rx = new Float32Array(P.length * 2));
-      for (let i = 0; i < P.length; i++) { const p = P[i], dd = amp * p.w * (0.5 + 0.5 * Math.sin(2 * Math.PI * ((this.lite ? 2 : 3) * p.f - tw))); xs[i * 2] = p.x + p.nx * dd; xs[i * 2 + 1] = p.y + p.ny * dd; }
+      for (let i = 0; i < P.length; i++) {
+        const p = P[i], bot = clamp((p.y - (yB - 26)) / 18, 0, 1), ph = 2 * Math.PI * (nCyc * p.f - tw);
+        const dd = amp * (this.rip * p.w * (1 - bot) * (0.5 + 0.5 * Math.sin(ph)) + this.ripB * 0.33 * bot * Math.sin(ph * 1.3));
+        xs[i * 2] = p.x + p.nx * dd; xs[i * 2 + 1] = p.y + p.ny * dd;
+      }
       // the band between the displaced contour and an inset copy of the rest contour, split at the water line
       let k = P.length; if (bath) { k = 0; while (k < P.length && P[k].y <= wTop) k++; }
       const seg = (i0, i1, col) => { if (i1 - i0 < 1) return; g.beginPath(); for (let i = i0; i <= i1; i++) i === i0 ? g.moveTo(xs[i * 2], xs[i * 2 + 1]) : g.lineTo(xs[i * 2], xs[i * 2 + 1]); for (let i = i1; i >= i0; i--) { const p = P[i]; g.lineTo(p.x - p.nx * ins, p.y - p.ny * ins); } g.closePath(); g.fillStyle = col; g.fill(); };
