@@ -734,8 +734,8 @@
       const lambda = clamp(6000 / f, this.lite ? 34 : 18, 150), nCyc = CT.len / lambda, pAmp = clamp(Math.pow(80 / f, 0.75), 0.15, 1.4);
       // the wave loses energy as it travels (soft tissue is lossy; higher notes damp faster): ~5% left at the top at 55 Hz
       const kDamp = clamp(3 + 1.2 * Math.log2(f / 55), 2.5, 7);
-      const amp = (2.5 + 7 * clamp(st.level, 0, 1) + 2.5 * clamp(st.pressure / 5, 0, 1)) * pAmp * (this.lite ? 1.8 : 1);
-      const ampC = Math.min(amp, 0.32 * lambda, this.lite ? 26 : 22); // extreme notes can't fold the outline over itself
+      const amp = (2.5 + 7 * clamp(st.level, 0, 1) + 2.5 * clamp(st.pressure / 5, 0, 1)) * pAmp * (this.lite ? 2.6 : 1);
+      const ampC = Math.min(amp, 0.36 * lambda, this.lite ? 36 : 22); // extreme notes can't fold the outline over itself
       if (!this.ripC || this.ripC.a !== this.accent) this.ripC = { a: this.accent, dry: rimColour(this.accent, false), wet: rimColour(this.accent, true) };
       const wTop = this.lite ? WATER_Y - 1 : WATER_Y + 5, xs = this.rx || (this.rx = new Float32Array(P.length * 2));
       for (let i = 0; i < P.length; i++) {
