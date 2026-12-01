@@ -1,0 +1,149 @@
+{
+ "slots": 11,
+ "assignments": [
+  {
+   "slot": 0,
+   "member": "pno",
+   "t0": 0,
+   "t1": 58.5
+  },
+  {
+   "slot": 1,
+   "member": "cb",
+   "t0": 1,
+   "t1": 58.5
+  },
+  {
+   "slot": 2,
+   "member": "snare",
+   "t0": 1,
+   "t1": 58
+  },
+  {
+   "slot": 3,
+   "member": "bd",
+   "t0": 1,
+   "t1": 147.5
+  },
+  {
+   "slot": 4,
+   "member": "cym",
+   "t0": 1,
+   "t1": 148.28
+  },
+  {
+   "slot": 5,
+   "member": "sop",
+   "t0": 3,
+   "t1": 19.5
+  },
+  {
+   "slot": 6,
+   "member": "alto",
+   "t0": 3,
+   "t1": 19.5
+  },
+  {
+   "slot": 7,
+   "member": "rap",
+   "t0": 15.5,
+   "t1": 35.5
+  },
+  {
+   "slot": 8,
+   "member": "sop",
+   "t0": 29,
+   "t1": 41
+  },
+  {
+   "slot": 9,
+   "member": "alto",
+   "t0": 29,
+   "t1": 41
+  },
+  {
+   "slot": 10,
+   "member": "rap",
+   "t0": 37,
+   "t1": 95
+  },
+  {
+   "slot": 5,
+   "member": "cb",
+   "t0": 59,
+   "t1": 148.28
+  },
+  {
+   "slot": 6,
+   "member": "pno",
+   "t0": 59,
+   "t1": 148.28
+  },
+  {
+   "slot": 7,
+   "member": "snare",
+   "t0": 59,
+   "t1": 123
+  },
+  {
+   "slot": 8,
+   "member": "sop",
+   "t0": 61,
+   "t1": 65.5
+  },
+  {
+   "slot": 9,
+   "member": "alto",
+   "t0": 61,
+   "t1": 65.5
+  },
+  {
+   "slot": 0,
+   "member": "alto",
+   "t0": 66,
+   "t1": 73.5
+  },
+  {
+   "slot": 2,
+   "member": "sop",
+   "t0": 66,
+   "t1": 73.5
+  },
+  {
+   "slot": 1,
+   "member": "sop",
+   "t0": 88,
+   "t1": 110.5
+  },
+  {
+   "slot": 8,
+   "member": "alto",
+   "t0": 88,
+   "t1": 110.5
+  },
+  {
+   "slot": 9,
+   "member": "rap",
+   "t0": 108,
+   "t1": 127
+  },
+  {
+   "slot": 0,
+   "member": "snare",
+   "t0": 123.5,
+   "t1": 148
+  },
+  {
+   "slot": 2,
+   "member": "sop",
+   "t0": 126,
+   "t1": 148.28
+  },
+  {
+   "slot": 10,
+   "member": "alto",
+   "t0": 126,
+   "t1": 148.28
+  }
+ ]
+}

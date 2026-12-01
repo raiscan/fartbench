@@ -10,6 +10,14 @@ export const SONGS = {
     lyricLabel: "CARMINA BURANA · CHOIR",
     energyPeak: 412,
   },
+  "cant-flush-this": {
+    title: "Can't Flush This",
+    score: "songs/cant-flush-this",
+    layout: "cant-flush-this",
+    media: "media/cant-flush-this",
+    guests: [],
+    lyricLabel: "CAN’T FLUSH THIS",
+  },
 };
 
 export function getSong(id) {

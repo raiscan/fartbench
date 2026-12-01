@@ -149,10 +149,13 @@ def tempo(hits, hop):
 def vocal_notes(words, times, durations, track, hop):
     midi, confidence, rms = track
     ref = np.percentile(rms, 90)
-    for word, t, d in zip(words, times, durations):
+    for index, (word, t, d) in enumerate(zip(words, times, durations)):
         _, _, _, section, spoken = word
         sung = not spoken and section in {"Intro", "Chorus", "Angelic Bridge", "Outro"}
         a, b = max(0, round(t / hop)), min(len(midi), round((t + d) / hop))
+        if section == "Outro" and index == len(words) - 1:
+            # The source repeats and fades the hook after its last written lyric.
+            b = len(midi)
         if b <= a:
             continue
         good = (confidence[a:b] > (0.65 if sung else 0.57)) & (rms[a:b] > ref * 0.045)
@@ -216,7 +219,7 @@ def main():
     durations = stops - starts
     timings = [0.0] + [round(float(starts[i]), 3) for _, i in sections[1:]] + [end]
     form = {
-        "bpm": bpm, "barOrigin": {"bar": 1, "time": round(float(origin), 3)},
+        "bpm": bpm, "barOrigin": {"bar": 1, "time": 0.0 if abs(origin) < 0.02 else round(float(origin), 3)},
         "sections": [{"name": name, "start": start, "end": stop}
                      for (name, _), start, stop in zip(sections, timings, timings[1:])],
         "lyrics": [{"t": round(float(t), 3), "dur": round(float(d), 3), "text": text,

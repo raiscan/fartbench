@@ -1318,7 +1318,7 @@ async function init() {
   $("valvesChip").innerHTML = `<b>0</b> / ${roster.length} VALVES`;
   $("timeReadout").innerHTML = `0:00 <span>/ ${fmtTime(duration)}</span>`;
   if (songId !== DEFAULT_SONG) {
-    document.title = `Shrillfarttonic Orcharsetra · ${song.title}`;
+    document.title = document.title.replace(SONGS[DEFAULT_SONG].title, song.title);
     document.querySelector(".brand h1").setAttribute("aria-label", document.title);
     document.querySelector(".brand h1 em").textContent = song.title;
     document.querySelector(".brand .sub").textContent = `${roster.length} physically modelled valves · ${fmtTime(duration)} full performance`;

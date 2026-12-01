@@ -18,6 +18,8 @@ bun orchestra/tools/record.ts --out uhd.mkv --w 1920 --h 1080 --dpr 2 --ts 2 [--
 bun orchestra/tools/record.ts --out ph.mkv --w 432 --h 768 --dpr 2.5 --ts 2 [--from F --to F]
 ```
 
+Add `--song cant-flush-this` to record the second song. Use its mix from `web/media/cant-flush-this/` when muxing. The equivalent page query is `?render&song=cant-flush-this`.
+
 - Video frame `k` is at t = k/60 − 1.5 s; the lead-in is 1.5 s and the tail 3 s.
 - Mux the master mix delayed by 1.5 s: `-af "adelay=1500:all=1,apad" -shortest`.
 - Headless Chromium runs on the GPU through ANGLE/Vulkan. It manages about 4 fps per process at 4K, bound by the browser rather than the CPU, so chunks run in parallel.
