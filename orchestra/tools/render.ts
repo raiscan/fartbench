@@ -1,6 +1,7 @@
 // Render the whole fart-orchestra performance with the fitted voices and write the media contract.
 //
-//   bun orchestra/tools/render.ts [--jobs 8] [--stage members,levels,mix,clips]   (run it through agent-run)
+//   bun orchestra/tools/render.ts [--song id] [--jobs 8] [--stage members,levels,mix,clips]
+// Use agent-run for the render. The second song defaults to the members and mix stages.
 //
 // members: each member's full part (431.1 s), one process per member, with the voice from data/voices.json
 //          (roster voice if absent); mono float32 + a 256-sample block trace into $SCRATCH/render/.
@@ -17,9 +18,10 @@
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
-import { E, ROOT, SCRATCH, SR, PIECE_DUR, W, roster, byId, loadPart, loadVoices, renderPart, readWavMono, writeWav, frameEnergy, lufs, hallIR, convolve } from "./audio-lib.ts";
+import { MEDIA, SCORE, song, songOption } from "./song-paths.ts";
+import { E, ROOT, SCRATCH, SR, PIECE_DUR, W, form, roster, byId, loadPart, loadVoices, renderPart, readWavMono, writeWav, frameEnergy, lufs, hallIR, convolve } from "./audio-lib.ts";
 
-const RD = join(SCRATCH, "render"), MEDIA = join(ROOT, "web/media"), LOCAL = join(ROOT, "web/local");
+const RD = join(SCRATCH, "render"), LOCAL = join(ROOT, "web/local");
 mkdirSync(RD, { recursive: true }); mkdirSync(MEDIA, { recursive: true }); mkdirSync(LOCAL, { recursive: true });
 const N = Math.round(PIECE_DUR * SR);
 const args = process.argv.slice(2);
@@ -41,13 +43,17 @@ if (args.includes("--one")) {
   process.exit(0);
 }
 const loadBuf = (id: string) => new Float32Array(readFileSync(join(RD, id + ".f32")).buffer.slice(0));
-const stages = (arg("--stage") || "members,levels,mix,clips").split(",");
+const stages = (arg("--stage") || (song.score ? "members,mix" : "members,levels,mix,clips")).split(",");
+
+if (song.score && (stages.includes("levels") || stages.includes("clips"))) {
+  throw new Error("The levels and clips stages require the One-Winged Angel reference data");
+}
 
 /* ------------------------------------------------------------------ stage: members */
 if (stages.includes("members")) {
   const jobs = +(arg("--jobs") || 8), queue = roster.map((m) => m.id); let fail = 0;
   const worker = async () => { while (queue.length) { const id = queue.shift()!;
-    const p = Bun.spawn(["bun", new URL(import.meta.url).pathname, "--one", id], { stdout: "inherit", stderr: "inherit" });
+    const p = Bun.spawn(["bun", new URL(import.meta.url).pathname, ...songOption, "--one", id], { stdout: "inherit", stderr: "inherit" });
     if ((await p.exited) !== 0) { fail++; console.error("FAILED", id); } } };
   await Promise.all(Array.from({ length: jobs }, worker));
   if (fail) process.exit(1);
@@ -95,7 +101,7 @@ if (stages.includes("levels")) {
     console.log(`levels ${s}: ${ms.map((m) => m.id + " " + report[m.id].gain).join(", ")}  corr ${report["_stem_" + s].logEnergyCorr}`);
   }
   voices._levels = { method: "per-stem weighted NNLS on 0.5 s K-weighted frame energies (render.ts --stage levels); gains are relative to the stems' true levels; the master is then normalised to −14 LUFS", report };
-  writeFileSync(join(ROOT, "data/voices.json"), JSON.stringify(voices, null, 1));
+  writeFileSync(join(SCORE, "data/voices.json"), JSON.stringify(voices, null, 1));
 }
 
 /* ------------------------------------------------------------------ stage: mix */
@@ -103,7 +109,7 @@ const PAN: Record<string, number> = { vln1: -0.6, vln2: -0.35, vla: 0.15, vc: 0.
 // Hall send by section (further back = wetter), low instruments drier; WET is the return level.
 const SEND: Record<string, number> = { strings: 0.30, woodwinds: 0.36, brass: 0.40, choir: 0.42, percussion: 0.40, keys: 0.38 };
 const LOW = new Set(["cb", "tba", "bd", "timp", "bass_ch"]), WET = +(process.env.ORCH_WET ?? 0.9), GUEST_DB = +(process.env.ORCH_GUEST_DB ?? -4.5);
-const DRUM_MATCH = process.env.ORCH_DRUM_MATCH !== "0", KICK = new Set(["bd", "timp"]), DUCK_DB = +(process.env.ORCH_DUCK_DB ?? 5), TARGET_LUFS = +(process.env.ORCH_LUFS ?? -15);
+const DRUM_MATCH = !song.score && process.env.ORCH_DRUM_MATCH !== "0", KICK = new Set(["bd", "timp"]), DUCK_DB = +(process.env.ORCH_DUCK_DB ?? 5), TARGET_LUFS = +(process.env.ORCH_LUFS ?? -15);
 // Snare and cymbals are pure air, spread across the tune's register: a −6 dB bell at 800 Hz (Q 0.7) carves room
 // for the melody and keeps their body (≈200 Hz) and crack (> 2 kHz). (The chorus measured 65 % of its 100–5000 Hz
 // energy on the score's harmonics; 36 % of the rest came from the snare alone.)
@@ -151,7 +157,7 @@ if (stages.includes("mix")) {
   }
   // the guests: CHIMERA's four singers (tools/chimera.ts), standing at the front, as loud as the fart choir they double
   const CH = join(SCRATCH, "chimera"), GUEST_PAN: Record<string, number> = { sop: -0.3, alto: -0.1, ten: 0.1, bass_ch: 0.3 };
-  const guests = Object.keys(GUEST_PAN).filter((id) => existsSync(join(CH, id + ".wav")));
+  const guests = song.guests.filter((id) => existsSync(join(CH, id + ".wav")));
   if (guests.length && process.env.ORCH_GUESTS !== "0") {
     const bufs = guests.map((id) => {
       const w44 = join(CH, id + ".44k.wav"); ff(["-i", join(CH, id + ".wav"), "-af", "aresample=44100:resampler=soxr", "-c:a", "pcm_f32le", w44]);
@@ -192,21 +198,21 @@ if (stages.includes("mix")) {
     const uDb = band(uD), uRb = band(uR);
     const en = (x: Float32Array, t: number) => { let e = 0; const a = Math.round(t * SR), b = Math.min(N, a + Math.round(0.1 * SR)); for (let i = a; i < b; i++) e += x[i] * x[i]; return e + 1e-12; };
     const hits = [...KICK].flatMap((id) => loadPart(id).map((n: any) => n.t)).filter((t: number) => t > 0.1 && t < PIECE_DUR - 0.2);
-    const form = JSON.parse(readFileSync(join(ROOT, "data/form.json"), "utf8")).sections as { name: string; start: number; end: number }[];
+    const sections = form.sections as { name: string; start: number; end: number }[];
     const med = (a: number[]) => { const b = a.slice().sort((x, y) => x - y); return b[Math.floor(b.length / 2)]; };
-    const secGain = form.map((sc) => {
+    const secGain = sections.map((sc) => {
       const hs = hits.filter((t: number) => t >= sc.start && t < sc.end);
       if (hs.length < 3) return 0;
       const o = med(hs.map((t: number) => 10 * Math.log10(en(oD, t) / en(oRb, t)))), u = med(hs.map((t: number) => 10 * Math.log10(en(uDb, t) / en(uRb, t))));
       return Math.max(-3, Math.min(9, o - u));
     });
     // the overall drum level stays where the levels stage put it: only the section-to-section shape changes
-    const wts = form.map((sc) => hits.filter((t: number) => t >= sc.start && t < sc.end).length), tot = wts.reduce((a, b) => a + b, 0) || 1;
+    const wts = sections.map((sc) => hits.filter((t: number) => t >= sc.start && t < sc.end).length), tot = wts.reduce((a, b) => a + b, 0) || 1;
     const mean = secGain.reduce((a, g, i) => a + g * wts[i], 0) / tot, gdb = secGain.map((g, i) => (wts[i] >= 3 ? g - mean : 0));
-    const gainAt = (t: number) => { let k = form.findIndex((sc) => t >= sc.start && t < sc.end); if (k < 0) k = form.length - 1;
-      const sc = form[k], into = t - sc.start; let g = gdb[k]; if (into < 1 && k > 0) g = gdb[k - 1] + (g - gdb[k - 1]) * (0.5 - 0.5 * Math.cos(Math.PI * into)); return Math.pow(10, g / 20); };
+    const gainAt = (t: number) => { let k = sections.findIndex((sc) => t >= sc.start && t < sc.end); if (k < 0) k = sections.length - 1;
+      const sc = sections[k], into = t - sc.start; let g = gdb[k]; if (into < 1 && k > 0) g = gdb[k - 1] + (g - gdb[k - 1]) * (0.5 - 0.5 * Math.cos(Math.PI * into)); return Math.pow(10, g / 20); };
     for (let i = 0; i < N; i += 256) { const g = gainAt(i / SR); for (let j = i; j < Math.min(N, i + 256); j++) { DL[j] *= g; DR[j] *= g; KEY[j] *= g; } }
-    console.log("drum match by section (dB): " + form.map((sc, i) => `${sc.name.replace(/ \(.*?\)/, "").replace(" - reprise", "ʳ")} ${gdb[i] >= 0 ? "+" : ""}${gdb[i].toFixed(1)}`).join(", "));
+    console.log("drum match by section (dB): " + sections.map((sc, i) => `${sc.name.replace(/ \(.*?\)/, "").replace(" - reprise", "ʳ")} ${gdb[i] >= 0 ? "+" : ""}${gdb[i].toFixed(1)}`).join(", "));
   }
   // Sidechain: the deep drums (bass drum, timpani) duck the low end of everything else by up to DUCK_DB for
   // ~150 ms on each hit, so they keep their punch when the tuba, contrabass, bassoons and basses are busy.
@@ -257,6 +263,7 @@ if (stages.includes("mix")) {
     });
   }
   writeFileSync(join(MEDIA, "traces.bin"), bin);
+  if (song.score) writeFileSync(join(MEDIA, "traces.b64.txt"), Buffer.from(bin).toString("base64"));
   writeFileSync(join(MEDIA, "traces.json"), JSON.stringify({ fps: FPS, frames, members: roster.map((m) => m.id), fields: [...FIELDS], scale, layout: "frame-major", f0: "log: byte = round(255*log2(f0/20)/log2(4000/20)), 0 = unvoiced", source: "orchestra/tools/render.ts: per member, the loudest 256-sample engine block in each frame (level = engine RMS × velocity, not including the mix gain)" }, null, 1));
   console.log(`traces: ${frames} frames × ${M} members × 5 fields`);
 }

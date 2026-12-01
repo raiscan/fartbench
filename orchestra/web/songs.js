@@ -1,0 +1,19 @@
+// One catalog shared by the performance page, scheduler, renderer and recorder.
+export const DEFAULT_SONG = "one-winged-angel";
+
+export const SONGS = {
+  [DEFAULT_SONG]: {
+    title: "One-Winged Angel",
+    score: "",
+    media: "media",
+    guests: ["sop", "alto", "ten", "bass_ch"],
+    lyricLabel: "CARMINA BURANA · CHOIR",
+    energyPeak: 412,
+  },
+};
+
+export function getSong(id) {
+  const selected = id || DEFAULT_SONG;
+  if (!Object.hasOwn(SONGS, selected)) throw new Error(`Unknown song: ${selected}`);
+  return SONGS[selected];
+}

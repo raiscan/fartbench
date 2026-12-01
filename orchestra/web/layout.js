@@ -17,15 +17,19 @@ const ROWS = [
   { tier: 2, r: 8.95, scale: 1.04, step: 13.2, ids: ["bells", "cym", "snare", "timp", "bd", "hn", "tpt", "tbn", "tba"] },
   { tier: 3, r: 12.6, scale: 1.24, angles: [-21.5, -7.15, 7.15, 21.5], ids: ["sop", "alto", "ten", "bass_ch"] },
 ];
-export const SEATING = {};
-for (const row of ROWS) {
-  const n = row.ids.length;
-  row.ids.forEach((id, i) => {
-    const deg = row.angles ? row.angles[i] : (i - (n - 1) / 2) * row.step; // 0 = straight ahead, negative = left
-    const a = (deg * Math.PI) / 180;
-    SEATING[id] = { x: row.r * Math.sin(a), y: TIERS[row.tier].h + (row.tier ? 0.0 : 0), z: ARC_Z - row.r * Math.cos(a), scale: row.scale, face: -a };
-  });
+function seatRows(rows) {
+  return Object.fromEntries(rows.flatMap((row) => row.ids.map((id, i) => {
+    const deg = row.angles ? row.angles[i] : (i - (row.ids.length - 1) / 2) * row.step;
+    const a = deg * Math.PI / 180;
+    return [id, { x: row.r * Math.sin(a), y: TIERS[row.tier].h, z: ARC_Z - row.r * Math.cos(a), scale: row.scale, face: -a }];
+  })));
 }
+export const SEATING = seatRows(ROWS);
+const FLUSH_SEATING = seatRows([
+  { tier: 0, r: 3.05, scale: 1.12, step: 39, ids: ["pno", "rap", "cb"] },
+  { tier: 1, r: 5.75, scale: 1.02, step: 22, ids: ["cym", "bd", "snare"] },
+  { tier: 2, r: 8.95, scale: 1.18, step: 17, ids: ["alto", "sop"] },
+]);
 // the CHIMERA guests: on the loft's front lip, a step in front of the fart choir and in its gaps
 export const GUEST_SEATS = [-28.7, -14.3, 14.3, 28.7].map((deg) => { const a = (deg * Math.PI) / 180, r = 11.35; return { x: r * Math.sin(a), y: 2.82, z: ARC_Z - r * Math.cos(a), face: -a }; });
 export function riserHeight(x, z) {
@@ -37,3 +41,10 @@ export function riserHeight(x, z) {
 
 // the bubbly members sit in a bathtub (the clarinet's voice is set on bathwater; the others are the wettest voices)
 export const BATH = ["cl", "cym", "vc", "vla", "picc"];
+
+
+export function getLayout(id) {
+  return id === "cant-flush-this"
+    ? { seating: FLUSH_SEATING, bath: ["cb"], camera: "band" }
+    : { seating: SEATING, bath: BATH, camera: "orchestra" };
+}

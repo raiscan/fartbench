@@ -1,13 +1,16 @@
 // Shared audio code for the Shrillfarttonic Orchasstra audio track (fit_voices.ts, render.ts).
 // One implementation measures both the real stems and the fart renders, so the fingerprints are comparable.
 import { readFileSync, existsSync, openSync, readSync, closeSync, writeFileSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join } from "node:path";
+import { ROOT, SCORE, song } from "./song-paths.ts";
+export { ROOT };
 
-export const ROOT = join(dirname(new URL(import.meta.url).pathname), "..");       // orchestra/
-export const W = process.env.ORCH_W || "/home/farrell/scratch/agent-tmp/runtime/task-S3sXQcwj";
-export const SCRATCH = join(W, "team-opus-audio");
+const reference = song.score ? join(ROOT, "web/local") : "/home/farrell/scratch/agent-tmp/runtime/task-S3sXQcwj";
+export const W = process.env.ORCH_W || reference;
+export const SCRATCH = join(W, song.score ? "cant-flush-this-render" : "team-opus-audio");
 export const SR = 44100;
-export const PIECE_DUR = 431.1;
+export const form = JSON.parse(readFileSync(join(SCORE, "data/form.json"), "utf8"));
+export const PIECE_DUR = Math.max(...form.sections.map((section: { end: number }) => section.end));
 
 (globalThis as any).window = globalThis;
 await import(join(ROOT, "web/engine.js"));
@@ -16,14 +19,14 @@ export const E: any = (globalThis as any).FartEngine;
 export type Note = { t: number; dur: number; midi: number; vel?: number; syl?: string; art?: string };
 export type Member = { id: string; name: string; section: string; range: [number, number] | null; voice: any; stem: string };
 
-export const roster: Member[] = JSON.parse(readFileSync(join(ROOT, "data/roster.json"), "utf8")).members;
+export const roster: Member[] = JSON.parse(readFileSync(join(SCORE, "data/roster.json"), "utf8")).members;
 export const byId = (id: string) => roster.find((m) => m.id === id)!;
 export function loadPart(id: string): Note[] {
-  const p = JSON.parse(readFileSync(join(ROOT, "parts", id + ".json"), "utf8"));
+  const p = JSON.parse(readFileSync(join(SCORE, "parts", id + ".json"), "utf8"));
   return (p.notes as Note[]).filter((n) => isFinite(n.t) && isFinite(n.dur) && n.dur > 0).sort((a, b) => a.t - b.t);
 }
 export function loadVoices(): Record<string, any> {
-  const f = join(ROOT, "data/voices.json");
+  const f = join(SCORE, "data/voices.json");
   return existsSync(f) ? JSON.parse(readFileSync(f, "utf8")) : {};
 }
 

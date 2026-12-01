@@ -16,8 +16,10 @@
 // Writes orchestra/data/voices.json (spec + fit metrics; keeps any existing gain) and $SCRATCH/fit/<id>.json.
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
+import { song } from "./song-paths.ts";
 import { E, ROOT, SCRATCH, SR, roster, byId, loadPart, loadVoices, kind, PERC_FIXED, PERC_WIN, renderPart, readWavMono, fingerprint, meanDist, meanFP, yinF0, cents, W, collisionMask, analysisRegion, type Member, type Note, type FP, type Mask } from "./audio-lib.ts";
 
+if (song.score) throw new Error("Voice fitting requires the One-Winged Angel reference data");
 const FITDIR = join(SCRATCH, "fit");
 mkdirSync(FITDIR, { recursive: true });
 const STEM = (s: string) => join(W, "separated", s + ".wav");

@@ -11,6 +11,7 @@
 import { chromium } from "playwright-core";
 import { existsSync, readdirSync } from "node:fs";
 import { join, extname } from "node:path";
+import { songOption } from "./song-paths.ts";
 import { homedir } from "node:os";
 
 const args = process.argv.slice(2), arg = (k: string, d?: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
@@ -22,7 +23,7 @@ if (!OUT) { console.error("--out <file> is required"); process.exit(2); }
 const WEB = join(import.meta.dir, "..", "web");
 const MIME: Record<string, string> = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".wasm": "application/wasm", ".bin": "application/octet-stream", ".txt": "text/plain", ".jpg": "image/jpeg", ".png": "image/png", ".css": "text/css" };
 const server = Bun.serve({
-  port: 0,
+  hostname: "127.0.0.1", port: 0,
   fetch(req) {
     let p = decodeURIComponent(new URL(req.url).pathname); if (p.endsWith("/")) p += "index.html";
     const f = join(WEB, p); if (!f.startsWith(WEB) || !existsSync(f)) return new Response("nope", { status: 404 });
@@ -34,11 +35,13 @@ const chromeDir = join(homedir(), ".cache/ms-playwright");
 const chrome = process.env.CHROME || readdirSync(chromeDir).filter((d) => d.startsWith("chromium-")).sort().map((d) => join(chromeDir, d, "chrome-linux64/chrome")).filter(existsSync).pop();
 const browser = await chromium.launch({
   executablePath: chrome,
-  args: (process.env.CHROME_ARGS || "--use-angle=vulkan --enable-features=Vulkan --ignore-gpu-blocklist --enable-gpu-rasterization --disable-vulkan-surface").split(" ").concat(["--hide-scrollbars", "--force-color-profile=srgb"]),
+  args: (process.env.CHROME_ARGS || "--use-angle=vulkan --enable-features=Vulkan --ignore-gpu-blocklist --enable-gpu-rasterization --disable-vulkan-surface").split(" ").concat(["--mute-audio", "--hide-scrollbars", "--force-color-profile=srgb"]),
 });
 const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: DPR, isMobile: W < 700, hasTouch: W < 700 });
 const errors: string[] = []; page.on("pageerror", (e) => errors.push(e.message));
-await page.goto(`http://127.0.0.1:${server.port}/?render&ts=${TS}`, { waitUntil: "load" });
+const query = new URLSearchParams({ render: "", ts: String(TS) });
+if (songOption[1]) query.set("song", songOption[1]);
+await page.goto(`http://127.0.0.1:${server.port}/?${query}`, { waitUntil: "load" });
 await page.waitForFunction(() => (window as any).__orchestra?.renderStep, null, { timeout: 60000 });
 await page.waitForTimeout(1500); // fonts, CHIMERA wasm heads
 const info = await page.evaluate(() => {

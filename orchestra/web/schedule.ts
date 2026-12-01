@@ -7,7 +7,9 @@
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { BATH } from "./layout.js";
+import { getLayout } from "./layout.js";
+import { MEDIA as MEDIA_DIR, SCORE, song } from "../tools/song-paths.ts";
+const { bath } = getLayout(song.layout);
 
 interface Member {
   id: string;
@@ -48,19 +50,17 @@ interface Assignment {
   t1: number;
 }
 
-const ROOT = join(import.meta.dir, "..");
-const MEDIA_DIR = join(import.meta.dir, "media");
 mkdirSync(MEDIA_DIR, { recursive: true });
 
-const roster: Member[] = JSON.parse(readFileSync(join(ROOT, "data/roster.json"), "utf8")).members;
-const form: { bpm: number; sections: Section[]; lyrics: Lyric[] } = JSON.parse(
-  readFileSync(join(ROOT, "data/form.json"), "utf8"),
+const roster: Member[] = JSON.parse(readFileSync(join(SCORE, "data/roster.json"), "utf8")).members;
+const form: { bpm: number; barOrigin?: { bar: number; time: number }; sections: Section[]; lyrics: Lyric[] } = JSON.parse(
+  readFileSync(join(SCORE, "data/form.json"), "utf8"),
 );
 
 // Load all 24 parts
 const parts: Record<string, Note[]> = {};
 for (const m of roster) {
-  const p = JSON.parse(readFileSync(join(ROOT, "parts", `${m.id}.json`), "utf8"));
+  const p = JSON.parse(readFileSync(join(SCORE, "parts", `${m.id}.json`), "utf8"));
   parts[m.id] = (p.notes ?? [])
     .filter((n: any) => Number.isFinite(n.t) && Number.isFinite(n.dur) && n.dur > 0)
     .sort((a: Note, b: Note) => a.t - b.t);
@@ -233,11 +233,14 @@ function openSlot(i: number, member: string, t: number) {
 // Featured: the low ripplers (pitched, non-keyboard, non-percussion, median note below D3), whose buttock ripple and
 // bubbles read best on screen, always get their own tile while they play (never a 4-up section tile). A low member in
 // a bathtub (the bubbling is the joke) gets the biggest boost; long held notes (the long bubbly stretches) add more.
-const medianMidi = (id: string) => { const ms = (JSON.parse(readFileSync(join(import.meta.dir, "../parts", id + ".json"), "utf8")).notes as any[]).map((n) => n.midi).filter((x) => x != null).sort((a, b) => a - b); return ms.length ? ms[ms.length >> 1] : 99; };
+const medianMidi = (id: string) => {
+  const ms = parts[id].flatMap((n) => n.midi == null ? [] : [n.midi]).sort((a, b) => a - b);
+  return ms.length ? ms[ms.length >> 1] : 99;
+};
 const FEATURED = new Set(roster.filter((m) => m.range && m.section !== "keys" && m.section !== "percussion" && medianMidi(m.id) <= 50).map((m) => m.id));
 const featureBonus = (id: string, t: number) => {
   const held = notesInRange(parts[id], t - 0.01, t + 0.01).reduce((mx, n: any) => Math.max(mx, n.dur), 0);
-  return (BATH.includes(id) ? 3.0 : 1.2) + 1.0 * Math.min(1, held / 1.5);
+  return (bath.includes(id) ? 3.0 : 1.2) + 1.0 * Math.min(1, held / 1.5);
 };
 
 // Track collapsed sections for hysteresis so we don't oscillate expand/collapse at boundary counts
@@ -454,7 +457,7 @@ const sephirothHits = form.lyrics
   .map((l) => +l.t.toFixed(3));
 
 // the voice actually heard: the fitted spec in data/voices.json (falls back to the roster voice, then its preset)
-const fitted: Record<string, any> = (() => { try { return JSON.parse(readFileSync(join(import.meta.dir, "../data/voices.json"), "utf8")); } catch { return {}; } })();
+const fitted: Record<string, any> = (() => { try { return JSON.parse(readFileSync(join(SCORE, "data/voices.json"), "utf8")); } catch { return {}; } })();
 const compactRoster = roster.map((m) => {
   const v = { ...m.voice, ...(fitted[m.id]?.spec ?? {}) };
   const preset = PRESET_DEFAULTS[v.preset] ?? { tension: 0.5, surface: 0, stealth: 0 };
@@ -486,7 +489,7 @@ for (const m of roster) {
 const scoreMeta = {
   duration: DURATION,
   bpm: form.bpm,
-  bar39Time: 69.21,
+  ...(form.barOrigin ? { barOrigin: form.barOrigin } : { bar39Time: 69.21 }),
   roster: compactRoster,
   sections: form.sections,
   lyrics: form.lyrics,

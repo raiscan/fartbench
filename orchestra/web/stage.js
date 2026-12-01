@@ -2,8 +2,7 @@
 // Pinned CDN import per brief; manages 24 live Fig. 2 member cards with frustum-culled ~20 fps updates.
 
 import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js";
-import { SEATING, GUEST_SEATS, BATH } from "./layout.js";
-window.ORCH_BATH = new Set(BATH);
+import { GUEST_SEATS, getLayout } from "./layout.js";
 
 const SECTION_COLORS = {
   choir: "#ff8fc8",
@@ -66,7 +65,8 @@ function makeRiserArc(innerR, outerR, height, yBase, segments = 48) {
   return geo;
 }
 
-export function createStage({ container, roster, sections, sephirothHits, getReducedMotion, guests = [] }) {
+export function createStage({ container, roster, sections, sephirothHits, getReducedMotion, guests = [], layout = getLayout() }) {
+  const { seating, bath, camera: cameraStyle } = layout;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x05090d);
   scene.fog = new THREE.FogExp2(0x05090d, 0.019);
@@ -210,7 +210,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
 
   for (let idx = 0; idx < roster.length; idx++) {
     const m = roster[idx];
-    const seat = SEATING[m.id] || { x: 0, y: 0, z: 0, scale: 1.0 };
+    const seat = seating[m.id] || { x: 0, y: 0, z: 0, scale: 1.0 };
     const accentHex = SECTION_COLORS[m.section] || "#5fd0ff";
     const accentColor = new THREE.Color(accentHex);
 
@@ -269,7 +269,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
       title: m.name.toUpperCase(),
       subtitle: m.section.toUpperCase(),
       accent: accentHex,
-      bath: !!window.ORCH_BATH?.has(m.id),
+      bath: bath.includes(m.id),
       surface: m.surface,
     });
     fig.draw(0, null);
@@ -392,6 +392,14 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     const secName = sec ? sec.name : "";
     const secDur = sec ? Math.max(1, sec.end - sec.start) : 10;
     const u = sec ? clamp((t - sec.start) / secDur, 0, 1) : 0;
+
+    if (cameraStyle === "band") {
+      const choir = /chorus|bridge|outro/i.test(secName);
+      const side = reducedMotion ? 0 : Math.sin((t - (sec?.start ?? 0)) * 0.52) * 1.7;
+      targetPos.set(side, choir ? 5.0 : 3.8, choir ? 11.6 : 9.6);
+      targetLook.set(0, choir ? 2.35 : 1.55, choir ? -2.65 : -0.4);
+      return { fov: 46, damp: 2.4, shake: 0, flare: 0, label: choir ? "WIDE · CHOIR" : "FRONT · BAND" };
+    }
 
     // 0. The guests' entrance: the first choral entry pushes in on CHIMERA's singers
     if (t >= guestEntry - 1.6 && t < guestEntry + 3.4) {

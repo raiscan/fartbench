@@ -157,7 +157,7 @@ html, body {
 
 /* render mode (video): the U-frame spans the whole width */
 .render-mode .perf-shell { max-width: none; }
-.render-mode footer { display: none; }
+.render-mode footer, .render-mode #songSelect { display: none; }
 
 /* Explicit placement for U-frame: 3 left (0-2), 3 right (3-5), 5 bottom (6-10) */
 .slot-0  { grid-column: 1; grid-row: 1; }
@@ -848,7 +848,7 @@ body.reduced-motion .edge-tile {
   }
   .brand .sub { display: none; }
   .brand h1 { font-size: 12px; letter-spacing: 0.07em; }
-  .top-controls { width: 100%; justify-content: space-between; gap: 5px; }
+  .top-controls { width: 100%; justify-content: space-between; gap: 5px; flex-wrap: wrap; }
   .top-controls select { flex: 1 1 120px; min-width: 0; }
   .stage-viewport { height: 224px; min-height: 215px; }
   .hud-sec { padding: 4px 7px; max-width: 55%; }
@@ -882,6 +882,7 @@ body.reduced-motion .edge-tile {
   </div>
   <div class="top-controls">
     <span class="pill standin" id="mediaModePill">LOADING…</span>
+    <select id="songSelect" aria-label="Choose song"></select>
     <select id="sectionJump" aria-label="Jump to section"></select>
     <button id="motionBtn" type="button" aria-pressed="false" title="Toggle reduced camera motion">Motion: Full</button>
     <a href="audition.html">Auditions</a>
@@ -968,16 +969,16 @@ body.reduced-motion .edge-tile {
 <footer class="credits">
   <p>
     <strong>Parody notice:</strong> Non-commercial satirical homage; no original audio recordings are used.
-    <em>One-Winged Angel</em> composed by <strong>Nobuo Uematsu</strong> (<em>Final Fantasy VII</em>, <strong>Square</strong> (Squaresoft), 1997);
-    orchestration after <strong>Andrés Soto</strong>.
+    <span data-owa-credit><em>One-Winged Angel</em> composed by <strong>Nobuo Uematsu</strong> (<em>Final Fantasy VII</em>, <strong>Square</strong> (Squaresoft), 1997);
+    orchestration after <strong>Andrés Soto</strong>.</span>
     Synthesis engine: <strong>Claude Opus 5.5</strong>'s entry in <a href="https://github.com/raiscan/fartbench" target="_blank" rel="noopener"><strong>FartBench</strong></a>, the flatulence-synthesiser benchmark (<a href="https://claude.ai/artifact/ExzwPue2Bzwq9pM2zMWGoM" target="_blank" rel="noopener">results</a>).
     Fig. 2 midsagittal plate: the <strong>FartBench reference</strong>.
-    Score transcription: the three-model team (<strong>Claude Opus 5.5</strong>, <strong>GPT-6.2 Sol</strong>, <strong>Gemini 4 Neon</strong>).
+    <span data-owa-credit>Score transcription: the three-model team (<strong>Claude Opus 5.5</strong>, <strong>GPT-6.2 Sol</strong>, <strong>Gemini 4 Neon</strong>).</span>
     Recital groundwork: <a href="https://github.com/StrafingDog" target="_blank" rel="noopener"><strong>dom (StrafingDog)</strong></a>.
     Orchestrated in <a href="https://t3.codes" target="_blank" rel="noopener"><strong>T3 Code</strong></a>, written by <a href="https://github.com/juliusmarminge" target="_blank" rel="noopener">Julius</a>, <a href="https://github.com/maria-rcks" target="_blank" rel="noopener">Maria</a> and <a href="https://github.com/t3dotgg" target="_blank" rel="noopener">the other guy</a>.
     Live at <a href="https://shrillfarttonic.com" rel="noopener"><strong>shrillfarttonic.com</strong></a>.
     Source: <a href="https://github.com/raiscan/fartbench/tree/shrillfarttonic" target="_blank" rel="noopener"><strong>raiscan/fartbench · shrillfarttonic</strong></a> (MIT).
-    Special guests: four singers of <a href="https://www.chimera.audio/" target="_blank" rel="noopener"><strong>CHIMERA</strong></a>, Jameson Hodge's physically modelled voice synthesiser (MIT), singing the choir lines in Latin from IPA.
+    <span data-owa-credit>Special guests: four singers of <a href="https://www.chimera.audio/" target="_blank" rel="noopener"><strong>CHIMERA</strong></a>, Jameson Hodge's physically modelled voice synthesiser (MIT), singing the choir lines in Latin from IPA.</span>
   </p>
 </footer>
 
@@ -991,6 +992,8 @@ body.reduced-motion .edge-tile {
 <script src="chimera-plate.js"></script>
 <script type="module">
 import { createStage } from "./stage.js";
+import { DEFAULT_SONG, SONGS, getSong } from "./songs.js";
+import { getLayout } from "./layout.js";
 
 const RENDER = window.ORCH_RENDER.on, TS = window.ORCH_RENDER.ts;
 const SECTION_COLORS = {
@@ -1012,6 +1015,23 @@ const SECTION_LIST = [
 ];
 
 const $ = (id) => document.getElementById(id);
+const query = new URLSearchParams(location.search);
+const requestedSong = query.get("song");
+const songId = Object.hasOwn(SONGS, requestedSong) ? requestedSong : DEFAULT_SONG;
+const song = getSong(songId);
+const layout = getLayout(song.layout);
+const bathMembers = new Set(layout.bath);
+
+const songSelect = $("songSelect");
+for (const [id, entry] of Object.entries(SONGS)) songSelect.add(new Option(entry.title, id));
+songSelect.value = songId;
+songSelect.addEventListener("change", () => {
+  const url = new URL(location.href);
+  if (songSelect.value === DEFAULT_SONG) url.searchParams.delete("song");
+  else url.searchParams.set("song", songSelect.value);
+  location.href = url.href;
+});
+
 const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
 const fmtTime = (s) => {
   const sec = Math.max(0, Math.floor(s));
@@ -1034,18 +1054,18 @@ syncMotionUI();
 // ---------- Load Media Contract Assets ----------
 async function loadAssets() {
   const [meta, schedule, tracesMeta, tracesBuf] = await Promise.all([
-    fetch("media/score-meta.json").then((r) => r.json()),
-    fetch("media/schedule.json").then((r) => r.json()),
-    fetch("media/traces.json").then((r) => r.json()),
-    fetch("media/traces.bin").then((r) => {
+    fetch(`${song.media}/score-meta.json`).then((r) => r.json()),
+    fetch(`${song.media}/schedule.json`).then((r) => r.json()),
+    fetch(`${song.media}/traces.json`).then((r) => r.json()),
+    fetch(`${song.media}/traces.bin`).then((r) => {
       if (r.ok && !(r.headers.get("content-type") || "").includes("text/html")) return r.arrayBuffer();
       // Hosts that won't serve .bin get a base64 copy (media/traces.b64.txt).
-      return fetch("media/traces.b64.txt").then((b) => b.text()).then((t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)).buffer);
+      return fetch(`${song.media}/traces.b64.txt`).then((b) => b.text()).then((t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)).buffer);
     }),
   ]);
   // the special guests (optional: the page still plays without them)
-  const guests = (await Promise.all(["sop", "alto", "ten", "bass_ch"].map((id) =>
-    fetch(`media/chimera-${id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)))).filter(Boolean);
+  const guests = (await Promise.all(song.guests.map((id) =>
+    fetch(`${song.media}/chimera-${id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)))).filter(Boolean);
   for (const gst of guests) {
     gst.first = gst.syl.length ? gst.syl[0][0] : Infinity;
     gst.ranges = Object.fromEntries(gst.keys.map((k, i) => [k, [gst.lo[i], gst.hi[i]]]));
@@ -1061,11 +1081,12 @@ function buildKaraokePhrases(lyrics) {
   const phrases = [];
   for (const syl of lyrics) {
     const key = syl.line || syl.text;
-    let cur = activeByLine.get(key);
+    const phraseId = syl.phrase ?? key;
+    let cur = activeByLine.get(phraseId);
     if (!cur || syl.t - cur.end > 1.35) {
-      cur = { line: key, start: syl.t, end: syl.t + syl.dur, syls: [] };
+      cur = { line: key, label: syl.label, start: syl.t, end: syl.t + syl.dur, syls: [] };
       phrases.push(cur);
-      activeByLine.set(key, cur);
+      activeByLine.set(phraseId, cur);
     }
     cur.syls.push(syl);
     cur.end = Math.max(cur.end, syl.t + syl.dur);
@@ -1159,7 +1180,7 @@ class EdgeTile {
           subtitle: "",
           accent,
           overlays: { "Sound pressure": true, Airflow: true, Measurements: false, Grid: false },
-          bath: window.ORCH_BATH.has(id),
+          bath: bathMembers.has(id),
           surface: m.surface,
         });
         fig.draw(0, null);
@@ -1178,7 +1199,7 @@ class EdgeTile {
         title: m.name.toUpperCase(),
         subtitle: m.section.toUpperCase(),
         accent,
-        bath: window.ORCH_BATH.has(m.id),
+        bath: bathMembers.has(m.id),
         surface: m.surface,
       });
       fig.draw(0, null);
@@ -1289,6 +1310,20 @@ async function init() {
   }
   const duration = meta.duration || 431.1;
   const roster = meta.roster;
+  const activeSections = SECTION_LIST.filter((s) => roster.some((m) => m.section === s.key));
+  const barOrigin = meta.barOrigin ?? { bar: 39, time: meta.bar39Time };
+  const tutti = Math.ceil(roster.length * 14 / 24);
+  $("scrubber").setAttribute("aria-valuemax", String(duration));
+  $("bpmReadout").textContent = String(meta.bpm);
+  $("valvesChip").innerHTML = `<b>0</b> / ${roster.length} VALVES`;
+  $("timeReadout").innerHTML = `0:00 <span>/ ${fmtTime(duration)}</span>`;
+  if (songId !== DEFAULT_SONG) {
+    document.title = `Shrillfarttonic Orcharsetra · ${song.title}`;
+    document.querySelector(".brand h1").setAttribute("aria-label", document.title);
+    document.querySelector(".brand h1 em").textContent = song.title;
+    document.querySelector(".brand .sub").textContent = `${roster.length} physically modelled valves · ${fmtTime(duration)} full performance`;
+    document.querySelectorAll("[data-owa-credit]").forEach((el) => { el.hidden = true; });
+  }
   const rosterById = new Map(roster.map((m) => [m.id, m]));
   const bySection = {};
   for (const s of SECTION_LIST) bySection[s.key] = [];
@@ -1329,7 +1364,7 @@ async function init() {
       limitCurve[f] = acc;
     }
     // Hit 100% at the start of the Outro / final Sephiroth climax (~412 s)
-    const peakFrame = Math.min(totalFrames - 1, Math.floor(412 * fps));
+    const peakFrame = Math.min(totalFrames - 1, Math.floor((song.energyPeak ?? duration) * fps));
     const norm = Math.max(1, limitCurve[peakFrame]);
     for (let f = 0; f < totalFrames; f++) limitCurve[f] = clamp(limitCurve[f] / norm, 0, 1);
   }
@@ -1337,7 +1372,7 @@ async function init() {
   // ---------- Build RPG Telemetry Rows ----------
   const rpgRowsEl = $("rpgRows");
   const rpgEls = {};
-  for (const s of SECTION_LIST) {
+  for (const s of activeSections) {
     const row = document.createElement("div");
     row.className = "rpg-row";
     row.style.setProperty("--c", SECTION_COLORS[s.key]);
@@ -1436,6 +1471,7 @@ async function init() {
     sephirothHits: meta.sephirothHits,
     getReducedMotion: () => reducedMotion,
     guests,
+    layout,
   });
   // per-frame guest state: CHIMERA's articulators in its own units, loudness, and the syllable being sung
   const guestCursor = guests.map(() => 0);
@@ -1472,7 +1508,8 @@ async function init() {
       const isSung = t >= s.t + s.dur;
       const cls = isNow ? "syl now" : isSung ? "syl sung" : "syl";
       const glue = s.text.endsWith("-") ? "" : " ";
-      html += `<span class="${cls}">${s.text}</span>${glue}`;
+      const text = s.text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+      html += `<span class="${cls}">${text}</span>${glue}`;
     }
     el.innerHTML = html;
   }
@@ -1509,7 +1546,7 @@ async function init() {
         renderedPhraseKeys = instKey;
         karaokeBox.classList.add("instrumental");
         karaokeBox.classList.remove("sephiroth");
-        lyricPrimary.textContent = sec ? sec.name : "One-Winged Angel";
+        lyricPrimary.textContent = sec ? sec.name : song.title;
         lyricSecondary.hidden = true;
         lyricSub.textContent = "INSTRUMENTAL PASSAGE";
       }
@@ -1534,7 +1571,7 @@ async function init() {
       lyricSub.textContent = "COUNTERPOINT · SOPRANO/ALTO × TENOR/BASS";
     } else {
       lyricSecondary.hidden = true;
-      lyricSub.textContent = isSeph ? "CHORUS TUTTI" : "CARMINA BURANA · CHOIR";
+      lyricSub.textContent = isSeph ? "CHORUS TUTTI" : (active[0].label ?? song.lyricLabel);
     }
     renderedPhraseKeys = active.map((p) => `${p.line}@${p.start}`).join("|");
   }
@@ -1550,10 +1587,10 @@ async function init() {
     audioEl = document.createElement("audio");
     audioEl.preload = "auto";
     const sOgg = document.createElement("source");
-    sOgg.src = "media/mix.ogg";
+    sOgg.src = `${song.media}/mix.ogg`;
     sOgg.type = "audio/ogg; codecs=opus";
     const sMp3 = document.createElement("source");
-    sMp3.src = "media/mix.mp3";
+    sMp3.src = `${song.media}/mix.mp3`;
     sMp3.type = "audio/mpeg";
     audioEl.append(sOgg, sMp3);
     audioEl.addEventListener("canplay", () => {
@@ -1592,7 +1629,7 @@ async function init() {
     // Reset section dignities deterministically for seek position
     const f = clamp(Math.floor(clockT * fps), 0, totalFrames - 1);
     const lim = limitCurve[f];
-    for (const s of SECTION_LIST) {
+    for (const s of activeSections) {
       rpgEls[s.key].dignity = clamp(1 - lim * 0.62, 0.14, 1.0);
     }
     renderFrame(performance.now(), 0.016, true);
@@ -1734,13 +1771,13 @@ async function init() {
     const { frame, activeValves } = sampleTraces(t);
     const sec = meta.sections.find((s) => t >= s.start && t < s.end) || meta.sections[meta.sections.length - 1];
 
-    // Update section HUD + Bar/Beat counter (bar 39 = 69.21 s, 2.000 s/bar at 120 bpm)
+    // Update section HUD and the song’s beat grid.
     if (sec && sec.name !== lastSecName) {
       lastSecName = sec.name;
       $("secName").textContent = sec.name;
       secSelect.value = String(sec.start);
     }
-    const barFloat = 39 + (t - meta.bar39Time) / (240 / meta.bpm);
+    const barFloat = barOrigin.bar + (t - barOrigin.time) / (240 / meta.bpm);
     const barNum = Math.max(1, Math.floor(barFloat));
     const beatNum = Math.floor((((barFloat % 1) + 1) % 1) * 4) + 1;
     $("barNum").textContent = String(barNum);
@@ -1757,7 +1794,7 @@ async function init() {
 
     // Update RPG-Style Telemetry Box
     let avgDignity = 0;
-    for (const s of SECTION_LIST) {
+    for (const s of activeSections) {
       const ui = rpgEls[s.key];
       const pNorm = clamp(secPressures[s.key] / 4.2, 0, 1);
       ui.smoothP += (pNorm - ui.smoothP) * (forceAll ? 1 : 0.22);
@@ -1775,13 +1812,13 @@ async function init() {
       ui.dBar.style.width = `${Math.round(ui.dignity * 100)}%`;
       ui.dBar.classList.toggle("low", ui.dignity < 0.35);
     }
-    avgDignity /= SECTION_LIST.length;
+    avgDignity /= activeSections.length;
 
     const limPct = Math.round(limitCurve[frame] * 100);
     $("limitFill").style.width = `${limPct}%`;
     $("limitPct").textContent = limPct >= 99 ? "MAX · 100%" : `${limPct}%`;
     $("rpgLimitWrap").classList.toggle("full", limPct >= 98);
-    $("rpgRank").textContent = limPct >= 98 ? "CRITICAL" : avgDignity < 0.4 ? "COMPROMISED" : activeValves >= 14 ? "TUTTI" : "NOMINAL";
+    $("rpgRank").textContent = limPct >= 98 ? "CRITICAL" : avgDignity < 0.4 ? "COMPROMISED" : activeValves >= tutti ? "TUTTI" : "NOMINAL";
 
     // Update Karaoke Lyrics
     updateKaraoke(t, sec);

@@ -9,6 +9,7 @@
 // (articulator tracks, quantised for the page). render.ts --stage mix adds the guests to the mix.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { song } from "./song-paths.ts";
 import { ROOT, SCRATCH, wavInfo, readWavMono } from "./audio-lib.ts";
 
 export const GUESTS = [
@@ -58,6 +59,7 @@ export function melody(id: string) {
 }
 
 if (import.meta.main) {
+  if (!song.guests.length) throw new Error("This song has no CHIMERA parts");
   const args = process.argv.slice(2), arg = (k: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
   const cli = arg("--cli"); if (!cli) { console.error("--cli <chimera binary> is required"); process.exit(2); }
   const only = arg("--only")?.split(","), out = join(SCRATCH, "chimera"), media = join(ROOT, "web/media");
