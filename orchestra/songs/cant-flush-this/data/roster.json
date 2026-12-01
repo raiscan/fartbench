@@ -1,0 +1,104 @@
+{
+  "members": [
+    {
+      "id": "bd",
+      "name": "Kick",
+      "section": "percussion",
+      "range": null,
+      "voice": {
+        "preset": "basso",
+        "duration": 0.35
+      },
+      "stem": "drums"
+    },
+    {
+      "id": "snare",
+      "name": "Snare",
+      "section": "percussion",
+      "range": null,
+      "voice": {
+        "preset": "morse"
+      },
+      "stem": "drums"
+    },
+    {
+      "id": "cym",
+      "name": "Hi-hat",
+      "section": "percussion",
+      "range": null,
+      "voice": {
+        "preset": "gamble"
+      },
+      "stem": "drums"
+    },
+    {
+      "id": "cb",
+      "name": "Bass",
+      "section": "strings",
+      "range": [
+        25,
+        60
+      ],
+      "voice": {
+        "preset": "outboard",
+        "burst": 0
+      },
+      "stem": "bass"
+    },
+    {
+      "id": "pno",
+      "name": "Synth keys",
+      "section": "keys",
+      "range": [
+        43,
+        85
+      ],
+      "voice": {
+        "preset": "valve",
+        "breath": 0.4,
+        "decay": 0.6
+      },
+      "stem": "other"
+    },
+    {
+      "id": "rap",
+      "name": "Lead rap",
+      "section": "choir",
+      "range": [
+        41,
+        72
+      ],
+      "voice": {
+        "preset": "chesterfield"
+      },
+      "stem": "vocals"
+    },
+    {
+      "id": "alto",
+      "name": "Hook alto",
+      "section": "choir",
+      "range": [
+        45,
+        74
+      ],
+      "voice": {
+        "preset": "reveille"
+      },
+      "stem": "vocals"
+    },
+    {
+      "id": "sop",
+      "name": "Hook soprano",
+      "section": "choir",
+      "range": [
+        51,
+        84
+      ],
+      "voice": {
+        "preset": "balloon",
+        "tension": 0.95
+      },
+      "stem": "vocals"
+    }
+  ]
+}

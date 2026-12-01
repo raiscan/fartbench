@@ -1,0 +1,154 @@
+{
+  "bd": {
+    "spec": {
+      "preset": "basso",
+      "pressure": 0.864,
+      "tension": 0.153,
+      "wetness": 0.086,
+      "flutter": 0.237,
+      "cheeks": 1,
+      "breath": 0,
+      "potency": 0.466,
+      "room": 0.358,
+      "decay": 0.04,
+      "surface": 1,
+      "duration": 0.105,
+      "stealth": 0,
+      "clench": 0
+    },
+    "gain": 0.65
+  },
+  "snare": {
+    "spec": {
+      "preset": "morse",
+      "pressure": 0.623,
+      "tension": 0.51,
+      "wetness": 0.03,
+      "flutter": 0.195,
+      "cheeks": 0.452,
+      "breath": 0.3,
+      "potency": 0.292,
+      "room": 0.05,
+      "decay": 0,
+      "surface": 2,
+      "duration": 0.085,
+      "burst": 0,
+      "stealth": 0,
+      "clench": 0
+    },
+    "gain": 1.55
+  },
+  "cym": {
+    "spec": {
+      "preset": "gamble",
+      "pressure": 1,
+      "tension": 0.278,
+      "wetness": 0.521,
+      "flutter": 0.763,
+      "cheeks": 0.556,
+      "breath": 0.66,
+      "potency": 0.63,
+      "room": 0.053,
+      "decay": 0.04,
+      "surface": 1,
+      "stealth": 0,
+      "clench": 0,
+      "duration": 0.055
+    },
+    "gain": 0.18
+  },
+  "cb": {
+    "spec": {
+      "preset": "outboard",
+      "pressure": 0.654,
+      "tension": 0,
+      "wetness": 0.03,
+      "flutter": 0.197,
+      "cheeks": 0.533,
+      "breath": 0,
+      "potency": 0.231,
+      "room": 0.22,
+      "decay": 0.045,
+      "surface": 2,
+      "swell": 0.012,
+      "stealth": 0,
+      "clench": 0
+    },
+    "gain": 0.44
+  },
+  "pno": {
+    "spec": {
+      "preset": "valve",
+      "pressure": 0.54,
+      "tension": 0.335,
+      "wetness": 0.177,
+      "flutter": 0.15,
+      "cheeks": 0.626,
+      "breath": 0.25,
+      "potency": 0.1,
+      "room": 0.324,
+      "decay": 0.07,
+      "surface": 2,
+      "stealth": 0,
+      "clench": 0
+    },
+    "gain": 0.72
+  },
+  "rap": {
+    "spec": {
+      "preset": "chesterfield",
+      "pressure": 0.72,
+      "tension": 0.568,
+      "wetness": 0.24,
+      "flutter": 0.297,
+      "cheeks": 0.1,
+      "breath": 0.277,
+      "potency": 0.292,
+      "room": 0.05,
+      "decay": 0.025,
+      "surface": 2,
+      "swell": 0.009,
+      "stealth": 0,
+      "clench": 0
+    },
+    "gain": 0.66
+  },
+  "alto": {
+    "spec": {
+      "preset": "reveille",
+      "pressure": 0.905,
+      "tension": 0.578,
+      "wetness": 0.112,
+      "flutter": 0.303,
+      "cheeks": 0.872,
+      "breath": 0.28,
+      "potency": 0.072,
+      "room": 0.076,
+      "decay": 0.072,
+      "surface": 3,
+      "swell": 0.03,
+      "stealth": 0,
+      "clench": 0
+    },
+    "gain": 0.27
+  },
+  "sop": {
+    "spec": {
+      "preset": "balloon",
+      "pressure": 0.363,
+      "tension": 0.976,
+      "wetness": 0.06,
+      "flutter": 0.09,
+      "cheeks": 0.209,
+      "breath": 0,
+      "potency": 0.237,
+      "room": 0.7,
+      "decay": 0.072,
+      "surface": 3,
+      "swell": 0.04,
+      "stealth": 0,
+      "clench": 0
+    },
+    "gain": 0.3
+  }
+}
