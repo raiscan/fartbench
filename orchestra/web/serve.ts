@@ -12,4 +12,4 @@ const server = Bun.serve({
     return new Response(file);
   },
 });
-console.log(`Shrillfarttonic Orcharsetra: http://127.0.0.1:${server.port}/  (auditions: /audition.html, A/B: /local/ab.html)`);
+console.log(`Shrillfarttonic Orchasstra: http://127.0.0.1:${server.port}/  (auditions: /audition.html, A/B: /local/ab.html)`);

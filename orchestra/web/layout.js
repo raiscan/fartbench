@@ -1,4 +1,4 @@
-// Seating for the Shrillfarttonic Orcharsetra stage, generated on the riser arcs (shared by stage.js and the clipping check).
+// Seating for the Shrillfarttonic Orchasstra stage, generated on the riser arcs (shared by stage.js and the clipping check).
 // The risers are arcs about (0, 4.6) in x–z: floor r < 4.2; tier 1 r 4.2–7.2, 0.7 high; tier 2 r 7.2–10.6,
 // 1.6 high; tier 3 (choir loft) r 10.8–13.6, 2.82 high. Each row sits at its tier's height on one radius, cards
 // face the arc centre (so a card stays inside its tier), and neighbours are spaced so cards never overlap.

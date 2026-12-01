@@ -1,4 +1,4 @@
-// Shared audio code for the Shrillfarttonic Orcharsetra audio track (fit_voices.ts, render.ts).
+// Shared audio code for the Shrillfarttonic Orchasstra audio track (fit_voices.ts, render.ts).
 // One implementation measures both the real stems and the fart renders, so the fingerprints are comparable.
 import { readFileSync, existsSync, openSync, readSync, closeSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";

@@ -1,4 +1,4 @@
-# Shrillfarttonic Orcharsetra: audio track
+# Shrillfarttonic Orchasstra: audio track
 
 Owner: opus (audio). This covers voice fitting, levels, and the offline render behind `web/media/`.
 

@@ -1,4 +1,4 @@
-// Three.js r160 3D orchestral stage + scripted battle camera for Shrillfarttonic Orcharsetra: One-Winged Angel.
+// Three.js r160 3D orchestral stage + scripted battle camera for Shrillfarttonic Orchasstra: One-Winged Angel.
 // Pinned CDN import per brief; manages 24 live Fig. 2 member cards with frustum-culled ~20 fps updates.
 
 import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js";

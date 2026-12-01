@@ -1,4 +1,4 @@
-# Shrillfarttonic Orcharsetra
+# Shrillfarttonic Orchasstra
 
 Twenty-four physically modelled fart synthesisers perform *One-Winged Angel* in full (7:11), with a Latin choir, a battle camera and four special guests from CHIMERA. Each player is a live midsagittal plate, driven by the same simulation that makes its sound.
 

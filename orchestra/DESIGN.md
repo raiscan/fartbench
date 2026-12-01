@@ -1,4 +1,4 @@
-# Shrillfarttonic Orcharsetra: One-Winged Angel — design notes
+# Shrillfarttonic Orchasstra: One-Winged Angel — design notes
 
 Branch `orchestra/one-winged-angel`. Not part of the benchmark. Public, with credits and a parody notice.
 
