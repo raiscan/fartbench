@@ -181,7 +181,8 @@ if (stages.includes("mix")) {
     const orchL = lufs([pick(L), pick(Rr)]), guestL = lufs([pick(gL)]);
     const kG = Math.pow(10, (orchL + GUEST_DB - guestL) / 20);
     guests.forEach((id, j) => {
-      const b = bufs[j], th = (GUEST_PAN[id] + 1) * Math.PI / 4, gl = kG * Math.cos(th) * Math.SQRT2, gr = kG * Math.sin(th) * Math.SQRT2;
+      const trim = Math.pow(10, (song.guestTrimDb?.[id] ?? 0) / 20); // per-voice offset from the shared guest level
+      const b = bufs[j].map((v) => v * trim), th = (GUEST_PAN[id] + 1) * Math.PI / 4, gl = kG * Math.cos(th) * Math.SQRT2, gr = kG * Math.sin(th) * Math.SQRT2;
       const ths = (GUEST_PAN[id] * 0.5 + 1) * Math.PI / 4, send = kG * SEND.choir * 0.85, sl = send * Math.cos(ths) * Math.SQRT2, sr = send * Math.sin(ths) * Math.SQRT2;
       for (let i = 0; i < N; i++) { L[i] += b[i] * gl; Rr[i] += b[i] * gr; SL[i] += b[i] * sl; SR_[i] += b[i] * sr; }
     });
@@ -241,7 +242,7 @@ if (stages.includes("mix")) {
   console.log(`hall: direct-to-reverb ${(10 * Math.log10(eD / (WET * WET * eW))).toFixed(1)} dB`);
   const pre = lufs([L, Rr]), k = Math.pow(10, (TARGET_LUFS - pre) / 20);
   for (let i = 0; i < N; i++) { L[i] *= k; Rr[i] *= k; }
-  const minG = limiter(L, Rr, Math.pow(10, -2.0 / 20)); // -2.0 dBFS sample ceiling keeps the Opus/MP3 encodes under -1 dBTP
+  const minG = limiter(L, Rr, Math.pow(10, (song.ceilingDb ?? -2.0) / 20)); // -2.0 dBFS sample ceiling keeps the Opus/MP3 encodes under -1 dBTP (songs with sharper transients set their own)
   const wav = join(SCRATCH, "mix.wav"); writeWav(wav, [L, Rr]);
   ff(["-i", wav, "-c:a", "libopus", "-b:a", "128k", "-vbr", "on", join(MEDIA, "mix.ogg")]);
   ff(["-i", wav, "-c:a", "libmp3lame", "-b:a", "160k", join(MEDIA, "mix.mp3")]);
