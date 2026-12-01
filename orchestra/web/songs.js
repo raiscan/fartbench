@@ -17,8 +17,7 @@ export const SONGS = {
     media: "media/cant-flush-this",
     guests: ["flush-lead", "flush-calls", "flush-bridge"],
     guestDb: 3.5,
-    ceilingDb: -3.5, // CHIMERA consonants and the bright riff overshoot between samples: keeps the encodes under -1 dBTP
-    guestTrimDb: { "flush-bridge": -6 }, // the sustained "Ahhh" sat ~6.5 dB above the verses; the original keeps them level
+    guestTrimDb: { "flush-bridge": -9 }, // the sustained "Ahhh" sat ~6.5 dB above the verses; the original keeps them level
     pan: { pno: -0.24, cb: 0.2 },
     hallSend: { pno: 0.18 },
     fixedSlots: true,
