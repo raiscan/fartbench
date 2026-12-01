@@ -26,10 +26,54 @@ function seatRows(rows) {
 }
 export const SEATING = seatRows(ROWS);
 const FLUSH_SEATING = seatRows([
-  { tier: 0, r: 3.05, scale: 1.12, step: 39, ids: ["pno", "rap", "cb"] },
-  { tier: 1, r: 5.75, scale: 1.02, step: 22, ids: ["cym", "bd", "snare"] },
-  { tier: 2, r: 8.95, scale: 1.18, step: 17, ids: ["alto", "sop"] },
+  { tier: 0, r: 3.12, scale: 1.13, step: 45, ids: ["pno", "rap", "cb"] },
+  { tier: 1, r: 5.75, scale: 1.20, step: 26, ids: ["cym", "bd", "snare"] },
+  { tier: 2, r: 8.7, scale: 1.25, angles: [-16, 16], ids: ["alto", "sop"] },
 ]);
+const FLUSH_GUEST_SEATS = [
+  { x: -1.2, y: 0, z: 2.35, face: 0.07 },
+  { x: 1.2, y: 0, z: 2.35, face: -0.07 },
+  { x: 0, y: 1.6, z: -4.1, face: 0 },
+];
+
+const FLUSH_SHOTS = {
+  band: { label: "FULL BAND", pos: [0, 4.7, 10], look: [0, 1.6, -0.65], fov: 43 },
+  keys: { label: "SYNTH RIFF", pos: [-3.6, 2.8, 6.8], look: [-1.8, 1.05, 1.0], fov: 34 },
+  lead: { label: "RAP LEAD", pos: [-2.2, 2.2, 6.4], look: [-1.2, 1.0, 2.35], fov: 34 },
+  hook: { label: "HOOK", pos: [0, 3.7, 8.9], look: [0, 1.35, 0], fov: 41 },
+  bridge: { label: "ANGELIC BRIDGE", pos: [0, 3.85, 2.45], look: [0, 2.5, -4.1], fov: 38 },
+  stop: { label: "STOP", pos: [3.1, 2.15, 6.7], look: [1.2, 1.04, 2.35], fov: 32 },
+  plumber: { label: "PLUMBER TIME", pos: [1.0, 1.85, 5.2], look: [1.2, 1.0, 2.35], fov: 44 },
+  outro: { label: "CURTAIN CALL", pos: [0, 3.6, 8.8], look: [0, 1.55, -0.6], fov: 44 },
+};
+
+export function flushCamera(t, section, score, phone, reducedMotion) {
+  const bar = 240 / score.bpm;
+  const elapsed = Math.max(0, t - section.start);
+  const nextDownbeat = score.barOrigin + Math.ceil((section.start - score.barOrigin) / bar) * bar;
+  const count = t < nextDownbeat ? 0 : Math.floor((t - nextDownbeat) / bar) + 1;
+  const cue = score.breaks.find(({ start, end }) => t >= start && t < end);
+  const name = section.name;
+  let id = "band";
+  if (cue) id = t < cue.cut ? "stop" : "plumber";
+  else if (name === "Angelic Bridge") id = "bridge";
+  else if (name === "Chorus") id = count % 4 === 3 ? "band" : "hook";
+  else if (name.startsWith("Verse")) id = count % 4 === 3 ? "keys" : "lead";
+  else if (name === "Outro") id = count < 4 ? "hook" : "outro";
+  else if (count % 4 >= 2) id = "keys";
+
+  const shot = FLUSH_SHOTS[id];
+  const intoBar = ((t - score.barOrigin) % bar + bar) % bar / bar;
+  const drift = reducedMotion ? 0 : (id === "outro" ? Math.min(elapsed / 18, 1) : intoBar);
+  const [x, y, z] = shot.pos;
+  const broad = id === "band" || id === "hook" || id === "outro" || id === "bridge";
+  return {
+    pos: [x + (id === "outro" ? -2.7 * drift : 0), y + (id === "outro" ? drift : 0), z + (id === "outro" ? 2 * drift : -0.35 * drift)],
+    look: shot.look,
+    fov: shot.fov + (phone && broad ? 10 : 0),
+    label: shot.label,
+  };
+}
 // the CHIMERA guests: on the loft's front lip, a step in front of the fart choir and in its gaps
 export const GUEST_SEATS = [-28.7, -14.3, 14.3, 28.7].map((deg) => { const a = (deg * Math.PI) / 180, r = 11.35; return { x: r * Math.sin(a), y: 2.82, z: ARC_Z - r * Math.cos(a), face: -a }; });
 export function riserHeight(x, z) {
@@ -45,6 +89,6 @@ export const BATH = ["cl", "cym", "vc", "vla", "picc"];
 
 export function getLayout(id) {
   return id === "cant-flush-this"
-    ? { seating: FLUSH_SEATING, bath: ["cb"], camera: "band" }
+    ? { seating: FLUSH_SEATING, bath: ["cb"], camera: "band", guestSeats: FLUSH_GUEST_SEATS }
     : { seating: SEATING, bath: BATH, camera: "orchestra" };
 }

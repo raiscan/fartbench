@@ -2,7 +2,7 @@
 // Pinned CDN import per brief; manages 24 live Fig. 2 member cards with frustum-culled ~20 fps updates.
 
 import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js";
-import { GUEST_SEATS, getLayout } from "./layout.js";
+import { GUEST_SEATS, getLayout, flushCamera } from "./layout.js";
 
 const SECTION_COLORS = {
   choir: "#ff8fc8",
@@ -65,8 +65,10 @@ function makeRiserArc(innerR, outerR, height, yBase, segments = 48) {
   return geo;
 }
 
-export function createStage({ container, roster, sections, sephirothHits, getReducedMotion, guests = [], layout = getLayout() }) {
-  const { seating, bath, camera: cameraStyle } = layout;
+export function createStage({ container, roster, sections, sephirothHits, getReducedMotion, guests = [], layout = getLayout(), cameraScore }) {
+  const { seating, bath, camera: cameraStyle, guestSeats = GUEST_SEATS } = layout;
+  const bandCamera = cameraStyle === "band";
+  const fixedRender = bandCamera && RTS.on;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x05090d);
   scene.fog = new THREE.FogExp2(0x05090d, 0.019);
@@ -336,7 +338,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
   const GUEST_W = 2.1, GUEST_H = GUEST_W * 9 / 16, guestCards = [];
   const guestEntry = guests.length ? Math.min(...guests.map((gst) => gst.first)) : Infinity;
   guests.forEach((gst, j) => {
-    const gs = GUEST_SEATS[j] || GUEST_SEATS[0];
+    const gs = guestSeats[j] || guestSeats[0];
     const group = new THREE.Group(); group.position.set(gs.x, gs.y, gs.z); group.rotation.y = gs.face;
     const pivot = new THREE.Group(); group.add(pivot);
     const glowMat = new THREE.MeshBasicMaterial({ color: 0xc77dff, transparent: true, opacity: 0.35 });
@@ -393,12 +395,11 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     const secDur = sec ? Math.max(1, sec.end - sec.start) : 10;
     const u = sec ? clamp((t - sec.start) / secDur, 0, 1) : 0;
 
-    if (cameraStyle === "band") {
-      const choir = /chorus|bridge|outro/i.test(secName);
-      const side = reducedMotion ? 0 : Math.sin((t - (sec?.start ?? 0)) * 0.52) * 1.7;
-      targetPos.set(side, choir ? 5.0 : 3.8, choir ? 11.6 : 9.6);
-      targetLook.set(0, choir ? 2.35 : 1.55, choir ? -2.65 : -0.4);
-      return { fov: 46, damp: 2.4, shake: 0, flare: 0, label: choir ? "WIDE · CHOIR" : "FRONT · BAND" };
+    if (bandCamera) {
+      const shot = flushCamera(t, sec ?? sections[0], cameraScore, camera.aspect < 1.7, reducedMotion);
+      targetPos.set(...shot.pos);
+      targetLook.set(...shot.look);
+      return { fov: shot.fov, damp: 3, shake: 0, flare: 0, label: shot.label };
     }
 
     // 0. The guests' entrance: the first choral entry pushes in on CHIMERA's singers
@@ -644,12 +645,18 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     updateFocus(t, dtSec, secEnergies, jumped);
     const cue = computeCameraTarget(t, section, secEnergies, reducedMotion);
     camCueLabel = cue.label;
-    const alpha = jumped ? 1 : 1 - Math.exp(-cue.damp * Math.min(dtSec, 0.1));
-    camPos.lerp(targetPos, alpha);
-    camLook.lerp(targetLook, alpha);
-    curFov += (cue.fov - curFov) * alpha;
+    if (bandCamera) {
+      camPos.copy(targetPos);
+      camLook.copy(targetLook);
+      curFov = cue.fov;
+    } else {
+      const alpha = jumped ? 1 : 1 - Math.exp(-cue.damp * Math.min(dtSec, 0.1));
+      camPos.lerp(targetPos, alpha);
+      camLook.lerp(targetLook, alpha);
+      curFov += (cue.fov - curFov) * alpha;
+    }
 
-    if (Math.abs(camera.fov - curFov) > 0.02) {
+    if (bandCamera ? camera.fov !== curFov : Math.abs(camera.fov - curFov) > 0.02) {
       camera.fov = curFov;
       camera.updateProjectionMatrix();
     }
@@ -668,7 +675,8 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     sephLightL.intensity = smoothSephFlare * 3.4;
     sephLightR.intensity = smoothSephFlare * 3.1;
     if (!reducedMotion) {
-      motes.rotation.y += dtSec * 0.018;
+      if (fixedRender) motes.rotation.y = t * 0.018;
+      else motes.rotation.y += dtSec * 0.018;
     }
 
     // 2. Frustum-cull & selectively redraw Fig. 2 textures (~20 fps max per card)
@@ -681,7 +689,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
       const card = cards[i];
       const st = states[i];
       const lvl = st && st.playing ? st.level : 0;
-      card.smoothLevel += (lvl - card.smoothLevel) * (jumped ? 1 : 0.25);
+      card.smoothLevel += (lvl - card.smoothLevel) * (jumped || fixedRender ? 1 : 0.25);
 
       const sl = card.smoothLevel;
       card.borderMat.opacity = 0.22 + sl * 0.78;
@@ -731,16 +739,16 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     for (let j = 0; j < guestCards.length; j++) {
       const c = guestCards[j], st = guestStates[j];
       const want = t >= guestEntry - 1.2 ? 1 : 0;
-      c.shown += (want - c.shown) * (jumped || reducedMotion ? 1 : 1 - Math.exp(-3 * Math.min(dtSec, 0.1)));
+      c.shown += (want - c.shown) * (jumped || fixedRender || reducedMotion ? 1 : 1 - Math.exp(-3 * Math.min(dtSec, 0.1)));
       const lv = st && st.a ? st.level : 0;
-      c.smooth += (lv - c.smooth) * (jumped ? 1 : 0.3);
+      c.smooth += (lv - c.smooth) * (jumped || fixedRender ? 1 : 0.3);
       c.group.visible = c.shown > 0.01;
       c.pivot.position.y = 0.35 + GUEST_H / 2 - (1 - c.shown) * (GUEST_H + 0.6) + (reducedMotion ? 0 : c.smooth * 0.12);
       c.glowMat.opacity = 0.2 + c.smooth * 0.8;
       if (!c.group.visible) continue;
       const active = !!(st && st.a && st.level > 0.02);
-      if ((active || c.wasActive || jumped) && (jumped || RTS.on || nowMs - c.lastDrawMs >= 40)) {
-        c.plate.draw(nowMs, active ? st : null); c.texture.needsUpdate = true; c.lastDrawMs = nowMs; c.wasActive = active;
+      if ((active || c.wasActive || jumped || fixedRender) && (jumped || RTS.on || nowMs - c.lastDrawMs >= 40)) {
+        c.plate.draw(nowMs, fixedRender ? st : active ? st : null); c.texture.needsUpdate = true; c.lastDrawMs = nowMs; c.wasActive = active;
       }
     }
 
@@ -756,7 +764,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     _d0.subVectors(camLook, camPos).normalize();
     updateFocus(t, dtSec, secEnergies, reset);
     const cue = computeCameraTarget(t, section, secEnergies, false);
-    const alpha = reset ? 1 : 1 - Math.exp(-cue.damp * Math.min(dtSec, 0.1));
+    const alpha = reset || bandCamera ? 1 : 1 - Math.exp(-cue.damp * Math.min(dtSec, 0.1));
     camPos.lerp(targetPos, alpha); camLook.lerp(targetLook, alpha); curFov += (cue.fov - curFov) * alpha;
     camera.fov = curFov; camera.aspect = 16 / 10; camera.position.copy(camPos); camera.lookAt(camLook);
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();

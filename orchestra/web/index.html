@@ -157,6 +157,7 @@ html, body {
 
 /* render mode (video): the U-frame spans the whole width */
 .render-mode .perf-shell { max-width: none; }
+.flush-render *, .flush-render *::before, .flush-render *::after { transition: none !important; animation: none !important; }
 .render-mode footer, .render-mode #songSelect { display: none; }
 
 /* Explicit placement for U-frame: 3 left (0-2), 3 right (3-5), 5 bottom (6-10) */
@@ -985,7 +986,7 @@ body.reduced-motion .edge-tile {
 <script>
 // Offline render mode (?render&ts=2): a virtual clock stepped by the recorder, every tile and card redrawn every
 // frame, canvases at ts× resolution, no audio. Used by orchestra/tools/record.ts for the video.
-(() => { const q = new URLSearchParams(location.search); window.ORCH_RENDER = { on: q.has("render"), ts: q.has("render") ? Math.max(1, +(q.get("ts") || 2)) : 1 }; })();
+(() => { const q = new URLSearchParams(location.search); window.ORCH_RENDER = { on: q.has("render"), ts: q.has("render") ? Math.max(1, +(q.get("ts") || 2)) : 1, fixedFrame: q.has("render") && q.get("song") === "cant-flush-this" }; })();
 </script>
 <script src="fig2.js"></script>
 
@@ -1125,10 +1126,11 @@ function noteProgressAt(spans, t) {
 
 // ---------- Edge Tile Component with Crossfade Layers & Section Collapse ----------
 class EdgeTile {
-  constructor(slotIndex, rosterById, bySection) {
+  constructor(slotIndex, rosterById, bySection, guestsById) {
     this.slot = slotIndex;
     this.rosterById = rosterById;
     this.bySection = bySection;
+    this.guestsById = guestsById;
     this.currentEntity = null;
     this.frontIdx = 0;
     this.lastDrawMs = -999;
@@ -1163,6 +1165,17 @@ class EdgeTile {
 
     if (!entity) return;
 
+    const guest = this.guestsById.get(entity);
+    if (guest) {
+      const cv = document.createElement("canvas");
+      cv.width = 320 * TS;
+      cv.height = 180 * TS;
+      layer.host.appendChild(cv);
+      const fig = new window.GuestPlate(cv, { title: guest.name.replace("CHIMERA · ", "").toUpperCase(), subtitle: "CHIMERA", ranges: guest.ranges, body: guest.body });
+      fig.draw(0, null);
+      layer.figs.push({ id: guest.id, fig });
+      return;
+    }
     if (entity.startsWith("section:")) {
       const secKey = entity.slice(8);
       const accent = SECTION_COLORS[secKey] || "#5fd0ff";
@@ -1234,7 +1247,7 @@ class EdgeTile {
         const secMeta = SECTION_LIST.find((s) => s.key === secKey);
         this.labelEl.textContent = `${secMeta ? secMeta.label : secKey.toUpperCase()} · ${count} VALVES`;
       } else {
-        this.labelEl.textContent = this.rosterById.get(entity)?.name || entity;
+        this.labelEl.textContent = this.rosterById.get(entity)?.name || this.guestsById.get(entity)?.name || entity;
       }
       nextLayer.host.classList.add("visible");
       prevLayer.host.classList.remove("visible");
@@ -1282,7 +1295,9 @@ class EdgeTile {
       }
       this.statEl.textContent = secAct > 0 ? `${secAct}/${total} · ${peakP.toFixed(1)} kPa` : "HOLD";
     } else {
-      this.statEl.textContent = sounding
+      this.statEl.textContent = this.guestsById.has(this.currentEntity)
+        ? (stateById.get(this.currentEntity)?.syl || "HOLD")
+        : sounding
         ? (peakF0 > 0 ? `${Math.round(peakF0)} Hz · ${peakP.toFixed(1)} kPa` : `${peakP.toFixed(1)} kPa`)
         : "HOLD";
     }
@@ -1304,7 +1319,7 @@ class EdgeTile {
 async function init() {
   const { meta, schedule, tracesMeta, tracesBin, guests } = await loadAssets();
   // CHIMERA's own head renderer for the guest plates (falls back to our sketch if it can't load)
-  if (guests.length) {
+  if (guests.length && !window.ORCH_RENDER.fixedFrame) {
     try { const { loadHeads } = await import("./chimera-heads.js"); window.__chimeraMakeHead = await loadHeads("media/chimera.wasm"); }
     catch (e) { console.warn("CHIMERA heads unavailable:", e); }
   }
@@ -1416,8 +1431,9 @@ async function init() {
   const mobileWrap = document.createElement("div");
   mobileWrap.className = "mobile-tiles-wrap";
   const tiles = [];
+  const guestsById = new Map(song.fixedSlots ? guests.map((guest) => [guest.id, guest]) : []);
   for (let i = 0; i < schedule.slots; i++) {
-    const tile = new EdgeTile(i, rosterById, bySection);
+    const tile = new EdgeTile(i, rosterById, bySection, guestsById);
     tiles.push(tile);
   }
 
@@ -1472,6 +1488,15 @@ async function init() {
     getReducedMotion: () => reducedMotion,
     guests,
     layout,
+    cameraScore: layout.camera === "band" ? {
+      bpm: meta.bpm,
+      barOrigin: meta.barOrigin.time,
+      breaks: [...new Set(meta.lyrics.filter((w) => /^\(?stop[.,]/i.test(w.line)).map((w) => w.phrase))]
+        .map((phrase) => {
+          const words = meta.lyrics.filter((w) => w.phrase === phrase);
+          return { start: words[0].t, cut: words[1].t, end: words[1].t + words[1].dur + 0.16 };
+        }),
+    } : undefined,
   });
   // per-frame guest state: CHIMERA's articulators in its own units, loudness, and the syllable being sung
   const guestCursor = guests.map(() => 0);
@@ -1582,7 +1607,7 @@ async function init() {
   const mediaPill = $("mediaModePill");
   const muteBtn = $("muteBtn");
 
-  if (RENDER) { document.body.classList.add("render-mode"); mediaPill.textContent = "AUDIO SYNC"; mediaPill.className = "pill live"; }
+  if (RENDER) { document.body.classList.add("render-mode"); if (window.ORCH_RENDER.fixedFrame) document.body.classList.add("flush-render"); mediaPill.textContent = "AUDIO SYNC"; mediaPill.className = "pill live"; }
   if (!tracesMeta.standIn && !RENDER) {
     audioEl = document.createElement("audio");
     audioEl.preload = "auto";
@@ -1733,10 +1758,28 @@ async function init() {
       const lvl = (bLvl / 255) * sc.level;
       const soundingNow = lvl > 0.008 || bP > 2;
       const L = lastOn[i];
-      if (soundingNow) {
+      if (window.ORCH_RENDER.fixedFrame && !soundingNow) {
+        // Reconstruct heat from the last sounding trace, including on a cold seek.
+        heat[i] = 0;
+        L.ap = L.P = L.flow = L.f0 = L.level = 0;
+        const tailFrames = Math.ceil(-Math.log(HEAT_ON) * HEAT_TAU * fps);
+        for (let j = f; j >= Math.max(0, f - tailFrames); j--) {
+          const at = (j * nTM + ti) * nTF;
+          const level = (tracesBin[at + iLvl] / 255) * sc.level;
+          if (level <= 0.008 && tracesBin[at + iP] <= 2) continue;
+          heat[i] = Math.exp(-(t - j / fps) / HEAT_TAU);
+          L.ap = (tracesBin[at + iAp] / 255) * sc.ap;
+          L.P = (tracesBin[at + iP] / 255) * sc.P;
+          L.flow = (tracesBin[at + iFlow] / 255) * sc.flow;
+          const pitch = tracesBin[at + iF0];
+          L.f0 = pitch ? 20 * Math.pow(LOG_RATIO, pitch / 255) : 0;
+          L.level = level;
+          break;
+        }
+      } else if (soundingNow) {
         heat[i] = 1;
         L.ap = (bAp / 255) * sc.ap; L.P = (bP / 255) * sc.P; L.flow = (bFlow / 255) * sc.flow;
-        L.f0 = bF0 === 0 ? L.f0 : 20 * Math.pow(LOG_RATIO, bF0 / 255); L.level = lvl;
+        L.f0 = bF0 === 0 ? (window.ORCH_RENDER.fixedFrame ? 0 : L.f0) : 20 * Math.pow(LOG_RATIO, bF0 / 255); L.level = lvl;
       } else heat[i] *= cool;
       const h = heat[i], playing = soundingNow || h > HEAT_ON;
       const k = soundingNow ? 1 : h; // between notes: the last valve state, fading with the heat
@@ -1797,12 +1840,12 @@ async function init() {
     for (const s of activeSections) {
       const ui = rpgEls[s.key];
       const pNorm = clamp(secPressures[s.key] / 4.2, 0, 1);
-      ui.smoothP += (pNorm - ui.smoothP) * (forceAll ? 1 : 0.22);
+      ui.smoothP += (pNorm - ui.smoothP) * (forceAll || window.ORCH_RENDER.fixedFrame ? 1 : 0.22);
       // Dignity erodes with flatulent pressure, recovers gently during silence
       if (RENDER) {
         // video: dignity follows the overpressure curve with a smooth lag (no history, so chunked renders join seamlessly)
         const target = clamp(1 - limitCurve[frame] * 0.62, 0.14, 1.0);
-        ui.dignity += (target - ui.dignity) * (1 - Math.exp(-dtSec / 1.5));
+        ui.dignity += (target - ui.dignity) * (window.ORCH_RENDER.fixedFrame ? 1 : 1 - Math.exp(-dtSec / 1.5));
       } else if (isPlaying && !forceAll) {
         if (pNorm > 0.08) ui.dignity = Math.max(0.06, ui.dignity - pNorm * dtSec * 0.028);
         else ui.dignity = Math.min(1.0, ui.dignity + dtSec * 0.014);
@@ -1824,7 +1867,15 @@ async function init() {
     updateKaraoke(t, sec);
 
     // Update 3D Stage & Battle Camera
-    const stageRes = stage.update({ nowMs, dtSec, t, section: sec, states, secEnergies, guestStates: guestStatesAt(t) });
+    const guestStates = guestStatesAt(t);
+    if (song.fixedSlots) {
+      guests.forEach((guest, i) => {
+        const state = guestStates[i];
+        if (state) stateById.set(guest.id, { ...state, playing: state.level > 0.02, pressure: 0, f0: 0 });
+        else stateById.delete(guest.id);
+      });
+    }
+    const stageRes = stage.update({ nowMs, dtSec, t, section: sec, states, secEnergies, guestStates });
     $("guestBanner").classList.toggle("show", t >= guestEntry - 1.2 && t < guestEntry + 4.5);
     const camChip = $("camChip");
     camChip.textContent = `CAM · ${stageRes.camCueLabel}`;
@@ -1832,7 +1883,8 @@ async function init() {
 
     // Update Edge Tiles (stagger canvas redraws to at most 4 tiles/frame unless seek jump)
     for (let i = 0; i < tiles.length; i++) {
-      const ent = started ? scheduledMemberAt(i, t) : null;
+      const scheduled = song.fixedSlots ? slotSchedule[i][0]?.member : started ? scheduledMemberAt(i, t) : null;
+      const ent = song.fixedSlots && song.guests.includes(scheduled) && !guestsById.has(scheduled) ? null : scheduled;
       tiles[i].setEntity(ent, nowMs, stateById);
     }
     const tileBudget = forceAll || RENDER ? tiles.length : 4;

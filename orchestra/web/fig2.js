@@ -220,7 +220,9 @@
       this.title = opts.title || ""; this.subtitle = opts.subtitle || "";
       this.accent = opts.accent || "#5fd0ff";
       this.ovl = Object.assign({ "Sound pressure": true, Airflow: true, Measurements: true, Grid: false }, opts.overlays || {});
-      this.flowDots = Array.from({ length: this.lite ? 16 : 40 }, () => ({ s: Math.random(), o: Math.random() * 2 - 1 }));
+      this.fixedFrame = !!window.ORCH_RENDER?.fixedFrame;
+      this.random = this.fixedFrame ? rng(7) : () => Math.random();
+      this.flowDots = this.makeFlowDots();
       this.plume = []; this.bubbles = []; this.ripples = []; this.splash = []; this.drops = []; this.ghost = [];
       this.maxPlume = this.lite ? 10 : 22; this.maxBubbles = this.lite ? 10 : 30; this.maxRipples = this.lite ? 5 : 10; this.maxDrops = this.lite ? 10 : 28;
       this.rise = 0; this.chop = 0; this.rip = 0; this.ripB = 0; this.ripF0 = 100; this.ripG = null;
@@ -539,10 +541,23 @@
     }
 
     // ---------- per frame ----------
+    makeFlowDots() {
+      return Array.from({ length: this.lite ? 16 : 40 }, () => ({ s: this.random(), o: this.random() * 2 - 1 }));
+    }
+
     draw(now, state) {
       const st = state ? Object.assign({}, IDLE, state) : IDLE, g = this.g, c = this.c, lite = this.lite;
       if (this.surface === null && state) this.surface = clamp(state.surface | 0, 0, 4);
       const surf = this.surface === null ? 0 : this.surface, bath = this.bath || surf === 4;
+      if (this.fixedFrame) {
+        this.random = rng(Math.floor(now * 0.06) + 7);
+        this.flowDots = this.makeFlowDots();
+        for (const particles of [this.plume, this.bubbles, this.ripples, this.splash, this.drops, this.ghost]) particles.length = 0;
+        this.rise = this.chop = this.rip = this.ripB = this.spawnAcc = 0;
+        this.ripF0 = 100;
+        this.last = now - 50;
+        this.idleKey = undefined;
+      }
       const dt = this.last ? clamp((now - this.last) / 1000, 0, 0.1) : 0.05; this.last = now;
       const bg = this.layer(bath ? "bath" : "s" + surf, surf, bath), u = this.u = Math.max(1, 0.8 / Math.min(c.width / PW, c.height / PH));
       // a non-bath idle plate is fully static: once drawn, later idle frames are free
@@ -666,7 +681,7 @@
           const r = radius(d.s, rA), As = d.s < 0.74 ? Math.PI * (r / UPMM) * (r / UPMM) : d.s < 0.86 ? A0 + (ph.A - A0) * (d.s - 0.74) / 0.12 : ph.A;
           const vis = 25 + 70 * Math.log1p(Q * 1000 / As / 0.3); // perceptual speed, plate units/s
           d.s += vis * dt / 560;
-          if (d.s > 1 || d.s < from) { d.s = from + Math.random() * Math.max(0.02, 1 - from) * (d.s > 1 ? 0.2 : 1); d.o = Math.random() * 2 - 1; }
+          if (d.s > 1 || d.s < from) { d.s = from + this.random() * Math.max(0.02, 1 - from) * (d.s > 1 ? 0.2 : 1); d.o = this.random() * 2 - 1; }
           const len = clamp(vis * 0.06, 3, 34) / 560, a = at(d.s), b = at(d.s - len), ra = radius(a.s, rA) * 0.8, rb = radius(b.s, rA) * 0.8;
           g.moveTo(b.x + b.nx * rb * d.o, b.y + b.ny * rb * d.o); g.lineTo(a.x + a.nx * ra * d.o, a.y + a.ny * ra * d.o);
         }
@@ -677,7 +692,7 @@
       if (turb > 0.02) {
         const n = Math.round(Math.min(1, turb) * (lite ? 10 : 28)), sz = lite ? 5 : 1.8;
         g.fillStyle = st.sbd ? "rgba(216,255,58,.85)" : "rgba(235,245,255,.8)"; g.beginPath();
-        for (let k = 0; k < n; k++) { const d = 4 + Math.pow(Math.random(), 0.7) * 70, lat = (Math.random() * 2 - 1) * (rA * 0.6 + d * 0.45); g.rect(end.x + tx * d + end.nx * lat, end.y + ty * d + end.ny * lat, sz, sz); }
+        for (let k = 0; k < n; k++) { const d = 4 + Math.pow(this.random(), 0.7) * 70, lat = (this.random() * 2 - 1) * (rA * 0.6 + d * 0.45); g.rect(end.x + tx * d + end.nx * lat, end.y + ty * d + end.ny * lat, sz, sz); }
         g.fill();
       }
       // exhaust: plume puffs in air/on seats, bubbles in the bath
@@ -710,8 +725,8 @@
       const P = this.plume;
       while (this.spawnAcc >= 1) {
         this.spawnAcc -= 1; if (P.length >= this.maxPlume) continue;
-        const dir = Math.random() < 0.5 ? -1 : 1;
-        P.push({ x: 436, y: 512, vx: dir * (30 + Math.random() * 70) * (surf === 0 ? 0.6 : 1), vy: surf === 0 ? 20 + Math.random() * 30 : surf === 3 ? 18 + Math.random() * 20 : -Math.random() * 14, life: 1 });
+        const dir = this.random() < 0.5 ? -1 : 1;
+        P.push({ x: 436, y: 512, vx: dir * (30 + this.random() * 70) * (surf === 0 ? 0.6 : 1), vy: surf === 0 ? 20 + this.random() * 30 : surf === 3 ? 18 + this.random() * 20 : -this.random() * 14, life: 1 });
       }
       if (!P.length) return;
       g.lineWidth = 0.9 * (this.u || 1);
@@ -758,10 +773,10 @@
       // spawn: more and larger bubbles with flow and level; strong notes push a big slug/column of gas
       while (this.spawnAcc >= 1) {
         this.spawnAcc -= 1; if (B.length >= this.maxBubbles) continue;
-        const r = clamp((2.5 + level * 11 * (0.4 + Math.random()) + flow * 2.2) * (st.sbd ? 0.5 : 1), 2, 18);
-        B.push({ y: y0, r, off: Math.random() * 40, ph: Math.random() * 6.28, v: 20, slug: false });
+        const r = clamp((2.5 + level * 11 * (0.4 + this.random()) + flow * 2.2) * (st.sbd ? 0.5 : 1), 2, 18);
+        B.push({ y: y0, r, off: this.random() * 40, ph: this.random() * 6.28, v: 20, slug: false });
       }
-      if (playing && level * flow > 0.8 && !B.some(b => b.slug) && Math.random() < dt * 2.2 && B.length < this.maxBubbles)
+      if (playing && level * flow > 0.8 && !B.some(b => b.slug) && this.random() < dt * 2.2 && B.length < this.maxBubbles)
         B.push({ y: y0 + 6, r: clamp(11 + level * 7 + flow * 1.5, 11, 20), off: 4, ph: 0, v: 40, slug: true });
       // rise: fast, accelerating to a size-dependent terminal speed, wobbling side to side
       let vol = 0;
@@ -791,7 +806,7 @@
         if (S.length < (lite ? 4 : 10)) S.push({ x: b.x, t: now, r: b.r });
         this.chop = Math.min(4.5, this.chop + b.r * 0.09);
         const n = Math.min(lite ? 3 : 7, 1 + Math.round(b.r / 4));
-        for (let k = 0; k < n && D.length < this.maxDrops; k++) D.push({ x: b.x + (Math.random() - 0.5) * b.r, y: base - 2, vx: (Math.random() - 0.5) * (60 + b.r * 7), vy: -(70 + Math.random() * 60) * (0.6 + b.r / 14), r: 0.9 + Math.random() * (lite ? 1.6 : 1.3) });
+        for (let k = 0; k < n && D.length < this.maxDrops; k++) D.push({ x: b.x + (this.random() - 0.5) * b.r, y: base - 2, vx: (this.random() - 0.5) * (60 + b.r * 7), vy: -(70 + this.random() * 60) * (0.6 + b.r / 14), r: 0.9 + this.random() * (lite ? 1.6 : 1.3) });
       }
       // bubbles (one fill + one stroke): slugs are tall wobbling columns
       if (B.length) {

@@ -433,11 +433,16 @@ for (const a of rawAssignments) {
 // Final sort by t0, then slot (clean chronological schedule)
 merged.sort((a, b) => a.t0 - b.t0 || a.slot - b.slot);
 
+const assignments = song.fixedSlots
+  ? [...roster.map(({ id }) => id), ...song.guests].map((member, slot) => ({ slot, member, t0: 0, t1: DURATION }))
+  : merged;
+if (song.fixedSlots && assignments.length !== K) throw new Error(`Expected ${K} players for fixed edge slots`);
+
 // Diagnostics
 let minDur = Infinity;
 let shortCount = 0;
-const sectionTileCount = merged.filter((a) => a.member.startsWith("section:")).length;
-for (const a of merged) {
+const sectionTileCount = assignments.filter((a) => a.member.startsWith("section:")).length;
+for (const a of assignments) {
   const d = a.t1 - a.t0;
   if (a.t1 < DURATION - 0.01) {
     if (d < minDur) minDur = d;
@@ -447,7 +452,7 @@ for (const a of merged) {
 
 const scheduleOut = {
   slots: K,
-  assignments: merged,
+  assignments,
 };
 writeFileSync(join(MEDIA_DIR, "schedule.json"), JSON.stringify(scheduleOut, null, 1) + "\n");
 
@@ -500,7 +505,7 @@ writeFileSync(join(MEDIA_DIR, "score-meta.json"), JSON.stringify(scoreMeta));
 
 console.log(
   `featured (own tile while playing): ${[...FEATURED].join(", ") || "none"}\n` +
-  `schedule.json: ${K} slots, ${merged.length} assignments (${sectionTileCount} section-collapse tiles), min dwell=${minDur.toFixed(2)}s (under 3s: ${shortCount})`,
+  `schedule.json: ${K} slots, ${assignments.length} assignments (${sectionTileCount} section-collapse tiles), min dwell=${Number.isFinite(minDur) ? minDur.toFixed(2) + "s" : "full performance"} (under 3s: ${shortCount})`,
 );
 console.log(
   `score-meta.json: ${compactRoster.length} members, ${form.sections.length} sections, ${form.lyrics.length} syllables, ${sephirothHits.length} Sephiroth hits`,

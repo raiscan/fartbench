@@ -11,7 +11,7 @@
     constructor(canvas, { title = "CHIMERA", subtitle = "SPECIAL GUEST", ranges = null, body = "female" } = {}) {
       this.c = canvas; this.g = canvas.getContext("2d"); this.title = title; this.subtitle = subtitle;
       // CHIMERA's own renderer when its engine has loaded (chimera-heads.js + media/chimera.wasm), else our sketch
-      this.head = window.__chimeraMakeHead ? window.__chimeraMakeHead(body, canvas, 640, 360) : null;
+      this.head = !window.ORCH_RENDER?.fixedFrame && window.__chimeraMakeHead ? window.__chimeraMakeHead(body, canvas, 640, 360) : null;
       this.lastA = null; this.lastMs = 0;
       this.r = ranges; // { key: [lo, hi] } so the motion is shown over each singer's own range
     }

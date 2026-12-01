@@ -81,18 +81,18 @@
       "preset": "valve",
       "pressure": 0.54,
       "tension": 0.335,
-      "wetness": 0.177,
-      "flutter": 0.15,
+      "wetness": 0.045,
+      "flutter": 0.035,
       "cheeks": 0.626,
-      "breath": 0.25,
+      "breath": 0.06,
       "potency": 0.1,
-      "room": 0.324,
-      "decay": 0.07,
+      "room": 0.08,
+      "decay": 0.055,
       "surface": 2,
       "stealth": 0,
       "clench": 0
     },
-    "gain": 0.72
+    "gain": 1.35
   },
   "rap": {
     "spec": {
@@ -111,7 +111,7 @@
       "stealth": 0,
       "clench": 0
     },
-    "gain": 0.66
+    "gain": 0.2508
   },
   "alto": {
     "spec": {
@@ -130,7 +130,7 @@
       "stealth": 0,
       "clench": 0
     },
-    "gain": 0.27
+    "gain": 0.10260000000000001
   },
   "sop": {
     "spec": {
@@ -149,6 +149,6 @@
       "stealth": 0,
       "clench": 0
     },
-    "gain": 0.3
+    "gain": 0.11399999999999999
   }
 }

@@ -9,8 +9,9 @@
 // (articulator tracks, quantised for the page). render.ts --stage mix adds the guests to the mix.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { song } from "./song-paths.ts";
-import { ROOT, SCRATCH, wavInfo, readWavMono } from "./audio-lib.ts";
+import { MEDIA, song } from "./song-paths.ts";
+import { ROOT, SCRATCH, W, form, wavInfo, readWavMono } from "./audio-lib.ts";
+import { FLUSH_GUESTS, flushMelodies } from "./chimera-flush.ts";
 
 export const GUESTS = [
   { id: "sop", body: "female", name: "CHIMERA · Soprano" },
@@ -62,17 +63,21 @@ if (import.meta.main) {
   if (!song.guests.length) throw new Error("This song has no CHIMERA parts");
   const args = process.argv.slice(2), arg = (k: string) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
   const cli = arg("--cli"); if (!cli) { console.error("--cli <chimera binary> is required"); process.exit(2); }
-  const only = arg("--only")?.split(","), out = join(SCRATCH, "chimera"), media = join(ROOT, "web/media");
+  const only = arg("--only")?.split(","), out = join(SCRATCH, "chimera"), media = MEDIA;
+  const cwd = process.env.CHIMERA_REPO ?? process.cwd();
+  const english = song.layout === "cant-flush-this" ? flushMelodies(cli, cwd, W, form.lyrics) : null;
+  const cast = english ? FLUSH_GUESTS : GUESTS;
   mkdirSync(out, { recursive: true });
-  await Promise.all(GUESTS.filter((g) => !only || only.includes(g.id)).map(async (g) => {
-    const m = melody(g.id), inp = join(out, g.id + ".melody.json");
+  mkdirSync(media, { recursive: true });
+  const renderGuest = async (g: typeof cast[number]) => {
+    const m = english ? english[cast.findIndex(({ id }) => id === g.id)] : melody(g.id), inp = join(out, g.id + ".melody.json");
     writeFileSync(inp, JSON.stringify(m.json)); writeFileSync(join(out, g.id + ".vel.json"), JSON.stringify(m.vel));
     const t = performance.now();
-    if (args.includes("--force") || !existsSync(join(out, g.id + ".wav")) || !existsSync(join(out, g.id + ".artic.json"))) {
-    const p = Bun.spawn({ cwd: process.env.CHIMERA_REPO ?? process.cwd(), cmd: [cli, "render", "notes", inp, join(out, g.id), g.body, "--artic", join(out, g.id + ".artic.json"), "--float"], stdout: "pipe", stderr: "pipe" });
-    const [so, se, code] = [await new Response(p.stdout).text(), await new Response(p.stderr).text(), await p.exited];
-    if (code !== 0) { console.error(g.id, "FAILED", se || so); process.exitCode = 1; return; }
-    console.log(so.trim());
+    if (english || args.includes("--force") || !existsSync(join(out, g.id + ".wav")) || !existsSync(join(out, g.id + ".artic.json"))) {
+      const p = Bun.spawn({ cwd, cmd: [cli, "render", "notes", inp, join(out, g.id), g.body, "--artic", join(out, g.id + ".artic.json"), "--float"], stdout: "pipe", stderr: "pipe" });
+      const [so, se, code] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text(), p.exited]);
+      if (code !== 0) { console.error(g.id, "FAILED", se || so); process.exitCode = 1; return; }
+      console.log(so.trim());
     }
     // quantise the articulators for the page: 25 fps, each key 0..255 over its own range
     const a = JSON.parse(readFileSync(join(out, g.id + ".artic.json"), "utf8")), step = Math.round(a.rate / 25);
@@ -86,5 +91,11 @@ if (import.meta.main) {
     const mx = Math.max(...rms) || 1, level = rms.map((r) => Math.min(255, Math.round(255 * Math.sqrt(r / mx))));
     writeFileSync(join(media, `chimera-${g.id}.json`), JSON.stringify({ id: g.id, name: g.name, body: g.body, fps: a.rate / step, keys, lo, hi, frames: q, level, syl: m.vel.map(([s0, s1], j) => [s0, s1, m.syls[j]]) }));
     console.log(`${g.id} (${g.body}): done in ${((performance.now() - t) / 1000).toFixed(0)} s; ${q.length} artic frames`);
-  }));
+  };
+  const selected = cast.filter((g) => !only || only.includes(g.id));
+  if (english) {
+    for (const guest of selected) await renderGuest(guest);
+  } else {
+    await Promise.all(selected.map(renderGuest));
+  }
 }

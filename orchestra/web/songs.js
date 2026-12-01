@@ -15,7 +15,11 @@ export const SONGS = {
     score: "songs/cant-flush-this",
     layout: "cant-flush-this",
     media: "media/cant-flush-this",
-    guests: [],
+    guests: ["flush-lead", "flush-calls", "flush-bridge"],
+    guestDb: 3.5,
+    pan: { pno: -0.24, cb: 0.2 },
+    hallSend: { pno: 0.18 },
+    fixedSlots: true,
     lyricLabel: "CAN’T FLUSH THIS",
   },
 };

@@ -108,7 +108,7 @@ if (stages.includes("levels")) {
 const PAN: Record<string, number> = { vln1: -0.6, vln2: -0.35, vla: 0.15, vc: 0.4, cb: 0.65, hn: -0.35, tpt: 0.1, tbn: 0.3, tba: 0.45, picc: -0.2, fl: -0.15, ob: 0.0, cl: -0.05, bsn: 0.12, pno: -0.7, bells: -0.5, timp: 0.0, snare: 0.25, bd: 0.3, cym: 0.4, sop: -0.5, alto: -0.2, ten: 0.2, bass_ch: 0.5 };
 // Hall send by section (further back = wetter), low instruments drier; WET is the return level.
 const SEND: Record<string, number> = { strings: 0.30, woodwinds: 0.36, brass: 0.40, choir: 0.42, percussion: 0.40, keys: 0.38 };
-const LOW = new Set(["cb", "tba", "bd", "timp", "bass_ch"]), WET = +(process.env.ORCH_WET ?? 0.9), GUEST_DB = +(process.env.ORCH_GUEST_DB ?? -4.5);
+const LOW = new Set(["cb", "tba", "bd", "timp", "bass_ch"]), WET = +(process.env.ORCH_WET ?? 0.9), GUEST_DB = +(process.env.ORCH_GUEST_DB ?? song.guestDb ?? -4.5);
 const DRUM_MATCH = !song.score && process.env.ORCH_DRUM_MATCH !== "0", KICK = new Set(["bd", "timp"]), DUCK_DB = +(process.env.ORCH_DUCK_DB ?? 5), TARGET_LUFS = +(process.env.ORCH_LUFS ?? -15);
 // Snare and cymbals are pure air, spread across the tune's register: a −6 dB bell at 800 Hz (Q 0.7) carves room
 // for the melody and keeps their body (≈200 Hz) and crack (> 2 kHz). (The chorus measured 65 % of its 100–5000 Hz
@@ -146,18 +146,22 @@ if (stages.includes("mix")) {
     if ((process.env.ORCH_MUTE || "").split(",").includes(m.id)) continue; // diagnosis only
     const b = loadBuf(m.id), g = (voices[m.id]?.gain ?? 1) * (m.id === "snare" ? SNARE_TRIM : 1);
     if (CARVE[m.id]) peakEQ(b, CARVE[m.id].f, CARVE[m.id].q, CARVE[m.id].db); // keep the snare's air out of the tune's register
-    const th = (E.clamp(PAN[m.id] ?? 0, -1, 1) + 1) * Math.PI / 4, gl = g * Math.cos(th) * Math.SQRT2, gr = g * Math.sin(th) * Math.SQRT2;
+    const pan = song.pan?.[m.id] ?? PAN[m.id] ?? 0;
+    const th = (E.clamp(pan, -1, 1) + 1) * Math.PI / 4, gl = g * Math.cos(th) * Math.SQRT2, gr = g * Math.sin(th) * Math.SQRT2;
     const kick = KICK.has(m.id), oL = kick ? DL : L, oR = kick ? DR : Rr;
     for (let i = 0; i < N; i++) { oL[i] += b[i] * gl; oR[i] += b[i] * gr; }
     if (kick) for (let i = 0; i < N; i++) KEY[i] += Math.abs(b[i] * g);
     // hall send: seat-dependent depth, panned at half width so the reverb comes from the whole room
-    const send = g * (SEND[m.section] ?? 0.34) * (LOW.has(m.id) ? 0.6 : 1), ths = ((PAN[m.id] ?? 0) * 0.5 + 1) * Math.PI / 4;
+    const send = g * (song.hallSend?.[m.id] ?? SEND[m.section] ?? 0.34) * (LOW.has(m.id) ? 0.6 : 1), ths = (pan * 0.5 + 1) * Math.PI / 4;
     const sl = send * Math.cos(ths) * Math.SQRT2, sr = send * Math.sin(ths) * Math.SQRT2;
     for (let i = 0; i < N; i++) { SL[i] += b[i] * sl; SR_[i] += b[i] * sr; }
   }
-  // the guests: CHIMERA's four singers (tools/chimera.ts), standing at the front, as loud as the fart choir they double
-  const CH = join(SCRATCH, "chimera"), GUEST_PAN: Record<string, number> = { sop: -0.3, alto: -0.1, ten: 0.1, bass_ch: 0.3 };
+  // Physically modelled guest voices from tools/chimera.ts.
+  const CH = join(SCRATCH, "chimera"), GUEST_PAN: Record<string, number> = { sop: -0.3, alto: -0.1, ten: 0.1, bass_ch: 0.3, "flush-lead": 0, "flush-calls": 0.17, "flush-bridge": 0 };
   const guests = song.guests.filter((id) => existsSync(join(CH, id + ".wav")));
+  if (song.guestDb !== undefined && guests.length !== song.guests.length && process.env.ORCH_GUESTS !== "0") {
+    throw new Error("Run tools/chimera.ts for this song before mixing");
+  }
   if (guests.length && process.env.ORCH_GUESTS !== "0") {
     const bufs = guests.map((id) => {
       const w44 = join(CH, id + ".44k.wav"); ff(["-i", join(CH, id + ".wav"), "-af", "aresample=44100:resampler=soxr", "-c:a", "pcm_f32le", w44]);

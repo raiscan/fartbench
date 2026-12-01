@@ -2,7 +2,7 @@
  "bpm": 133.14,
  "barOrigin": {
   "bar": 1,
-  "time": 0.0
+  "time": 0.9
  },
  "sections": [
   {
@@ -187,15 +187,15 @@
   },
   {
    "t": 15.1,
-   "dur": 0.035,
+   "dur": 0.09,
    "text": "I",
    "phrase": 16,
    "line": "I wake up in the morning, I got a feelin' bad,",
    "label": "VERSE 1"
   },
   {
-   "t": 15.12,
-   "dur": 0.32,
+   "t": 15.19,
+   "dur": 0.25,
    "text": "wake",
    "phrase": 16,
    "line": "I wake up in the morning, I got a feelin' bad,",
@@ -563,31 +563,31 @@
   },
   {
    "t": 37.166,
-   "dur": 0.334,
+   "dur": 0.205,
    "text": "Staring",
    "phrase": 63,
    "line": "Staring at the bowl, I’m like, \"What’s goin' on?\"",
    "label": "VERSE 2"
   },
   {
-   "t": 37.5,
-   "dur": 0.035,
+   "t": 37.371,
+   "dur": 0.085,
    "text": "at",
    "phrase": 63,
    "line": "Staring at the bowl, I’m like, \"What’s goin' on?\"",
    "label": "VERSE 2"
   },
   {
-   "t": 37.5,
-   "dur": 0.035,
+   "t": 37.456,
+   "dur": 0.11,
    "text": "the",
    "phrase": 63,
    "line": "Staring at the bowl, I’m like, \"What’s goin' on?\"",
    "label": "VERSE 2"
   },
   {
-   "t": 37.5,
-   "dur": 0.44,
+   "t": 37.566,
+   "dur": 0.374,
    "text": "bowl,",
    "phrase": 63,
    "line": "Staring at the bowl, I’m like, \"What’s goin' on?\"",
@@ -1546,16 +1546,16 @@
    "label": "ANGELIC BRIDGE"
   },
   {
-   "t": 107.58,
-   "dur": 0.24,
+   "t": 107.446,
+   "dur": 0.235,
    "text": "Stop,",
    "phrase": 186,
    "line": "Stop, plumber-time!",
    "label": "ANGELIC BRIDGE"
   },
   {
-   "t": 107.82,
-   "dur": 0.44,
+   "t": 107.681,
+   "dur": 0.549,
    "text": "plumber-time!",
    "phrase": 186,
    "line": "Stop, plumber-time!",
