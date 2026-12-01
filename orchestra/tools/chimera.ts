@@ -79,8 +79,9 @@ if (import.meta.main) {
       if (code !== 0) { console.error(g.id, "FAILED", se || so); process.exitCode = 1; return; }
       console.log(so.trim());
     }
-    // quantise the articulators for the page: 25 fps, each key 0..255 over its own range
-    const a = JSON.parse(readFileSync(join(out, g.id + ".artic.json"), "utf8")), step = Math.round(a.rate / 25);
+    // Retain the timed speech render's 100 Hz articulators for fast consonants.
+    // Quantise each key to 0..255 over its own range.
+    const a = JSON.parse(readFileSync(join(out, g.id + ".artic.json"), "utf8")), step = english ? 1 : Math.round(a.rate / 25);
     const keys: string[] = a.keys, frames: number[][] = a.frames.filter((_: any, i: number) => i % step === 0);
     const lo = keys.map((_, k) => Math.min(...frames.map((f) => f[k]))), hi = keys.map((_, k) => Math.max(...frames.map((f) => f[k])));
     const q = frames.map((f) => f.map((x, k) => (hi[k] > lo[k] ? Math.round(255 * (x - lo[k]) / (hi[k] - lo[k])) : 0)));

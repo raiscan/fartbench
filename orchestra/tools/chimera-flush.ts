@@ -160,8 +160,7 @@ export function flushMelodies(cli: string, cwd: string, reference: string, words
         const wordEnd = k === syllables.length - 1;
         const stressed = !WEAK_WORDS.has(key) && (syllable.nucleus.stress === 1 || syllables.length === 1);
         const emphasis = rhyme && (stressed || wordEnd);
-        const cap = delivery === "rap" ? (emphasis ? 0.24 : 0.19) : delivery === "chant" ? 0.26 : 0.30;
-        const end = Math.min(starts[k + 1] ?? b, start + cap);
+        const end = starts[k + 1] ?? b;
         const accent = delivery === "chant" ? 1.42 : delivery === "call" ? 1.40 : emphasis ? 1.48 : stressed ? 1.17 : 0.82;
         let phrase = speech.at(-1);
         const previous = phrase && speechGroups.get(phrase);
@@ -179,6 +178,16 @@ export function flushMelodies(cli: string, cwd: string, reference: string, words
     track.end = b;
     track.first = track.vel[0][0];
   });
-  for (const [phrase, { delivery }] of speechGroups) phrase.pitch = speechPitch(phrase, delivery, frames, hop, register);
+  for (const [phrase, { delivery }] of speechGroups) {
+    phrase.pitch = speechPitch(phrase, delivery, frames, hop, register);
+    // Median CTC word onsets trailed the scored gestures by 30 ms on lead
+    // and 40 ms on calls. Allow the mouth to move beforehand.
+    const attackLead = Math.min(phrase.start, delivery === "call" ? 0.04 : 0.03);
+    phrase.start -= attackLead;
+    for (const syllable of phrase.syllables) {
+      syllable.start -= attackLead;
+      syllable.end -= attackLead;
+    }
+  }
   return tracks;
 }

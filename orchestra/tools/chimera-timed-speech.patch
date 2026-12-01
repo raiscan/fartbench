@@ -78,7 +78,7 @@
 +    let mut scheduled = 0;
 +    let rate = 1.65;
 +    for phrase in phrases {
-+        if phrase.start < 0.06 || phrase.hop <= 0.0 || phrase.pitch.is_empty()
++        if phrase.start < 0.0 || phrase.hop <= 0.0 || phrase.pitch.is_empty()
 +            || phrase.pitch.iter().any(|hz| *hz <= 0.0) || phrase.syllables.is_empty()
 +        {
 +            return Err("invalid timed speech phrase".into());

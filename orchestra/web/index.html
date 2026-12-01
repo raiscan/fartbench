@@ -1499,6 +1499,7 @@ async function init() {
     } : undefined,
   });
   // per-frame guest state: CHIMERA's articulators in its own units, loudness, and the syllable being sung
+  const exactWordCues = song.layout === "cant-flush-this";
   const guestCursor = guests.map(() => 0);
   function guestStatesAt(t) {
     return guests.map((gst, j) => {
@@ -1510,7 +1511,7 @@ async function init() {
       if (c >= sy.length || sy[c][0] > t) c = 0;
       while (c + 1 < sy.length && sy[c + 1][0] <= t) c++;
       guestCursor[j] = c;
-      const syl = sy[c] && t >= sy[c][0] && t < sy[c][1] + 0.15 ? sy[c][2] : "";
+      const syl = sy[c] && t >= sy[c][0] && t < sy[c][1] + (exactWordCues ? 0 : 0.15) ? sy[c][2] : "";
       return { a, level, syl };
     });
   }
@@ -1529,7 +1530,9 @@ async function init() {
     for (let i = 0; i < phrase.syls.length; i++) {
       const s = phrase.syls[i];
       const nextT = i + 1 < phrase.syls.length ? phrase.syls[i + 1].t : s.t + s.dur + 0.15;
-      const isNow = t >= s.t - 0.04 && t < Math.max(s.t + s.dur, Math.min(nextT, s.t + s.dur + 0.25));
+      const isNow = exactWordCues
+        ? t >= s.t && t < Math.min(nextT, s.t + s.dur)
+        : t >= s.t - 0.04 && t < Math.max(s.t + s.dur, Math.min(nextT, s.t + s.dur + 0.25));
       const isSung = t >= s.t + s.dur;
       const cls = isNow ? "syl now" : isSung ? "syl sung" : "syl";
       const glue = s.text.endsWith("-") ? "" : " ";
@@ -1540,11 +1543,11 @@ async function init() {
   }
 
   function updateKaraoke(t, sec) {
-    // 1. Find phrases currently sounding (strict overlap: start - 0.08 <= t <= end + 0.06)
+    // 1. Find phrases sounding now. The original score retains its display lead-in and tail.
     let active = [];
     for (const p of phrases) {
-      if (p.start > t + 0.08) break;
-      if (p.end >= t - 0.06) active.push(p);
+      if (p.start > t + (exactWordCues ? 0 : 0.08)) break;
+      if (p.end >= t - (exactWordCues ? 0 : 0.06)) active.push(p);
     }
 
     // 2. If nothing is actively sounding right now, look for an imminent upcoming phrase (within 0.55 s)
@@ -1864,14 +1867,17 @@ async function init() {
     $("rpgRank").textContent = limPct >= 98 ? "CRITICAL" : avgDignity < 0.4 ? "COMPROMISED" : activeValves >= tutti ? "TUTTI" : "NOMINAL";
 
     // Update Karaoke Lyrics
-    updateKaraoke(t, sec);
+    const cueTime = exactWordCues && RENDER && !started ? -Infinity : t;
+    updateKaraoke(cueTime, sec);
 
     // Update 3D Stage & Battle Camera
-    const guestStates = guestStatesAt(t);
+    const guestStates = guestStatesAt(cueTime);
     if (song.fixedSlots) {
       guests.forEach((guest, i) => {
         const state = guestStates[i];
-        if (state) stateById.set(guest.id, { ...state, playing: state.level > 0.02, pressure: 0, f0: 0 });
+        if (state) stateById.set(guest.id, {
+          ...state, playing: state.level > 0.02 || (exactWordCues && !!state.syl), pressure: 0, f0: 0,
+        });
         else stateById.delete(guest.id);
       });
     }
@@ -1886,6 +1892,10 @@ async function init() {
       const scheduled = song.fixedSlots ? slotSchedule[i][0]?.member : started ? scheduledMemberAt(i, t) : null;
       const ent = song.fixedSlots && song.guests.includes(scheduled) && !guestsById.has(scheduled) ? null : scheduled;
       tiles[i].setEntity(ent, nowMs, stateById);
+      if (exactWordCues && !RENDER && guestsById.has(ent)) {
+        const word = stateById.get(ent)?.syl || "HOLD";
+        if (tiles[i].statEl.textContent !== word) tiles[i].update(nowMs, stateById, true);
+      }
     }
     const tileBudget = forceAll || RENDER ? tiles.length : 4;
     let redrawn = 0;
@@ -1932,7 +1942,10 @@ async function init() {
   window.__orchestra = {
     // Render mode: draw frame k of the video at `vfps`; t = k / vfps − pre (standby before 0)
     renderStep: (k, vfps = 60, pre = 0) => {
-      const dt = 1 / vfps, t = clamp(k / vfps - pre, 0, duration), on = k / vfps >= pre;
+      const dt = 1 / vfps, elapsed = k / vfps - pre;
+      // Subtracting pre-roll can put a frame a few ulps before an exact cue.
+      const t = clamp(exactWordCues ? Math.round(elapsed * 1e9) / 1e9 : elapsed, 0, duration);
+      const on = k / vfps >= pre;
       if (on !== isPlaying) { isPlaying = on; $("playBtn").textContent = on ? "❚❚ Pause" : "▶ Play"; }
       started = on; clockT = t;
       renderFrame(100000 + k * 1000 * dt, dt, false);

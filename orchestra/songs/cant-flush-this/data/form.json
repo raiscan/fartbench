@@ -8,225 +8,348 @@
   {
    "name": "Intro",
    "start": 0.0,
-   "end": 15.1
+   "end": 15.1,
+   "lyricStart": 0
   },
   {
    "name": "Verse 1",
    "start": 15.1,
-   "end": 28.744
+   "end": 28.744,
+   "lyricStart": 16,
+   "sourceWindows": [
+    [
+     16,
+     15.09,
+     28.78
+    ]
+   ]
   },
   {
    "name": "Chorus",
    "start": 28.744,
-   "end": 37.166
+   "end": 37.166,
+   "lyricStart": 53,
+   "sourceWindows": [
+    [
+     53,
+     28.78,
+     29.82
+    ],
+    [
+     56,
+     30.27,
+     34.31
+    ],
+    [
+     61,
+     34.31,
+     36.74
+    ]
+   ]
   },
   {
    "name": "Verse 2",
    "start": 37.166,
-   "end": 60.82
+   "end": 60.82,
+   "lyricStart": 63,
+   "sourceWindows": [
+    [
+     63,
+     36.74,
+     57.98
+    ],
+    [
+     115,
+     57.98,
+     60.06
+    ]
+   ]
   },
   {
    "name": "Chorus",
    "start": 60.82,
-   "end": 71.02
+   "end": 71.02,
+   "lyricStart": 117,
+   "sourceWindows": [
+    [
+     117,
+     60.49,
+     62.32
+    ],
+    [
+     120,
+     62.32,
+     65.98
+    ],
+    [
+     128,
+     65.98,
+     71.25
+    ],
+    [
+     133,
+     71.25,
+     72.27
+    ]
+   ]
   },
   {
    "name": "Verse 3",
    "start": 71.02,
-   "end": 87.51
+   "end": 87.51,
+   "lyricStart": 135,
+   "sourceWindows": [
+    [
+     135,
+     72.27,
+     86.9
+    ]
+   ]
   },
   {
    "name": "Chorus",
    "start": 87.51,
-   "end": 94.67
+   "end": 94.67,
+   "lyricStart": 172,
+   "sourceWindows": [
+    [
+     172,
+     87.23,
+     89.26
+    ],
+    [
+     175,
+     89.26,
+     92.79
+    ]
+   ]
   },
   {
    "name": "Angelic Bridge",
    "start": 94.67,
-   "end": 108.44
+   "end": 108.44,
+   "lyricStart": 183,
+   "sourceWindows": [
+    [
+     183,
+     94.65,
+     97.17
+    ],
+    [
+     184,
+     97.17,
+     101.48
+    ],
+    [
+     185,
+     101.79,
+     106.45
+    ],
+    [
+     186,
+     107.35,
+     108.24
+    ]
+   ]
   },
   {
    "name": "Verse",
    "start": 108.44,
-   "end": 125.86
+   "end": 125.86,
+   "lyricStart": 188,
+   "sourceWindows": [
+    [
+     188,
+     108.24,
+     124.4
+    ]
+   ]
   },
   {
    "name": "Outro",
    "start": 125.86,
-   "end": 148.28
+   "end": 148.28,
+   "lyricStart": 228,
+   "sourceWindows": [
+    [
+     228,
+     125.94,
+     127.6
+    ]
+   ]
   }
  ],
  "lyrics": [
   {
-   "t": 2.7,
-   "dur": 0.222,
+   "t": 0.1625,
+   "dur": 0.24,
    "text": "Can't",
    "phrase": 0,
    "line": "Can't flush this",
    "label": "INTRO"
   },
   {
-   "t": 2.922,
-   "dur": 0.277,
+   "t": 0.4225,
+   "dur": 0.22,
    "text": "flush",
    "phrase": 0,
    "line": "Can't flush this",
    "label": "INTRO"
   },
   {
-   "t": 3.198,
-   "dur": 0.222,
+   "t": 0.7025,
+   "dur": 0.16,
    "text": "this",
    "phrase": 0,
    "line": "Can't flush this",
    "label": "INTRO"
   },
   {
-   "t": 3.42,
-   "dur": 0.6,
+   "t": 3.7825,
+   "dur": 0.24,
    "text": "Can't",
    "phrase": 3,
    "line": "Can't flush this",
    "label": "INTRO"
   },
   {
-   "t": 4.02,
-   "dur": 0.14,
+   "t": 4.0425,
+   "dur": 0.18,
    "text": "flush",
    "phrase": 3,
    "line": "Can't flush this",
    "label": "INTRO"
   },
   {
-   "t": 4.16,
-   "dur": 0.26,
+   "t": 4.2625,
+   "dur": 0.18,
    "text": "this",
    "phrase": 3,
    "line": "Can't flush this",
    "label": "INTRO"
   },
   {
-   "t": 7.04,
-   "dur": 0.6,
+   "t": 7.3825,
+   "dur": 0.24,
    "text": "Can't",
    "phrase": 6,
    "line": "Can't flush this",
    "label": "INTRO"
   },
   {
-   "t": 7.64,
-   "dur": 0.14,
+   "t": 7.6425,
+   "dur": 0.2,
    "text": "flush",
    "phrase": 6,
    "line": "Can't flush this",
    "label": "INTRO"
   },
   {
-   "t": 7.78,
-   "dur": 0.3,
+   "t": 7.8825,
+   "dur": 0.18,
    "text": "this",
    "phrase": 6,
    "line": "Can't flush this",
    "label": "INTRO"
   },
   {
-   "t": 10.64,
-   "dur": 0.6,
+   "t": 11.0025,
+   "dur": 0.2,
    "text": "Can't",
    "phrase": 9,
    "line": "Can't flush this",
    "label": "INTRO"
   },
   {
-   "t": 11.24,
-   "dur": 0.14,
+   "t": 11.2425,
+   "dur": 0.18,
    "text": "flush",
    "phrase": 9,
    "line": "Can't flush this",
    "label": "INTRO"
   },
   {
-   "t": 11.38,
+   "t": 11.5025,
+   "dur": 0.18,
+   "text": "this",
+   "phrase": 9,
+   "line": "Can't flush this",
+   "label": "INTRO"
+  },
+  {
+   "t": 13.5025,
+   "dur": 0.24,
+   "text": "My",
+   "phrase": 12,
+   "line": "My My My My!",
+   "label": "INTRO"
+  },
+  {
+   "t": 13.9425,
+   "dur": 0.22,
+   "text": "My",
+   "phrase": 12,
+   "line": "My My My My!",
+   "label": "INTRO"
+  },
+  {
+   "t": 14.3825,
    "dur": 0.28,
-   "text": "this",
-   "phrase": 9,
-   "line": "Can't flush this",
-   "label": "INTRO"
-  },
-  {
-   "t": 13.12,
-   "dur": 0.6,
    "text": "My",
    "phrase": 12,
    "line": "My My My My!",
    "label": "INTRO"
   },
   {
-   "t": 13.8,
-   "dur": 0.4,
-   "text": "My",
-   "phrase": 12,
-   "line": "My My My My!",
-   "label": "INTRO"
-  },
-  {
-   "t": 14.26,
-   "dur": 0.42,
-   "text": "My",
-   "phrase": 12,
-   "line": "My My My My!",
-   "label": "INTRO"
-  },
-  {
-   "t": 14.7,
-   "dur": 0.4,
+   "t": 14.8425,
+   "dur": 0.24,
    "text": "My!",
    "phrase": 12,
    "line": "My My My My!",
    "label": "INTRO"
   },
   {
-   "t": 15.1,
-   "dur": 0.09,
+   "t": 15.1125,
+   "dur": 0.02,
    "text": "I",
    "phrase": 16,
    "line": "I wake up in the morning, I got a feelin' bad,",
    "label": "VERSE 1"
   },
   {
-   "t": 15.19,
-   "dur": 0.25,
+   "t": 15.2925,
+   "dur": 0.22,
    "text": "wake",
    "phrase": 16,
    "line": "I wake up in the morning, I got a feelin' bad,",
    "label": "VERSE 1"
   },
   {
-   "t": 15.44,
-   "dur": 0.3,
+   "t": 15.6325,
+   "dur": 0.06,
    "text": "up",
    "phrase": 16,
    "line": "I wake up in the morning, I got a feelin' bad,",
    "label": "VERSE 1"
   },
   {
-   "t": 15.74,
-   "dur": 0.22,
+   "t": 15.8725,
+   "dur": 0.06,
    "text": "in",
    "phrase": 16,
    "line": "I wake up in the morning, I got a feelin' bad,",
    "label": "VERSE 1"
   },
   {
-   "t": 15.96,
-   "dur": 0.16,
+   "t": 16.0525,
+   "dur": 0.08,
    "text": "the",
    "phrase": 16,
    "line": "I wake up in the morning, I got a feelin' bad,",
    "label": "VERSE 1"
   },
   {
-   "t": 16.12,
+   "t": 16.2125,
    "dur": 0.4,
    "text": "morning,",
    "phrase": 16,
@@ -234,279 +357,279 @@
    "label": "VERSE 1"
   },
   {
-   "t": 16.92,
-   "dur": 0.08,
+   "t": 16.9125,
+   "dur": 0.04,
    "text": "I",
    "phrase": 16,
    "line": "I wake up in the morning, I got a feelin' bad,",
    "label": "VERSE 1"
   },
   {
-   "t": 17.0,
-   "dur": 0.26,
+   "t": 17.0925,
+   "dur": 0.2,
    "text": "got",
    "phrase": 16,
    "line": "I wake up in the morning, I got a feelin' bad,",
    "label": "VERSE 1"
   },
   {
-   "t": 17.26,
-   "dur": 0.26,
+   "t": 17.3925,
+   "dur": 0.02,
    "text": "a",
    "phrase": 16,
    "line": "I wake up in the morning, I got a feelin' bad,",
    "label": "VERSE 1"
   },
   {
-   "t": 17.52,
-   "dur": 0.26,
+   "t": 17.5525,
+   "dur": 0.3,
    "text": "feelin'",
    "phrase": 16,
    "line": "I wake up in the morning, I got a feelin' bad,",
    "label": "VERSE 1"
   },
   {
-   "t": 17.78,
-   "dur": 0.72,
+   "t": 18.2125,
+   "dur": 0.28,
    "text": "bad,",
    "phrase": 16,
    "line": "I wake up in the morning, I got a feelin' bad,",
    "label": "VERSE 1"
   },
   {
-   "t": 19.02,
-   "dur": 0.16,
+   "t": 18.9325,
+   "dur": 0.26,
    "text": "Ran",
    "phrase": 27,
    "line": "Ran to the bathroom, like I’ve never had.",
    "label": "VERSE 1"
   },
   {
-   "t": 19.18,
-   "dur": 0.3,
+   "t": 19.3125,
+   "dur": 0.14,
    "text": "to",
    "phrase": 27,
    "line": "Ran to the bathroom, like I’ve never had.",
    "label": "VERSE 1"
   },
   {
-   "t": 19.48,
-   "dur": 0.22,
+   "t": 19.6125,
+   "dur": 0.08,
    "text": "the",
    "phrase": 27,
    "line": "Ran to the bathroom, like I’ve never had.",
    "label": "VERSE 1"
   },
   {
-   "t": 19.7,
-   "dur": 0.56,
+   "t": 19.7925,
+   "dur": 0.72,
    "text": "bathroom,",
    "phrase": 27,
    "line": "Ran to the bathroom, like I’ve never had.",
    "label": "VERSE 1"
   },
   {
-   "t": 20.26,
-   "dur": 0.6,
+   "t": 20.7125,
+   "dur": 0.18,
    "text": "like",
    "phrase": 27,
    "line": "Ran to the bathroom, like I’ve never had.",
    "label": "VERSE 1"
   },
   {
-   "t": 20.86,
-   "dur": 0.18,
+   "t": 21.0125,
+   "dur": 0.1,
    "text": "I’ve",
    "phrase": 27,
    "line": "Ran to the bathroom, like I’ve never had.",
    "label": "VERSE 1"
   },
   {
-   "t": 21.04,
-   "dur": 0.4,
+   "t": 21.1725,
+   "dur": 0.36,
    "text": "never",
    "phrase": 27,
    "line": "Ran to the bathroom, like I’ve never had.",
    "label": "VERSE 1"
   },
   {
-   "t": 21.44,
-   "dur": 0.48,
+   "t": 21.6525,
+   "dur": 0.26,
    "text": "had.",
    "phrase": 27,
    "line": "Ran to the bathroom, like I’ve never had.",
    "label": "VERSE 1"
   },
   {
-   "t": 22.32,
-   "dur": 0.1,
+   "t": 22.3525,
+   "dur": 0.02,
    "text": "I",
    "phrase": 35,
    "line": "I go to sit down, but man, I see,",
    "label": "VERSE 1"
   },
   {
-   "t": 22.42,
-   "dur": 0.26,
+   "t": 22.5325,
+   "dur": 0.14,
    "text": "go",
    "phrase": 35,
    "line": "I go to sit down, but man, I see,",
    "label": "VERSE 1"
   },
   {
-   "t": 22.68,
-   "dur": 0.18,
+   "t": 22.7925,
+   "dur": 0.08,
    "text": "to",
    "phrase": 35,
    "line": "I go to sit down, but man, I see,",
    "label": "VERSE 1"
   },
   {
-   "t": 22.86,
-   "dur": 0.3,
+   "t": 22.9525,
+   "dur": 0.24,
    "text": "sit",
    "phrase": 35,
    "line": "I go to sit down, but man, I see,",
    "label": "VERSE 1"
   },
   {
-   "t": 23.16,
-   "dur": 0.56,
+   "t": 23.4125,
+   "dur": 0.3,
    "text": "down,",
    "phrase": 35,
    "line": "I go to sit down, but man, I see,",
    "label": "VERSE 1"
   },
   {
-   "t": 23.72,
-   "dur": 0.34,
+   "t": 23.8925,
+   "dur": 0.18,
    "text": "but",
    "phrase": 35,
    "line": "I go to sit down, but man, I see,",
    "label": "VERSE 1"
   },
   {
-   "t": 24.06,
-   "dur": 0.58,
+   "t": 24.3725,
+   "dur": 0.34,
    "text": "man,",
    "phrase": 35,
    "line": "I go to sit down, but man, I see,",
    "label": "VERSE 1"
   },
   {
-   "t": 24.64,
-   "dur": 0.36,
+   "t": 24.9325,
+   "dur": 0.02,
    "text": "I",
    "phrase": 35,
    "line": "I go to sit down, but man, I see,",
    "label": "VERSE 1"
   },
   {
-   "t": 25.0,
-   "dur": 0.42,
+   "t": 25.1725,
+   "dur": 0.26,
    "text": "see,",
    "phrase": 35,
    "line": "I go to sit down, but man, I see,",
    "label": "VERSE 1"
   },
   {
-   "t": 25.42,
-   "dur": 0.64,
+   "t": 25.9325,
+   "dur": 0.1,
    "text": "It’s",
    "phrase": 44,
    "line": "It’s way too big, it won’t set me free!",
    "label": "VERSE 1"
   },
   {
-   "t": 26.06,
-   "dur": 0.3,
+   "t": 26.1125,
+   "dur": 0.26,
    "text": "way",
    "phrase": 44,
    "line": "It’s way too big, it won’t set me free!",
    "label": "VERSE 1"
   },
   {
-   "t": 26.36,
-   "dur": 0.38,
+   "t": 26.5525,
+   "dur": 0.16,
    "text": "too",
    "phrase": 44,
    "line": "It’s way too big, it won’t set me free!",
    "label": "VERSE 1"
   },
   {
-   "t": 26.74,
-   "dur": 0.307,
+   "t": 26.9725,
+   "dur": 0.28,
    "text": "big,",
    "phrase": 44,
    "line": "It’s way too big, it won’t set me free!",
    "label": "VERSE 1"
   },
   {
-   "t": 27.047,
-   "dur": 0.204,
+   "t": 27.3125,
+   "dur": 0.06,
    "text": "it",
    "phrase": 44,
    "line": "It’s way too big, it won’t set me free!",
    "label": "VERSE 1"
   },
   {
-   "t": 27.251,
-   "dur": 0.409,
+   "t": 27.4925,
+   "dur": 0.2,
    "text": "won’t",
    "phrase": 44,
    "line": "It’s way too big, it won’t set me free!",
    "label": "VERSE 1"
   },
   {
-   "t": 27.66,
-   "dur": 0.52,
+   "t": 27.9125,
+   "dur": 0.26,
    "text": "set",
    "phrase": 44,
    "line": "It’s way too big, it won’t set me free!",
    "label": "VERSE 1"
   },
   {
-   "t": 28.18,
-   "dur": 0.188,
+   "t": 28.2125,
+   "dur": 0.04,
    "text": "me",
    "phrase": 44,
    "line": "It’s way too big, it won’t set me free!",
    "label": "VERSE 1"
   },
   {
-   "t": 28.368,
-   "dur": 0.376,
+   "t": 28.3125,
+   "dur": 0.28,
    "text": "free!",
    "phrase": 44,
    "line": "It’s way too big, it won’t set me free!",
    "label": "VERSE 1"
   },
   {
-   "t": 28.744,
-   "dur": 0.376,
+   "t": 29.0025,
+   "dur": 0.18,
    "text": "Can’t",
    "phrase": 53,
    "line": "Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 29.12,
-   "dur": 0.28,
+   "t": 29.2425,
+   "dur": 0.2,
    "text": "flush",
    "phrase": 53,
    "line": "Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 29.4,
-   "dur": 0.3,
+   "t": 29.5225,
+   "dur": 0.2,
    "text": "this!",
    "phrase": 53,
    "line": "Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 30.66,
+   "t": 30.5125,
    "dur": 0.34,
    "text": "(Oh",
    "phrase": 56,
@@ -514,95 +637,95 @@
    "label": "CHORUS"
   },
   {
-   "t": 31.0,
-   "dur": 0.26,
+   "t": 31.2925,
+   "dur": 0.08,
    "text": "no)",
    "phrase": 56,
    "line": "(Oh no) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 31.26,
-   "dur": 0.68,
+   "t": 31.5925,
+   "dur": 0.36,
    "text": "Can’t",
    "phrase": 56,
    "line": "(Oh no) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 31.94,
-   "dur": 0.6,
+   "t": 32.6525,
+   "dur": 0.4,
    "text": "flush",
    "phrase": 56,
    "line": "(Oh no) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 36.16,
-   "dur": 0.72,
+   "t": 33.2525,
+   "dur": 0.1,
    "text": "this!",
    "phrase": 56,
    "line": "(Oh no) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 36.88,
-   "dur": 0.191,
+   "t": 34.4725,
+   "dur": 1.14,
    "text": "(Shit!",
    "phrase": 61,
    "line": "(Shit! No!)",
    "label": "CHORUS"
   },
   {
-   "t": 37.071,
-   "dur": 0.095,
+   "t": 36.0125,
+   "dur": 0.42,
    "text": "No!)",
    "phrase": 61,
    "line": "(Shit! No!)",
    "label": "CHORUS"
   },
   {
-   "t": 37.166,
-   "dur": 0.205,
+   "t": 36.8825,
+   "dur": 0.32,
    "text": "Staring",
    "phrase": 63,
    "line": "Staring at the bowl, I’m like, \"What’s goin' on?\"",
    "label": "VERSE 2"
   },
   {
-   "t": 37.371,
-   "dur": 0.085,
+   "t": 37.2625,
+   "dur": 0.06,
    "text": "at",
    "phrase": 63,
    "line": "Staring at the bowl, I’m like, \"What’s goin' on?\"",
    "label": "VERSE 2"
   },
   {
-   "t": 37.456,
-   "dur": 0.11,
+   "t": 37.4025,
+   "dur": 0.1,
    "text": "the",
    "phrase": 63,
    "line": "Staring at the bowl, I’m like, \"What’s goin' on?\"",
    "label": "VERSE 2"
   },
   {
-   "t": 37.566,
-   "dur": 0.374,
+   "t": 37.5825,
+   "dur": 0.38,
    "text": "bowl,",
    "phrase": 63,
    "line": "Staring at the bowl, I’m like, \"What’s goin' on?\"",
    "label": "VERSE 2"
   },
   {
-   "t": 38.04,
-   "dur": 0.46,
+   "t": 38.3425,
+   "dur": 0.08,
    "text": "I’m",
    "phrase": 63,
    "line": "Staring at the bowl, I’m like, \"What’s goin' on?\"",
    "label": "VERSE 2"
   },
   {
-   "t": 38.5,
+   "t": 38.5225,
    "dur": 0.2,
    "text": "like,",
    "phrase": 63,
@@ -610,1296 +733,1296 @@
    "label": "VERSE 2"
   },
   {
-   "t": 38.7,
-   "dur": 0.44,
+   "t": 38.9225,
+   "dur": 0.18,
    "text": "\"What’s",
    "phrase": 63,
    "line": "Staring at the bowl, I’m like, \"What’s goin' on?\"",
    "label": "VERSE 2"
   },
   {
-   "t": 39.14,
-   "dur": 0.16,
+   "t": 39.1625,
+   "dur": 0.24,
    "text": "goin'",
    "phrase": 63,
    "line": "Staring at the bowl, I’m like, \"What’s goin' on?\"",
    "label": "VERSE 2"
   },
   {
-   "t": 39.3,
-   "dur": 0.76,
+   "t": 39.7025,
+   "dur": 0.08,
    "text": "on?\"",
    "phrase": 63,
    "line": "Staring at the bowl, I’m like, \"What’s goin' on?\"",
    "label": "VERSE 2"
   },
   {
-   "t": 40.06,
-   "dur": 0.34,
+   "t": 40.2625,
+   "dur": 0.18,
    "text": "This",
    "phrase": 72,
    "line": "This log is so huge, it’s like a marathon!",
    "label": "VERSE 2"
   },
   {
-   "t": 40.4,
-   "dur": 0.28,
+   "t": 40.5225,
+   "dur": 0.22,
    "text": "log",
    "phrase": 72,
    "line": "This log is so huge, it’s like a marathon!",
    "label": "VERSE 2"
   },
   {
-   "t": 40.68,
-   "dur": 0.26,
+   "t": 40.8225,
+   "dur": 0.06,
    "text": "is",
    "phrase": 72,
    "line": "This log is so huge, it’s like a marathon!",
    "label": "VERSE 2"
   },
   {
-   "t": 40.94,
-   "dur": 0.28,
+   "t": 40.9825,
+   "dur": 0.2,
    "text": "so",
    "phrase": 72,
    "line": "This log is so huge, it’s like a marathon!",
    "label": "VERSE 2"
   },
   {
-   "t": 41.22,
-   "dur": 0.331,
+   "t": 41.4225,
+   "dur": 0.18,
    "text": "huge,",
    "phrase": 72,
    "line": "This log is so huge, it’s like a marathon!",
    "label": "VERSE 2"
   },
   {
-   "t": 41.551,
-   "dur": 0.249,
+   "t": 41.7425,
+   "dur": 0.1,
    "text": "it’s",
    "phrase": 72,
    "line": "This log is so huge, it’s like a marathon!",
    "label": "VERSE 2"
   },
   {
-   "t": 41.8,
-   "dur": 0.3,
+   "t": 41.9225,
+   "dur": 0.14,
    "text": "like",
    "phrase": 72,
    "line": "This log is so huge, it’s like a marathon!",
    "label": "VERSE 2"
   },
   {
-   "t": 42.1,
-   "dur": 0.16,
+   "t": 42.2025,
+   "dur": 0.02,
    "text": "a",
    "phrase": 72,
    "line": "This log is so huge, it’s like a marathon!",
    "label": "VERSE 2"
   },
   {
-   "t": 42.26,
-   "dur": 0.56,
+   "t": 42.3425,
+   "dur": 1.08,
    "text": "marathon!",
    "phrase": 72,
    "line": "This log is so huge, it’s like a marathon!",
    "label": "VERSE 2"
   },
   {
-   "t": 43.38,
-   "dur": 0.52,
+   "t": 43.6825,
+   "dur": 0.24,
    "text": "Try",
    "phrase": 81,
    "line": "Try once, try twice, but it just won’t go,",
    "label": "VERSE 2"
   },
   {
-   "t": 43.9,
-   "dur": 0.42,
+   "t": 44.2625,
+   "dur": 0.1,
    "text": "once,",
    "phrase": 81,
    "line": "Try once, try twice, but it just won’t go,",
    "label": "VERSE 2"
   },
   {
-   "t": 44.32,
-   "dur": 0.44,
+   "t": 44.5825,
+   "dur": 0.22,
    "text": "try",
    "phrase": 81,
    "line": "Try once, try twice, but it just won’t go,",
    "label": "VERSE 2"
   },
   {
-   "t": 44.76,
-   "dur": 0.42,
+   "t": 45.0225,
+   "dur": 0.28,
    "text": "twice,",
    "phrase": 81,
    "line": "Try once, try twice, but it just won’t go,",
    "label": "VERSE 2"
   },
   {
-   "t": 45.18,
-   "dur": 0.48,
+   "t": 45.5225,
+   "dur": 0.18,
    "text": "but",
    "phrase": 81,
    "line": "Try once, try twice, but it just won’t go,",
    "label": "VERSE 2"
   },
   {
-   "t": 45.66,
-   "dur": 0.24,
+   "t": 45.8025,
+   "dur": 0.04,
    "text": "it",
    "phrase": 81,
    "line": "Try once, try twice, but it just won’t go,",
    "label": "VERSE 2"
   },
   {
-   "t": 45.9,
-   "dur": 0.26,
+   "t": 45.9625,
+   "dur": 0.3,
    "text": "just",
    "phrase": 81,
    "line": "Try once, try twice, but it just won’t go,",
    "label": "VERSE 2"
   },
   {
-   "t": 46.16,
-   "dur": 0.66,
+   "t": 46.4225,
+   "dur": 0.24,
    "text": "won’t",
    "phrase": 81,
    "line": "Try once, try twice, but it just won’t go,",
    "label": "VERSE 2"
   },
   {
-   "t": 46.82,
-   "dur": 0.28,
+   "t": 46.8425,
+   "dur": 0.22,
    "text": "go,",
    "phrase": 81,
    "line": "Try once, try twice, but it just won’t go,",
    "label": "VERSE 2"
   },
   {
-   "t": 47.1,
-   "dur": 0.5,
+   "t": 47.5025,
+   "dur": 0.12,
    "text": "That",
    "phrase": 90,
    "line": "That plunger's lookin' sad, man, moving so slow!",
    "label": "VERSE 2"
   },
   {
-   "t": 47.6,
-   "dur": 0.54,
+   "t": 47.7225,
+   "dur": 0.42,
    "text": "plunger's",
    "phrase": 90,
    "line": "That plunger's lookin' sad, man, moving so slow!",
    "label": "VERSE 2"
   },
   {
-   "t": 48.14,
-   "dur": 0.26,
+   "t": 48.1825,
+   "dur": 0.32,
    "text": "lookin'",
    "phrase": 90,
    "line": "That plunger's lookin' sad, man, moving so slow!",
    "label": "VERSE 2"
   },
   {
-   "t": 48.4,
-   "dur": 0.52,
+   "t": 48.6425,
+   "dur": 0.36,
    "text": "sad,",
    "phrase": 90,
    "line": "That plunger's lookin' sad, man, moving so slow!",
    "label": "VERSE 2"
   },
   {
-   "t": 48.92,
-   "dur": 0.38,
+   "t": 49.1225,
+   "dur": 0.26,
    "text": "man,",
    "phrase": 90,
    "line": "That plunger's lookin' sad, man, moving so slow!",
    "label": "VERSE 2"
   },
   {
-   "t": 49.3,
-   "dur": 0.48,
+   "t": 49.5425,
+   "dur": 0.36,
    "text": "moving",
    "phrase": 90,
    "line": "That plunger's lookin' sad, man, moving so slow!",
    "label": "VERSE 2"
   },
   {
-   "t": 49.78,
-   "dur": 0.44,
+   "t": 50.0025,
+   "dur": 0.14,
    "text": "so",
    "phrase": 90,
    "line": "That plunger's lookin' sad, man, moving so slow!",
    "label": "VERSE 2"
   },
   {
-   "t": 50.22,
-   "dur": 0.44,
+   "t": 50.3825,
+   "dur": 0.26,
    "text": "slow!",
    "phrase": 90,
    "line": "That plunger's lookin' sad, man, moving so slow!",
    "label": "VERSE 2"
   },
   {
-   "t": 50.66,
-   "dur": 0.42,
+   "t": 50.9025,
+   "dur": 0.32,
    "text": "Gotta",
    "phrase": 98,
    "line": "Gotta jiggle the handle, but it’s all in vain,",
    "label": "VERSE 2"
   },
   {
-   "t": 51.24,
-   "dur": 0.38,
+   "t": 51.3625,
+   "dur": 0.36,
    "text": "jiggle",
    "phrase": 98,
    "line": "Gotta jiggle the handle, but it’s all in vain,",
    "label": "VERSE 2"
   },
   {
-   "t": 51.62,
-   "dur": 0.34,
+   "t": 51.8625,
+   "dur": 0.1,
    "text": "the",
    "phrase": 98,
    "line": "Gotta jiggle the handle, but it’s all in vain,",
    "label": "VERSE 2"
   },
   {
-   "t": 51.96,
-   "dur": 0.38,
+   "t": 52.0225,
+   "dur": 0.42,
    "text": "handle,",
    "phrase": 98,
    "line": "Gotta jiggle the handle, but it’s all in vain,",
    "label": "VERSE 2"
   },
   {
-   "t": 52.34,
-   "dur": 0.5,
+   "t": 52.7025,
+   "dur": 0.14,
    "text": "but",
    "phrase": 98,
    "line": "Gotta jiggle the handle, but it’s all in vain,",
    "label": "VERSE 2"
   },
   {
-   "t": 52.84,
-   "dur": 0.32,
+   "t": 52.9625,
+   "dur": 0.12,
    "text": "it’s",
    "phrase": 98,
    "line": "Gotta jiggle the handle, but it’s all in vain,",
    "label": "VERSE 2"
   },
   {
-   "t": 53.16,
-   "dur": 0.36,
+   "t": 53.4025,
+   "dur": 0.14,
    "text": "all",
    "phrase": 98,
    "line": "Gotta jiggle the handle, but it’s all in vain,",
    "label": "VERSE 2"
   },
   {
-   "t": 53.52,
-   "dur": 0.34,
+   "t": 53.7825,
+   "dur": 0.06,
    "text": "in",
    "phrase": 98,
    "line": "Gotta jiggle the handle, but it’s all in vain,",
    "label": "VERSE 2"
   },
   {
-   "t": 53.86,
-   "dur": 0.44,
+   "t": 54.0625,
+   "dur": 0.32,
    "text": "vain,",
    "phrase": 98,
    "line": "Gotta jiggle the handle, but it’s all in vain,",
    "label": "VERSE 2"
   },
   {
-   "t": 54.3,
-   "dur": 0.72,
+   "t": 54.7425,
+   "dur": 0.1,
    "text": "It’s",
    "phrase": 107,
    "line": "It’s still sittin’ there like a stubborn train!",
    "label": "VERSE 2"
   },
   {
-   "t": 55.02,
-   "dur": 0.18,
+   "t": 54.8625,
+   "dur": 0.34,
    "text": "still",
    "phrase": 107,
    "line": "It’s still sittin’ there like a stubborn train!",
    "label": "VERSE 2"
   },
   {
-   "t": 55.2,
-   "dur": 0.48,
+   "t": 55.4025,
+   "dur": 0.3,
    "text": "sittin’",
    "phrase": 107,
    "line": "It’s still sittin’ there like a stubborn train!",
    "label": "VERSE 2"
   },
   {
-   "t": 55.68,
-   "dur": 0.42,
+   "t": 55.8425,
+   "dur": 0.24,
    "text": "there",
    "phrase": 107,
    "line": "It’s still sittin’ there like a stubborn train!",
    "label": "VERSE 2"
   },
   {
-   "t": 56.1,
-   "dur": 0.38,
+   "t": 56.3225,
+   "dur": 0.16,
    "text": "like",
    "phrase": 107,
    "line": "It’s still sittin’ there like a stubborn train!",
    "label": "VERSE 2"
   },
   {
-   "t": 56.48,
-   "dur": 0.2,
+   "t": 56.5825,
+   "dur": 0.02,
    "text": "a",
    "phrase": 107,
    "line": "It’s still sittin’ there like a stubborn train!",
    "label": "VERSE 2"
   },
   {
-   "t": 56.68,
-   "dur": 0.54,
+   "t": 56.7025,
+   "dur": 0.74,
    "text": "stubborn",
    "phrase": 107,
    "line": "It’s still sittin’ there like a stubborn train!",
    "label": "VERSE 2"
   },
   {
-   "t": 57.22,
-   "dur": 0.64,
+   "t": 57.6025,
+   "dur": 0.3,
    "text": "train!",
    "phrase": 107,
    "line": "It’s still sittin’ there like a stubborn train!",
    "label": "VERSE 2"
   },
   {
-   "t": 58.02,
-   "dur": 0.18,
+   "t": 58.0825,
+   "dur": 0.1,
    "text": "No",
    "phrase": 115,
    "line": "No flow.",
    "label": "VERSE 2"
   },
   {
-   "t": 58.2,
-   "dur": 0.3,
+   "t": 58.3225,
+   "dur": 0.26,
    "text": "flow.",
    "phrase": 115,
    "line": "No flow.",
    "label": "VERSE 2"
   },
   {
-   "t": 60.82,
-   "dur": 0.88,
+   "t": 61.4725,
+   "dur": 0.18,
    "text": "Can’t",
    "phrase": 117,
    "line": "Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 61.7,
-   "dur": 0.16,
+   "t": 61.7125,
+   "dur": 0.18,
    "text": "flush",
    "phrase": 117,
    "line": "Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 61.86,
-   "dur": 0.26,
+   "t": 61.9525,
+   "dur": 0.18,
    "text": "this!",
    "phrase": 117,
    "line": "Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 62.12,
-   "dur": 0.706,
+   "t": 62.5625,
+   "dur": 1.32,
    "text": "(Gotta",
    "phrase": 120,
    "line": "(Gotta call someone in man) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 62.826,
-   "dur": 0.565,
+   "t": 64.0425,
+   "dur": 0.22,
    "text": "call",
    "phrase": 120,
    "line": "(Gotta call someone in man) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 63.391,
-   "dur": 0.989,
+   "t": 64.3425,
+   "dur": 0.32,
    "text": "someone",
    "phrase": 120,
    "line": "(Gotta call someone in man) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 64.38,
-   "dur": 0.283,
+   "t": 64.8425,
+   "dur": 0.04,
    "text": "in",
    "phrase": 120,
    "line": "(Gotta call someone in man) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 64.663,
-   "dur": 0.424,
+   "t": 64.9425,
+   "dur": 0.16,
    "text": "man)",
    "phrase": 120,
    "line": "(Gotta call someone in man) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 65.087,
-   "dur": 0.565,
+   "t": 65.2025,
+   "dur": 0.1,
    "text": "Can’t",
    "phrase": 120,
    "line": "(Gotta call someone in man) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 65.652,
-   "dur": 0.706,
+   "t": 65.3425,
+   "dur": 0.18,
    "text": "flush",
    "phrase": 120,
    "line": "(Gotta call someone in man) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 66.358,
-   "dur": 0.565,
+   "t": 65.5825,
+   "dur": 0.2,
    "text": "this!",
    "phrase": 120,
    "line": "(Gotta call someone in man) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 66.923,
-   "dur": 0.283,
+   "t": 66.1425,
+   "dur": 0.1,
    "text": "(Ah",
    "phrase": 128,
    "line": "(Ah man) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 67.206,
-   "dur": 0.424,
+   "t": 66.5225,
+   "dur": 0.16,
    "text": "man)",
    "phrase": 128,
    "line": "(Ah man) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 67.63,
-   "dur": 0.565,
+   "t": 66.9425,
+   "dur": 0.38,
    "text": "Can’t",
    "phrase": 128,
    "line": "(Ah man) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 68.195,
-   "dur": 0.706,
+   "t": 68.7025,
+   "dur": 0.42,
    "text": "flush",
    "phrase": 128,
    "line": "(Ah man) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 68.901,
-   "dur": 0.565,
+   "t": 69.1825,
+   "dur": 0.24,
    "text": "this!",
    "phrase": 128,
    "line": "(Ah man) Can’t flush this!",
    "label": "CHORUS"
   },
   {
-   "t": 69.466,
-   "dur": 0.565,
+   "t": 71.5525,
+   "dur": 0.3,
    "text": "(Stop.",
    "phrase": 133,
    "line": "(Stop. Plumber!)",
    "label": "CHORUS"
   },
   {
-   "t": 70.031,
-   "dur": 0.989,
+   "t": 71.8925,
+   "dur": 0.26,
    "text": "Plumber!)",
    "phrase": 133,
    "line": "(Stop. Plumber!)",
    "label": "CHORUS"
   },
   {
-   "t": 71.02,
-   "dur": 0.88,
+   "t": 72.5125,
+   "dur": 0.2,
    "text": "Yo",
    "phrase": 135,
    "line": "Yo I'm sweatin' real hard, it’s cloggin' real bad,",
    "label": "VERSE 3"
   },
   {
-   "t": 71.9,
-   "dur": 0.6,
+   "t": 72.7325,
+   "dur": 0.08,
    "text": "I'm",
    "phrase": 135,
    "line": "Yo I'm sweatin' real hard, it’s cloggin' real bad,",
    "label": "VERSE 3"
   },
   {
-   "t": 72.78,
-   "dur": 0.48,
+   "t": 72.9725,
+   "dur": 0.4,
    "text": "sweatin'",
    "phrase": 135,
    "line": "Yo I'm sweatin' real hard, it’s cloggin' real bad,",
    "label": "VERSE 3"
   },
   {
-   "t": 73.26,
-   "dur": 0.44,
+   "t": 73.4725,
+   "dur": 0.24,
    "text": "real",
    "phrase": 135,
    "line": "Yo I'm sweatin' real hard, it’s cloggin' real bad,",
    "label": "VERSE 3"
   },
   {
-   "t": 73.7,
-   "dur": 0.58,
+   "t": 73.8725,
+   "dur": 0.4,
    "text": "hard,",
    "phrase": 135,
    "line": "Yo I'm sweatin' real hard, it’s cloggin' real bad,",
    "label": "VERSE 3"
   },
   {
-   "t": 74.28,
-   "dur": 0.48,
+   "t": 74.5925,
+   "dur": 0.12,
    "text": "it’s",
    "phrase": 135,
    "line": "Yo I'm sweatin' real hard, it’s cloggin' real bad,",
    "label": "VERSE 3"
   },
   {
-   "t": 74.76,
-   "dur": 0.28,
+   "t": 74.7725,
+   "dur": 0.36,
    "text": "cloggin'",
    "phrase": 135,
    "line": "Yo I'm sweatin' real hard, it’s cloggin' real bad,",
    "label": "VERSE 3"
   },
   {
-   "t": 75.04,
-   "dur": 0.42,
+   "t": 75.2325,
+   "dur": 0.26,
    "text": "real",
    "phrase": 135,
    "line": "Yo I'm sweatin' real hard, it’s cloggin' real bad,",
    "label": "VERSE 3"
   },
   {
-   "t": 75.46,
-   "dur": 0.54,
+   "t": 75.6725,
+   "dur": 0.36,
    "text": "bad,",
    "phrase": 135,
    "line": "Yo I'm sweatin' real hard, it’s cloggin' real bad,",
    "label": "VERSE 3"
   },
   {
-   "t": 76.0,
-   "dur": 0.46,
+   "t": 76.3525,
+   "dur": 0.1,
    "text": "The",
    "phrase": 144,
    "line": "The water’s now risin'—shit, it's giving off rads!",
    "label": "VERSE 3"
   },
   {
-   "t": 76.46,
-   "dur": 0.54,
+   "t": 76.5525,
+   "dur": 0.42,
    "text": "water’s",
    "phrase": 144,
    "line": "The water’s now risin'—shit, it's giving off rads!",
    "label": "VERSE 3"
   },
   {
-   "t": 77.0,
-   "dur": 0.2,
+   "t": 77.0525,
+   "dur": 0.22,
    "text": "now",
    "phrase": 144,
    "line": "The water’s now risin'—shit, it's giving off rads!",
    "label": "VERSE 3"
   },
   {
-   "t": 77.2,
-   "dur": 0.58,
+   "t": 77.4725,
+   "dur": 0.7,
    "text": "risin'—shit,",
    "phrase": 144,
    "line": "The water’s now risin'—shit, it's giving off rads!",
    "label": "VERSE 3"
   },
   {
-   "t": 78.26,
-   "dur": 0.12,
+   "t": 78.2725,
+   "dur": 0.08,
    "text": "it's",
    "phrase": 144,
    "line": "The water’s now risin'—shit, it's giving off rads!",
    "label": "VERSE 3"
   },
   {
-   "t": 78.38,
-   "dur": 0.26,
+   "t": 78.3925,
+   "dur": 0.44,
    "text": "giving",
    "phrase": 144,
    "line": "The water’s now risin'—shit, it's giving off rads!",
    "label": "VERSE 3"
   },
   {
-   "t": 78.64,
-   "dur": 0.46,
+   "t": 78.9925,
+   "dur": 0.14,
    "text": "off",
    "phrase": 144,
    "line": "The water’s now risin'—shit, it's giving off rads!",
    "label": "VERSE 3"
   },
   {
-   "t": 79.1,
-   "dur": 0.46,
+   "t": 79.2925,
+   "dur": 0.42,
    "text": "rads!",
    "phrase": 144,
    "line": "The water’s now risin'—shit, it's giving off rads!",
    "label": "VERSE 3"
   },
   {
-   "t": 79.64,
-   "dur": 0.3,
+   "t": 79.9925,
+   "dur": 0.1,
    "text": "I'm",
    "phrase": 152,
    "line": "I'm Callin' in the plumber, I need a real pro,",
    "label": "VERSE 3"
   },
   {
-   "t": 79.94,
-   "dur": 0.48,
+   "t": 80.1725,
+   "dur": 0.4,
    "text": "Callin'",
    "phrase": 152,
    "line": "I'm Callin' in the plumber, I need a real pro,",
    "label": "VERSE 3"
   },
   {
-   "t": 80.42,
-   "dur": 0.26,
+   "t": 80.7725,
+   "dur": 0.04,
    "text": "in",
    "phrase": 152,
    "line": "I'm Callin' in the plumber, I need a real pro,",
    "label": "VERSE 3"
   },
   {
-   "t": 80.68,
-   "dur": 0.34,
+   "t": 80.8925,
+   "dur": 0.08,
    "text": "the",
    "phrase": 152,
    "line": "I'm Callin' in the plumber, I need a real pro,",
    "label": "VERSE 3"
   },
   {
-   "t": 81.02,
-   "dur": 0.48,
+   "t": 81.0525,
+   "dur": 0.42,
    "text": "plumber,",
    "phrase": 152,
    "line": "I'm Callin' in the plumber, I need a real pro,",
    "label": "VERSE 3"
   },
   {
-   "t": 81.5,
-   "dur": 0.24,
+   "t": 81.8525,
+   "dur": 0.02,
    "text": "I",
    "phrase": 152,
    "line": "I'm Callin' in the plumber, I need a real pro,",
    "label": "VERSE 3"
   },
   {
-   "t": 81.74,
-   "dur": 0.46,
+   "t": 82.0325,
+   "dur": 0.2,
    "text": "need",
    "phrase": 152,
    "line": "I'm Callin' in the plumber, I need a real pro,",
    "label": "VERSE 3"
   },
   {
-   "t": 82.2,
-   "dur": 0.16,
+   "t": 82.3325,
+   "dur": 0.02,
    "text": "a",
    "phrase": 152,
    "line": "I'm Callin' in the plumber, I need a real pro,",
    "label": "VERSE 3"
   },
   {
-   "t": 82.36,
-   "dur": 0.46,
+   "t": 82.4525,
+   "dur": 0.24,
    "text": "real",
    "phrase": 152,
    "line": "I'm Callin' in the plumber, I need a real pro,",
    "label": "VERSE 3"
   },
   {
-   "t": 82.82,
-   "dur": 0.22,
+   "t": 82.8525,
+   "dur": 0.2,
    "text": "pro,",
    "phrase": 152,
    "line": "I'm Callin' in the plumber, I need a real pro,",
    "label": "VERSE 3"
   },
   {
-   "t": 83.25,
-   "dur": 0.35,
+   "t": 83.3725,
+   "dur": 0.16,
    "text": "But",
    "phrase": 162,
    "line": "But he takes one look and says, \"Aw, hell no!\"",
    "label": "VERSE 3"
   },
   {
-   "t": 83.6,
-   "dur": 0.28,
+   "t": 83.5925,
+   "dur": 0.06,
    "text": "he",
    "phrase": 162,
    "line": "But he takes one look and says, \"Aw, hell no!\"",
    "label": "VERSE 3"
   },
   {
-   "t": 83.88,
-   "dur": 0.46,
+   "t": 83.7925,
+   "dur": 0.3,
    "text": "takes",
    "phrase": 162,
    "line": "But he takes one look and says, \"Aw, hell no!\"",
    "label": "VERSE 3"
   },
   {
-   "t": 84.34,
-   "dur": 0.36,
+   "t": 84.3525,
+   "dur": 0.1,
    "text": "one",
    "phrase": 162,
    "line": "But he takes one look and says, \"Aw, hell no!\"",
    "label": "VERSE 3"
   },
   {
-   "t": 84.7,
-   "dur": 0.42,
+   "t": 84.5725,
+   "dur": 0.2,
    "text": "look",
    "phrase": 162,
    "line": "But he takes one look and says, \"Aw, hell no!\"",
    "label": "VERSE 3"
   },
   {
-   "t": 85.12,
-   "dur": 0.34,
+   "t": 84.9525,
+   "dur": 0.06,
    "text": "and",
    "phrase": 162,
    "line": "But he takes one look and says, \"Aw, hell no!\"",
    "label": "VERSE 3"
   },
   {
-   "t": 85.46,
-   "dur": 0.42,
+   "t": 85.1125,
+   "dur": 0.3,
    "text": "says,",
    "phrase": 162,
    "line": "But he takes one look and says, \"Aw, hell no!\"",
    "label": "VERSE 3"
   },
   {
-   "t": 85.88,
-   "dur": 0.3,
+   "t": 85.6725,
+   "dur": 0.08,
    "text": "\"Aw,",
    "phrase": 162,
    "line": "But he takes one look and says, \"Aw, hell no!\"",
    "label": "VERSE 3"
   },
   {
-   "t": 86.18,
-   "dur": 0.5,
+   "t": 85.8925,
+   "dur": 0.3,
    "text": "hell",
    "phrase": 162,
    "line": "But he takes one look and says, \"Aw, hell no!\"",
    "label": "VERSE 3"
   },
   {
-   "t": 86.68,
-   "dur": 0.18,
+   "t": 86.3525,
+   "dur": 0.14,
    "text": "no!\"",
    "phrase": 162,
    "line": "But he takes one look and says, \"Aw, hell no!\"",
    "label": "VERSE 3"
   },
   {
-   "t": 87.51,
-   "dur": 0.35,
+   "t": 87.2525,
+   "dur": 0.22,
    "text": "Can't",
    "phrase": 172,
    "line": "Can't flush this",
    "label": "CHORUS"
   },
   {
-   "t": 87.86,
-   "dur": 0.28,
+   "t": 87.6925,
+   "dur": 1.08,
    "text": "flush",
    "phrase": 172,
    "line": "Can't flush this",
    "label": "CHORUS"
   },
   {
-   "t": 88.14,
-   "dur": 0.37,
+   "t": 88.8525,
+   "dur": 0.2,
    "text": "this",
    "phrase": 172,
    "line": "Can't flush this",
    "label": "CHORUS"
   },
   {
-   "t": 89.03,
-   "dur": 0.41,
+   "t": 89.4025,
+   "dur": 0.42,
    "text": "(This",
    "phrase": 175,
    "line": "(This fuckin sucks man) I can't flush this",
    "label": "CHORUS"
   },
   {
-   "t": 89.44,
-   "dur": 0.48,
+   "t": 89.9025,
+   "dur": 0.58,
    "text": "fuckin",
    "phrase": 175,
    "line": "(This fuckin sucks man) I can't flush this",
    "label": "CHORUS"
   },
   {
-   "t": 89.92,
-   "dur": 0.42,
+   "t": 90.5425,
+   "dur": 0.16,
    "text": "sucks",
    "phrase": 175,
    "line": "(This fuckin sucks man) I can't flush this",
    "label": "CHORUS"
   },
   {
-   "t": 90.34,
-   "dur": 0.24,
+   "t": 90.7225,
+   "dur": 0.08,
    "text": "man)",
    "phrase": 175,
    "line": "(This fuckin sucks man) I can't flush this",
    "label": "CHORUS"
   },
   {
-   "t": 90.58,
-   "dur": 0.26,
+   "t": 90.9025,
+   "dur": 0.02,
    "text": "I",
    "phrase": 175,
    "line": "(This fuckin sucks man) I can't flush this",
    "label": "CHORUS"
   },
   {
-   "t": 90.84,
-   "dur": 0.42,
+   "t": 90.9425,
+   "dur": 0.18,
    "text": "can't",
    "phrase": 175,
    "line": "(This fuckin sucks man) I can't flush this",
    "label": "CHORUS"
   },
   {
-   "t": 91.26,
-   "dur": 0.48,
+   "t": 91.2625,
+   "dur": 0.2,
    "text": "flush",
    "phrase": 175,
    "line": "(This fuckin sucks man) I can't flush this",
    "label": "CHORUS"
   },
   {
-   "t": 91.74,
-   "dur": 0.41,
+   "t": 91.8825,
+   "dur": 0.56,
    "text": "this",
    "phrase": 175,
    "line": "(This fuckin sucks man) I can't flush this",
    "label": "CHORUS"
   },
   {
-   "t": 94.67,
-   "dur": 3.53,
+   "t": 94.68,
+   "dur": 2.44,
    "text": "Ahhhhhhhhhhh,",
    "phrase": 183,
    "line": "Ahhhhhhhhhhh, Ahhhhh!",
    "label": "ANGELIC BRIDGE"
   },
   {
-   "t": 98.2,
-   "dur": 2.63,
+   "t": 97.17,
+   "dur": 3.95,
    "text": "Ahhhhh!",
    "phrase": 183,
    "line": "Ahhhhhhhhhhh, Ahhhhh!",
    "label": "ANGELIC BRIDGE"
   },
   {
-   "t": 101.83,
-   "dur": 4.6,
+   "t": 101.84,
+   "dur": 4.53,
    "text": "Ahhhhhhhhehhhaaaahhhhhhh!",
    "phrase": 185,
    "line": "Ahhhhhhhhehhhaaaahhhhhhh!",
    "label": "ANGELIC BRIDGE"
   },
   {
-   "t": 107.446,
-   "dur": 0.235,
+   "t": 107.5525,
+   "dur": 0.26,
    "text": "Stop,",
    "phrase": 186,
    "line": "Stop, plumber-time!",
    "label": "ANGELIC BRIDGE"
   },
   {
-   "t": 107.681,
-   "dur": 0.549,
+   "t": 107.8525,
+   "dur": 0.36,
    "text": "plumber-time!",
    "phrase": 186,
    "line": "Stop, plumber-time!",
    "label": "ANGELIC BRIDGE"
   },
   {
-   "t": 108.44,
-   "dur": 0.38,
+   "t": 108.5825,
+   "dur": 0.22,
    "text": "Now",
    "phrase": 188,
    "line": "Now this I'm outta luck, and it’s time to scoot,",
    "label": "VERSE"
   },
   {
-   "t": 108.82,
-   "dur": 0.46,
+   "t": 109.0025,
+   "dur": 0.24,
    "text": "this",
    "phrase": 188,
    "line": "Now this I'm outta luck, and it’s time to scoot,",
    "label": "VERSE"
   },
   {
-   "t": 109.28,
-   "dur": 0.109,
+   "t": 109.3825,
+   "dur": 0.16,
    "text": "I'm",
    "phrase": 188,
    "line": "Now this I'm outta luck, and it’s time to scoot,",
    "label": "VERSE"
   },
   {
-   "t": 109.389,
-   "dur": 0.271,
+   "t": 109.6825,
+   "dur": 0.16,
    "text": "outta",
    "phrase": 188,
    "line": "Now this I'm outta luck, and it’s time to scoot,",
    "label": "VERSE"
   },
   {
-   "t": 109.66,
-   "dur": 0.52,
+   "t": 109.9225,
+   "dur": 0.24,
    "text": "luck,",
    "phrase": 188,
    "line": "Now this I'm outta luck, and it’s time to scoot,",
    "label": "VERSE"
   },
   {
-   "t": 110.18,
-   "dur": 0.4,
+   "t": 110.5025,
+   "dur": 0.06,
    "text": "and",
    "phrase": 188,
    "line": "Now this I'm outta luck, and it’s time to scoot,",
    "label": "VERSE"
   },
   {
-   "t": 110.58,
-   "dur": 0.2,
+   "t": 110.6425,
+   "dur": 0.12,
    "text": "it’s",
    "phrase": 188,
    "line": "Now this I'm outta luck, and it’s time to scoot,",
    "label": "VERSE"
   },
   {
-   "t": 110.78,
-   "dur": 0.38,
+   "t": 110.8425,
+   "dur": 0.36,
    "text": "time",
    "phrase": 188,
    "line": "Now this I'm outta luck, and it’s time to scoot,",
    "label": "VERSE"
   },
   {
-   "t": 111.16,
-   "dur": 0.34,
+   "t": 111.2425,
+   "dur": 0.04,
    "text": "to",
    "phrase": 188,
    "line": "Now this I'm outta luck, and it’s time to scoot,",
    "label": "VERSE"
   },
   {
-   "t": 111.5,
-   "dur": 0.48,
+   "t": 111.4625,
+   "dur": 0.3,
    "text": "scoot,",
    "phrase": 188,
    "line": "Now this I'm outta luck, and it’s time to scoot,",
    "label": "VERSE"
   },
   {
-   "t": 111.98,
-   "dur": 0.4,
+   "t": 112.1825,
+   "dur": 0.3,
    "text": "Gonna",
    "phrase": 198,
    "line": "Gonna sneak out the back before I hurl in view,",
    "label": "VERSE"
   },
   {
-   "t": 112.38,
-   "dur": 0.38,
+   "t": 112.5625,
+   "dur": 0.26,
    "text": "sneak",
    "phrase": 198,
    "line": "Gonna sneak out the back before I hurl in view,",
    "label": "VERSE"
   },
   {
-   "t": 112.76,
-   "dur": 0.4,
+   "t": 113.0625,
+   "dur": 0.12,
    "text": "out",
    "phrase": 198,
    "line": "Gonna sneak out the back before I hurl in view,",
    "label": "VERSE"
   },
   {
-   "t": 113.16,
-   "dur": 0.28,
+   "t": 113.3425,
+   "dur": 0.1,
    "text": "the",
    "phrase": 198,
    "line": "Gonna sneak out the back before I hurl in view,",
    "label": "VERSE"
   },
   {
-   "t": 113.44,
-   "dur": 0.3,
+   "t": 113.5425,
+   "dur": 0.24,
    "text": "back",
    "phrase": 198,
    "line": "Gonna sneak out the back before I hurl in view,",
    "label": "VERSE"
   },
   {
-   "t": 113.74,
-   "dur": 0.579,
+   "t": 113.8825,
+   "dur": 0.32,
    "text": "before",
    "phrase": 198,
    "line": "Gonna sneak out the back before I hurl in view,",
    "label": "VERSE"
   },
   {
-   "t": 114.319,
-   "dur": 0.193,
+   "t": 114.3225,
+   "dur": 0.02,
    "text": "I",
    "phrase": 198,
    "line": "Gonna sneak out the back before I hurl in view,",
    "label": "VERSE"
   },
   {
-   "t": 114.512,
-   "dur": 0.386,
+   "t": 114.4825,
+   "dur": 0.38,
    "text": "hurl",
    "phrase": 198,
    "line": "Gonna sneak out the back before I hurl in view,",
    "label": "VERSE"
   },
   {
-   "t": 114.898,
-   "dur": 0.193,
+   "t": 115.0825,
+   "dur": 0.06,
    "text": "in",
    "phrase": 198,
    "line": "Gonna sneak out the back before I hurl in view,",
    "label": "VERSE"
   },
   {
-   "t": 115.091,
-   "dur": 0.386,
+   "t": 115.3025,
+   "dur": 0.26,
    "text": "view,",
    "phrase": 198,
    "line": "Gonna sneak out the back before I hurl in view,",
    "label": "VERSE"
   },
   {
-   "t": 115.477,
-   "dur": 0.483,
+   "t": 115.7825,
+   "dur": 0.2,
    "text": "Cause",
    "phrase": 208,
    "line": "Cause it smells so bad it's gunna kill my wife",
    "label": "VERSE"
   },
   {
-   "t": 115.96,
-   "dur": 0.22,
+   "t": 116.1025,
+   "dur": 0.04,
    "text": "it",
    "phrase": 208,
    "line": "Cause it smells so bad it's gunna kill my wife",
    "label": "VERSE"
   },
   {
-   "t": 116.18,
-   "dur": 0.36,
+   "t": 116.1825,
+   "dur": 0.42,
    "text": "smells",
    "phrase": 208,
    "line": "Cause it smells so bad it's gunna kill my wife",
    "label": "VERSE"
   },
   {
-   "t": 116.54,
-   "dur": 0.3,
+   "t": 116.6625,
+   "dur": 0.14,
    "text": "so",
    "phrase": 208,
    "line": "Cause it smells so bad it's gunna kill my wife",
    "label": "VERSE"
   },
   {
-   "t": 116.84,
-   "dur": 0.46,
+   "t": 116.9425,
+   "dur": 0.34,
    "text": "bad",
    "phrase": 208,
    "line": "Cause it smells so bad it's gunna kill my wife",
    "label": "VERSE"
   },
   {
-   "t": 117.3,
-   "dur": 0.3,
+   "t": 117.4625,
+   "dur": 0.08,
    "text": "it's",
    "phrase": 208,
    "line": "Cause it smells so bad it's gunna kill my wife",
    "label": "VERSE"
   },
   {
-   "t": 117.6,
-   "dur": 0.18,
+   "t": 117.6025,
+   "dur": 0.32,
    "text": "gunna",
    "phrase": 208,
    "line": "Cause it smells so bad it's gunna kill my wife",
    "label": "VERSE"
   },
   {
-   "t": 117.78,
-   "dur": 0.5,
+   "t": 118.0425,
+   "dur": 0.32,
    "text": "kill",
    "phrase": 208,
    "line": "Cause it smells so bad it's gunna kill my wife",
    "label": "VERSE"
   },
   {
-   "t": 118.28,
-   "dur": 0.46,
+   "t": 118.5225,
+   "dur": 0.18,
    "text": "my",
    "phrase": 208,
    "line": "Cause it smells so bad it's gunna kill my wife",
    "label": "VERSE"
   },
   {
-   "t": 118.74,
-   "dur": 0.42,
+   "t": 118.9425,
+   "dur": 0.24,
    "text": "wife",
    "phrase": 208,
    "line": "Cause it smells so bad it's gunna kill my wife",
    "label": "VERSE"
   },
   {
-   "t": 119.16,
-   "dur": 0.46,
+   "t": 119.5225,
+   "dur": 0.1,
    "text": "And",
    "phrase": 218,
    "line": "And I've gotta get out before it ends my life",
    "label": "VERSE"
   },
   {
-   "t": 119.62,
-   "dur": 0.18,
+   "t": 119.7425,
+   "dur": 0.08,
    "text": "I've",
    "phrase": 218,
    "line": "And I've gotta get out before it ends my life",
    "label": "VERSE"
   },
   {
-   "t": 119.8,
-   "dur": 0.22,
+   "t": 119.8625,
+   "dur": 0.34,
    "text": "gotta",
    "phrase": 218,
    "line": "And I've gotta get out before it ends my life",
    "label": "VERSE"
   },
   {
-   "t": 120.2,
-   "dur": 0.28,
+   "t": 120.3225,
+   "dur": 0.16,
    "text": "get",
    "phrase": 218,
    "line": "And I've gotta get out before it ends my life",
    "label": "VERSE"
   },
   {
-   "t": 120.48,
-   "dur": 0.32,
+   "t": 120.7025,
+   "dur": 0.1,
    "text": "out",
    "phrase": 218,
    "line": "And I've gotta get out before it ends my life",
    "label": "VERSE"
   },
   {
-   "t": 120.8,
-   "dur": 0.48,
+   "t": 121.0025,
+   "dur": 0.44,
    "text": "before",
    "phrase": 218,
    "line": "And I've gotta get out before it ends my life",
    "label": "VERSE"
   },
   {
-   "t": 121.28,
-   "dur": 0.38,
+   "t": 121.5225,
+   "dur": 0.04,
    "text": "it",
    "phrase": 218,
    "line": "And I've gotta get out before it ends my life",
    "label": "VERSE"
   },
   {
-   "t": 121.66,
-   "dur": 0.32,
+   "t": 121.8225,
+   "dur": 0.14,
    "text": "ends",
    "phrase": 218,
    "line": "And I've gotta get out before it ends my life",
    "label": "VERSE"
   },
   {
-   "t": 121.98,
-   "dur": 0.26,
+   "t": 122.1225,
+   "dur": 0.14,
    "text": "my",
    "phrase": 218,
    "line": "And I've gotta get out before it ends my life",
    "label": "VERSE"
   },
   {
-   "t": 122.24,
-   "dur": 0.38,
+   "t": 122.3625,
+   "dur": 0.26,
    "text": "life",
    "phrase": 218,
    "line": "And I've gotta get out before it ends my life",
    "label": "VERSE"
   },
   {
-   "t": 125.86,
-   "dur": 0.72,
+   "t": 126.3625,
+   "dur": 0.2,
    "text": "Can't",
    "phrase": 228,
    "line": "Can't flush this!",
    "label": "OUTRO"
   },
   {
-   "t": 126.58,
-   "dur": 0.22,
+   "t": 126.6225,
+   "dur": 0.2,
    "text": "flush",
    "phrase": 228,
    "line": "Can't flush this!",
    "label": "OUTRO"
   },
   {
-   "t": 126.8,
-   "dur": 0.32,
+   "t": 126.8625,
+   "dur": 0.2,
    "text": "this!",
    "phrase": 228,
    "line": "Can't flush this!",

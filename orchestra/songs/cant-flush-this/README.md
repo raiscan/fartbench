@@ -17,13 +17,108 @@ The camera changes on downbeats and section entrances, moves toward the lead dur
 
 The score lives in `data/` and `parts/`. Generated metadata, traces, CHIMERA articulators and masters live in `../../web/media/cant-flush-this/`. The FartBench engine and CHIMERA synthesize all shipped audio. Keep the stems, MP3 and intermediate controls in the private reference directory.
 
+The word alignment uses the English Wav2Vec2 Base 960h CTC checkpoint
+(`wav2vec2_fairseq_base_ls960_asr_ls960.pth`). Run the following with
+PyTorch and torchaudio in the analysis environment. Store the checkpoint
+and both JSON reports in the private reference directory.
+
+```bash
+FORM=orchestra/songs/cant-flush-this/data/form.json
+MODEL="$ORCH_W/ctc/base.pth"
+ALIGN=orchestra/tools/align-flush.py
+mkdir -p "$ORCH_W/ctc"
+export TMPDIR="$ORCH_W/ctc"
+export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=2
+agent-run --cores 2 --mem 2G --est 2m --label "Flush source CTC alignment" -- \
+  python "$ALIGN" "$FORM" "$MODEL" "$ORCH_W/stems/vocals.wav" \
+  "$ORCH_W/ctc/source.json" --lyrics "$ORCH_W/lyrics.txt"
+agent-run --cores 2 --mem 2G --est 2m --label "Flush solo CTC alignment" -- \
+  python "$ALIGN" "$FORM" "$MODEL" "$ORCH_W/cant-flush-this-render/chimera" \
+  "$ORCH_W/ctc/rendered.json"
+python orchestra/tools/check-flush-sync.py "$FORM" "$ORCH_W/ctc/source.json" "$ORCH_W/ctc/rendered.json"
+```
+
+The aligner scores the supplied words in section order with 20 ms CTC frames.
+The zero-based `lyricStart` indices define section membership. The
+`sourceWindows` overrides constrain repeated choruses and long sung vowels
+using attacks and gaps visible in the stem envelope. The rendered verification
+aligns each solo voice in the same windows with 200 ms of margin. The report uses absolute
+errors for the median, p90 and maximum, and signed errors for individual words.
+Karaoke and guest tiles read the score clock directly. Live playback uses the
+audio element's current time, and fixed-frame capture subtracts pre-roll before
+both karaoke and articulator lookup. Flush retains the 100 Hz CHIMERA
+articulator frames.
+
+The four intro “Can't” entries are at 0.1625, 3.7825, 7.3825 and 11.0025 s.
+The first has an envelope rise at about 0.170 s. Word starts retain their
+performed timing on the 133.14 BPM backing. The fast verse boundaries,
+ad-libs and hook repetitions were checked against the stem's envelope and
+CTC character paths. The long bridge vowels use envelope spans because the
+CTC letter peaks cluster inside the sustained notes. Interior syllables
+still use the planner's local envelope estimate.
+
 1. Run `orchestra/tools/refine-flush.py REFERENCE orchestra/songs/cant-flush-this` from the repository root. It follows a single harmonic ridge in `other.wav` and extracts the private vocal pitch and onset controls.
 2. Build the CHIMERA CLI from revision `1061b9872ef02d9d1be41ee0794a6487559ceb20` with [the timed speech patch](../../tools/chimera-timed-speech.patch) applied in the CHIMERA checkout. Use `cargo build --release --locked -p chimera-cli`. The stock `render speech` and `render text` commands generate their own timing and do not export articulators. The patch lets the existing tracked renderer take timed English speech input.
 3. Set `ORCH_W` to the reference directory and `CHIMERA_REPO` to that CHIMERA checkout with its CMU pronunciation dictionary. Run `bun orchestra/tools/chimera.ts --song cant-flush-this --cli PATH`. The IPA speech planner uses the stem-aligned word anchors on the 133.14 BPM backing and looks for inner syllable boundaries in the stem envelope. It allocates short consonants and vowels, with faster articulator movement and extra breath pressure on stresses and rhymes. A compressed, smoothed f0 contour follows the reference intonation in a low male register. Calls use more pressure and the chant uses a narrower pitch range. Only the bridge uses sung notes and melismas. Audio and articulators come from the same CHIMERA render.
 4. Run `bun orchestra/web/schedule.ts --song cant-flush-this`, then `bun orchestra/tools/render.ts --song cant-flush-this --jobs 2`. Use `agent-run` for stem analysis, the CLI build, CHIMERA synthesis, mixing and measurements.
 5. For before/after rap measurements, pass the directories containing the previous and current solo CHIMERA WAVs to `python orchestra/tools/check-flush.py REFERENCE orchestra/songs/cant-flush-this --rap BEFORE_CHIMERA AFTER_CHIMERA`. The script also prints the correlation and paired frame count for every phrase. Use `PREVIOUS_KEYS_JSON` in place of `--rap BEFORE_CHIMERA AFTER_CHIMERA` to reproduce the backing comparisons.
 
-## Rap, call and chant measurements
+## Word onset verification
+
+The first solo render placed the median CTC attack 30 ms late for lead and
+40 ms late for calls. The timed speech planner now starts moving the mouth
+that much earlier. The score, karaoke and guest word labels retain the
+source cue times. The lead also performs the hook.
+
+Figures are median / p90 / maximum absolute error against the original
+stem's CTC onset and the score cue, respectively.
+
+| Section | Tokens | Source error (ms) | Cue error (ms) |
+| --- | ---: | ---: | ---: |
+| Intro (0 s) | 16 | 20.0 / 20.0 / 20.0 | 20.0 / 20.0 / 20.0 |
+| Verse 1 (15.1 s) | 37 | 20.0 / 40.0 / 160.0 | 20.0 / 40.0 / 160.0 |
+| Chorus (28.744 s) | 10 | 20.0 / 48.0 / 120.0 | 20.0 / 48.0 / 120.0 |
+| Verse 2 (37.166 s) | 54 | 20.0 / 40.0 / 60.0 | 20.0 / 40.0 / 60.0 |
+| Chorus (60.82 s) | 18 | 20.0 / 20.0 / 80.0 | 20.0 / 20.0 / 80.0 |
+| Verse 3 (71.02 s) | 37 | 0.0 / 28.0 / 40.0 | 0.0 / 28.0 / 40.0 |
+| Chorus (87.51 s) | 11 | 0.0 / 20.0 / 40.0 | 0.0 / 20.0 / 40.0 |
+| Angelic Bridge (94.67 s) | 5 | 60.0 / 1304.0 / 1600.0 | 137.5 / 2564.5 / 4052.5 |
+| Verse (108.44 s) | 40 | 20.0 / 20.0 / 60.0 | 20.0 / 20.0 / 60.0 |
+| Outro (125.86 s) | 3 | 20.0 / 20.0 / 20.0 | 20.0 / 20.0 / 20.0 |
+| All | 231 | 20.0 / 40.0 / 1600.0 | 20.0 / 40.0 / 4052.5 |
+
+The aggregate cue errors meet the 30 ms median and 60 ms p90 targets. The
+first “I” in Verse 1, “(Oh” in the first chorus and “Can’t” after “man)” in the
+middle chorus remain outliers. The source alignment of
+some quick ad-libs and repeated hooks is low-confidence.
+
+<details>
+<summary>All CTC onset errors over 60 ms</summary>
+
+| Token # | Word | Cue (s) | Render − source (ms) | Render − cue (ms) |
+| ---: | --- | ---: | ---: | ---: |
+| 17 | I | 15.11250 | -160.0 | -160.0 |
+| 57 | (Oh | 30.51250 | +120.0 | +120.0 |
+| 126 | Can’t | 65.20250 | -80.0 | -80.0 |
+| 184 | Ahhhhhhhhhhh, | 94.68000 | -860.0 | +332.5 |
+| 185 | Ahhhhh! | 97.17000 | -1600.0 | -137.5 |
+| 186 | Ahhhhhhhhehhhaaaahhhhhhh! | 101.84000 | +60.0 | +4052.5 |
+
+</details>
+
+The bridge's CTC paths often put letters well inside sustained vowels. In
+the synthesized bridge solo, 5 ms RMS windows crossed 0.05 amplitude at
+0, 15 and 0 ms relative to the three vowel cues, after the preceding troughs.
+That envelope check is independent of the CTC estimates in the table.
+
+The browser check matched all 231 score and guest cue intervals. Thirteen
+exact render-mode captures checked the highlight and guest label with a
+1.5 s pre-roll, including a check on the first 60 fps frame at or after each
+cue. Three paused Opus seeks returned identical media and page times.
+Four seeded One-Winged Angel frames matched `84f81be` byte-for-byte.
+Its mix, guest files, score and traces also matched.
+
+## Earlier rap, call and chant measurements
 
 Both versions were measured from their solo CHIMERA WAVs against the same vocal stem. Syllable onset F1 uses detected acoustic attacks as a proxy, matched within 70 ms inside the lyric windows. Contour correlation is Pearson’s r on simultaneous voiced frames in semitones at the original song times. The table averages eligible phrases equally. Steady f0 is the share of synthesized voiced frames within a fully voiced, approximately 80 ms window spanning less than half a semitone.
 
