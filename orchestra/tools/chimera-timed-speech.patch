@@ -1,0 +1,160 @@
+--- a/crates/chimera-cli/src/render.rs
++++ b/crates/chimera-cli/src/render.rs
+@@ -6,7 +6,7 @@
+ use chimera::anatomy::human::{ArticKey, BodyMix, N_ARTIC};
+ use chimera::analysis::pitch::{YinOpts, yin_pitch};
+ use chimera::control::beat_player::BeatPlayer;
+-use chimera::control::score::Gesture;
++use chimera::control::score::{ControlKey, Gesture, GestureScore, Targets};
+ use chimera::creatures::types::ParamRole;
+ use chimera::creatures::voice::CreatureVoice;
+ use chimera::creatures::{CREATURES, creature_by_id};
+@@ -25,7 +25,7 @@
+ use chimera::phonetics::mandarin::{MandarinLexicon, is_han};
+ use chimera::phonetics::syllables::{Lang, lyrics_in, lyrics_to_syllables};
+ use chimera::phonetics::turkish;
+-use chimera::phonetics::{Intonation, Plan, Syllable};
++use chimera::phonetics::{Intonation, Plan, Segment, Syllable};
+ use chimera::voice::human_voice::{HumanVoice, SCOPE_POINTS, SourcePatch, VoiceTelemetry};
+ use std::io::Read;
+ use std::time::Instant;
+@@ -555,7 +555,8 @@
+ /// sync; `--tele` writes the voice's whole telemetry over time (see `TeleRecorder`), which the
+ /// app's duet page replays on a 3D head. The melody file may give `"syllables"` (IPA
+ /// onset/nucleus/coda per sounding note, optional `"pitch"` bends) instead of `"lyrics"`: a
+-/// language front end's output (docs/language-front-ends.md).
++/// language front end's output (docs/language-front-ends.md). A `speech` array uses the
++/// English speech planner with absolute syllable intervals and sampled f0 instead.
+ pub fn notes(ctx: &Ctx, a: &[String]) -> Result<(), String> {
+     let mut artic_out: Option<String> = None;
+     let mut tele_out: Option<String> = None;
+@@ -577,6 +578,11 @@
+     let b = body(body_name)?;
+     let text = std::fs::read_to_string(input).map_err(|e| format!("{input}: {e}"))?;
+     let j: serde_json::Value = serde_json::from_str(&text).map_err(|e| format!("{input}: {e}"))?;
++    if let Some(speech) = j.get("speech") {
++        let phrases = serde_json::from_value(speech.clone()).map_err(|e| format!("speech: {e}"))?;
++        let (voice, end, syllables) = timed_speech(phrases, body_name)?;
++        return write_tracked(ctx, &out_name, body_name, voice, end, syllables, artic_out, tele_out);
++    }
+     let bpm = j["bpm"].as_f64().ok_or("bpm missing")?;
+     let vibrato = j["vibrato"].as_f64().unwrap_or(35.0);
+     let raw: Vec<[f64; 2]> = serde_json::from_value(j["notes"].clone()).map_err(|e| format!("notes: {e}"))?;
+@@ -632,6 +638,106 @@
+         t += n[1] * beat;
+     }
+     flush(&mut phrase, start, &mut v, &mut end);
++    write_tracked(ctx, &out_name, body_name, v, end, sounding, artic_out, tele_out)
++}
++
++#[derive(serde::Deserialize)]
++struct SpeechPhrase {
++    start: f64,
++    syllables: Vec<SpeechSyllable>,
++    // Equally spaced f0 targets in Hz, starting at the first phoneme.
++    pitch: Vec<f64>,
++    hop: f64,
++}
++
++#[derive(serde::Deserialize)]
++struct SpeechSyllable {
++    start: f64,
++    end: f64,
++    accent: f64,
++    ipa: Syllable,
++}
++
++fn timed_speech(phrases: Vec<SpeechPhrase>, body_name: &str) -> Result<(HumanVoice, f64, usize), String> {
++    if phrases.is_empty() {
++        return Err("no timed speech phrases".into());
++    }
++    let mut voice = HumanVoice::new(FS, body(body_name)?, 2);
++    voice.set_source(&SourcePatch {
++        f0: Some(112.0), pressure: Some(10.0), tension: Some(0.67),
++        vibrato_depth: Some(0.0), drift: Some(0.0), ..Default::default()
++    });
++    let mut end = 0.0_f64;
++    let mut count = 0;
++    let mut scheduled = 0;
++    let rate = 1.65;
++    for phrase in phrases {
++        if phrase.start < 0.06 || phrase.hop <= 0.0 || phrase.pitch.is_empty()
++            || phrase.pitch.iter().any(|hz| *hz <= 0.0) || phrase.syllables.is_empty()
++        {
++            return Err("invalid timed speech phrase".into());
++        }
++        let mut segments = Vec::new();
++        let mut accents = Vec::new();
++        let mut cursor = phrase.start;
++        for SpeechSyllable { start, end, accent, ipa } in phrase.syllables {
++            if start < cursor - 1e-6 || end <= start {
++                return Err(format!("invalid speech syllable at {start}"));
++            }
++            if start - cursor > 1e-6 {
++                segments.push(Segment { dur: Some((start - cursor) * rate), ..Segment::new("_") });
++                if start - cursor >= 0.035 {
++                    accents.push(Gesture::new(cursor, start - 0.016, 0.008, 0.016, 5.0,
++                        Targets::default().with(ControlKey::BREATH, 0.05)));
++                }
++            }
++            let duration = end - start;
++            let consonants = ipa.onset.len() + ipa.coda.len();
++            let consonant = (duration / (consonants as f64 + 1.15)).min(0.042);
++            let vowel = duration - consonant * consonants as f64;
++            let nucleus = start + consonant * ipa.onset.len() as f64;
++            let mut phones = ipa.onset;
++            let vowel_index = phones.len();
++            phones.push(ipa.nucleus);
++            phones.extend(ipa.coda);
++            let last = phones.len() - 1;
++            segments.extend(phones.into_iter().enumerate().map(|(i, mut phone)| {
++                phone.dur = Some(rate * if i == vowel_index { vowel } else { consonant });
++                phone.word_end = Some(i == last && ipa.word_end);
++                phone
++            }));
++            // The pulse crests near the vowel attack, then releases into the rhyme.
++            accents.push(Gesture::new(nucleus, nucleus + vowel.min(0.018), 0.018, vowel.min(0.075),
++                3.0, Targets::default().with(ControlKey::BREATH, accent)));
++            count += 1;
++            cursor = end;
++        }
++        let mut plan = plan_utterance(&segments, &PlanOptions {
++            body: body_name.into(), t0: phrase.start - 0.06, rate: Some(rate),
++            english_speech: true, ..Default::default()
++        });
++        plan.gestures.retain(|g| !g.targets.has(ControlKey::F0));
++        for (i, hz) in phrase.pitch.into_iter().enumerate() {
++            // The physical model glides toward a pitch target over about 30 ms.
++            let t = phrase.start + i as f64 * phrase.hop - 0.02;
++            plan.gestures.push(Gesture::new(t, t, phrase.hop, phrase.hop, 8.0,
++                Targets::default().with(ControlKey::F0, hz)));
++        }
++        plan.gestures.extend(accents);
++        scheduled += plan.gestures.len();
++        if scheduled > GestureScore::CAPACITY {
++            return Err("timed speech exceeds the gesture score capacity".into());
++        }
++        voice.schedule(&plan.gestures);
++        end = end.max(plan.end);
++    }
++    Ok((voice, end, count))
++}
++
++fn write_tracked(
++    ctx: &Ctx, out_name: &str, body_name: &str, mut v: HumanVoice, end: f64,
++    sounding: usize, artic_out: Option<String>, tele_out: Option<String>,
++) -> Result<(), String> {
+     let n = js_round(FS * (end + 0.4)) as usize;
+     let mut out = vec![0f32; n];
+     let (frames, rec) = if artic_out.is_some() || tele_out.is_some() {
+@@ -640,8 +746,8 @@
+         render_blocks(&mut v, &mut out);
+         (Vec::new(), None)
+     };
+-    ctx.write_wav(&out_name, &out)?;
+-    println!("{out_name}: {} s, peak {}, {} notes", fixed(n as f64 / FS, 2), fixed(peak(&out), 3), sounding);
++    ctx.write_wav(out_name, &out)?;
++    println!("{out_name}: {} s, peak {}, {} scored events", fixed(n as f64 / FS, 2), fixed(peak(&out), 3), sounding);
+     if let Some(path) = &artic_out {
+         let j = serde_json::json!({"rate": ARTIC_RATE, "body": body_name, "keys": ArticKey::NAMES, "frames": frames});
+         std::fs::write(path, j.to_string()).map_err(|e| format!("{path}: {e}"))?;

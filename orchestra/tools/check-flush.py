@@ -70,6 +70,87 @@ def vocal_stats(source, rendered, previous, mask):
                 after_onset_f1=onset_f1(ref, estimates))
 
 
+def rap_measurements(reference, score, before, after):
+    """Compare both acoustic CHIMERA renders with the same private vocal stem."""
+    def read_male_tracks(directory):
+        tracks = []
+        for part in ("lead", "calls"):
+            wave, sr = sf.read(directory / f"flush-{part}.wav", dtype="float32")
+            tracks.append(signal.resample_poly(wave, audio.SR, sr))
+        mixed = np.zeros(max(map(len, tracks)), dtype=np.float32)
+        for track in tracks:
+            mixed[:len(track)] += track
+        return mixed
+
+    def features(wave):
+        pitch, confidence, rms = voice_pitch(wave)
+        return pitch, confidence, rms, attacks(wave)
+
+    source = features(audio.load(reference / "stems/vocals.wav"))
+    versions = [features(read_male_tracks(path)) for path in (before, after)]
+    size = min(len(source[0]), *(len(version[0]) for version in versions))
+    times = STEP * np.arange(size)
+    src_pitch, src_confidence, src_rms, src_onsets = source
+    src_voiced = (src_confidence[:size] > 0.73) & (src_rms[:size] > 0.012)
+    lyrics = json.loads((score / "data/form.json").read_text())["lyrics"]
+    masks, phrases = {}, {}
+    aside = False
+    for word in lyrics:
+        aside |= word["text"].startswith("(")
+        line = word["line"].lower()
+        call = aside or line.startswith(("stop,", "stop.", "no flow."))
+        aside &= ")" not in word["text"]
+        if word["label"] == "ANGELIC BRIDGE" and not call:
+            continue
+        if call:
+            role = "calls"
+        elif any(hook in line for hook in ("can't flush this", "can’t flush this")):
+            role = "chant"
+        else:
+            role = "verse" if word["label"].startswith("VERSE") else "intro"
+        start = word["t"] - 0.03
+        end = word["t"] + word["dur"] + 0.03
+        span = (times >= start) & (times < end)
+        masks.setdefault(role, np.zeros(size, dtype=bool))[:] |= span
+        key = (role, word["phrase"], word["label"])
+        phrases.setdefault(key, np.zeros(size, dtype=bool))[:] |= span
+
+    def selected(onsets, mask):
+        indices = np.rint(onsets / STEP).astype(int)
+        return onsets[(indices < size) & mask[np.minimum(size - 1, indices)]]
+
+    for role, mask in masks.items():
+        details = [[] for _ in versions]
+        totals = []
+        for i, (pitch, confidence, rms, onsets) in enumerate(versions):
+            pitch = pitch[:size]
+            voiced = (confidence[:size] > 0.65) & (rms[:size] > 0.004)
+            paired = src_voiced & voiced
+            for (kind, phrase, label), span in phrases.items():
+                if kind != role:
+                    continue
+                valid = span & paired
+                x, y = src_pitch[:size][valid], pitch[valid]
+                correlation = float(np.corrcoef(x, y)[0, 1]) if len(x) >= 12 and min(x.std(), y.std()) > 0.05 else None
+                details[i].append(dict(phrase=phrase, label=label, frames=len(x), correlation=correlation))
+            # Count voiced frames centered on a fully voiced ~80 ms window with <50 cents of movement.
+            voiced_window = np.lib.stride_tricks.sliding_window_view(voiced, 9).all(axis=1)
+            pitch_window = np.lib.stride_tricks.sliding_window_view(pitch, 9)
+            steady = np.pad(voiced_window & (np.ptp(pitch_window, axis=1) < 0.5), 4)
+            ref, est = selected(src_onsets, mask), selected(onsets, mask)
+            correlations = [row["correlation"] for row in details[i] if row["correlation"] is not None]
+            totals.append(dict(
+                onset_f1=onset_f1(ref, est), reference_attacks=len(ref), detected_attacks=len(est),
+                mean_phrase_correlation=float(np.mean(correlations)) if correlations else None,
+                steady_f0_share=float(steady[voiced & mask].mean()),
+                voiced_overlap=float(voiced[src_voiced & mask].mean()),
+                median_hz=float(440 * 2 ** ((np.median(pitch[voiced & mask]) - 69) / 12)),
+            ))
+        print(role, json.dumps(dict(before=totals[0], after=totals[1])))
+        for before_phrase, after_phrase in zip(*details):
+            print("phrase", json.dumps(dict(role=role, before=before_phrase, after=after_phrase)))
+
+
 def keys_stats(notes, cqt, lower=48, upper=84):
     """Use the strongest local peak of the backing stem as a monophonic proxy."""
     band = cqt[lower - 24:upper - 23]
@@ -87,8 +168,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("reference", type=Path)
     p.add_argument("score", type=Path)
-    p.add_argument("old_keys", type=Path)
+    p.add_argument("old_keys", type=Path, nargs="?")
+    p.add_argument("--rap", nargs=2, type=Path, metavar=("BEFORE_CHIMERA", "AFTER_CHIMERA"))
     a = p.parse_args()
+    if a.rap:
+        rap_measurements(a.reference, a.score, *a.rap)
+        return
+    if a.old_keys is None:
+        p.error("provide old_keys or --rap")
     parts = a.score / "parts"
     cqt, _ = stem_cqt(str(a.reference / "stems/other.wav"))
     old_keys = load_notes(a.old_keys)
