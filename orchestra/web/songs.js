@@ -33,7 +33,8 @@ export const SONGS = {
     // the eleven edge tiles (the vocal valves and the Asides play on stage without one)
     tiles: ["riff", "rhythm", "solo", "cb", "bd", "snare", "cym", "thunder-body", "thunder-lead", "thunder-scream", "thunder-gang"],
     guestDb: -1.2, // the guests sit ~6 LU further forward against the band than the record's vocals (section-levels.py)
-    guestTrimDb: { "thunder-gang": 1.7, "thunder-aside": 1.4, "thunder-scream": -4, "thunder-gang2": -3, "thunder-gang3": -4, "thunder-gang4": -4, "thunder-gang5": -9 }, // section balance against the record (section-levels.py)
+    guestTrimDb: { "thunder-gang": 1.7, "thunder-aside": 1.4, "thunder-scream": -4, "thunder-gang2": -3, "thunder-gang3": -4, "thunder-gang4": -2.5, "thunder-gang5": -9 }, // section balance against the record (section-levels.py)
+    pan: { riff2: -0.85, riff3: 0.85 },
     ceilingDb: -3,
     fixedSlots: true,
     lyricLabel: "THUNDERSTRUCK",

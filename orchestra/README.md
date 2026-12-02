@@ -4,7 +4,7 @@ Twenty-four physically modelled fart synthesisers perform *One-Winged Angel* in 
 
 The song menu also offers *Can't Flush This*, an eight-valve arrangement for kick, snare, hi-hat, bass, synth keys, lead rap and two hook singers. The performance uses the same physical synthesis engine and live stage, with timed lyrics.
 
-*Thunderstruck* is an eleven-valve rock band (riff, rhythm and lead guitars, bass, kick, snare, cymbals and four vocal valves), with nine CHIMERA singers performing the lyrics on forced-aligned word times.
+*Thunderstruck* is a thirteen-valve rock band (riff with two doubles, rhythm and lead guitars, bass, kick, snare, cymbals and four vocal valves), with nine CHIMERA singers performing the lyrics on forced-aligned word times.
 
 **Watch:** https://shrillfarttonic.com
 
@@ -49,6 +49,7 @@ Use `ORCH_W` to point the renderer at a scratch directory. The default for this 
 
 - *Thunderstruck* is a parody homage, non-commercial, to AC/DC's recording (1990), written by Angus Young and Malcolm Young. No original audio is used or shipped.
 
+- Musical director and vocal coach: raiscan ([GitHub](https://github.com/raiscan), [X](https://x.com/raiscan)), who directed the sync, balance, arrangement and camera by ear and sang the guide vocal behind *Thunderstruck*'s gang.
 - Recital groundwork: dom ([StrafingDog](https://github.com/StrafingDog)).
 - Special guests: [CHIMERA](https://www.chimera.audio/) by Jameson Hodge (MIT). Its renderer and engine are bundled in `web/chimera-heads.js` and `web/media/chimera.wasm`; see `tools/chimera-heads/CHIMERA-LICENSE`.
 - The Fig. 2 plate started from the FartBench reference site.

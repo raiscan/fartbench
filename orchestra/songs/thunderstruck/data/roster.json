@@ -61,6 +61,36 @@
       "stem": "guitars"
     },
     {
+      "id": "riff2",
+      "name": "Riff left",
+      "section": "strings",
+      "range": [
+        52,
+        79
+      ],
+      "voice": {
+        "preset": "reveille",
+        "breath": 0.06,
+        "decay": 0.1
+      },
+      "stem": "guitars"
+    },
+    {
+      "id": "riff3",
+      "name": "Riff right",
+      "section": "strings",
+      "range": [
+        52,
+        79
+      ],
+      "voice": {
+        "preset": "reveille",
+        "breath": 0.06,
+        "decay": 0.1
+      },
+      "stem": "guitars"
+    },
+    {
       "id": "rhythm",
       "name": "Rhythm guitar",
       "section": "strings",

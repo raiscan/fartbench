@@ -93,7 +93,7 @@ function flushCameraScore(meta) {
 const THUNDER_SCALE = 1.08;
 const THUNDER_SEATING = seatRows([
   { tier: 0, r: 3.12, scale: 1.0 * THUNDER_SCALE, angles: [-60, -30, 30, 60], ids: ["rhythm", "riff", "solo", "cb"] },
-  { tier: 1, r: 5.75, scale: 1.1 * THUNDER_SCALE, step: 26, ids: ["cym", "bd", "snare"] },
+  { tier: 1, r: 5.75, scale: 1.1 * THUNDER_SCALE, angles: [-70, -26, 0, 26, 70], ids: ["riff2", "cym", "bd", "snare", "riff3"] },
   { tier: 2, r: 8.7, scale: 1.12 * THUNDER_SCALE, angles: [-30, -10, 10, 30], ids: ["alto", "ten", "rasp", "sop"] },
 ]);
 const THUNDER_GUEST_SEATS = [

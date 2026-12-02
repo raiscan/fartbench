@@ -13,7 +13,7 @@ Nine CHIMERA guests sing the lyric sheet. Every word in `data/form.json` names i
   - **Body** (`thunder-body`): the male body an octave down, a little smoother. It carries the words, and doubles the “It's alright” breakdown.
   - **Scream** (`thunder-scream`): the female body again at the sung pitch, breathier and rougher, 4 dB down. It joins on every chorus and “Thunderstruck” line and on the verses' rhyme words (63 of 176 lead words), and stays out of the rest of the verses.
   - Each has its own source, a few milliseconds and cents of deterministic scatter per word (`human` in `tools/chimera-rock.ts`), and its own place in the stereo picture. Body has its own tract; Lead and Scream share one.
-- **Gang** (`thunder-gang` and `thunder-gang2`–`5`): five singers, four male bodies in unison and one female body an octave up, each with its own source, timing and tuning scatter and amount of bend, chanting “Thunder!” and the “(ah-ah, ah-ah-ah)” calls. The record's crowd has no steady pitch to transcribe: its strong G♯5–B5 band is the vowel's resonance. The notes and bends instead come from a guide vocal sung over the record (medians over seven calls and ten “Thunder!”s; only the numbers were kept) and hold as fixed contours (`contour`). The calls are D3, a scoop to D3, E3, a glide to F♯3 and a long fall; where the lead joins in bar 115 the record traces the same shape in the same octave within about a semitone. “Thunder!” starts on A3 and drops off a fifth and more; nothing on the stem confirms that pitch. The opening calls grow from the first to the last, as on the stem, set so each sits near the record's balance with the band. Every “ah” has its own onset (`starts`) on its beat, the mouths move early (`attackLead`, `nudge`) and the chorus's timing scatter is quartered there; the word used to be split evenly, so the longer tail after the solo dragged its “ah”s off the beat. After the solo Body joins the calls, and the last “ah” is held 0.35 s longer. A raspy fart valve (`rasp`) plays the same notes and bends behind them. Lead, Body and Asides join the four “Thunder!”s after the opening calls stop.
+- **Gang** (`thunder-gang` and `thunder-gang2`–`5`): five singers, four male bodies and one female body an octave up, in unison on the “ah”s; on “Thunder!” each has its own key (0, +1.7 and −2.3 semitones, and −1.2 for the octave), and the fourth shouts it higher with a voice crack (`CRACK`), each with its own source, timing and tuning scatter and amount of bend, chanting “Thunder!” and the “(ah-ah, ah-ah-ah)” calls. The record's crowd has no steady pitch to transcribe: its strong G♯5–B5 band is the vowel's resonance. The notes and bends instead come from a guide vocal sung over the record (medians over seven calls and ten “Thunder!”s; only the numbers were kept) and hold as fixed contours (`contour`). The calls are D3, a scoop to D3, E3, a glide to F♯3 and a long fall; where the lead joins in bar 115 the record traces the same shape in the same octave within about a semitone. “Thunder!” starts on A3 and drops off a fifth and more; nothing on the stem confirms that pitch. The opening calls grow from the first to the last, as on the stem, set so each sits near the record's balance with the band. Every “ah” has its own onset (`starts`) on its beat, the mouths move early (`attackLead`, `nudge`) and the chorus's timing scatter is quartered there; the word used to be split evenly, so the longer tail after the solo dragged its “ah”s off the beat. After the solo Body joins the calls, and the last “ah” is held 0.35 s longer. A raspy fart valve (`rasp`) plays the same notes and bends behind them. Lead, Body and Asides join the four “Thunder!”s after the opening calls stop.
 - **Asides** (`thunder-aside`) sings “Yeah”, “Ow”, “(whoa, baby, baby)” and the “Said, yeah, it's alright / We're doin' fine” breakdown at the stem's pitch, in the female body; Lead, Body and the whole gang sing the breakdown with it, the gang 6 dB down and its men an octave below. It no longer uses CHIMERA's `fry`: that setting put the rendered pitch 2.6 semitones below its target.
 
 The lead and the asides follow the stem's *notes* rather than its raw pitch contour (`notes` in `tools/chimera-speech.ts`). The stem's autocorrelation pitch flips an octave on rasp, consonants and bass bleed. The old lead's target jumped by more than 2.5 semitones between adjacent 10 ms frames 301 times inside phrases. One Viterbi path per phrase over semitones in A♭4–G♯5 now folds flips back once, ignores anything further out, prefers B minor pentatonic plus the A chord's C♯, and drops short leaping runs. A third of the stem's own deviation from each note is kept, up to 0.8 semitone, so bends survive. No voice's target now has such a jump.
@@ -120,28 +120,28 @@ An earlier Opus mix (before the nine-singer cast) was checked as well; the check
 
 ## Levels
 
-`tools/section-levels.py` compares each section's vocal-to-backing loudness (BS.1770, gated) in the original stems against our dry guest and band buses, which `render.ts` writes beside the mix. The record's vocal sits 3.6–7.6 LU under the band. The guests sit up to 5.9 LU further forward than that (`guestDb: −1.2`, raised 3 dB by ear), so the synthesized words stay intelligible over the fart band. The section-to-section shape follows the record within ±1.7 LU.
+`tools/section-levels.py` compares each section's vocal-to-backing loudness (BS.1770, gated) in the original stems against our dry guest and band buses, which `render.ts` writes beside the mix. The record's vocal sits 3.6–7.6 LU under the band. The guests sit up to 6.2 LU further forward than that (`guestDb: −1.2`, raised 3 dB by ear), so the synthesized words stay intelligible over the fart band. The section-to-section shape follows the record within ±1.9 LU.
 
 The trims in `songs.js` and the per-section word levels in `tools/chimera-rock.ts` follow this table, measured on the shipped mix.
 
 | Section | Original vocal − backing (LU) | Ours (LU) | Ours − original (LU) |
 | --- | ---: | ---: | ---: |
-| Intro | -2.7 | -0.1 | +2.6 |
-| Thunder! | -6.5 | -2.4 | +4.1 |
+| Intro | -2.7 | -0.2 | +2.5 |
+| Thunder! | -6.5 | -2.3 | +4.2 |
 | Verse 1 | -3.6 | +0.3 | +3.9 |
-| Chorus 1 | -7.6 | -2.3 | +5.3 |
-| Verse 2 | -4.1 | +1.8 | +5.9 |
-| Chorus 2 | -7.3 | -2.4 | +4.9 |
-| Bridge | -5.4 | -1.6 | +3.8 |
+| Chorus 1 | -7.6 | -1.7 | +5.9 |
+| Verse 2 | -4.1 | +2.1 | +6.2 |
+| Chorus 2 | -7.3 | -2.2 | +5.1 |
+| Bridge | -5.4 | -1.7 | +3.7 |
 | Chorus 3 | -5.2 | -0.2 | +5.0 |
-| It's Alright | -4.4 | +0.8 | +5.2 |
-| Final Chorus | -4.3 | +1.2 | +5.5 |
+| It's Alright | -4.4 | +1.3 | +5.7 |
+| Final Chorus | -4.3 | +1.0 | +5.3 |
 
-The 292.05 s master measures −15.2 LUFS integrated. Its limiter ceiling is −3 dBFS (`ceilingDb`), which keeps the Opus encode at −1.7 dBTP; the master WAV peaks at −2.4 dBTP.
+The 292.05 s master measures −15.2 LUFS integrated. Its limiter ceiling is −3 dBFS (`ceilingDb`), which keeps the Opus encode at −1.4 dBTP; the master WAV peaks at −2.4 dBTP.
 
 ## Stage and camera
 
-The eleven band valves and the nine CHIMERA plates sit on the orchestra's riser arcs at 1.08× the orchestra's card size (`THUNDER_SCALE` in `web/layout.js`):
+The thirteen band valves and the nine CHIMERA plates sit on the orchestra's riser arcs at 1.08× the orchestra's card size (`THUNDER_SCALE` in `web/layout.js`):
 
 - Downstage: the three lead singers side by side at 0.8 scale, Body left, Lead centre, Scream right. At that height the wide shots still see the guitars over them.
 - Floor: rhythm, riff, lead guitar and bass.

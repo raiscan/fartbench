@@ -19,6 +19,7 @@ export type Guest = {
   // A stacked singer's own small timing (s) and tuning (cents) scatter, fixed per word by `seed`.
   human?: { time: number; cents: number; seed: number };
   shift?: number; // semitones added to a delivery's contour, for a singer an octave away
+  keys?: Record<string, number>; // and to one delivery's, for a singer shouting it in a key of their own
 };
 export type Cast = { guest: number; delivery: string };
 export type Delivery = {
@@ -291,7 +292,7 @@ export function speechMelodies(cli: string, cwd: string, controlFile: string, wo
   for (const [phrase, { delivery, guest }] of speechGroups) {
     const d = style.deliveries[delivery], human = style.guests[guest].human;
     const { out, centre } = registers.get(delivery)!;
-    phrase.pitch = speechPitch(phrase, d, out, frames, hop, centre, human?.cents, human?.seed, style.guests[guest].shift);
+    phrase.pitch = speechPitch(phrase, d, out, frames, hop, centre, human?.cents, human?.seed, (style.guests[guest].shift ?? 0) + (style.guests[guest].keys?.[delivery] ?? 0));
     // CTC word onsets trail the scored gestures: allow the mouth to move beforehand.
     const attackLead = Math.min(phrase.start, d.attackLead);
     phrase.start -= attackLead;

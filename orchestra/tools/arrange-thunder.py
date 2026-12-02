@@ -21,6 +21,11 @@ RIFF_TEMPLATES = {
     "B2": [7, 0, 4, 0, 5, 0, 4, 0, 5, 0, 4, 0, 5, 0, 4, 0],
 }
 
+# How far the riff sits under its intro level (dB) up to each bar: the contrast of its notes' harmonics between the
+# slots where they are played and not, on the guitars stem. Where the chords hide it the estimate is only a ceiling,
+# and the riff is kept 4-8 dB above it so that it can still be heard.
+RIFF_LEVELS = [(60, -4), (84, -5.5), (90, -4.5), (98, -6), (106, -3.5), (114, -11), (124, -4), (148, -7.5), (156, -6.5)]
+
 OUTRO_RIFF = [
     ([280.11, 280.38, 280.64, 280.91, 281.16, 281.43, 281.69, 281.93, 282.18, 282.42, 282.67, 282.93, 283.2, 283.46, 283.73, 284.0], 284.27),
     ([284.28, 284.55, 284.83, 285.13, 285.43, 285.74, 286.05, 286.36, 286.67, 286.98, 287.3, 287.63, 287.97, 288.31, 288.65, 289.0], 289.28),
@@ -45,7 +50,7 @@ def write_json(path: Path, content):
     path.write_text(json.dumps(content, indent=1, ensure_ascii=False) + "\n")
 
 
-def event(t, dur, midi, vel, art=None, bend=None):
+def event(t, dur, midi, vel, art=None, bend=None, gain=None):
     d = {
         "t": round(float(t), 4),
         "dur": round(float(dur), 4),
@@ -54,6 +59,8 @@ def event(t, dur, midi, vel, art=None, bend=None):
     }
     if art:
         d["art"] = art
+    if gain:  # times the velocity, without its pressure
+        d["gain"] = gain
     if bend:  # (position 0..1, semitones) points along the note
         d["bend"] = [[round(x, 3), round(y, 2)] for x, y in bend]
     return d
@@ -345,7 +352,8 @@ def arrange_riff_guitar(data, beats, downbeats, duration):
         riff_bars.add(bar_i)
         tmpl = RIFF_TEMPLATES["B1" if bar_i % 2 == 0 else "B2"]
         bar = bar_i + 1
-        level = 0.56 if 107 <= bar <= 122 else 0.7
+        level = next(db for last, db in RIFF_LEVELS if bar <= last)
+        level = 0.92 * 10 ** (level / 20)
         for idx_s, fret in enumerate(tmpl):
             tb0, tb1 = float(beats[bar_i * 4 + idx_s // 4]), float(beats[bar_i * 4 + idx_s // 4 + 1])
             t0 = tb0 + (idx_s % 4) / 4 * (tb1 - tb0) + (0.018 if idx_s % 2 else 0.008)
@@ -372,6 +380,20 @@ def arrange_riff_guitar(data, beats, downbeats, duration):
             riff_notes[i]["dur"] = round(max(0.045, max_dur), 4)
     riff_notes = [n for n in riff_notes if n["t"] < duration - 0.02 and n["dur"] >= 0.035]
     return riff_notes, sorted(riff_bars)
+
+
+DOUBLES_FROM = 66  # the bar after the first chorus
+
+
+def arrange_riff_double(riff, downbeats, side):
+    """A backup for the riff from the first chorus's end: the same notes a few milliseconds and cents off, so the
+    two of them, one in each channel, roughen it without smearing."""
+    start, out = float(downbeats[DOUBLES_FROM - 1]) - 0.02, []
+    for k, n in enumerate(n for n in riff if n["t"] >= start):
+        late = 0.004 * side + 0.003 * float(np.sin(k * 12.9898 + side * 78.233))
+        cents = 5 * side + 4 * float(np.sin(k * 4.1 + side))
+        out.append(event(n["t"] + late, n["dur"], n["midi"], n["vel"], art="riff", bend=[(0, cents / 100), (1, cents / 100)]))
+    return out
 
 
 def arrange_rhythm_guitar(data, beats, downbeats, duration):
@@ -493,6 +515,32 @@ SOLO = [
 ]
 
 
+SCOOP = 2.4  # semitones, from C#5 up; nothing at D4
+
+# The bent lead over the last choruses (4:12-4:39), not in the tab: start, end and pitch (MIDI, over time) of each note,
+# read off the moving ridge that stands out of the chords' steady partials on the guitars stem.
+LEAD = [
+    (252.20, 252.34, [78]), (252.35, 252.49, [74.1, 74.5]), (252.50, 252.84, [75.8, 76.2, 76.2]), (252.85, 252.98, [74.3, 74.7]),
+    (252.99, 253.74, [71.1, 71.2, 72.2, 71, 72.2, 71, 72.6, 71, 72.9, 71]), (253.75, 254.08, [71.3, 69.5, 66.5, 64.5]),
+    (255.74, 256.50, [74.3, 75.2, 76, 76.3, 76.6, 77.4, 77.4]), (256.52, 256.67, [74.1]), (256.68, 256.76, [69]), (256.77, 256.88, [71]),
+    (257.00, 257.48, [73.5, 74.1, 74.1, 73.7, 73.2]), (257.49, 257.55, [71]), (257.56, 257.83, [69]), (257.84, 258.02, [71.3]), (258.12, 258.32, [71.4]),
+    (259.27, 260.06, [78, 80.2, 80.6, 80.9, 81.1, 81.3]), (260.10, 260.25, [78]), (260.26, 260.39, [77.2]), (260.40, 260.60, [76.1]),
+    (260.62, 260.76, [74.2]), (260.77, 260.92, [75.2, 76]), (260.94, 261.28, [76.1]), (261.30, 261.65, [75.9]), (261.66, 261.90, [74.1, 73.9, 75.2]),
+    (262.04, 262.22, [74.5, 75.3, 74]), (263.22, 263.86, [78.1]), (264.08, 264.72, [76.4, 77.2, 77.8, 78, 78]), (264.75, 265.36, [76.3, 76.9, 77.6, 77.9, 78.3]),
+    (265.40, 265.60, [76.6, 77.4]), (265.65, 265.85, [78]), (265.86, 266.08, [81]), (266.10, 266.40, [78]), (266.44, 266.61, [77.2, 77.8]), (266.62, 266.69, [81]),
+    (266.70, 266.84, [77.3]), (266.85, 266.92, [81]), (266.93, 267.05, [78]), (267.06, 267.14, [81]), (267.50, 267.60, [77.2]), (267.62, 267.82, [78]),
+    (268.34, 268.43, [74.5, 75]), (268.44, 268.94, [71.5, 71.2, 71.1]), (268.95, 269.18, [74.2, 74.4, 75.4]), (269.24, 269.42, [76.3]), (269.48, 269.71, [77.7, 77.2, 76, 76]),
+    (269.72, 269.81, [74.4]), (269.82, 269.99, [71.1]), (270.00, 270.09, [76.2]), (270.10, 270.17, [78]), (270.18, 270.24, [81]), (270.25, 270.37, [76.2]),
+    (270.38, 270.71, [74.2, 74.4, 74.9, 74.2, 74.9, 74.2]), (270.72, 270.82, [70.3]), (270.84, 270.96, [76.4]), (270.97, 271.11, [77.5, 77.8]), (271.12, 271.26, [81.1]),
+    (271.28, 271.40, [76.5]), (271.45, 271.56, [77.6]), (271.57, 271.66, [81]), (271.68, 271.94, [77.1, 77.5, 78.1]), (271.95, 272.25, [77.6, 78]),
+    (273.10, 273.18, [83.1]), (273.19, 273.25, [80.3]), (273.26, 273.31, [81]), (273.32, 273.39, [78.2]), (273.40, 273.46, [81]), (273.47, 273.55, [82.2]),
+    (273.56, 273.68, [83.3]), (273.69, 273.78, [81]), (273.80, 273.88, [78.1]), (273.90, 274.00, [81.5]), (274.01, 274.16, [83.1]), (274.32, 274.43, [81]),
+    (274.44, 274.51, [83.1]), (274.52, 274.78, [78.1]), (275.00, 275.26, [82.7, 83]), (275.32, 275.45, [79]), (275.46, 275.90, [83.2, 82.6, 83.4, 82.5, 83.2, 82]),
+    (275.97, 276.06, [78]), (276.07, 276.80, [86, 86.3, 87.8, 88.3, 88.5, 88.5, 88.6]), (276.82, 277.06, [86.3, 87.4, 87]), (277.07, 277.23, [83.3]),
+    (277.24, 277.35, [81.1]), (277.36, 277.53, [78.1]), (277.54, 277.78, [76.6, 77.1, 76.4, 76.3]), (277.79, 277.95, [74.6]), (278.06, 278.21, [76.1]),
+    (278.22, 278.34, [71.1]), (278.38, 278.49, [74.4]), (278.50, 278.88, [76.6, 77.4, 77.7, 77.7]), (279.00, 279.30, [77.1, 77.7, 78]),
+]
+
 # The lead guitar's answer in each of the four calls after the solo, as (beat, beats, MIDI, bend): the "ah" tune an
 # octave up, with its long notes on the "ah"s' beats (3 to 7 of the two bars).
 FILL = [(2.5, 0.5, 59, 0), (3, 0.5, 62, 0), (3.5, 0.5, 59, 0), (4, 1, 62, 0), (5, 0.5, 64, 0), (5.5, 0.5, 62, 0),
@@ -512,13 +560,23 @@ def arrange_solo_guitar(downbeats):
         notes += [(beat(bar, b), beat(bar, b + n) - beat(bar, b) - 0.02, midi, up) for b, n, midi, up in FILL]
     t, _, midi, up = notes[-1]
     notes[-1] = (t, FILL_END - t, midi, up)
+    def sound(t, dur, midi, bend, gain=None):
+        """High up the valve speaks flat, by about 2.4 semitones rising away with a 45 ms time constant: on short notes that is
+        most of the note, so the pitch starts as much higher. The gap closes as it speaks."""
+        xs = sorted({0.0, 1.0, *(x for x, _ in bend), *(min(1.0, k / dur) for k in (0.015, 0.03, 0.05, 0.075, 0.1, 0.14, 0.18))})
+        curve = [(x, float(np.interp(x, [q for q, _ in bend], [v for _, v in bend])) + SCOOP * float(np.clip((midi - 62) / 11, 0, 1) * np.exp(-x * dur / 0.045))) for x in xs]
+        return event(t, dur, midi, 0.92, art="solo", bend=curve, gain=gain)
+
     out = []
     for t, dur, midi, up in notes:
-        bend = [(0, 0), (0.5, up), (1, up)] if up else None
+        bend = [(0, 0), (0.5, up), (1, up)] if up else [(0, 0), (1, 0)]
         if not up and dur >= 0.6:  # vibrato at 5.5 Hz after a quarter second
             k = np.arange(0, dur - 0.25, 1 / 22)
             bend = [(0, 0), *(((0.25 + x) / dur, 0.35 * float(np.sin(2 * np.pi * 5.5 * x))) for x in k)]
-        out.append(event(t, dur, midi, 0.92, art="solo", bend=bend))
+        out.append(sound(t, dur, midi, bend))
+    for a, b, pitch in LEAD:
+        midi, line = round(pitch[0]), pitch * 2 if len(pitch) == 1 else pitch
+        out.append(sound(a, b - a, midi, [(k / (len(line) - 1), p - midi) for k, p in enumerate(line)], 2.0))  # the squeaks up there are soft
     return out
 
 
@@ -749,8 +807,10 @@ def main():
         "cym": (drum_parts["cym"], "High-band air flux detection (including quiet intro quarter-note pulse) on 24 kHz drums stem."),
         "cb": (bass_part, "Autocorrelation-guided harmonic comb Viterbi ridge with 8th-note flux re-attack splitting on bass stem."),
         "riff": (riff_part, "Published B-string hammer-on/pull-off tab templates aligned to tracked beat grid and stem-verified on stereo-unmixed right guitar channel to bar 52, then continued on the grid to bar 156, with the slowing outro."),
+        "riff2": (arrange_riff_double(riff_part, downbeats, -1), "The riff from bar 66, a rougher double for the left channel."),
+        "riff3": (arrange_riff_double(riff_part, downbeats, 1), "The riff from bar 66, a rougher double for the right channel."),
         "rhythm": (rhythm_part, "Power-chord template Viterbi tracker with strum-flux onset segmentation on left/mid guitar channels."),
-        "solo": (solo_part, "Published tab pitches and bends for the main solo (Bars 107-114) aligned to the guitars stem; the fills to Bar 123 on the beat grid, with the \"ah\" calls."),
+        "solo": (solo_part, "Published tab pitches and bends for the main solo (Bars 107-114) aligned to the guitars stem; the fills to Bar 123 on the beat grid, with the \"ah\" calls; the bent lead of 252-279 s off the stem's ridge."),
         "ten": (vox_parts["ten"], "Gang chant on the rhythm guitar's root, low octave: beat grid to bar 35, then the verse 1 answers and final 'ah's from the stem's onsets."),
         "alto": (vox_parts["alto"], "Gang chant an octave above ten."),
         "rasp": (rasp_part, "The gang's 'ah' calls on the beat grid, with the guide vocal's notes and bends."),
