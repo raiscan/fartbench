@@ -5,7 +5,8 @@ With --render-dir, open-vowel tokens ("ah-ah", "Ooh"), whose CTC letters have
 no consonant to anchor them, are also timed from each solo render's envelope:
 the first 5 ms RMS frame after the cue's preceding trough that reaches a
 fifth of the word's peak. The summary rows then split consonant words from
-those vowels.
+those vowels. Words with further singers (`with`) get one row per singer, and
+the spread between a word's singers.
 """
 import argparse
 import json
@@ -27,13 +28,15 @@ def vowel_only(text):
     return re.fullmatch(r"[AHOU']+", re.sub(r"[^A-Z']", "", text.upper().replace("’", "'"))) is not None
 
 
-def envelope_onsets(words, render_dir):
+def envelope_onsets(words, render_dir, singers=None):
     rate, hop = 16000, 80
     cache, onsets = {}, {}
     for i, word in enumerate(words):
         if not vowel_only(word["text"]):
             continue
-        voice = word["voice"]
+        voice = singers[i] if singers else word["voice"]
+        if voice is None:
+            continue
         if voice not in cache:
             pcm = subprocess.check_output(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", str(render_dir / f"{voice}.wav"),
                                            "-ac", "1", "-ar", str(rate), "-f", "f32le", "-"])
@@ -59,6 +62,7 @@ def main():
     args = parser.parse_args()
     form, source, rendered = (json.loads(path.read_text()) for path in (args.form, args.source, args.rendered))
     words = form["lyrics"]
+    rendered, stack = rendered[:len(words)], rendered[len(words):]
     for i, (word, original, synth) in enumerate(zip(words, source, rendered, strict=True)):
         assert i == original["index"] == synth["index"]
         assert word["text"] == original["text"] == synth["text"]
@@ -88,6 +92,25 @@ def main():
         print(f"| Open vowels, envelope onset | {len(envelope)} | — | {stats(envelope)} |")
     else:
         print(f"| All | {len(words)} | {stats(errors_source)} | {stats(errors_cue)} |")
+    if stack:
+        own = {row["voice"] for row in rendered}
+        print("\n| Singer | Words | Cue error (ms) | Against the word's first singer (ms) | Open vowels, envelope (ms) |")
+        print("| --- | ---: | ---: | ---: | ---: |")
+        for voice in sorted(own | {row["voice"] for row in stack}):
+            rows = [row for row in rendered + stack if row["voice"] == voice and not vowels[row["index"]]]
+            joined = [row for row in stack if row["voice"] == voice and not vowels[row["index"]]]
+            error = [(row["t"] - words[row["index"]]["t"]) * 1000 for row in rows]
+            spread = [(row["t"] - rendered[row["index"]]["t"]) * 1000 for row in joined]
+            sings = {row["index"] for row in rendered + stack if row["voice"] == voice}
+            onsets = envelope_onsets(words, args.render_dir, [voice if k in sings else None for k in range(len(words))]) if args.render_dir else {}
+            open_vowels = np.asarray([(t - words[k]["t"]) * 1000 for k, t in onsets.items()])
+            print(f"| {voice} | {len(rows)} | {stats(error)} | {stats(spread)} | {stats(open_vowels)} |")
+        # A word is heard where most of its singers are.
+        times = {}
+        for row in rendered + stack:
+            times.setdefault(row["index"], []).append(row["t"])
+        group = np.asarray([(np.median(times[k]) - words[k]["t"]) * 1000 for k in range(len(words)) if not vowels[k]])
+        print(f"| Median of each word's singers | {len(group)} | {stats(group)} | | |")
     print("\n| Token # | Word | Cue (s) | Render − source (ms) | Render − cue (ms) |")
     print("| ---: | --- | ---: | ---: | ---: |")
     for i, word in enumerate(words):

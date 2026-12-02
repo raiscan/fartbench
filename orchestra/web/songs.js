@@ -29,11 +29,11 @@ export const SONGS = {
     layout: "thunderstruck",
     media: "media/thunderstruck",
     scratch: "render", // CHIMERA renders and the mix live in $ORCH_W/render
-    guests: ["thunder-lead", "thunder-gang", "thunder-aside"],
-    // the eleven edge tiles (the backing alto and high valves play on stage without one)
-    tiles: ["riff", "rhythm", "solo", "cb", "bd", "snare", "cym", "ten", "thunder-lead", "thunder-gang", "thunder-aside"],
+    guests: ["thunder-lead", "thunder-gang", "thunder-aside", "thunder-body", "thunder-scream"],
+    // the eleven edge tiles (the vocal valves and the Asides play on stage without one)
+    tiles: ["riff", "rhythm", "solo", "cb", "bd", "snare", "cym", "thunder-body", "thunder-lead", "thunder-scream", "thunder-gang"],
     guestDb: -4.2, // the guests sit ~3 LU further forward against the band than the record's vocals (section-levels.py)
-    guestTrimDb: { "thunder-gang": -2.5 }, // the "Thunder!" chants measured 2.7 LU above the record's section balance
+    guestTrimDb: { "thunder-gang": 1.7, "thunder-aside": 1.4, "thunder-scream": -4 }, // section balance against the record (section-levels.py)
     ceilingDb: -3,
     fixedSlots: true,
     lyricLabel: "THUNDERSTRUCK",

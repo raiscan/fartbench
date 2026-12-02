@@ -88,7 +88,7 @@ function flushCameraScore(meta) {
 }
 
 // ---------- Thunderstruck: guitars and bass across the floor, drums on the first riser,
-// the vocal valves behind them; CHIMERA's Lead front and centre, the Gang up in the loft above
+// the vocal valves behind them; CHIMERA's three lead singers side by side downstage, the Gang up in the loft above
 // the valves and the Asides on the left riser. The whole band sits a size up from the orchestra.
 const THUNDER_SCALE = 1.08;
 const THUNDER_SEATING = seatRows([
@@ -97,16 +97,18 @@ const THUNDER_SEATING = seatRows([
   { tier: 2, r: 8.7, scale: 1.12 * THUNDER_SCALE, angles: [-24, 0, 24], ids: ["alto", "ten", "sop"] },
 ]);
 const THUNDER_GUEST_SEATS = [
-  { x: 0, y: 0, z: 2.25, face: 0 },          // Lead
+  { x: 0, y: 0, z: 4.1, face: 0, scale: 0.8 },         // Lead (the rasp)
   { x: 0, y: 2.82, z: -6.7, face: 0 },       // Gang, on the loft
   { x: -5.6, y: 1.6, z: -0.2, face: 0.86 },  // Asides, on the left of the second riser
+  { x: -1.8, y: 0, z: 4.3, face: 0.14, scale: 0.8 },   // Body
+  { x: 1.8, y: 0, z: 4.3, face: -0.14, scale: 0.8 },   // Scream
 ];
 const at = (id, dy = 0.95) => { const s = THUNDER_SEATING[id]; return [s.x, s.y + dy, s.z]; };
-const LEAD = [0, 1.0, 2.25], GANG = [0, 3.6, -6.7], ASIDE = [-5.6, 2.3, -0.2];
+const LEAD = [0, 0.78, 4.1], GANG = [0, 3.6, -6.7], ASIDE = [-5.6, 2.3, -0.2];
 const THUNDER_SHOTS = {
   wide: { label: "FULL BAND", pos: [0, 4.9, 10.6], look: [0, 1.5, -0.9], fov: 45 },
-  riff: { label: "RIFF GUITAR", pos: [-3.3, 2.3, 7.4], look: at("riff"), fov: 36 },
-  lead: { label: "LEAD VOCAL · CHIMERA", pos: [0.9, 1.75, 6.3], look: LEAD, fov: 33 },
+  riff: { label: "RIFF GUITAR", pos: [-0.6, 2.5, 4.9], look: at("riff"), fov: 36 },
+  lead: { label: "LEAD VOCALS · CHIMERA", pos: [0.2, 1.7, 9.5], look: LEAD, fov: 36 },
   rhythm: { label: "RHYTHM GUITAR", pos: [-4.6, 2.0, 6.6], look: at("rhythm"), fov: 34 },
   bass: { label: "BASS", pos: [4.6, 2.0, 6.6], look: at("cb"), fov: 34 },
   drums: { label: "DRUMS", pos: [0, 3.0, 5.9], look: at("bd", 1.2), fov: 44 },
@@ -163,7 +165,7 @@ function thunderCamera(t, section, score, phone, reducedMotion) {
   if (id === "riff" && name === "Intro") {
     // One continuous push from the room to Angus's part across the riff intro.
     const u = reducedMotion ? 1 : ease(Math.min(1, elapsed / length));
-    pos = mix([-5.2, 3.6, 11.5], [-2.3, 1.55, 4.7], u);
+    pos = mix([-5.2, 3.6, 11.5], [-0.7, 1.9, 4.0], u); // ends in front of the lead singers
     fov = 40 - 6 * u;
   } else if (id === "solo") {
     // The solo sweeps round the front of the lead guitar's card, from the stage's centre line out to
@@ -180,7 +182,7 @@ function thunderCamera(t, section, score, phone, reducedMotion) {
     drift = 0;
   }
   const push = id === "gang" || id === "lead" || id === "aside" ? 0.45 : 0.3;
-  const broad = id === "wide" || id === "crane" || id === "outro" || id === "gang" || id === "drums";
+  const broad = id === "wide" || id === "crane" || id === "outro" || id === "gang" || id === "drums" || id === "lead";
   return {
     pos: [pos[0], pos[1], pos[2] - push * drift],
     look,

@@ -1,45 +1,62 @@
 // Thunderstruck: the cast, deliveries and voice sources for the shared English front end.
-// Every word carries its guest in form.json (`voice`). The lead shouts high and rough on the
-// stem's own pitch; the gang chants "Thunder!" and the "ah-ah" answers; the aside voice takes
-// the spoken interjections. All three follow the stem's contour around their own measured
-// centres, with the timed speech planner and the patched CLI's per-voice `source`.
+// Every word carries its guest in form.json (`voice`), and the further singers of a stacked word
+// (`with`). Three singers shout the lead line together, on the stem's notes and an octave below;
+// the gang chants "Thunder!" and the "ah-ah" answers; the aside voice takes the interjections.
+// All use the timed speech planner and the patched CLI's per-voice `source`.
 import { join } from "node:path";
 import { speechMelodies, type SpeechStyle, type Word } from "./chimera-speech.ts";
 
 export const ROCK_GUESTS = [
-  // A pressed, high-pressure source with period-doubling roughness: the raspy shout.
-  { id: "thunder-lead", body: "male", name: "CHIMERA · Lead", source: { pressure: 15, tension: 0.86, roughness: 0.55, breathiness: 0.12, brightness: 0.7 } },
+  // A pressed, high-pressure source with period-doubling roughness: the raspy shout at the stem's own pitch,
+  // where the female body keeps the words and the male body loses a quarter of them (README.md).
+  { id: "thunder-lead", body: "female", name: "CHIMERA · Lead", source: { pressure: 15, tension: 0.7, roughness: 0.65, breathiness: 0.15, brightness: 0.35 }, human: { time: 0.004, cents: 6, seed: 1 } },
   { id: "thunder-gang", body: "male", name: "CHIMERA · Gang", source: { pressure: 13, tension: 0.74, roughness: 0.35, breathiness: 0.2, brightness: 0.5 } },
-  { id: "thunder-aside", body: "male", name: "CHIMERA · Asides", source: { pressure: 11, tension: 0.7, roughness: 0.45, fry: 0.15, brightness: 0.45 } },
+  { id: "thunder-aside", body: "female", name: "CHIMERA · Asides", source: { pressure: 14, tension: 0.72, roughness: 0.5, brightness: 0.4 } },
+  // the chest: a male shout an octave down, which carries the words
+  { id: "thunder-body", body: "male", name: "CHIMERA · Body", source: { pressure: 15, tension: 0.68, roughness: 0.6, breathiness: 0.12, brightness: 0.3 }, human: { time: 0.006, cents: 8, seed: 2 } },
+  // the edge: a breathier, rougher voice at the sung pitch on the long and the last words
+  { id: "thunder-scream", body: "female", name: "CHIMERA · Scream", source: { pressure: 13, tension: 0.64, roughness: 0.8, breathiness: 0.25, brightness: 0.3 }, human: { time: 0.008, cents: 10, seed: 3 } },
 ] as const;
+const guestIndex = (id?: string) => ROCK_GUESTS.findIndex((guest) => guest.id === id);
+
+// The lead's notes: the stem stays in B minor pentatonic with the A chord's C sharp, between A4 and G#5.
+const LEAD_NOTES = { lo: 68, hi: 80, expression: 0.35, key: [11, 1, 2, 4, 6, 9], outOfKey: 0.35, home: 72 };
+const SHOUT = { register: "measured" as const, range: 9, scale: 1, arc: 0, fall: 0, accent: { emphasis: 1.5, stressed: 1.32, weak: 1.05 }, attackLead: 0.03, confidence: 0.6, spread: 4, notes: LEAD_NOTES };
 
 export const ROCK_STYLE: SpeechStyle = {
   guests: ROCK_GUESTS,
   deliveries: {
-    // A fourth below the stem keeps the shout high (about F#4-A4) where the male body stays
-    // intelligible: at the stem's own pitch the CTC check lost a sixth of phrase-final words.
-    shout: { register: "measured", offset: -5, range: 9, scale: 0.95, arc: 0.45, fall: 0.3, accent: { emphasis: 1.5, stressed: 1.32, weak: 1.05 }, attackLead: 0.03, confidence: 0.6, spread: 4 },
-    // "Thunder!" is shouted (the stem holds no steady pitch there); the "ah"s are a falsetto
-    // line around G#5, sung an octave down in the gang's chest voice.
-    chant: { register: 64, range: 3, scale: 0.3, arc: 1.2, fall: 1.2, accent: 1.5, attackLead: 0.03 },
-    ah: { register: "measured", offset: -12, range: 5, scale: 0.8, arc: 0.3, fall: 0.3, accent: 1.2, attackLead: 0.03 },
-    aside: { register: "measured", offset: -2, range: 6, scale: 0.7, arc: 1.0, fall: 1.0, accent: 1.35, attackLead: 0.04, confidence: 0.6, spread: 4 },
+    // Up here a pure "ee" puts its third formant on a harmonic near 2.6 kHz, 14 dB over the fundamental: a whistle.
+    shout: { ...SHOUT, vowels: { i: "ɪ", eɪ: "ɛ" } },
+    body: { ...SHOUT, offset: -12 },
+    scream: { ...SHOUT, vowels: { i: "ɪ", eɪ: "ɛ" } },
+    // "Thunder!" is shouted (the stem holds no steady pitch there), around F sharp, the fifth of the riff's B.
+    chant: { register: 66, range: 3, scale: 0, arc: 0.6, fall: 0.6, accent: 1.5, attackLead: 0.03, breath: 0.1 },
+    // the "ah"s are a breathy falsetto cluster from G#5 to B5 with no clear line: their nearest notes of B, F# and A,
+    // an octave down in the gang's chest voice
+    ah: { register: "measured", offset: -12, range: 5, scale: 0.8, arc: 0.3, fall: 0.3, accent: 1.2, attackLead: 0, breath: 0.1, confidence: 0.6, notes: { lo: 76, hi: 84, expression: 0.25, key: [11, 6, 9], outOfKey: 0.9, home: 83 } },
+    aside: { ...SHOUT, accent: 1.35, attackLead: 0.04, vowels: { i: "ɪ", eɪ: "ɛ" } },
   },
   cast(word) {
-    const guest = ROCK_GUESTS.findIndex(({ id }) => id === word.voice);
-    if (guest < 0) throw new Error(`No CHIMERA voice for ${word.text} at ${word.t}`);
-    const delivery = guest === 1 && /^\W*ah/i.test(word.text) ? "ah" : ["shout", "chant", "aside"][guest];
-    return { guest, delivery };
+    return [word.voice, ...word.with ?? []].map((id) => {
+      const guest = guestIndex(id);
+      if (guest < 0) throw new Error(`No CHIMERA voice ${id} for ${word.text} at ${word.t}`);
+      const delivery = guest === 1 && /^\W*ah/i.test(word.text) ? "ah" : ["shout", "chant", "aside", "body", "scream"][guest];
+      return { guest, delivery };
+    });
   },
-  // Section balance against the backing, from tools/section-levels.py: the lead's verses sat
-  // about 1.8 LU under the original's vocal-to-band balance and its choruses about 0.9 over.
-  level: (word) => word.voice !== "thunder-lead" ? 0 : word.label.startsWith("VERSE") ? 1.8 : word.label === "CHORUS" ? -0.9 : 0,
+  // Section balance against the backing, from tools/section-levels.py: dB on every singer of a lead word.
+  level: (word) => word.voice !== "thunder-lead" ? 0 :
+    word.label.startsWith("VERSE") ? 0.9 : word.label === "CHORUS" ? -3 : word.label === "BRIDGE" ? -1.6 : 0.6,
   centre: (word) => word.voice === "thunder-lead",
   centreRms: 0.012,
   nextWord: "voice",
   rhymes: new Set("track back do you heart apart town fun time fools minds knees please kind".split(" ")),
   weak: new Set("a an and the in to it its of is at on i my you me we our were was them who".split(" ")),
+  pickup: 0.11, // "a-part", "a-gain"
   pronounce(text) {
+    // "please?" is held for 1.5 s twice: longer consonants keep it a word
+    if (/^please$/i.test(text)) return [{ text, onset: ["p", "l", "l"].map((ipa) => ({ ipa })), nucleus: { ipa: "i", stress: 1 }, coda: [{ ipa: "z" }, { ipa: "z" }] }];
     // "ah-ah-ah": open vowels split by glottal stops.
     if (/^(ah-?)+$/i.test(text)) return text.split("-").filter(Boolean).map((_, k) => ({ text, onset: k ? [{ ipa: "ʔ" }] : [], nucleus: { ipa: "ɑ", stress: 1 }, coda: [] }));
     if (/^ow$/i.test(text)) return [{ text, onset: [], nucleus: { ipa: "aʊ", stress: 1 }, coda: [] }];

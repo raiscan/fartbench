@@ -157,7 +157,7 @@ if (stages.includes("mix")) {
     for (let i = 0; i < N; i++) { SL[i] += b[i] * sl; SR_[i] += b[i] * sr; }
   }
   // Physically modelled guest voices from tools/chimera.ts.
-  const CH = join(SCRATCH, "chimera"), GUEST_PAN: Record<string, number> = { sop: -0.3, alto: -0.1, ten: 0.1, bass_ch: 0.3, "flush-lead": 0, "flush-calls": 0.17, "flush-bridge": 0, "thunder-lead": 0, "thunder-gang": 0.24, "thunder-aside": -0.2 };
+  const CH = join(SCRATCH, "chimera"), GUEST_PAN: Record<string, number> = { sop: -0.3, alto: -0.1, ten: 0.1, bass_ch: 0.3, "flush-lead": 0, "flush-calls": 0.17, "flush-bridge": 0, "thunder-lead": 0, "thunder-gang": 0.24, "thunder-aside": -0.2, "thunder-body": -0.14, "thunder-scream": 0.14 };
   const guests = song.guests.filter((id) => existsSync(join(CH, id + ".wav")));
   if (song.guestDb !== undefined && guests.length !== song.guests.length && process.env.ORCH_GUESTS !== "0") {
     throw new Error("Run tools/chimera.ts for this song before mixing");
@@ -165,7 +165,7 @@ if (stages.includes("mix")) {
   // Stale-render guard: songs whose words name their CHIMERA voice must mix renders made from
   // this form. Every rendered word starts at its cue (or right after the voice's previous word).
   for (const id of guests) {
-    const words = (form.lyrics as { t: number; text: string; voice?: string }[]).filter((w) => w.voice === id && /[a-z]/i.test(w.text));
+    const words = (form.lyrics as { t: number; text: string; voice?: string; with?: string[] }[]).filter((w) => (w.voice === id || w.with?.includes(id)) && /[a-z]/i.test(w.text));
     if (!words.length) continue;
     const vel: [number, number, number][] = JSON.parse(readFileSync(join(CH, id + ".vel.json"), "utf8"));
     const off = words.map((w, k) => Math.abs((vel[k]?.[0] ?? Infinity) - w.t));

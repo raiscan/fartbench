@@ -339,7 +339,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
   const guestEntry = guests.length ? Math.min(...guests.map((gst) => gst.first)) : Infinity;
   guests.forEach((gst, j) => {
     const gs = guestSeats[j] || guestSeats[0];
-    const group = new THREE.Group(); group.position.set(gs.x, gs.y, gs.z); group.rotation.y = gs.face;
+    const group = new THREE.Group(); group.position.set(gs.x, gs.y, gs.z); group.rotation.y = gs.face; group.scale.setScalar(gs.scale ?? 1);
     const pivot = new THREE.Group(); group.add(pivot);
     const glowMat = new THREE.MeshBasicMaterial({ color: 0xc77dff, transparent: true, opacity: 0.35 });
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(GUEST_W + 0.16, GUEST_H + 0.16), glowMat); glow.position.z = -0.004; pivot.add(glow);

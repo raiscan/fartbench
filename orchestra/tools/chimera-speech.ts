@@ -7,14 +7,19 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-export type Word = { t: number; dur: number; text: string; line: string; phrase: number; label: string; voice?: string };
+export type Word = { t: number; dur: number; text: string; line: string; phrase: number; label: string; voice?: string; with?: string[] };
 export type Segment = { ipa: string; stress?: number };
 export type Syllable = { text: string; onset: Segment[]; nucleus: Segment; coda: Segment[]; wordEnd?: boolean; phraseEnd?: boolean; melisma?: boolean; pitch?: { at: string; len: number; max: number; st: number }[] };
 type SpeechSyllable = { start: number; end: number; accent: number; ipa: Syllable };
 type SpeechPhrase = { start: number; syllables: SpeechSyllable[]; pitch: number[]; hop: number };
 type VocalFrame = [midi: number, confidence: number, rms: number, envelope: number];
 
-export type Guest = { id: string; body: string; name: string; source?: Record<string, number> };
+export type Guest = {
+  id: string; body: string; name: string; source?: Record<string, number>;
+  // A stacked singer's own small timing (s) and tuning (cents) scatter, fixed per word by `seed`.
+  human?: { time: number; cents: number; seed: number };
+};
+export type Cast = { guest: number; delivery: string };
 export type Delivery = {
   sung?: boolean;
   register: number | "measured"; // MIDI centre of the output, or the stem's own median for this delivery
@@ -22,29 +27,93 @@ export type Delivery = {
   range: number; scale: number;  // soft-limited excursion (st) and how much of the stem's excursion is kept
   arc: number; fall: number;     // per-syllable rise (st × accent) and fall across the phrase (st)
   accent: number | { emphasis: number; stressed: number; weak: number };
+  vowels?: Record<string, string>; // vowels the singer modifies (IPA), as a belter opens "ee" up high
   attackLead: number;            // the mouth moves this long before the scored onset (s)
+  breath?: number;               // a word ends at least this long before the voice's next one (s)
   confidence?: number;           // pitch frames trusted above this autocorrelation peak (0.70)
   spread?: number;               // median over ±spread frames (2)
+  // Sing the stem's notes instead of its raw contour: one Viterbi path over semitones in [lo, hi] per
+  // phrase, so octave flips, bleed and unvoiced frames cannot move the pitch. `expression` is how much of
+  // the stem's own deviation from each note is kept; `outOfKey` penalises notes outside the pitch classes,
+  // and `home` is where a held vowel sits when the stem gives it no clear pitch.
+  notes?: { lo: number; hi: number; expression: number; key?: number[]; outOfKey?: number; home?: number };
 };
 export type SpeechStyle = {
   guests: readonly Guest[];
   deliveries: Record<string, Delivery>;
-  cast(word: Word, aside: boolean): { guest: number; delivery: string };
+  cast(word: Word, aside: boolean): Cast | Cast[]; // several guests may sing one word
   centre(word: Word): boolean;   // words whose reliable pitch sets the measured centre
   centreRms: number;
   nextWord: "any" | "voice";     // a word ends by the next word of any voice, or of its own
   rhymes: Set<string>;
   weak: Set<string>;
-  level?(word: Word): number;    // dB on the word's velocity, which the mix follows
+  level?(word: Word, guest: number): number; // dB on the word's velocity, which the mix follows
+  pickup?: number;               // longest unstressed first syllable before a stressed one (s); otherwise words split evenly
   pronounce?(text: string): Syllable[] | undefined;
   spell?(text: string): string;
 };
 
 const clamp = (x: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, x));
 
-function speechPitch(phrase: SpeechPhrase, d: Delivery, register: number, frames: VocalFrame[], hop: number, center: number) {
+// The stem's note at each frame of a phrase, in semitones, with its expressive deviation.
+function noteTrack(phrase: SpeechPhrase, notes: NonNullable<Delivery["notes"]>, d: Delivery, frames: VocalFrame[], hop: number) {
+  const { lo, hi, expression, key, outOfKey = 0, home } = notes, S = hi - lo + 1;
+  const count = Math.ceil((phrase.syllables.at(-1)!.end - phrase.start) / hop) + 1;
+  // Read past the phrase's edges so a short first or last word still sees its own note.
+  const pad = 6, total = count + 2 * pad, first = Math.round(phrase.start / hop) - pad;
+  const seen = Array.from({ length: total }, (_, i) => {
+    const [midi, confidence, rms] = frames[first + i] ?? [0, 0, 0];
+    if (confidence <= (d.confidence ?? 0.70) || rms <= 0.004) return undefined;
+    // an octave flip is folded back once; anything further out is bleed
+    const folded = midi < lo - 0.5 ? midi + 12 : midi > hi + 0.5 ? midi - 12 : midi;
+    if (folded < lo - 0.5 || folded > hi + 0.5) return undefined;
+    return { midi: folded, weight: confidence * (folded === midi ? 1 : 0.35) };
+  });
+  const cost = (i: number, s: number) => (seen[i] ? seen[i]!.weight * Math.min(3, Math.abs(seen[i]!.midi - lo - s)) : 0) +
+    (key && !key.includes((lo + s) % 12) ? outOfKey : 0) + (home ? 0.03 * Math.abs(lo + s - home) : 0);
+  const move = (ds: number) => ds ? 5 + 0.25 * Math.abs(ds) : 0;
+  let score = Array.from({ length: S }, (_, s) => cost(0, s));
+  const back: Uint8Array[] = [];
+  for (let i = 1; i < total; i++) {
+    const from = new Uint8Array(S);
+    score = score.map((_, s) => {
+      let best = Infinity;
+      for (let p = 0; p < S; p++) if (score[p] + move(s - p) < best) { best = score[p] + move(s - p); from[s] = p; }
+      return best + cost(i, s);
+    });
+    back.push(from);
+  }
+  const path = [score.indexOf(Math.min(...score))];
+  for (let i = total - 2; i >= 0; i--) path.unshift(back[i][path[0]]);
+  // A run that leaps from the note before it (or after it, at the start) is a consonant or a falling tail, not
+  // a note: a fourth or more under 120 ms, or a fifth or more under 300 ms (600 ms at the
+  // phrase's start); at its end a fourth or more under 450 ms.
+  for (let i = 0; i < total;) {
+    let j = i; while (j < total && path[j] === path[i]) j++;
+    const beside = i ? path[i - 1] : path[j];
+    const leap = Math.abs(path[i] - beside), run = j - i;
+    if (run < total && (leap >= 5 && run < 12 || leap >= 7 && run < (i ? 30 : 60) || leap >= 5 && j === total && run < 45)) path.fill(beside, i, j);
+    i = j;
+  }
+  const raw = path.map((s, i) => {
+    const near = [-2, -1, 0, 1, 2].flatMap((k) => seen[i + k] ? [seen[i + k]!.midi - lo - s] : []).sort((a, b) => a - b);
+    return lo + s + expression * (near.length ? clamp(near[near.length >> 1], -0.8, 0.8) : 0);
+  });
+  return raw.map((_, i) => { // 50 ms portamento
+    const around = raw.slice(Math.max(0, i - 2), i + 3);
+    return around.reduce((a, b) => a + b, 0) / around.length;
+  }).slice(pad, pad + count);
+}
+
+function speechPitch(phrase: SpeechPhrase, d: Delivery, register: number, frames: VocalFrame[], hop: number, center: number, cents = 0, seed = 0) {
   const end = phrase.syllables.at(-1)!.end;
   const count = Math.ceil((end - phrase.start) / hop) + 1;
+  const tune = (midi: number, i: number) => {
+    // each stacked singer's own tuning wanders slowly around its note
+    const wander = cents ? cents / 100 * Math.sin((phrase.start + i * hop) * 2 * Math.PI * 0.7 + seed * 2.1) : 0;
+    return 440 * 2 ** ((midi + wander - 69) / 12);
+  };
+  if (d.notes) return noteTrack(phrase, d.notes, d, frames, hop).map((midi, i) => tune(midi + (d.offset ?? 0), i));
   const samples = Array.from({ length: count }, (_, i) => {
     const k = Math.round((phrase.start + i * hop) / hop);
     const spread = d.spread ?? 2, trusted = d.confidence ?? 0.70;
@@ -73,7 +142,7 @@ function speechPitch(phrase: SpeechPhrase, d: Delivery, register: number, frames
     const arc = Math.sin(position * Math.PI) * d.arc * accent;
     const fall = d.fall * progress;
     const midi = register + d.range * Math.tanh(d.scale * (measured - center) / d.range) + arc - fall;
-    return 440 * 2 ** ((midi - 69) / 12);
+    return tune(midi, i);
   });
 }
 
@@ -88,7 +157,7 @@ export function speechMelodies(cli: string, cwd: string, controlFile: string, wo
     return pitches[Math.floor(pitches.length / 2)];
   };
   const register = median(words.filter(style.centre)) ?? 48;
-  const speechGroups = new Map<SpeechPhrase, { phrase: number; delivery: string }>();
+  const speechGroups = new Map<SpeechPhrase, { phrase: number; delivery: string; guest: number }>();
   const tracks = style.guests.map((guest) => ({
     json: { bpm, t0: 0, vibrato: 0, notes: [] as [number, number][], syllables: [] as Syllable[], speech: undefined as SpeechPhrase[] | undefined, ...(guest.source ? { source: guest.source } : {}) },
     vel: [] as [number, number, number][], syls: [] as string[], first: 0, end: 0,
@@ -129,25 +198,31 @@ export function speechMelodies(cli: string, cwd: string, controlFile: string, wo
     if (word.text.startsWith("(")) aside = true;
     const cast = style.cast(word, aside);
     if (word.text.includes(")")) aside = false;
-    return cast;
+    return Array.isArray(cast) ? cast : [cast];
   });
   // A fixed register maps the shared centre onto it; a measured one keeps the delivery's own centre.
   const registers = new Map<string, { out: number; centre: number }>();
   for (const [name, d] of Object.entries(style.deliveries)) {
-    const own = median(words.filter((_, i) => casts[i].delivery === name)) ?? register;
+    const own = median(words.filter((_, i) => casts[i].some((c) => c.delivery === name))) ?? register;
     registers.set(name, d.register === "measured" ? { out: own + (d.offset ?? 0), centre: own } : { out: d.register, centre: register });
   }
-  words.forEach((word, i) => {
-    const { guest, delivery } = casts[i], d = style.deliveries[delivery];
+  words.forEach((word, i) => casts[i].forEach(({ guest, delivery }) => {
+    const d = style.deliveries[delivery], human = style.guests[guest].human;
     const track = tracks[guest];
     const text = word.text.replace(/^[^a-z]+|[^a-z'’-]+$/gi, "");
     if (!text) return;
     const syllables = pronounce(text);
-    const next = style.nextWord === "any" ? words[i + 1] : words.find((w, j) => j > i && casts[j].guest === guest);
-    const a = Math.max(word.t, track.end), b = Math.min(word.t + word.dur, next?.t ?? Infinity);
+    for (const syl of syllables) {
+      const vowel = d.vowels?.[syl.nucleus.ipa];
+      if (vowel) syl.nucleus = { ...syl.nucleus, ipa: vowel };
+    }
+    const next = style.nextWord === "any" ? words[i + 1] : words.find((w, j) => j > i && casts[j].some((c) => c.guest === guest));
+    const scatter = human ? human.time * Math.sin((i + 1) * 12.9898 + human.seed * 78.233) : 0;
+    const a = Math.max(word.t + scatter, track.end), b = Math.min(word.t + word.dur, Math.max((next?.t ?? Infinity) - (d.breath ?? 0), a + 0.1 * Math.sign(d.breath ?? 0)));
     if (b <= a) throw new Error(`Empty word interval: ${word.text} at ${word.t}`);
     const span = (b - a) / syllables.length;
-    const starts = syllables.map((_, k) => k ? boundary(a + k * span, Math.min(0.055, span * 0.22)) : a);
+    const pickup = syllables.length === 2 && !syllables[0].nucleus.stress && syllables[1].nucleus.stress === 1 ? Math.min(span, style.pickup ?? span) : span;
+    const starts = syllables.map((_, k) => k === 1 && pickup < span ? boundary(a + pickup, 0.03) : k ? boundary(a + k * span, Math.min(0.055, span * 0.22)) : a);
     if (d.sung) {
       if (a - track.end > 1e-6) track.json.notes.push([0, (a - track.end) / beat]);
       let priorPitch = pitch(a, b, 65);
@@ -191,20 +266,20 @@ export function speechMelodies(cli: string, cwd: string, controlFile: string, wo
             start - phrase.syllables.at(-1)!.end > 0.075) {
           phrase = { start, syllables: [], pitch: [], hop };
           speech.push(phrase);
-          speechGroups.set(phrase, { phrase: word.phrase, delivery });
+          speechGroups.set(phrase, { phrase: word.phrase, delivery, guest });
         }
         phrase.syllables.push({ start, end, accent, ipa: { ...syllable, wordEnd } });
       }
     }
-    track.vel.push([a, b, +(0.85 * 10 ** ((style.level?.(word) ?? 0) / 20)).toFixed(4)]);
+    track.vel.push([a, b, +(0.85 * 10 ** ((style.level?.(word, guest) ?? 0) / 20)).toFixed(4)]);
     track.syls.push(word.text);
     track.end = b;
     track.first = track.vel[0][0];
-  });
-  for (const [phrase, { delivery }] of speechGroups) {
-    const d = style.deliveries[delivery];
+  }));
+  for (const [phrase, { delivery, guest }] of speechGroups) {
+    const d = style.deliveries[delivery], human = style.guests[guest].human;
     const { out, centre } = registers.get(delivery)!;
-    phrase.pitch = speechPitch(phrase, d, out, frames, hop, centre);
+    phrase.pitch = speechPitch(phrase, d, out, frames, hop, centre, human?.cents, human?.seed);
     // CTC word onsets trail the scored gestures: allow the mouth to move beforehand.
     const attackLead = Math.min(phrase.start, d.attackLead);
     phrase.start -= attackLead;

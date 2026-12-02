@@ -45,7 +45,7 @@
   },
   {
    "slot": 7,
-   "member": "ten",
+   "member": "thunder-body",
    "t0": 0,
    "t1": 292.05
   },
@@ -57,13 +57,13 @@
   },
   {
    "slot": 9,
-   "member": "thunder-gang",
+   "member": "thunder-scream",
    "t0": 0,
    "t1": 292.05
   },
   {
    "slot": 10,
-   "member": "thunder-aside",
+   "member": "thunder-gang",
    "t0": 0,
    "t1": 292.05
   }
