@@ -102,6 +102,8 @@ const THUNDER_GUEST_SEATS = [
   { x: -5.6, y: 1.6, z: -0.2, face: 0.86 },  // Asides, on the left of the second riser
   { x: -1.8, y: 0, z: 4.3, face: 0.14, scale: 0.8 },   // Body
   { x: 1.8, y: 0, z: 4.3, face: -0.14, scale: 0.8 },   // Scream
+  // the gang's other four, either side of it along the loft
+  ...[-11.5, 11.5, -23, 23].map((deg) => { const a = (deg * Math.PI) / 180, r = 11.3; return { x: r * Math.sin(a), y: 2.82, z: 4.6 - r * Math.cos(a), face: -a }; }),
 ];
 const at = (id, dy = 0.95) => { const s = THUNDER_SEATING[id]; return [s.x, s.y + dy, s.z]; };
 const LEAD = [0, 0.78, 4.1], GANG = [0, 3.6, -6.7], ASIDE = [-5.6, 2.3, -0.2];
@@ -112,7 +114,7 @@ const THUNDER_SHOTS = {
   rhythm: { label: "RHYTHM GUITAR", pos: [-4.6, 2.0, 6.6], look: at("rhythm"), fov: 34 },
   bass: { label: "BASS", pos: [4.6, 2.0, 6.6], look: at("cb"), fov: 34 },
   drums: { label: "DRUMS", pos: [0, 3.0, 5.9], look: at("bd", 1.2), fov: 44 },
-  gang: { label: "THUNDER! · GANG", pos: [0, 4.7, 0.6], look: GANG, fov: 30 }, // over the drums to the loft
+  gang: { label: "THUNDER! · GANG", pos: [0, 4.7, 0.6], look: GANG, fov: 52 }, // over the drums to the loft
   aside: { label: "ASIDES · CHIMERA", pos: [-1.6, 2.8, 3.3], look: ASIDE, fov: 36 },
   crane: { label: "THUNDERSTRUCK", pos: [0, 7.6, 9.6], look: [0, 1.4, -1.6], fov: 50 },
   solo: { label: "GUITAR SOLO", pos: [2.6, 1.6, 5.2], look: at("solo"), fov: 34 },

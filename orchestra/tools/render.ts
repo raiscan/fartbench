@@ -157,7 +157,7 @@ if (stages.includes("mix")) {
     for (let i = 0; i < N; i++) { SL[i] += b[i] * sl; SR_[i] += b[i] * sr; }
   }
   // Physically modelled guest voices from tools/chimera.ts.
-  const CH = join(SCRATCH, "chimera"), GUEST_PAN: Record<string, number> = { sop: -0.3, alto: -0.1, ten: 0.1, bass_ch: 0.3, "flush-lead": 0, "flush-calls": 0.17, "flush-bridge": 0, "thunder-lead": 0, "thunder-gang": 0.24, "thunder-aside": -0.2, "thunder-body": -0.14, "thunder-scream": 0.14 };
+  const CH = join(SCRATCH, "chimera"), GUEST_PAN: Record<string, number> = { sop: -0.3, alto: -0.1, ten: 0.1, bass_ch: 0.3, "flush-lead": 0, "flush-calls": 0.17, "flush-bridge": 0, "thunder-lead": 0, "thunder-gang": 0.24, "thunder-aside": -0.2, "thunder-body": -0.14, "thunder-scream": 0.14, "thunder-gang2": -0.5, "thunder-gang3": 0.6, "thunder-gang4": -0.8, "thunder-gang5": 0.8 };
   const guests = song.guests.filter((id) => existsSync(join(CH, id + ".wav")));
   if (song.guestDb !== undefined && guests.length !== song.guests.length && process.env.ORCH_GUESTS !== "0") {
     throw new Error("Run tools/chimera.ts for this song before mixing");

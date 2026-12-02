@@ -445,23 +445,48 @@
    "sourceWindows": [
     [
      189,
-     204.8,
-     210.1
+     206.6,
+     209.9
     ],
     [
      191,
      210.1,
-     225.9
+     213.4
+    ],
+    [
+     193,
+     213.7,
+     217.0
     ],
     [
      195,
-     225.9,
-     228.4
+     217.3,
+     221.0
     ],
     [
-     196,
-     228.4,
+     197,
+     221.2,
+     224.4
+    ],
+    [
+     198,
+     226.1,
+     228.3
+    ],
+    [
+     199,
+     228.3,
+     231.6
+    ],
+    [
+     203,
+     233.2,
      235.6
+    ],
+    [
+     204,
+     235.6,
+     237.1
     ]
    ]
   },
@@ -469,25 +494,25 @@
    "name": "It's Alright",
    "start": 236.02,
    "end": 251.885,
-   "lyricStart": 199,
+   "lyricStart": 207,
    "sourceWindows": [
     [
-     199,
+     207,
      235.6,
      241.12
     ],
     [
-     203,
+     211,
      240.89,
      244.66
     ],
     [
-     206,
+     214,
      244.43,
      248.22
     ],
     [
-     209,
+     217,
      247.99,
      253.1
     ]
@@ -497,55 +522,55 @@
    "name": "Final Chorus",
    "start": 251.885,
    "end": 283.63,
-   "lyricStart": 214,
+   "lyricStart": 222,
    "sourceWindows": [
     [
-     214,
+     222,
      253.1,
      254.0
     ],
     [
-     215,
+     223,
      254.0,
      257.0
     ],
     [
-     219,
+     227,
      257.0,
      258.2
     ],
     [
-     220,
+     228,
      258.2,
      261.7
     ],
     [
-     224,
+     232,
      261.7,
      263.9
     ],
     [
-     225,
+     233,
      263.9,
      265.3
     ],
     [
-     227,
+     235,
      265.3,
      269.1
     ],
     [
-     230,
+     238,
      269.1,
      272.2
     ],
     [
-     233,
+     241,
      272.2,
      278.1
     ],
     [
-     237,
+     245,
      278.1,
      283.0
     ]
@@ -555,7 +580,7 @@
    "name": "Outro",
    "start": 283.63,
    "end": 292.05,
-   "lyricStart": 240
+   "lyricStart": 248
   }
  ],
  "lyrics": [
@@ -568,7 +593,10 @@
    "label": "INTRO",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -580,7 +608,10 @@
    "label": "INTRO",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -592,7 +623,10 @@
    "label": "INTRO",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -604,7 +638,10 @@
    "label": "INTRO",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -616,7 +653,10 @@
    "label": "INTRO",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -628,7 +668,10 @@
    "label": "INTRO",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -640,7 +683,10 @@
    "label": "INTRO",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -652,7 +698,10 @@
    "label": "INTRO",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -664,7 +713,10 @@
    "label": "INTRO",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -676,7 +728,10 @@
    "label": "INTRO",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -688,7 +743,10 @@
    "label": "INTRO",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -700,7 +758,10 @@
    "label": "INTRO",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -710,7 +771,13 @@
    "phrase": 6,
    "line": "Thunder (ah-ah, ah-ah-ah)",
    "label": "THUNDER!",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 30.6575,
@@ -721,7 +788,10 @@
    "label": "THUNDER!",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -733,7 +803,10 @@
    "label": "THUNDER!",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -743,7 +816,13 @@
    "phrase": 9,
    "line": "Thunder (ah-ah, ah-ah-ah)",
    "label": "THUNDER!",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 34.2537,
@@ -754,7 +833,10 @@
    "label": "THUNDER!",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -766,7 +848,10 @@
    "label": "THUNDER!",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -776,7 +861,13 @@
    "phrase": 12,
    "line": "Thunder (ah-ah, ah-ah-ah)",
    "label": "THUNDER!",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 37.8588,
@@ -787,7 +878,10 @@
    "label": "THUNDER!",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -799,7 +893,10 @@
    "label": "THUNDER!",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -809,7 +906,13 @@
    "phrase": 15,
    "line": "Thunder (ah-ah, ah-ah-ah)",
    "label": "THUNDER!",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 41.4588,
@@ -820,7 +923,10 @@
    "label": "THUNDER!",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -832,7 +938,10 @@
    "label": "THUNDER!",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -842,7 +951,13 @@
    "phrase": 18,
    "line": "Thunder (ah-ah, ah-ah-ah)",
    "label": "THUNDER!",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 45.0675,
@@ -853,7 +968,10 @@
    "label": "THUNDER!",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -865,7 +983,10 @@
    "label": "THUNDER!",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -875,7 +996,13 @@
    "phrase": 21,
    "line": "Thunder (ah-ah, ah-ah-ah)",
    "label": "THUNDER!",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 48.6825,
@@ -886,7 +1013,10 @@
    "label": "THUNDER!",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -898,7 +1028,10 @@
    "label": "THUNDER!",
    "voice": "thunder-gang",
    "with": [
-    "thunder-body"
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
    ]
   },
   {
@@ -908,7 +1041,13 @@
    "phrase": 24,
    "line": "Thunder",
    "label": "THUNDER!",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 54.4825,
@@ -917,7 +1056,13 @@
    "phrase": 25,
    "line": "Thunder",
    "label": "THUNDER!",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 58.1125,
@@ -926,7 +1071,13 @@
    "phrase": 26,
    "line": "Thunder",
    "label": "THUNDER!",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 61.6925,
@@ -935,7 +1086,13 @@
    "phrase": 27,
    "line": "Thunder",
    "label": "THUNDER!",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 64.7125,
@@ -1065,7 +1222,13 @@
    "phrase": 28,
    "line": "I was caught in the middle of a railroad track (thunder)",
    "label": "VERSE 1",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 71.9325,
@@ -1208,7 +1371,13 @@
    "phrase": 39,
    "line": "I look 'round and I knew there was no turning back (thunder)",
    "label": "VERSE 1",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 79.0325,
@@ -1338,7 +1507,13 @@
    "phrase": 51,
    "line": "My mind raced and I thought, \"what could I do?\" (Thunder)",
    "label": "VERSE 1",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 86.3325,
@@ -1480,7 +1655,13 @@
    "phrase": 62,
    "line": "And I knew there was no help, no help from you (thunder)",
    "label": "VERSE 1",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 93.0725,
@@ -2509,8 +2690,8 @@
    ]
   },
   {
-   "t": 157.8725,
-   "dur": 0.98,
+   "t": 157.87,
+   "dur": 0.16,
    "text": "too",
    "phrase": 154,
    "line": "Yeah, them ladies were too kind",
@@ -2521,8 +2702,8 @@
    ]
   },
   {
-   "t": 158.8525,
-   "dur": 0.1175,
+   "t": 158.06,
+   "dur": 0.74,
    "text": "kind",
    "phrase": 154,
    "line": "Yeah, them ladies were too kind",
@@ -2534,8 +2715,8 @@
    ]
   },
   {
-   "t": 160.2025,
-   "dur": 0.7175,
+   "t": 160.18,
+   "dur": 0.26,
    "text": "You've",
    "phrase": 160,
    "line": "You've been",
@@ -2547,8 +2728,8 @@
    ]
   },
   {
-   "t": 160.9225,
-   "dur": 0.2175,
+   "t": 160.5,
+   "dur": 0.45,
    "text": "been",
    "phrase": 160,
    "line": "You've been",
@@ -2816,8 +2997,136 @@
    "voice": "thunder-aside"
   },
   {
-   "t": 205.1025,
-   "dur": 2.24,
+   "t": 207.0825,
+   "dur": 0.8625,
+   "text": "(ah-ah,",
+   "phrase": 1000,
+   "line": "(ah-ah, ah-ah-ah)",
+   "label": "CHORUS",
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5",
+    "thunder-body"
+   ]
+  },
+  {
+   "t": 207.975,
+   "dur": 1.625,
+   "text": "ah-ah-ah)",
+   "phrase": 1000,
+   "line": "(ah-ah, ah-ah-ah)",
+   "label": "CHORUS",
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5",
+    "thunder-body"
+   ]
+  },
+  {
+   "t": 210.645,
+   "dur": 0.8625,
+   "text": "(ah-ah,",
+   "phrase": 1001,
+   "line": "(ah-ah, ah-ah-ah)",
+   "label": "CHORUS",
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5",
+    "thunder-body"
+   ]
+  },
+  {
+   "t": 211.5375,
+   "dur": 1.6325,
+   "text": "ah-ah-ah)",
+   "phrase": 1001,
+   "line": "(ah-ah, ah-ah-ah)",
+   "label": "CHORUS",
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5",
+    "thunder-body"
+   ]
+  },
+  {
+   "t": 214.2225,
+   "dur": 0.8625,
+   "text": "(ah-ah,",
+   "phrase": 1002,
+   "line": "(ah-ah, ah-ah-ah)",
+   "label": "CHORUS",
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5",
+    "thunder-body"
+   ]
+  },
+  {
+   "t": 215.115,
+   "dur": 1.625,
+   "text": "ah-ah-ah)",
+   "phrase": 1002,
+   "line": "(ah-ah, ah-ah-ah)",
+   "label": "CHORUS",
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5",
+    "thunder-body"
+   ]
+  },
+  {
+   "t": 217.7887,
+   "dur": 0.8638,
+   "text": "(ah-ah,",
+   "phrase": 1003,
+   "line": "(ah-ah, ah-ah-ah)",
+   "label": "CHORUS",
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5",
+    "thunder-body"
+   ]
+  },
+  {
+   "t": 218.6825,
+   "dur": 1.6325,
+   "text": "ah-ah-ah)",
+   "phrase": 1003,
+   "line": "(ah-ah, ah-ah-ah)",
+   "label": "CHORUS",
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5",
+    "thunder-body"
+   ]
+  },
+  {
+   "t": 221.7,
+   "dur": 2.35,
    "text": "Thunderstruck",
    "phrase": 183,
    "line": "Thunderstruck",
@@ -2829,8 +3138,8 @@
    ]
   },
   {
-   "t": 207.5025,
-   "dur": 2.28,
+   "t": 226.38,
+   "dur": 1.67,
    "text": "Thunderstruck",
    "phrase": 184,
    "line": "Thunderstruck",
@@ -2842,8 +3151,8 @@
    ]
   },
   {
-   "t": 210.3425,
-   "dur": 2.5,
+   "t": 228.65,
+   "dur": 0.4,
    "text": "Yeah,",
    "phrase": 185,
    "line": "Yeah, yeah, yeah, thunderstruck",
@@ -2855,8 +3164,8 @@
    ]
   },
   {
-   "t": 213.9225,
-   "dur": 2.8,
+   "t": 229.05,
+   "dur": 0.45,
    "text": "yeah,",
    "phrase": 185,
    "line": "Yeah, yeah, yeah, thunderstruck",
@@ -2868,8 +3177,8 @@
    ]
   },
   {
-   "t": 217.5425,
-   "dur": 3.98,
+   "t": 229.5,
+   "dur": 0.47,
    "text": "yeah,",
    "phrase": 185,
    "line": "Yeah, yeah, yeah, thunderstruck",
@@ -2881,8 +3190,8 @@
    ]
   },
   {
-   "t": 221.7025,
-   "dur": 2.32,
+   "t": 229.99,
+   "dur": 1.21,
    "text": "thunderstruck",
    "phrase": 185,
    "line": "Yeah, yeah, yeah, thunderstruck",
@@ -2894,8 +3203,8 @@
    ]
   },
   {
-   "t": 226.4025,
-   "dur": 1.5775,
+   "t": 233.45,
+   "dur": 1.8,
    "text": "Thunderstruck",
    "phrase": 189,
    "line": "Thunderstruck",
@@ -2907,8 +3216,8 @@
    ]
   },
   {
-   "t": 228.8425,
-   "dur": 1.02,
+   "t": 235.95,
+   "dur": 0.33,
    "text": "Yeah,",
    "phrase": 190,
    "line": "Yeah, yeah, yeah",
@@ -2920,8 +3229,8 @@
    ]
   },
   {
-   "t": 229.8625,
-   "dur": 1.2575,
+   "t": 236.28,
+   "dur": 0.37,
    "text": "yeah,",
    "phrase": 190,
    "line": "Yeah, yeah, yeah",
@@ -2933,8 +3242,8 @@
    ]
   },
   {
-   "t": 233.7225,
-   "dur": 1.3275,
+   "t": 236.65,
+   "dur": 0.4,
    "text": "yeah",
    "phrase": 190,
    "line": "Yeah, yeah, yeah",
@@ -2946,8 +3255,8 @@
    ]
   },
   {
-   "t": 237.1225,
-   "dur": 0.58,
+   "t": 237.08,
+   "dur": 0.25,
    "text": "Said,",
    "phrase": 193,
    "line": "Said, yeah, it's alright",
@@ -2958,8 +3267,8 @@
    ]
   },
   {
-   "t": 237.7025,
-   "dur": 0.5575,
+   "t": 237.34,
+   "dur": 0.86,
    "text": "yeah,",
    "phrase": 193,
    "line": "Said, yeah, it's alright",
@@ -3296,22 +3605,34 @@
    ]
   },
   {
-   "t": 266.3225,
-   "dur": 0.6375,
+   "t": 267.3687,
+   "dur": 0.8525,
    "text": "(ah-ah,",
    "phrase": 221,
    "line": "Thunderstruck (ah-ah, ah-ah-ah)",
    "label": "FINAL CHORUS",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
-   "t": 268.0225,
-   "dur": 1.5075,
+   "t": 268.2513,
+   "dur": 1.2637,
    "text": "ah-ah-ah)",
    "phrase": 221,
    "line": "Thunderstruck (ah-ah, ah-ah-ah)",
    "label": "FINAL CHORUS",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 269.2225,
@@ -3327,22 +3648,34 @@
    ]
   },
   {
-   "t": 269.8425,
-   "dur": 0.4775,
+   "t": 270.8875,
+   "dur": 0.8438,
    "text": "(ah-ah,",
    "phrase": 224,
    "line": "Thunderstruck (ah-ah, ah-ah-ah)",
    "label": "FINAL CHORUS",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
-   "t": 270.8025,
-   "dur": 1.6,
+   "t": 271.7613,
+   "dur": 1.2487,
    "text": "ah-ah-ah)",
    "phrase": 224,
    "line": "Thunderstruck (ah-ah, ah-ah-ah)",
    "label": "FINAL CHORUS",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 272.3825,
@@ -3358,22 +3691,34 @@
    ]
   },
   {
-   "t": 273.2825,
-   "dur": 0.5975,
+   "t": 274.3825,
+   "dur": 0.8462,
    "text": "(ah-ah,",
    "phrase": 227,
    "line": "Thunderstruck (ah-ah, ah-ah-ah), thunderstruck",
    "label": "FINAL CHORUS",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
-   "t": 274.2425,
-   "dur": 2.06,
+   "t": 275.2587,
+   "dur": 1.2563,
    "text": "ah-ah-ah),",
    "phrase": 227,
    "line": "Thunderstruck (ah-ah, ah-ah-ah), thunderstruck",
    "label": "FINAL CHORUS",
-   "voice": "thunder-gang"
+   "voice": "thunder-gang",
+   "with": [
+    "thunder-gang2",
+    "thunder-gang3",
+    "thunder-gang4",
+    "thunder-gang5"
+   ]
   },
   {
    "t": 276.3625,

@@ -18,6 +18,7 @@ export type Guest = {
   id: string; body: string; name: string; source?: Record<string, number>;
   // A stacked singer's own small timing (s) and tuning (cents) scatter, fixed per word by `seed`.
   human?: { time: number; cents: number; seed: number };
+  shift?: number; // semitones added to a delivery's contour, for a singer an octave away
 };
 export type Cast = { guest: number; delivery: string };
 export type Delivery = {
@@ -28,6 +29,8 @@ export type Delivery = {
   arc: number; fall: number;     // per-syllable rise (st × accent) and fall across the phrase (st)
   accent: number | { emphasis: number; stressed: number; weak: number };
   vowels?: Record<string, string>; // vowels the singer modifies (IPA), as a belter opens "ee" up high
+  // A fixed shape instead of the stem's: per syllable of the word, [position 0..1, semitones from `register`].
+  contour?: [number, number][][];
   attackLead: number;            // the mouth moves this long before the scored onset (s)
   breath?: number;               // a word ends at least this long before the voice's next one (s)
   confidence?: number;           // pitch frames trusted above this autocorrelation peak (0.70)
@@ -105,7 +108,7 @@ function noteTrack(phrase: SpeechPhrase, notes: NonNullable<Delivery["notes"]>, 
   }).slice(pad, pad + count);
 }
 
-function speechPitch(phrase: SpeechPhrase, d: Delivery, register: number, frames: VocalFrame[], hop: number, center: number, cents = 0, seed = 0) {
+function speechPitch(phrase: SpeechPhrase, d: Delivery, register: number, frames: VocalFrame[], hop: number, center: number, cents = 0, seed = 0, shift = 0) {
   const end = phrase.syllables.at(-1)!.end;
   const count = Math.ceil((end - phrase.start) / hop) + 1;
   const tune = (midi: number, i: number) => {
@@ -139,6 +142,12 @@ function speechPitch(phrase: SpeechPhrase, d: Delivery, register: number, frames
     while (syl < phrase.syllables.length - 1 && time >= phrase.syllables[syl + 1].start) syl++;
     const { start, end: stop, accent } = phrase.syllables[syl];
     const position = clamp((time - start) / (stop - start), 0, 1);
+    if (d.contour) {
+      const shape = d.contour[syl % d.contour.length], j = shape.findIndex(([x]) => x > position);
+      const [x0, y0] = shape[j < 0 ? shape.length - 1 : Math.max(0, j - 1)], [x1, y1] = shape[j < 0 ? shape.length - 1 : j];
+      const bend = y0 + (y1 - y0) * (x1 > x0 ? clamp((position - x0) / (x1 - x0), 0, 1) : 0);
+      return tune(register + shift + bend * (seed ? 1 + 0.12 * Math.sin(seed * 5.3) : 1), i);
+    }
     const arc = Math.sin(position * Math.PI) * d.arc * accent;
     const fall = d.fall * progress;
     const midi = register + d.range * Math.tanh(d.scale * (measured - center) / d.range) + arc - fall;
@@ -279,7 +288,7 @@ export function speechMelodies(cli: string, cwd: string, controlFile: string, wo
   for (const [phrase, { delivery, guest }] of speechGroups) {
     const d = style.deliveries[delivery], human = style.guests[guest].human;
     const { out, centre } = registers.get(delivery)!;
-    phrase.pitch = speechPitch(phrase, d, out, frames, hop, centre, human?.cents, human?.seed);
+    phrase.pitch = speechPitch(phrase, d, out, frames, hop, centre, human?.cents, human?.seed, style.guests[guest].shift);
     // CTC word onsets trail the scored gestures: allow the mouth to move beforehand.
     const attackLead = Math.min(phrase.start, d.attackLead);
     phrase.start -= attackLead;
