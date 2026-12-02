@@ -2,7 +2,7 @@
 // Pinned CDN import per brief; manages 24 live Fig. 2 member cards with frustum-culled ~20 fps updates.
 
 import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js";
-import { GUEST_SEATS, getLayout, flushCamera } from "./layout.js";
+import { GUEST_SEATS, getLayout } from "./layout.js";
 
 const SECTION_COLORS = {
   choir: "#ff8fc8",
@@ -339,12 +339,12 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
   const guestEntry = guests.length ? Math.min(...guests.map((gst) => gst.first)) : Infinity;
   guests.forEach((gst, j) => {
     const gs = guestSeats[j] || guestSeats[0];
-    const group = new THREE.Group(); group.position.set(gs.x, gs.y, gs.z); group.rotation.y = gs.face;
+    const group = new THREE.Group(); group.position.set(gs.x, gs.y, gs.z); group.rotation.y = gs.face; group.scale.setScalar(gs.scale ?? 1);
     const pivot = new THREE.Group(); group.add(pivot);
     const glowMat = new THREE.MeshBasicMaterial({ color: 0xc77dff, transparent: true, opacity: 0.35 });
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(GUEST_W + 0.16, GUEST_H + 0.16), glowMat); glow.position.z = -0.004; pivot.add(glow);
     const canvas = document.createElement("canvas"); canvas.width = 384 * CTS; canvas.height = 216 * CTS;
-    const plate = new window.GuestPlate(canvas, { title: gst.name.replace(/^CHIMERA · /, "").toUpperCase(), subtitle: "SPECIAL GUEST · CHIMERA", ranges: gst.ranges, body: gst.body });
+    const plate = new window.GuestPlate(canvas, { title: gst.name.replace(/^CHIMERA · /, "").toUpperCase(), subtitle: "SPECIAL GUEST · CHIMERA", ranges: gst.ranges, body: gst.body, rest: gst.rest });
     plate.draw(0, null);
     const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace; texture.generateMipmaps = true; texture.minFilter = THREE.LinearMipmapLinearFilter; texture.anisotropy = maxAniso;
     const screenMat = new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity: 1 });
@@ -396,7 +396,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     const u = sec ? clamp((t - sec.start) / secDur, 0, 1) : 0;
 
     if (bandCamera) {
-      const shot = flushCamera(t, sec ?? sections[0], cameraScore, camera.aspect < 1.7, reducedMotion);
+      const shot = layout.shot(t, sec ?? sections[0], cameraScore, camera.aspect < 1.7, reducedMotion);
       targetPos.set(...shot.pos);
       targetLook.set(...shot.look);
       return { fov: shot.fov, damp: 3, shake: 0, flare: 0, label: shot.label };

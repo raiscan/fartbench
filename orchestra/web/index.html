@@ -986,7 +986,7 @@ body.reduced-motion .edge-tile {
 <script>
 // Offline render mode (?render&ts=2): a virtual clock stepped by the recorder, every tile and card redrawn every
 // frame, canvases at ts× resolution, no audio. Used by orchestra/tools/record.ts for the video.
-(() => { const q = new URLSearchParams(location.search); window.ORCH_RENDER = { on: q.has("render"), ts: q.has("render") ? Math.max(1, +(q.get("ts") || 2)) : 1, fixedFrame: q.has("render") && q.get("song") === "cant-flush-this" }; })();
+(() => { const q = new URLSearchParams(location.search); window.ORCH_RENDER = { on: q.has("render"), ts: q.has("render") ? Math.max(1, +(q.get("ts") || 2)) : 1, fixedFrame: q.has("render") && ["cant-flush-this", "thunderstruck"].includes(q.get("song")) }; })();
 </script>
 <script src="fig2.js"></script>
 
@@ -1070,6 +1070,7 @@ async function loadAssets() {
   for (const gst of guests) {
     gst.first = gst.syl.length ? gst.syl[0][0] : Infinity;
     gst.ranges = Object.fromEntries(gst.keys.map((k, i) => [k, [gst.lo[i], gst.hi[i]]]));
+    gst.rest = Object.fromEntries(gst.keys.map((k, i) => [k, gst.lo[i] + (gst.frames[0][i] / 255) * (gst.hi[i] - gst.lo[i])])); // the pose before the first frame
   }
   return { meta, schedule, tracesMeta, tracesBin: new Uint8Array(tracesBuf), guests };
 }
@@ -1171,7 +1172,7 @@ class EdgeTile {
       cv.width = 320 * TS;
       cv.height = 180 * TS;
       layer.host.appendChild(cv);
-      const fig = new window.GuestPlate(cv, { title: guest.name.replace("CHIMERA · ", "").toUpperCase(), subtitle: "CHIMERA", ranges: guest.ranges, body: guest.body });
+      const fig = new window.GuestPlate(cv, { title: guest.name.replace("CHIMERA · ", "").toUpperCase(), subtitle: "CHIMERA", ranges: guest.ranges, body: guest.body, rest: guest.rest });
       fig.draw(0, null);
       layer.figs.push({ id: guest.id, fig });
       return;
@@ -1307,7 +1308,8 @@ class EdgeTile {
 
     for (const item of layer.figs) {
       const st = stateById.get(item.id);
-      item.fig.draw(nowMs, st && st.playing ? st : null);
+      const keep = window.ORCH_RENDER.fixedFrame && this.guestsById.has(item.id); // video: a resting singer's pose comes from the track too
+      item.fig.draw(nowMs, st && (st.playing || keep) ? st : null);
     }
     this.wasSounding = sounding;
     this.lastDrawMs = nowMs;
@@ -1319,7 +1321,7 @@ class EdgeTile {
 async function init() {
   const { meta, schedule, tracesMeta, tracesBin, guests } = await loadAssets();
   // CHIMERA's own head renderer for the guest plates (falls back to our sketch if it can't load)
-  if (guests.length && !window.ORCH_RENDER.fixedFrame) {
+  if (guests.length) {
     try { const { loadHeads } = await import("./chimera-heads.js"); window.__chimeraMakeHead = await loadHeads("media/chimera.wasm"); }
     catch (e) { console.warn("CHIMERA heads unavailable:", e); }
   }
@@ -1488,18 +1490,10 @@ async function init() {
     getReducedMotion: () => reducedMotion,
     guests,
     layout,
-    cameraScore: layout.camera === "band" ? {
-      bpm: meta.bpm,
-      barOrigin: meta.barOrigin.time,
-      breaks: [...new Set(meta.lyrics.filter((w) => /^\(?stop[.,]/i.test(w.line)).map((w) => w.phrase))]
-        .map((phrase) => {
-          const words = meta.lyrics.filter((w) => w.phrase === phrase);
-          return { start: words[0].t, cut: words[1].t, end: words[1].t + words[1].dur + 0.16 };
-        }),
-    } : undefined,
+    cameraScore: layout.cameraScore?.(meta),
   });
   // per-frame guest state: CHIMERA's articulators in its own units, loudness, and the syllable being sung
-  const exactWordCues = song.layout === "cant-flush-this";
+  const exactWordCues = !!song.fixedSlots; // the lyric songs: karaoke and guest labels hold exactly the scored word intervals
   const guestCursor = guests.map(() => 0);
   function guestStatesAt(t) {
     return guests.map((gst, j) => {

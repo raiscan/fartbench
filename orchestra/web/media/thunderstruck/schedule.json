@@ -1,0 +1,71 @@
+{
+ "slots": 11,
+ "assignments": [
+  {
+   "slot": 0,
+   "member": "riff",
+   "t0": 0,
+   "t1": 292.05
+  },
+  {
+   "slot": 1,
+   "member": "rhythm",
+   "t0": 0,
+   "t1": 292.05
+  },
+  {
+   "slot": 2,
+   "member": "solo",
+   "t0": 0,
+   "t1": 292.05
+  },
+  {
+   "slot": 3,
+   "member": "cb",
+   "t0": 0,
+   "t1": 292.05
+  },
+  {
+   "slot": 4,
+   "member": "bd",
+   "t0": 0,
+   "t1": 292.05
+  },
+  {
+   "slot": 5,
+   "member": "snare",
+   "t0": 0,
+   "t1": 292.05
+  },
+  {
+   "slot": 6,
+   "member": "cym",
+   "t0": 0,
+   "t1": 292.05
+  },
+  {
+   "slot": 7,
+   "member": "thunder-body",
+   "t0": 0,
+   "t1": 292.05
+  },
+  {
+   "slot": 8,
+   "member": "thunder-lead",
+   "t0": 0,
+   "t1": 292.05
+  },
+  {
+   "slot": 9,
+   "member": "thunder-scream",
+   "t0": 0,
+   "t1": 292.05
+  },
+  {
+   "slot": 10,
+   "member": "thunder-gang",
+   "t0": 0,
+   "t1": 292.05
+  }
+ ]
+}

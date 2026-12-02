@@ -1,0 +1,133 @@
+{
+  "members": [
+    {
+      "id": "bd",
+      "name": "Kick",
+      "section": "percussion",
+      "range": null,
+      "voice": {
+        "preset": "basso",
+        "duration": 0.11
+      },
+      "stem": "drums"
+    },
+    {
+      "id": "snare",
+      "name": "Snare",
+      "section": "percussion",
+      "range": null,
+      "voice": {
+        "preset": "morse"
+      },
+      "stem": "drums"
+    },
+    {
+      "id": "cym",
+      "name": "Hats & cymbals",
+      "section": "percussion",
+      "range": null,
+      "voice": {
+        "preset": "gamble"
+      },
+      "stem": "drums"
+    },
+    {
+      "id": "cb",
+      "name": "Bass",
+      "section": "strings",
+      "range": [
+        28,
+        55
+      ],
+      "voice": {
+        "preset": "outboard",
+        "burst": 0
+      },
+      "stem": "bass"
+    },
+    {
+      "id": "riff",
+      "name": "Riff guitar",
+      "section": "strings",
+      "range": [
+        52,
+        79
+      ],
+      "voice": {
+        "preset": "reveille",
+        "breath": 0.06,
+        "decay": 0.1
+      },
+      "stem": "guitars"
+    },
+    {
+      "id": "rhythm",
+      "name": "Rhythm guitar",
+      "section": "strings",
+      "range": [
+        40,
+        68
+      ],
+      "voice": {
+        "preset": "chesterfield",
+        "decay": 0.16
+      },
+      "stem": "guitars"
+    },
+    {
+      "id": "solo",
+      "name": "Lead guitar",
+      "section": "brass",
+      "range": [
+        59,
+        91
+      ],
+      "voice": {
+        "preset": "squeaker",
+        "decay": 0.14
+      },
+      "stem": "guitars"
+    },
+    {
+      "id": "ten",
+      "name": "Thunder chant",
+      "section": "choir",
+      "range": [
+        45,
+        67
+      ],
+      "voice": {
+        "preset": "chesterfield"
+      },
+      "stem": "vocals"
+    },
+    {
+      "id": "alto",
+      "name": "Backing alto",
+      "section": "choir",
+      "range": [
+        55,
+        76
+      ],
+      "voice": {
+        "preset": "reveille"
+      },
+      "stem": "vocals"
+    },
+    {
+      "id": "sop",
+      "name": "Backing double",
+      "section": "choir",
+      "range": [
+        55,
+        76
+      ],
+      "voice": {
+        "preset": "balloon",
+        "tension": 0.95,
+        "bend": 0
+      },
+      "stem": "vocals"
+    }
+  ]
+}
