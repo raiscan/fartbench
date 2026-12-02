@@ -344,7 +344,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     const glowMat = new THREE.MeshBasicMaterial({ color: 0xc77dff, transparent: true, opacity: 0.35 });
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(GUEST_W + 0.16, GUEST_H + 0.16), glowMat); glow.position.z = -0.004; pivot.add(glow);
     const canvas = document.createElement("canvas"); canvas.width = 384 * CTS; canvas.height = 216 * CTS;
-    const plate = new window.GuestPlate(canvas, { title: gst.name.replace(/^CHIMERA · /, "").toUpperCase(), subtitle: "SPECIAL GUEST · CHIMERA", ranges: gst.ranges, body: gst.body });
+    const plate = new window.GuestPlate(canvas, { title: gst.name.replace(/^CHIMERA · /, "").toUpperCase(), subtitle: "SPECIAL GUEST · CHIMERA", ranges: gst.ranges, body: gst.body, rest: gst.rest });
     plate.draw(0, null);
     const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace; texture.generateMipmaps = true; texture.minFilter = THREE.LinearMipmapLinearFilter; texture.anisotropy = maxAniso;
     const screenMat = new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity: 1 });

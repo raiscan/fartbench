@@ -1070,6 +1070,7 @@ async function loadAssets() {
   for (const gst of guests) {
     gst.first = gst.syl.length ? gst.syl[0][0] : Infinity;
     gst.ranges = Object.fromEntries(gst.keys.map((k, i) => [k, [gst.lo[i], gst.hi[i]]]));
+    gst.rest = Object.fromEntries(gst.keys.map((k, i) => [k, gst.lo[i] + (gst.frames[0][i] / 255) * (gst.hi[i] - gst.lo[i])])); // the pose before the first frame
   }
   return { meta, schedule, tracesMeta, tracesBin: new Uint8Array(tracesBuf), guests };
 }
@@ -1171,7 +1172,7 @@ class EdgeTile {
       cv.width = 320 * TS;
       cv.height = 180 * TS;
       layer.host.appendChild(cv);
-      const fig = new window.GuestPlate(cv, { title: guest.name.replace("CHIMERA · ", "").toUpperCase(), subtitle: "CHIMERA", ranges: guest.ranges, body: guest.body });
+      const fig = new window.GuestPlate(cv, { title: guest.name.replace("CHIMERA · ", "").toUpperCase(), subtitle: "CHIMERA", ranges: guest.ranges, body: guest.body, rest: guest.rest });
       fig.draw(0, null);
       layer.figs.push({ id: guest.id, fig });
       return;
@@ -1307,7 +1308,8 @@ class EdgeTile {
 
     for (const item of layer.figs) {
       const st = stateById.get(item.id);
-      item.fig.draw(nowMs, st && st.playing ? st : null);
+      const keep = window.ORCH_RENDER.fixedFrame && this.guestsById.has(item.id); // video: a resting singer's pose comes from the track too
+      item.fig.draw(nowMs, st && (st.playing || keep) ? st : null);
     }
     this.wasSounding = sounding;
     this.lastDrawMs = nowMs;
@@ -1319,7 +1321,7 @@ class EdgeTile {
 async function init() {
   const { meta, schedule, tracesMeta, tracesBin, guests } = await loadAssets();
   // CHIMERA's own head renderer for the guest plates (falls back to our sketch if it can't load)
-  if (guests.length && !window.ORCH_RENDER.fixedFrame) {
+  if (guests.length) {
     try { const { loadHeads } = await import("./chimera-heads.js"); window.__chimeraMakeHead = await loadHeads("media/chimera.wasm"); }
     catch (e) { console.warn("CHIMERA heads unavailable:", e); }
   }

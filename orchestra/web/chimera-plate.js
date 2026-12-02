@@ -8,11 +8,14 @@
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
   class GuestPlate {
-    constructor(canvas, { title = "CHIMERA", subtitle = "SPECIAL GUEST", ranges = null, body = "female" } = {}) {
+    constructor(canvas, { title = "CHIMERA", subtitle = "SPECIAL GUEST", ranges = null, body = "female", rest = null } = {}) {
       this.c = canvas; this.g = canvas.getContext("2d"); this.title = title; this.subtitle = subtitle;
       // CHIMERA's own renderer when its engine has loaded (chimera-heads.js + media/chimera.wasm), else our sketch
-      this.head = !window.ORCH_RENDER?.fixedFrame && window.__chimeraMakeHead ? window.__chimeraMakeHead(body, canvas, 640, 360) : null;
+      this.head = window.__chimeraMakeHead ? window.__chimeraMakeHead(body, canvas, 640, 360) : null;
       this.lastA = null; this.lastMs = 0;
+      // Video render mode: the pose and the eyes come from the frame being drawn, never from earlier frames
+      this.fixed = !!window.ORCH_RENDER?.fixedFrame; this.rest = rest;
+      if (this.fixed && this.head) this.fixEyes();
       this.r = ranges; // { key: [lo, hi] } so the motion is shown over each singer's own range
     }
     // value of key k as 0..1 over this singer's range
@@ -100,10 +103,24 @@
       g.strokeStyle = lvl > 0.02 ? GLOW : "rgba(199,125,255,0.4)"; g.lineWidth = 2 * s; g.strokeRect(1, 1, W - 2, H - 2);
     }
   }
+  // CHIMERA's blinks and glances are random and carry over between frames. For video, make both a function of time.
+  GuestPlate.prototype.fixEyes = function () {
+    const r = this.head.renderer, seed = [...this.title].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 9973, 7);
+    const rand = (n, salt) => { const x = Math.sin((n + 1) * 127.1 + seed * 0.73 + salt * 311.7) * 43758.5453; return x - Math.floor(x); };
+    r.face.update = () => {
+      const t = this.eyeT, n = Math.floor(t / 4), b = (t - n * 4 - rand(n, 1) * 3.5) / 0.17;
+      r.face.lid = b > 0 && b < 1 ? Math.sin(Math.PI * b) ** 0.7 : 0;
+    };
+    const aim = (n, salt, span) => rand(n, 2) < 0.35 ? 0 : (rand(n, salt) * 2 - 1) * span;
+    r.gaze.update = () => {
+      const t = this.eyeT, n = Math.floor(t / 2.7), e = 1 - Math.exp(-(t - n * 2.7) * 28);
+      for (const [key, salt, span] of [["pitch", 3, 0.55], ["yaw", 4, 0.9]]) r.gaze[key] = aim(n - 1, salt, span) + (aim(n, salt, span) - aim(n - 1, salt, span)) * e;
+    };
+  };
   // CHIMERA's midsagittal head (its own AnatomyRenderer and glow), with our caption on the right
   GuestPlate.prototype.drawChimera = function (nowMs, st) {
-    const a = st && st.a ? st.a : this.lastA, lvl = st ? clamp(st.level || 0, 0, 1) : 0;
-    const dt = this.lastMs ? Math.min(0.1, (nowMs - this.lastMs) / 1000) : 0.04; this.lastMs = nowMs;
+    const a = st && st.a ? st.a : this.fixed ? this.rest : this.lastA, lvl = st ? clamp(st.level || 0, 0, 1) : 0;
+    const dt = this.lastMs ? Math.min(0.1, (nowMs - this.lastMs) / 1000) : 0.04; this.lastMs = nowMs; this.eyeT = nowMs / 1000;
     if (!a) { const g = this.g; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#000"; g.fillRect(0, 0, this.c.width, this.c.height); }
     else { this.lastA = a; this.head.draw(a, dt); }
     const g = this.g, W = this.c.width, H = this.c.height, s = H / 144;
