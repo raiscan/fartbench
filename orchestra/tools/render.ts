@@ -131,7 +131,7 @@ function limiter(L: Float32Array, R: Float32Array, ceil: number) {
   // box average of the sliding min over the last La samples (≤ the required gain at i, so no overs)
   let acc = La, g = 1, minG = 1; const kr = 1 - Math.exp(-1 / (0.08 * SR));
   for (let i = 0; i < n; i++) { acc += mn[i] - (i >= La ? mn[i - La] : 1); const av = acc / La;
-    const tgt = Math.min(av, mn[i]); g = tgt < g ? tgt : g + (tgt - g) * kr; if (g > tgt) g = tgt; L[i] *= g; R[i] *= g; minG = Math.min(minG, g); }
+    const tgt = av; g = tgt < g ? tgt : g + (tgt - g) * kr; if (g > tgt) g = tgt; L[i] *= g; R[i] *= g; minG = Math.min(minG, g); }
   return minG;
 }
 const ff = (a: string[]) => { const r = spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...a], { stdio: "inherit" }); if (r.status !== 0) throw new Error("ffmpeg failed: " + a.join(" ")); };

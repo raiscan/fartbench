@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fart Orchestra rig playground</title>
+<!-- After CHIMERA's rig playground (rig.html, commit 1061b98, MIT, Copyright (c) 2026 Jameson Hodge). See rig/playground.js. -->
+<style>
+  :root { --bg: #05090d; --line: #1b2a34; --line-bright: #2c4554; --ink: #dce8ee; --muted: #7fa9bd; --accent: #5fd0ff; --ember: #ff6e42; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--muted); font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .panel { position: fixed; box-sizing: border-box; background: rgb(5 9 13 / 84%); padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; overflow: auto; }
+  #stage { left: 12px; bottom: 12px; width: min(760px, calc(100vw - 260px)); max-height: 46dvh; }
+  #joints { right: 12px; top: 12px; width: 226px; max-height: calc(100dvh - 24px); }
+  .row { display: flex; flex-wrap: wrap; gap: 5px 8px; align-items: center; }
+  .row + .row { margin-top: 6px; }
+  label { display: inline-flex; gap: 5px; align-items: center; }
+  select, input, button { accent-color: var(--accent); background: #0a1116; color: var(--ink); border: 1px solid var(--line-bright); border-radius: 4px; font: inherit; }
+  select { max-width: 46vw; }
+  button, summary { cursor: pointer; }
+  button { padding: 2px 8px; min-height: 26px; }
+  button[aria-pressed="true"] { color: #03080c; background: var(--accent); border-color: var(--accent); }
+  button:disabled { cursor: default; opacity: .45; }
+  button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #chips { display: contents; }
+  input[type=range] { min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; }
+  #seek { flex: 1 1 160px; }
+  #time { color: var(--ink); font-variant-numeric: tabular-nums; min-width: 11ch; text-align: right; }
+  #where { font-variant-numeric: tabular-nums; }
+  .joint { display: grid; grid-template-columns: 1fr 78px 6ch; gap: 5px; padding: 2px 0; }
+  .joint output, .knob output { text-align: right; font-variant-numeric: tabular-nums; }
+  .knob input { width: 64px; }
+  details { margin-top: 6px; }
+  summary { color: var(--ink); }
+  #joints > details > summary { margin-bottom: 4px; }
+  #joints > details { margin-top: 0; }
+  #notice:empty { display: none; }
+  #notice { color: var(--ember); }
+  #message { position: fixed; left: 50%; top: 40%; transform: translate(-50%, -50%); width: min(560px, calc(100vw - 32px)); box-sizing: border-box; padding: 16px 18px; background: #0a1116; border: 1px solid var(--ember); border-radius: 8px; color: var(--ink); overflow-wrap: anywhere; }
+  #message.side { left: 12px; top: 12px; transform: none; width: min(380px, calc(100vw - 270px)); padding: 8px 10px; font-size: 12px; }
+  #message h1 { font-size: 15px; margin: 0 0 6px; color: var(--ember); }
+  #message p { margin: 4px 0; }
+  [hidden], body.shot .panel, body.shot #message.side { display: none !important; }
+  @media (max-width: 640px) {
+    #stage { left: 6px; right: 6px; bottom: 6px; width: auto; max-height: 40dvh; }
+    #joints { right: 6px; top: 6px; max-height: 44dvh; width: auto; }
+    #joints > details[open] { width: 208px; }
+    #message.side { left: 6px; top: 6px; width: calc(100vw - 140px); }
+  }
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Rig stage. Drag to orbit, scroll to zoom."></canvas>
+<section id="stage" class="panel" aria-label="Stage controls" inert>
+  <div class="row">
+    <label>song <select id="song"></select></label>
+    <span id="chips" aria-label="Players"></span>
+    <select id="member" aria-label="Player to add"></select>
+    <button id="add">add</button><button id="band">whole band</button><button id="remove">remove</button>
+  </div>
+  <div class="row">
+    <button id="play">▶ Play</button><button id="mute" aria-pressed="true">muted</button>
+    <input id="seek" type="range" min="0" step="0.01" aria-label="Time"><output id="time"></output>
+  </div>
+  <div class="row">
+    <label>section <select id="section"></select></label><output id="where"></output>
+  </div>
+  <div class="row">
+    <label>role <select id="role"></select></label>
+    <label>pose <select id="preset"></select></label>
+    <button id="copy">copy pose</button>
+    <label><input id="reduced" type="checkbox"> reduced motion</label>
+    <output id="notice" role="status"></output>
+  </div>
+  <div class="row">
+    <label>look <select id="look"></select></label>
+    <label class="knob">inner <input id="k-inner" type="range" min="0" max="2" step="0.05"></label>
+    <label class="knob">bone <input id="k-bone" type="range" min="0" max="2" step="0.05"></label>
+    <label class="knob">shell <input id="k-shell" type="range" min="0" max="2" step="0.05"></label>
+    <label class="knob">gas <input id="k-gas" type="range" min="0" max="2" step="0.05"></label>
+    <label class="knob">body <input id="k-body" type="range" min="0" max="2" step="0.05"></label>
+  </div>
+  <div class="row" aria-label="Camera views">
+    <button data-view="body">body</button><button data-view="front">front</button><button data-view="side">side</button><button data-view="back">back</button><button data-view="torso">torso</button><button data-view="valve">valve</button>
+    <label><input id="follow" type="checkbox"> follow</label>
+  </div>
+</section>
+<aside id="joints" class="panel" aria-label="Pose joints" inert>
+  <details id="joint-box"><summary>joints</summary>
+    <div class="row"><label><input id="mirror" type="checkbox"> mirror</label><button id="neutral">neutral</button><button id="perform">perform</button></div>
+  </details>
+</aside>
+<div id="message" role="alert" hidden></div>
+<script>if (new URLSearchParams(location.search).has("shot")) document.body.classList.add("shot");</script>
+<script type="module">
+  import("./rig/playground.js").catch((e) => {
+    const m = document.getElementById("message");
+    m.hidden = false; m.innerHTML = "<h1>The rig playground did not start</h1><p></p>"; m.querySelector("p").textContent = String(e?.message ?? e);
+    document.documentElement.dataset.ready = "error";
+  });
+</script>
+</body>
+</html>

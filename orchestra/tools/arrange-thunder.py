@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Thunderstruck band score (10 parts) from private stem analysis and beat-grid.json.
+"""Build the Thunderstruck band score (11 parts) from private stem analysis and beat-grid.json.
 
 Usage:
   python orchestra/tools/arrange-thunder.py WORK_DIR [SONG_DIR]
@@ -21,6 +21,16 @@ RIFF_TEMPLATES = {
     "B2": [7, 0, 4, 0, 5, 0, 4, 0, 5, 0, 4, 0, 5, 0, 4, 0],
 }
 
+# How far the riff sits under its intro level (dB) up to each bar: the contrast of its notes' harmonics between the
+# slots where they are played and not, on the guitars stem. Where the chords hide it the estimate is only a ceiling,
+# and the riff is kept 4-8 dB above it so that it can still be heard.
+RIFF_LEVELS = [(60, -4), (84, -5.5), (90, -4.5), (98, -6), (106, -3.5), (114, -11), (124, -4), (148, -7.5), (156, -6.5)]
+
+OUTRO_RIFF = [
+    ([280.11, 280.38, 280.64, 280.91, 281.16, 281.43, 281.69, 281.93, 282.18, 282.42, 282.67, 282.93, 283.2, 283.46, 283.73, 284.0], 284.27),
+    ([284.28, 284.55, 284.83, 285.13, 285.43, 285.74, 286.05, 286.36, 286.67, 286.98, 287.3, 287.63, 287.97, 288.31, 288.65, 289.0], 289.28),
+]
+
 # AC/DC rhythm power-chord dictionary (root MIDI -> 3-string rock power-chord voicing MIDIs: root + 5th + octave)
 # Song harmony is B5 / A5 / E5 / E (major) plus F#5 and G#5 in the "It's Alright" breakdown.
 CHORD_VOICINGS = {
@@ -32,48 +42,7 @@ CHORD_VOICINGS = {
     "G#5": (44, [44, 51, 56]),   # G#2 + D#3 + G#3 (It's Alright breakdown)
 }
 
-# Song harmonic pitch-class palette (B major / B Mixolydian / E major / B minor pentatonic):
-# B(11), C#(1), D(2), D#(3), E(4), F#(6), G#(8), A(9). Excludes out-of-key C(0), F(5), G(7), A#(10).
-SONG_KEY_PCS = {11, 1, 2, 3, 4, 6, 8, 9}
 VOX_HARMONY_PCS = {11, 1, 2, 4, 6, 8, 9}  # B, C#, D, E, F#, G#, A (clean rock backing harmony)
-
-
-def suppress_upper_octaves(sal: np.ndarray, notes_axis: np.ndarray, ratio=0.45, damp=0.52):
-    """Dampen 2nd-harmonic octave-flip bias when the fundamental an octave below is strong."""
-    out = sal.copy()
-    idx_map = {int(m): i for i, m in enumerate(notes_axis)}
-    for i, m in enumerate(notes_axis):
-        lo_i = idx_map.get(int(m) - 12)
-        if lo_i is not None:
-            strong_sub = sal[:, lo_i] >= ratio * np.maximum(sal[:, i], 1e-6)
-            out[strong_sub, i] *= damp
-    return out
-
-
-def remove_octave_spikes(notes, max_dur=0.18, min_jump=10):
-    """Snap or drop isolated brief octave-flip spikes jumping >= min_jump semitones out and back."""
-    if len(notes) < 3:
-        return notes
-    cleaned = [dict(n) for n in notes]
-    for i in range(1, len(cleaned) - 1):
-        cur = cleaned[i]
-        prv, nxt = cleaned[i - 1], cleaned[i + 1]
-        if cur["midi"] is None or prv["midi"] is None or nxt["midi"] is None:
-            continue
-        if cur["dur"] > max_dur:
-            continue
-        if cur["t"] - (prv["t"] + prv["dur"]) > 0.35 or nxt["t"] - (cur["t"] + cur["dur"]) > 0.35:
-            continue
-        dj_prev = abs(cur["midi"] - prv["midi"])
-        dj_next = abs(cur["midi"] - nxt["midi"])
-        if dj_prev >= min_jump and dj_next >= min_jump and abs(prv["midi"] - nxt["midi"]) <= 5:
-            # If cur is an octave flip of its neighbor, fold it back to the neighbor's register
-            folded = cur["midi"] - 12 if cur["midi"] > prv["midi"] else cur["midi"] + 12
-            if abs(folded - prv["midi"]) <= 5:
-                cur["midi"] = int(folded)
-            else:
-                cur["midi"] = int(prv["midi"])
-    return cleaned
 
 
 def write_json(path: Path, content):
@@ -81,7 +50,7 @@ def write_json(path: Path, content):
     path.write_text(json.dumps(content, indent=1, ensure_ascii=False) + "\n")
 
 
-def event(t, dur, midi, vel, art=None):
+def event(t, dur, midi, vel, art=None, bend=None, gain=None):
     d = {
         "t": round(float(t), 4),
         "dur": round(float(dur), 4),
@@ -90,6 +59,10 @@ def event(t, dur, midi, vel, art=None):
     }
     if art:
         d["art"] = art
+    if gain:  # times the velocity, without its pressure
+        d["gain"] = gain
+    if bend:  # (position 0..1, semitones) points along the note
+        d["bend"] = [[round(x, 3), round(y, 2)] for x, y in bend]
     return d
 
 
@@ -241,15 +214,13 @@ def arrange_bass(data, beats, duration):
     return final
 
 
-def arrange_riff_guitar(data, beats, downbeats, duration, rhythm_notes=None):
-    """Dedicated bright, cutting riff guitar: hammer-on/pull-off riff + grid-aligned post-94s chord-riff hooks."""
+def arrange_riff_guitar(data, beats, downbeats, duration):
+    """Dedicated bright, cutting riff guitar: hammer-on/pull-off riff, the whole song long."""
     hop = float(data["hop"])
     notes_axis = data["riff_notes"]    # MIDI 52..79
     sal = data["riff_sal"]             # (T, K) from unmixed gR_clean (>215Hz)
     flux_5ms = data["gR_flux_5ms"]     # 5 ms onset flux of gR_hi
     env_5ms = data["gR_env_5ms"]       # 5 ms RMS envelope of gR_hi
-    gL_rms = data["gL_rms"]
-    gR_rms = data["gR_rms"]
     T, K = sal.shape
     base_idx = int(59 - notes_axis[0])  # index of B3 (59) in notes_axis
 
@@ -327,9 +298,8 @@ def arrange_riff_guitar(data, beats, downbeats, duration, rhythm_notes=None):
                 best_name = "B2"
                 best_score = max(best_score, 0.75)
 
-        # Confirm hammer-on riff bar: continuous Bars 1-52 (>=0.55), plus genuine later Riff B return (Bar 61)
-        is_post_riff = (bar_i >= 52) and (best_name in ("B1", "B2")) and (best_score >= 0.72) and (bar_i in (60, 61, 68, 69))
-        if (bar_i < 52 and best_score >= 0.55) or is_post_riff:
+        # Confirm hammer-on riff bar: continuous Bars 1-52 (>=0.55)
+        if bar_i < 52 and best_score >= 0.55:
             riff_bars.add(bar_i)
             tmpl = RIFF_TEMPLATES[best_name]
             bar_events = []
@@ -372,142 +342,32 @@ def arrange_riff_guitar(data, beats, downbeats, duration, rhythm_notes=None):
                 dur = max(0.058, min(0.172, nxt - ts + 0.006))
                 riff_notes.append(event(ts, dur, m, v, art="riff"))
 
-    # 2. Outside hammer-on riff bars (Bars 53..156, 94.1..280.0s, skipping Bar 61 hammer-on & Solo 190.0..208.0s):
-    # Transcribe Angus's right-channel chord-riff hooks and driving chugs on the tracked 8th-note grid,
-    # locked harmonically to Malcolm's active power chord and gated by gR energy (resting cleanly on
-    # Bar 62, Bars 67-70 Verse 2 drop-out, Pre-Chorus rests, and Bar 90 stop). Re-attacks on strum flux,
-    # RMS lifts, and beat boundaries prevent steady B5 chugging from ever merging into multi-bar drones!
-    chord_upper = {
-        47: {59, 66, 71, 63},       # B5 -> B3, F#4, B4 (D#4)
-        45: {57, 64, 69, 76},       # A5 -> A3, E4, A4, E5
-        40: {59, 64, 68, 71, 76},   # E5/E -> B3, E4, G#4, B4, E5
-        42: {61, 66, 73},           # F#5 -> C#4, F#4, C#5
-        44: {63, 68, 71},           # G#5 -> D#4, G#4, B4
-    }
-    rhy_spans = []
-    if rhythm_notes:
-        by_t = {}
-        for rn in rhythm_notes:
-            by_t.setdefault(rn["t"], []).append(rn)
-        rhy_spans = [(t, t + ns[0]["dur"], min(x["midi"] for x in ns)) for t, ns in sorted(by_t.items())]
-
-    def chord_root_at(s0, s1):
-        best_r, best_ov = None, 0.0
-        for a, b, r in rhy_spans:
-            if a > s1:
-                break
-            if b < s0:
-                continue
-            ov = min(b, s1) - max(a, s0)
-            if ov > best_ov:
-                best_ov, best_r = ov, r
-        return best_r
-
-    sal_sup = sal
-    p94_r = gR_rms[int(94.0 / hop):min(T, int(280.0 / hop))]
-    r_ref = float(np.percentile(p94_r[p94_r > 0.03], 85)) if np.any(p94_r > 0.03) else 0.14
-    f_ref = float(np.percentile(flux_5ms[int(94.0 / 0.005):min(len(flux_5ms), int(280.0 / 0.005))], 85))
-
-    grid_slots = []
-    for bar_i in range(52, len(downbeats) - 1):
-        if bar_i in riff_bars or bar_i * 4 + 4 >= len(beats):
+    # 2. Bars 53-156: Angus's B1/B2 riff carries on under the verses, choruses, bridge and solo (the published tab
+    # repeats it 39 + 35 times). A template correlation on the guitars stem finds B1 in odd bars and B2 in even bars
+    # throughout, plainly in bars 61-89, 99-106 and 115-124 and faintly under the chords elsewhere. The chords hide
+    # its onsets, so these bars keep the intro's groove on the beat grid. Bar 90 is the stop.
+    for bar_i in range(52, 156):
+        if bar_i == 89 or bar_i in riff_bars:
             continue
-        if downbeats[bar_i] >= 280.0:
-            break
-        for bo in range(4):
-            bi = bar_i * 4 + bo
-            tb0, tb1 = float(beats[bi]), float(beats[bi + 1])
-            for sub in range(2):
-                s0 = tb0 + sub * 0.5 * (tb1 - tb0)
-                s1 = tb0 + (sub + 1) * 0.5 * (tb1 - tb0)
-                if 189.8 <= s0 < 208.0 or s0 >= 280.0:
-                    continue
-                grid_slots.append((bar_i, bo, sub, s0, s1))
+        riff_bars.add(bar_i)
+        tmpl = RIFF_TEMPLATES["B1" if bar_i % 2 == 0 else "B2"]
+        bar = bar_i + 1
+        level = next(db for last, db in RIFF_LEVELS if bar <= last)
+        level = 0.92 * 10 ** (level / 20)
+        for idx_s, fret in enumerate(tmpl):
+            tb0, tb1 = float(beats[bar_i * 4 + idx_s // 4]), float(beats[bar_i * 4 + idx_s // 4 + 1])
+            t0 = tb0 + (idx_s % 4) / 4 * (tb1 - tb0) + (0.018 if idx_s % 2 else 0.008)
+            vel = level * (0.87 if fret == 0 else 1.04 if idx_s in (0, 8) else 1.0)
+            riff_notes.append(event(t0, min(0.172, (tb1 - tb0) / 4 + 0.006), 59 + fret, vel, art="riff"))
 
-    slot_info = []
-    prev_midi = None
-    for bar_i, bo, sub, s0, s1 in grid_slots:
-        fa = max(0, int(round(s0 / hop)))
-        fb = min(T, max(fa + 1, int(round(s1 / hop))))
-        rr = float(gR_rms[fa:fb].mean())
-        rl = float(gL_rms[fa:fb].mean())
-        # Require genuine right-channel guitar presence; cleanly rests on quiet drop-outs & stops
-        if not ((rr >= 0.092) or (rr >= 0.068 and rr >= 0.72 * rl)):
-            slot_info.append(None)
-            prev_midi = None
-            continue
-
-        vec = sal_sup[fa:fb].mean(axis=0)
-        c_root = chord_root_at(s0, s1)
-        ctones = chord_upper.get(c_root, set())
-        best_m, best_sc = 59, -1.0
-        for k, m in enumerate(notes_axis):
-            mi = int(m)
-            if mi < 57 or mi > 76 or (mi % 12) not in SONG_KEY_PCS:
-                continue
-            sc = float(vec[k])
-            if ctones:
-                sc *= (1.40 if mi in ctones else 0.78)
-            if prev_midi is not None and mi == prev_midi:
-                sc *= 1.08
-            elif prev_midi is not None and abs(mi - prev_midi) >= 12:
-                sc *= 0.78
-            if sc > best_sc:
-                best_sc = sc
-                best_m = mi
-
-        f0 = max(0, int(round((s0 - 0.025) / 0.005)))
-        f1 = min(len(flux_5ms), int(round((s0 + 0.025) / 0.005)) + 1)
-        if f1 > f0:
-            pk_i = f0 + int(np.argmax(flux_5ms[f0:f1]))
-            pk_val = float(flux_5ms[pk_i])
-            t_snap = pk_i * 0.005 if pk_val > 1.25 * float(flux_5ms[f0:f1].mean() + 1e-9) else s0
-        else:
-            pk_val, t_snap = 0.0, s0
-        slot_info.append({
-            "bar": bar_i + 1, "s0": s0, "s1": s1, "t": t_snap,
-            "midi": best_m, "rr": rr, "attack": pk_val >= 0.85 * f_ref,
-        })
-        prev_midi = best_m
-
-    # Segment into crisp rhythmic strums & chord hits (max 2 eighth-note slots = 1 beat ~0.45s; never stuck tones!)
-    other_hooks = []
-    idx = 0
-    while idx < len(slot_info):
-        cur = slot_info[idx]
-        if cur is None:
-            idx += 1
-            continue
-        j = idx + 1
-        while j < len(slot_info) and slot_info[j] is not None:
-            nxt = slot_info[j]
-            if nxt["s0"] - slot_info[j - 1]["s1"] > 0.05 or nxt["midi"] != cur["midi"]:
-                break
-            rms_rise = nxt["rr"] >= 1.12 * slot_info[j - 1]["rr"]
-            if nxt["attack"] or rms_rise or (j - idx) >= 2:
-                break
-            j += 1
-        t0 = cur["t"]
-        t1 = slot_info[j - 1]["s1"]
-        dur = min(0.90, max(0.08, (t1 - t0) * 0.90))
-        mean_rr = float(np.mean([slot_info[k]["rr"] for k in range(idx, j)]))
-        vel = float(np.clip(0.48 + 0.42 * (mean_rr / (r_ref + 1e-8)), 0.46, 0.90))
-        # Tuck steady Verse 2 B5 chugging (Bars 66-82, 117.5-148.1s) slightly behind Brian Johnson's lead vocal
-        if 117.5 <= t0 < 148.1:
-            vel = round(min(0.68, vel * 0.78), 3)
-        other_hooks.append(event(t0, dur, cur["midi"], vel))
-        idx = j
-
-    other_hooks = remove_octave_spikes(other_hooks, max_dur=0.24, min_jump=10)
-    # Drop isolated short blips (< 0.25s with > 1.0s silence both sides)
-    filtered_hooks = []
-    for i, n in enumerate(other_hooks):
-        prev_gap = n["t"] - (other_hooks[i - 1]["t"] + other_hooks[i - 1]["dur"]) if i > 0 else 9.9
-        next_gap = other_hooks[i + 1]["t"] - (n["t"] + n["dur"]) if i + 1 < len(other_hooks) else 9.9
-        if n["dur"] < 0.25 and prev_gap > 1.0 and next_gap > 1.0:
-            continue
-        filtered_hooks.append(n)
-    riff_notes.extend(filtered_hooks)
+    # 3. The outro: the riff twice over the held last chord, slowing down, with an open B between fretted notes.
+    # Fretted onsets read off the stem.
+    for onsets, end in OUTRO_RIFF:
+        for k, (t0, fret) in enumerate(zip(onsets, RIFF_TEMPLATES["B1"][::2] + RIFF_TEMPLATES["B2"][::2])):
+            t1 = onsets[k + 1] if k + 1 < len(onsets) else end
+            mid = (t0 + t1) / 2
+            riff_notes.append(event(t0, mid - t0 + 0.006, 59 + fret, 0.9, art="riff"))
+            riff_notes.append(event(mid, t1 - mid + 0.006, 59, 0.78, art="riff"))
 
     riff_notes.sort(key=lambda x: x["t"])
     # Preserve the +6 ms legato overlap between consecutive hammer-on riff notes,
@@ -520,6 +380,20 @@ def arrange_riff_guitar(data, beats, downbeats, duration, rhythm_notes=None):
             riff_notes[i]["dur"] = round(max(0.045, max_dur), 4)
     riff_notes = [n for n in riff_notes if n["t"] < duration - 0.02 and n["dur"] >= 0.035]
     return riff_notes, sorted(riff_bars)
+
+
+DOUBLES_FROM = 66  # the bar after the first chorus
+
+
+def arrange_riff_double(riff, downbeats, side):
+    """A backup for the riff from the first chorus's end: the same notes a few milliseconds and cents off, so the
+    two of them, one in each channel, roughen it without smearing."""
+    start, out = float(downbeats[DOUBLES_FROM - 1]) - 0.02, []
+    for k, n in enumerate(n for n in riff if n["t"] >= start):
+        late = 0.004 * side + 0.003 * float(np.sin(k * 12.9898 + side * 78.233))
+        cents = 5 * side + 4 * float(np.sin(k * 4.1 + side))
+        out.append(event(n["t"] + late, n["dur"], n["midi"], n["vel"], art="riff", bend=[(0, cents / 100), (1, cents / 100)]))
+    return out
 
 
 def arrange_rhythm_guitar(data, beats, downbeats, duration):
@@ -624,89 +498,112 @@ def arrange_rhythm_guitar(data, beats, downbeats, duration):
     return rhythm_notes
 
 
-def arrange_solo_guitar(data, downbeats, duration):
-    """Angus Young's lead guitar solo (Bars 106-116, 190.2-208.2s) and finale lead flurry (280.0-290.2s)."""
-    hop = float(data["hop"])
-    notes_axis = data["solo_notes"]  # MIDI 59..91
-    sal = data["solo_sal"].copy()
-    # Dampen only extreme upper-octave harmonic artefacts (>= MIDI 82) when fundamental an octave below is strong
-    idx_map = {int(m): i for i, m in enumerate(notes_axis)}
-    for i, m in enumerate(notes_axis):
-        if int(m) >= 82:
-            lo_i = idx_map.get(int(m) - 12)
-            if lo_i is not None:
-                strong_sub = sal[:, lo_i] >= 0.40 * np.maximum(sal[:, i], 1e-6)
-                sal[strong_sub, i] *= 0.45
-    flux = data["solo_flux"]
-    T, K = sal.shape
+# The solo (bars 107-114) and the fills through the calls after it (bars 115-123), as (time, length, MIDI, bend in
+# semitones): the pitches and bends of a published tab (skyminds.net, "Thunderstruck"), each note placed by a
+# dynamic-programming alignment of the tab to the guitars stem's harmonic ridges and attacks.
+SOLO = [
+    (191.429, 0.341, 64, 0), (191.429, 0.341, 68, 0), (191.771, 0.416, 64, 0), (191.771, 0.416, 68, 0), (192.187, 1.088, 59, 0), (193.275, 0.789, 61, 0),
+    (193.275, 0.789, 64, 0), (193.275, 0.789, 69, 0), (194.064, 0.469, 59, 0), (194.064, 0.469, 64, 0), (194.064, 0.469, 68, 0), (194.533, 0.437, 64, 2),
+    (194.971, 0.245, 71, 0), (195.216, 0.085, 69, 0), (195.301, 0.149, 66, 0), (195.451, 0.085, 64, 0), (195.536, 0.085, 66, 0), (195.621, 0.171, 62, 0),
+    (195.792, 0.629, 59, 0), (196.421, 0.405, 54, 0), (196.827, 0.789, 57, 0), (197.616, 0.64, 59, 0), (198.256, 0.405, 59, 2), (198.661, 0.224, 59, 0),
+    (198.885, 0.085, 62, 0), (198.971, 0.085, 64, 0), (199.056, 0.192, 66, 0), (199.248, 0.085, 64, 0), (199.333, 0.085, 62, 0), (199.419, 0.235, 66, 0),
+    (199.653, 0.085, 64, 0), (199.739, 0.085, 62, 0), (199.824, 0.192, 59, 0), (200.016, 0.085, 66, 0), (200.101, 0.085, 64, 0), (200.187, 0.085, 62, 0),
+    (200.272, 0.256, 59, 0), (200.528, 0.405, 62, 2), (200.933, 0.245, 62, 0), (201.179, 0.789, 59, 0), (201.968, 0.405, 81, 2), (202.373, 0.107, 81, 0),
+    (202.48, 0.085, 78, 0), (202.565, 0.267, 76, 2), (202.832, 0.149, 76, 0), (202.981, 0.096, 74, 0), (203.077, 0.277, 76, 2), (203.355, 0.128, 81, 0),
+    (203.483, 0.085, 78, 0), (203.568, 0.085, 76, 0), (203.653, 0.085, 77, 0), (203.739, 0.16, 76, 0), (203.899, 0.107, 74, 0), (204.005, 0.107, 71, 0),
+    (204.112, 0.32, 74, 2), (204.432, 0.352, 74, 2), (204.784, 0.6, 74, 2),
+]
 
-    f_main0, f_main1 = int(round(190.2 / hop)), int(round(208.2 / hop))
-    f_fin0, f_fin1 = int(round(280.0 / hop)), int(round(290.2 / hop))
-    mask = np.zeros(T, dtype=bool)
-    mask[f_main0:f_main1] = True
-    mask[f_fin0:f_fin1] = True
 
-    sal[~mask, :] = 0.0
-    # Restrict to in-key rock/blues lead pitches (includes blues G; excludes quantized F/A#/C bend-passing blips)
-    # Main solo: MIDI 62..83 (D4..B5, eliminates bogus D6/D#6/E6 2nd-harmonic flips & 3 kHz squeak whistles)
-    # Finale flurry: MIDI 62..78 (D4..F#5)
-    solo_pcs = SONG_KEY_PCS | {7}
-    in_key = np.array([(int(m) % 12) in solo_pcs for m in notes_axis], dtype=bool)
-    main_ok = in_key & (notes_axis >= 62) & (notes_axis <= 83)
-    fin_ok = in_key & (notes_axis >= 62) & (notes_axis <= 78)
-    sal[f_main0:f_main1, ~main_ok] = 0.0
-    sal[f_fin0:f_fin1, ~fin_ok] = 0.0
+SCOOP = 2.4  # semitones, from C#5 up; nothing at D4
 
-    # Smooth salience (30ms) so vibrato & pick noise don't fragment singing lead notes
-    sal = ndimage.uniform_filter1d(sal, size=3, axis=0)
-    solo_notes = viterbi_ridge(
-        notes_axis, sal, flux, hop,
-        thr_pct=88, thr_mul=0.17, rest_cost=1.45, stay_base=1.35, step_cost=0.15, max_step=3.0,
-        min_frames=8, reattack_ratio=1.45, reattack_dist=14, flux_pct=85
-    )
-    solo_notes = remove_octave_spikes(solo_notes, max_dur=0.18, min_jump=10)
-    # Split any over-long solo run (> 1.4s, e.g. Outro 285.9s picked flurry) on genuine pick-flux peaks
-    # so repeated picking on one pitch is never merged into a stuck 3+ s drone.
-    f_mask = flux[mask]
-    sf_thr = float(np.percentile(f_mask[f_mask > 0], 72)) if np.any(f_mask > 0) else 0.05
-    sf_peaks, _ = signal.find_peaks(flux, height=sf_thr, prominence=sf_thr * 0.35, distance=22)
-    split_solo = []
-    for n in solo_notes:
-        if n["dur"] > 1.4:
-            a = int(round(n["t"] / hop))
-            b = int(round((n["t"] + n["dur"]) / hop))
-            subs = [int(p) for p in sf_peaks if a + 20 <= p <= b - 18]
-            if subs:
-                edges = [a] + subs + [b]
-                for l, r in zip(edges, edges[1:]):
-                    if r - l < 10:
-                        continue
-                    split_solo.append(event(l * hop, (r - l) * hop, n["midi"], n["vel"]))
-                continue
-        split_solo.append(n)
-    solo_notes = split_solo
-    # Snap solo note starts to nearby solo_flux pick transients within ±35ms so attacks lock to Angus's picking!
-    for idx_n, n in enumerate(solo_notes):
-        fi = int(round(n["t"] / hop))
-        lo_f, hi_f = max(0, fi - 4), min(len(flux), fi + 4)
-        if hi_f > lo_f:
-            pk = lo_f + int(np.argmax(flux[lo_f:hi_f]))
-            if flux[pk] > 1.35 * flux[lo_f:hi_f].mean():
-                t_new = pk * hop
-                dt = t_new - n["t"]
-                if abs(dt) <= 0.035:
-                    n["t"] = round(t_new, 4)
-                    n["dur"] = round(max(0.05, n["dur"] - dt), 4)
-    solo_notes.sort(key=lambda x: x["t"])
-    for i in range(len(solo_notes) - 1):
-        gap = solo_notes[i + 1]["t"] - solo_notes[i]["t"]
-        if solo_notes[i]["dur"] > gap - 0.005:
-            solo_notes[i]["dur"] = round(max(0.045, gap - 0.005), 4)
-    for n in solo_notes:
-        n["dur"] = round(min(n["dur"], duration - n["t"]), 4)
-        n["vel"] = round(min(1.0, n["vel"] * 1.05), 3)
-        n["art"] = "solo"
-    return solo_notes
+# The bent lead over the last choruses (4:12-4:39), not in the tab: start, end and pitch (MIDI, over time) of each note,
+# read off the moving ridge that stands out of the chords' steady partials on the guitars stem.
+LEAD = [
+    (252.20, 252.34, [78]), (252.35, 252.49, [74.1, 74.5]), (252.50, 252.84, [75.8, 76.2, 76.2]), (252.85, 252.98, [74.3, 74.7]),
+    (252.99, 253.74, [71.1, 71.2, 72.2, 71, 72.2, 71, 72.6, 71, 72.9, 71]), (253.75, 254.08, [71.3, 69.5, 66.5, 64.5]),
+    (255.74, 256.50, [74.3, 75.2, 76, 76.3, 76.6, 77.4, 77.4]), (256.52, 256.67, [74.1]), (256.68, 256.76, [69]), (256.77, 256.88, [71]),
+    (257.00, 257.48, [73.5, 74.1, 74.1, 73.7, 73.2]), (257.49, 257.55, [71]), (257.56, 257.83, [69]), (257.84, 258.02, [71.3]), (258.12, 258.32, [71.4]),
+    (259.27, 260.06, [78, 80.2, 80.6, 80.9, 81.1, 81.3]), (260.10, 260.25, [78]), (260.26, 260.39, [77.2]), (260.40, 260.60, [76.1]),
+    (260.62, 260.76, [74.2]), (260.77, 260.92, [75.2, 76]), (260.94, 261.28, [76.1]), (261.30, 261.65, [75.9]), (261.66, 261.90, [74.1, 73.9, 75.2]),
+    (262.04, 262.22, [74.5, 75.3, 74]), (263.22, 263.86, [78.1]), (264.08, 264.72, [76.4, 77.2, 77.8, 78, 78]), (264.75, 265.36, [76.3, 76.9, 77.6, 77.9, 78.3]),
+    (265.40, 265.60, [76.6, 77.4]), (265.65, 265.85, [78]), (265.86, 266.08, [81]), (266.10, 266.40, [78]), (266.44, 266.61, [77.2, 77.8]), (266.62, 266.69, [81]),
+    (266.70, 266.84, [77.3]), (266.85, 266.92, [81]), (266.93, 267.05, [78]), (267.06, 267.14, [81]), (267.50, 267.60, [77.2]), (267.62, 267.82, [78]),
+    (268.34, 268.43, [74.5, 75]), (268.44, 268.94, [71.5, 71.2, 71.1]), (268.95, 269.18, [74.2, 74.4, 75.4]), (269.24, 269.42, [76.3]), (269.48, 269.71, [77.7, 77.2, 76, 76]),
+    (269.72, 269.81, [74.4]), (269.82, 269.99, [71.1]), (270.00, 270.09, [76.2]), (270.10, 270.17, [78]), (270.18, 270.24, [81]), (270.25, 270.37, [76.2]),
+    (270.38, 270.71, [74.2, 74.4, 74.9, 74.2, 74.9, 74.2]), (270.72, 270.82, [70.3]), (270.84, 270.96, [76.4]), (270.97, 271.11, [77.5, 77.8]), (271.12, 271.26, [81.1]),
+    (271.28, 271.40, [76.5]), (271.45, 271.56, [77.6]), (271.57, 271.66, [81]), (271.68, 271.94, [77.1, 77.5, 78.1]), (271.95, 272.25, [77.6, 78]),
+    (273.10, 273.18, [83.1]), (273.19, 273.25, [80.3]), (273.26, 273.31, [81]), (273.32, 273.39, [78.2]), (273.40, 273.46, [81]), (273.47, 273.55, [82.2]),
+    (273.56, 273.68, [83.3]), (273.69, 273.78, [81]), (273.80, 273.88, [78.1]), (273.90, 274.00, [81.5]), (274.01, 274.16, [83.1]), (274.32, 274.43, [81]),
+    (274.44, 274.51, [83.1]), (274.52, 274.78, [78.1]), (275.00, 275.26, [82.7, 83]), (275.32, 275.45, [79]), (275.46, 275.90, [83.2, 82.6, 83.4, 82.5, 83.2, 82]),
+    (275.97, 276.06, [78]), (276.07, 276.80, [86, 86.3, 87.8, 88.3, 88.5, 88.5, 88.6]), (276.82, 277.06, [86.3, 87.4, 87]), (277.07, 277.23, [83.3]),
+    (277.24, 277.35, [81.1]), (277.36, 277.53, [78.1]), (277.54, 277.78, [76.6, 77.1, 76.4, 76.3]), (277.79, 277.95, [74.6]), (278.06, 278.21, [76.1]),
+    (278.22, 278.34, [71.1]), (278.38, 278.49, [74.4]), (278.50, 278.88, [76.6, 77.4, 77.7, 77.7]), (279.00, 279.30, [77.1, 77.7, 78]),
+]
+
+# The lead guitar's answer in each of the four calls after the solo, as (beat, beats, MIDI, bend): the "ah" tune an
+# octave up, with its long notes on the "ah"s' beats (3 to 7 of the two bars).
+FILL = [(2.5, 0.5, 59, 0), (3, 0.5, 62, 0), (3.5, 0.5, 59, 0), (4, 1, 62, 0), (5, 0.5, 64, 0), (5.5, 0.5, 62, 0),
+        (6, 1, 64, 2), (7, 0.5, 64, 0), (7.5, 0.5, 62, 0), (8, 0.5, 59, 0)]
+FILL_END = 221.95  # the last call's closing note rings to here
+
+
+def on_grid(notes, beats):
+    """The bent lead's notes moved to the sixteenths, in order (32nds only where the runs are faster): each start's
+    nearest slot over the whole line, by dynamic programming. The readings scatter by up to half a sixteenth."""
+    slots = np.interp(np.arange(0, len(beats) - 1, 1 / 8), np.arange(len(beats)), beats)
+    lo, hi = np.searchsorted(slots, [notes[0][0] - 0.3, notes[-1][0] + 0.3])
+    slots, odd = slots[lo:hi], np.arange(lo, hi) % 2
+    cost = np.abs(slots - notes[0][0]) + 0.025 * odd
+    back = []
+    for n in notes[1:]:
+        best = np.minimum.accumulate(cost)
+        arg = np.array([int(np.argmin(cost[: k + 1])) for k in range(len(cost))])
+        back.append(np.r_[0, arg[:-1]])
+        cost = np.r_[np.inf, best[:-1]] + np.abs(slots - n[0]) + 0.025 * odd
+    path = [int(np.argmin(cost))]
+    for b in reversed(back):
+        path.append(int(b[path[-1]]))
+    starts = [float(slots[k]) for k in reversed(path)]
+    out = []
+    for k, (a, b, pitch) in enumerate(notes):
+        following = k + 1 < len(notes)
+        joined = following and notes[k + 1][0] - b < 0.06
+        end = starts[k + 1] - 0.01 if joined else min(starts[k] + b - a, starts[k + 1] - 0.01 if following else np.inf)
+        out.append((starts[k] - 0.01, end - 0.01, pitch))  # the valve speaks about 10 ms after its note starts
+    return out
+
+
+def arrange_solo_guitar(downbeats, beats):
+    """Angus Young's lead guitar solo, then the fills on the beat grid; bends rise over the first half of the note,
+    and long notes shake."""
+    def beat(bar, b):
+        bar, b = bar + int(b // 4), b % 4
+        return float(downbeats[bar - 1] + (downbeats[bar] - downbeats[bar - 1]) * b / 4)
+
+    notes = list(SOLO)
+    for bar in (115, 117, 119, 121):
+        notes += [(beat(bar, b), beat(bar, b + n) - beat(bar, b) - 0.02, midi, up) for b, n, midi, up in FILL]
+    t, _, midi, up = notes[-1]
+    notes[-1] = (t, FILL_END - t, midi, up)
+    def sound(t, dur, midi, bend, gain=None):
+        """High up the valve speaks flat, by about 2.4 semitones rising away with a 45 ms time constant: on short notes that is
+        most of the note, so the pitch starts as much higher. The gap closes as it speaks."""
+        xs = sorted({0.0, 1.0, *(x for x, _ in bend), *(min(1.0, k / dur) for k in (0.015, 0.03, 0.05, 0.075, 0.1, 0.14, 0.18))})
+        curve = [(x, float(np.interp(x, [q for q, _ in bend], [v for _, v in bend])) + SCOOP * float(np.clip((midi - 62) / 11, 0, 1) * np.exp(-x * dur / 0.045))) for x in xs]
+        return event(t, dur, midi, 0.92, art="solo", bend=curve, gain=gain)
+
+    out = []
+    for t, dur, midi, up in notes:
+        bend = [(0, 0), (0.5, up), (1, up)] if up else [(0, 0), (1, 0)]
+        if not up and dur >= 0.6:  # vibrato at 5.5 Hz after a quarter second
+            k = np.arange(0, dur - 0.25, 1 / 22)
+            bend = [(0, 0), *(((0.25 + x) / dur, 0.35 * float(np.sin(2 * np.pi * 5.5 * x))) for x in k)]
+        out.append(sound(t, dur, midi, bend))
+    for a, b, pitch in on_grid(LEAD, beats):
+        midi, line = round(pitch[0]), pitch * 2 if len(pitch) == 1 else pitch
+        out.append(sound(a, b - a, midi, [(k / (len(line) - 1), p - midi) for k, p in enumerate(line)], 2.0))  # the squeaks up there are soft
+    return out
 
 
 def chant_events(downbeats):
@@ -728,6 +625,22 @@ def chant_events(downbeats):
 
 
 CALL_NOTES = [50, 50, 52, 54, 52]  # D3 D3 E3 F#3 E3, from the guide vocal (chimera-rock.ts has the bends)
+
+
+# The same bends as the singers', as semitones from D3 (chimera-rock.ts, CALL and ANSWER)
+CALL_BENDS = [
+    [(0, -3.5), (0.12, -0.3), (0.2, 0), (0.5, 0), (0.6, -2), (0.7, -4), (0.9, -3.4)],
+    [(0, -1.6), (0.1, -0.3), (0.25, 0), (1, 0.2)],
+    [(0, 1.2), (0.17, 2), (0.5, 2), (0.65, 0.2), (0.8, -0.3), (1, 0)],
+    [(0, 0.8), (0.1, 2), (0.3, 2.5), (0.5, 3.7), (0.7, 3.8), (0.95, 2.9)],
+    [(0, 2.5), (0.2, 1.8), (0.33, 0.5), (0.5, -1.8), (0.7, -3.5), (1, -4.7)],
+]
+
+
+def arrange_rasp(downbeats):
+    """A raspy fart behind the gang, on the "ah" calls' own notes and bends."""
+    return [event(a, b - a, 50, 0.35 + 0.75 * vel, bend=CALL_BENDS[kind])
+            for a, b, kind, vel in chant_events(downbeats) if kind != "thunder"]
 
 
 VERSE_ANSWERS = [(70.6, 71.7), (77.8, 78.9), (85.0, 86.1), (92.2, 93.4)]
@@ -908,20 +821,25 @@ def main():
     drum_parts = arrange_drums(drum_data, duration)
     bass_part = arrange_bass(data, beats, duration)
     rhythm_part = arrange_rhythm_guitar(data, beats, downbeats, duration)
-    riff_part, riff_bars = arrange_riff_guitar(data, beats, downbeats, duration, rhythm_notes=rhythm_part)
-    solo_part = arrange_solo_guitar(data, downbeats, duration)
+    riff_part, riff_bars = arrange_riff_guitar(data, beats, downbeats, duration)
+    solo_part = arrange_solo_guitar(downbeats, beats)
     vox_parts = arrange_backing_vocals(data, beats, downbeats, duration, rhythm_notes=rhythm_part)
+
+    rasp_part = arrange_rasp(downbeats)
 
     all_parts = {
         "bd": (drum_parts["bd"], "Multi-band low-frequency flux peak detection on 24 kHz drums stem."),
         "snare": (drum_parts["snare"], "Multi-band mid-crack flux peak detection on 24 kHz drums stem."),
         "cym": (drum_parts["cym"], "High-band air flux detection (including quiet intro quarter-note pulse) on 24 kHz drums stem."),
         "cb": (bass_part, "Autocorrelation-guided harmonic comb Viterbi ridge with 8th-note flux re-attack splitting on bass stem."),
-        "riff": (riff_part, "Published B-string hammer-on/pull-off tab templates aligned to tracked beat grid and stem-verified on stereo-unmixed right guitar channel, plus upper-register chord-riff hooks."),
+        "riff": (riff_part, "Published B-string hammer-on/pull-off tab templates aligned to tracked beat grid and stem-verified on stereo-unmixed right guitar channel to bar 52, then continued on the grid to bar 156, with the slowing outro."),
+        "riff2": (arrange_riff_double(riff_part, downbeats, -1), "The riff from bar 66, a rougher double for the left channel."),
+        "riff3": (arrange_riff_double(riff_part, downbeats, 1), "The riff from bar 66, a rougher double for the right channel."),
         "rhythm": (rhythm_part, "Power-chord template Viterbi tracker with strum-flux onset segmentation on left/mid guitar channels."),
-        "solo": (solo_part, "High-register monophonic harmonic-comb Viterbi ridge tracking the main guitar solo (Bars 106-116) and finale lead flurry (Bars 157-162)."),
+        "solo": (solo_part, "Published tab pitches and bends for the main solo (Bars 107-114) aligned to the guitars stem; the fills to Bar 123 on the beat grid, with the \"ah\" calls; the bent lead of 252-279 s off the stem's ridge."),
         "ten": (vox_parts["ten"], "Gang chant on the rhythm guitar's root, low octave: beat grid to bar 35, then the verse 1 answers and final 'ah's from the stem's onsets."),
         "alto": (vox_parts["alto"], "Gang chant an octave above ten."),
+        "rasp": (rasp_part, "The gang's 'ah' calls on the beat grid, with the guide vocal's notes and bends."),
         "sop": (vox_parts["sop"], "Quiet unison double of the backing alto."),
     }
 

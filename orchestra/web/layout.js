@@ -93,8 +93,8 @@ function flushCameraScore(meta) {
 const THUNDER_SCALE = 1.08;
 const THUNDER_SEATING = seatRows([
   { tier: 0, r: 3.12, scale: 1.0 * THUNDER_SCALE, angles: [-60, -30, 30, 60], ids: ["rhythm", "riff", "solo", "cb"] },
-  { tier: 1, r: 5.75, scale: 1.1 * THUNDER_SCALE, step: 26, ids: ["cym", "bd", "snare"] },
-  { tier: 2, r: 8.7, scale: 1.12 * THUNDER_SCALE, angles: [-24, 0, 24], ids: ["alto", "ten", "sop"] },
+  { tier: 1, r: 5.75, scale: 1.1 * THUNDER_SCALE, angles: [-70, -26, 0, 26, 70], ids: ["riff2", "cym", "bd", "snare", "riff3"] },
+  { tier: 2, r: 8.7, scale: 1.12 * THUNDER_SCALE, angles: [-30, -10, 10, 30], ids: ["alto", "ten", "rasp", "sop"] },
 ]);
 const THUNDER_GUEST_SEATS = [
   { x: 0, y: 0, z: 4.1, face: 0, scale: 0.8 },         // Lead (the rasp)
@@ -117,6 +117,11 @@ const THUNDER_SHOTS = {
   gang: { label: "THUNDER! · GANG", pos: [0, 4.7, 0.6], look: GANG, fov: 52 }, // over the drums to the loft
   aside: { label: "ASIDES · CHIMERA", pos: [-1.6, 2.8, 3.3], look: ASIDE, fov: 36 },
   crane: { label: "THUNDERSTRUCK", pos: [0, 7.6, 9.6], look: [0, 1.4, -1.6], fov: 50 },
+  pods: { label: "FROM THE PODS", pos: [8.6, 7.4, 11.6], look: [0, 1.5, -1.4], fov: 44 },
+  neck: { label: "HEADSTOCK CAM" },
+  stick: { label: "DRUMSTICK CAM" },
+  floor: { label: "GLASS FLOOR" },
+  fly: { label: "FLY ON THE SCREEN" },
   solo: { label: "GUITAR SOLO", pos: [2.6, 1.6, 5.2], look: at("solo"), fov: 34 },
   outro: { label: "CURTAIN CALL", pos: [0, 4.2, 9.4], look: [0, 1.6, -0.9], fov: 46 },
 };
@@ -143,6 +148,33 @@ function thunderCameraScore(meta) {
     asides: aside.map((w) => span(w, 0.25)),
   };
 }
+// Camera set-ups of the record's video (David Mallet, Brixton Academy, 1990): a camera on the guitar's headstock,
+// so heavy that the neck drooped, one on a drumstick, and a see-through floor with the duckwalk above it.
+// `card` gives a point beside a member's card: along its face, up from its centre, and out in front of it.
+const card = (id, along, up, out) => {
+  const { x, y, z, face = 0, scale = 1 } = THUNDER_SEATING[id], c = Math.cos(face), s = Math.sin(face);
+  return [x + along * c + out * s, y + 0.54 + 0.495 * scale + up, z - along * s + out * c];
+};
+function mountedShot(id, guitar, into, bars, still) {
+  const beat = still ? 0.5 : (into * 4) % 1, sway = still ? 0 : Math.sin((bars + into) * Math.PI);
+  if (id === "neck") // down the neck, sagging through each bar and jerked up on its first beat
+    return { pos: card(guitar, 1.75, 0.5 - 0.22 * (still ? 0 : into), 0.85), look: card(guitar, -0.35, -0.12, 0), fov: 62, roll: still ? 0 : 0.2 + 0.16 * into + 0.05 * sway };
+  if (id === "stick") { // swings down at the snare on every beat and lifts away from it
+    const lift = still ? 0.6 : Math.sin(Math.PI * Math.min(1, beat * 1.05)) ** 0.8;
+    return { pos: card("snare", 0.5 - 0.2 * lift, 0.55 + 0.75 * lift, 1.5 + 0.55 * lift), look: card("snare", -0.1, -0.15, 0), fov: 60, roll: still ? 0 : -0.1 - 0.16 * lift };
+  }
+  if (id === "fly") { // sitting on the glass: the screen is the ground. It scuttles between beats and stops on them.
+    const { face = 0, scale = 1 } = THUNDER_SEATING[guitar], n = [Math.sin(face), 0, Math.cos(face)];
+    const u = (bars % 4 + (still ? 0 : (Math.floor(into * 4) + ease(Math.max(0, beat * 2.5 - 1.5))) / 4)) / 4;
+    const twitch = still ? 0 : 0.012 * Math.sin(into * 4 * 2 * Math.PI * 3) * (beat < 0.6 ? 1 : 0);
+    // up the plate from below the outlet, the spine rising ahead like a road
+    const along = (-0.3 + 0.34 * u + twitch) * scale, up = (-0.86 + 0.22 * u) * scale;
+    return { pos: card(guitar, along, up, (0.36 - 0.06 * u) * scale), look: card(guitar, along * 0.4 - 0.02 + 0.05 * sway, up + 0.72 * scale, 0), fov: 66, up: n };
+  }
+  // the glass floor: from under the stage, shuffling sideways with a hop on each beat
+  const hop = still ? 0 : 0.1 * Math.abs(Math.sin(Math.PI * (into * 4)));
+  return { pos: card(guitar, 0.45 * sway, -1.55 + hop, 1.15), look: card(guitar, 0.2 * sway, 0.05, 0), fov: 58, roll: 0.09 * sway };
+}
 const ease = (x) => x * x * (3 - 2 * x);
 const mix = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
 function thunderCamera(t, section, score, phone, reducedMotion) {
@@ -154,15 +186,19 @@ function thunderCamera(t, section, score, phone, reducedMotion) {
   let id = "wide", pos, look, fov, drift = reducedMotion ? 0 : into;
   if (inside(score.gang)) id = "gang";
   else if (inside(score.asides)) id = "aside";
-  else if (name === "Intro") id = count >= 12 && count % 4 === 3 ? "wide" : "riff";
-  else if (name === "Thunder!") id = ["wide", "riff", "drums", "riff"][count % 4];
-  else if (name.startsWith("Verse")) id = ["lead", "lead", "rhythm", "lead", "lead", "bass", "lead", "drums"][count % 8];
+  else if (name === "Intro") id = count < 4 ? "neck" : count < 8 ? "riff" : count < 11 ? "floor" : count % 4 === 3 ? "wide" : count % 4 === 1 ? "fly" : "riff";
+  else if (name === "Thunder!") id = ["stick", "neck", "fly", "floor"][count % 4];
+  else if (name.startsWith("Verse")) id = ["lead", "lead", "rhythm", "neck", "lead", "fly", "lead", "stick"][count % 8];
   else if (name === "Bridge") id = "lead";
-  else if (name === "Guitar Solo") id = count % 4 === 3 ? "crane" : "solo";
-  else if (name === "It's Alright") id = ["drums", "wide", "bass", "rhythm"][count % 4];
+  else if (name === "Guitar Solo") id = ["solo", "fly", "neck", "floor", "fly", "solo", "neck", "crane"][count % 8];
+  else if (name === "It's Alright") id = ["stick", "pods", "bass", "rhythm"][count % 4];
   else if (name === "Outro") id = "outro";
-  else id = ["crane", "lead", "wide", "lead"][count % 4]; // the choruses
+  else id = ["crane", "lead", "floor", "lead", "pods", "lead", "stick", "lead"][count % 8]; // the choruses
   const shot = THUNDER_SHOTS[id];
+  if (id === "neck" || id === "stick" || id === "floor" || id === "fly") {
+    const mounted = mountedShot(id, name === "Guitar Solo" ? "solo" : "riff", into, count, reducedMotion);
+    return { ...mounted, fov: mounted.fov + (phone ? 8 : 0), label: shot.label };
+  }
   [pos, look, fov] = [shot.pos, shot.look, shot.fov];
   if (id === "riff" && name === "Intro") {
     // One continuous push from the room to Angus's part across the riff intro.
@@ -184,7 +220,7 @@ function thunderCamera(t, section, score, phone, reducedMotion) {
     drift = 0;
   }
   const push = id === "gang" || id === "lead" || id === "aside" ? 0.45 : 0.3;
-  const broad = id === "wide" || id === "crane" || id === "outro" || id === "gang" || id === "drums" || id === "lead";
+  const broad = id === "wide" || id === "pods" || id === "crane" || id === "outro" || id === "gang" || id === "drums" || id === "lead";
   return {
     pos: [pos[0], pos[1], pos[2] - push * drift],
     look,

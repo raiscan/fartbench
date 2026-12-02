@@ -399,7 +399,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
       const shot = layout.shot(t, sec ?? sections[0], cameraScore, camera.aspect < 1.7, reducedMotion);
       targetPos.set(...shot.pos);
       targetLook.set(...shot.look);
-      return { fov: shot.fov, damp: 3, shake: 0, flare: 0, label: shot.label };
+      return { fov: shot.fov, damp: 3, shake: 0, flare: 0, label: shot.label, roll: shot.roll, up: shot.up };
     }
 
     // 0. The guests' entrance: the first choral entry pushes in on CHIMERA's singers
@@ -668,7 +668,10 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
       sy = Math.cos(nowMs * 0.083) * cue.shake * 0.8;
     }
     camera.position.set(camPos.x + sx, camPos.y + sy, camPos.z);
+    if (cue.up) camera.up.set(...cue.up); // a fly's ground is the card it sits on
     camera.lookAt(camLook.x + sx * 0.3, camLook.y + sy * 0.3, camLook.z);
+    if (cue.up) camera.up.set(0, 1, 0);
+    if (cue.roll) camera.rotateZ(cue.roll);
 
     // Stage lighting drama (Sephiroth flare + gentle energy lift)
     smoothSephFlare += (cue.flare - smoothSephFlare) * (jumped ? 1 : 0.2);

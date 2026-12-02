@@ -45,8 +45,10 @@ TAIL = 0.35  # and holds them longer
 
 
 def call(bar, two, three, tail=0.0):
-    put(two, beat(bar, 3), beat(bar, 5) - 0.03)
-    put(three, beat(bar, 5), beat(bar, 8) - 0.06 + tail)
+    put(two, beat(bar, 3), beat(bar, 5) - 0.08)
+    put(three, beat(bar, 5), beat(bar, 8) - 0.06 + tail)  # the tail lengthens only the last "ah"
+    two["starts"] = [round(beat(bar, b), 4) for b in (3, 4)]  # every "ah" on its beat
+    three["starts"] = [round(beat(bar, b), 4) for b in (5, 6, 7)]
     for w in (two, three):
         w["with"] = CROWD + (BRIAN if tail else [])
 
@@ -83,10 +85,10 @@ if words[solo]["text"] != "(ah-ah,":
         for w in s.get("sourceWindows", []):
             if w[0] > solo:
                 w[0] += len(calls)
-    for bar, i in zip(range(115, 122, 2), range(solo, solo + 8, 2)):
-        call(bar, words[i], words[i + 1], TAIL)
     starts = [(0, 206.6, 209.9), (2, 210.1, 213.4), (4, 213.7, 217.0), (6, 217.3, 221.0), (8, 221.2, 224.4), (9, 226.1, 228.3), (10, 228.3, 231.6), (14, 233.2, 235.6), (15, 235.6, 237.1)]
     next(s for s in sections if s["name"] == "Chorus 3")["sourceWindows"] = [[solo + i, a, b] for i, a, b in starts]
+for bar, i in zip(range(115, 122, 2), range(solo, solo + 8, 2)):
+    call(bar, words[i], words[i + 1], TAIL)
 final = [i for i, w in enumerate(words) if w["text"] == "(ah-ah," and w["t"] > 250]
 for bar, i in zip((149, 151, 153), final):
     call(bar, words[i], words[i + 1])  # the lead shouts "Thunderstruck" across these
@@ -98,7 +100,49 @@ for cue, fixes in FIXES.items():
     for k, (text, a, b) in enumerate(fixes if i is not None else []):
         assert words[i + k]["text"] == text, words[i + k]
         put(words[i + k], a, b)
-for w in words:  # the chorus shouts "Thunder!" too
+# Words read off the stem's spectrogram (the aligner had put them on the wrong syllable or phrase), each as
+# (text, start, end, syllable starts). The nearest word of that text takes the cue.
+if not any(w["text"] == "Ooh," and 221 < w["t"] < 223 for w in words):
+    i = next(i for i, w in enumerate(words) if w["t"] > 221)
+    words.insert(i, dict(words[i], t=221.82, dur=0.55, text="Ooh,"))  # a rising "ooh" before the chorus's first shout
+    for s in sections:
+        if s.get("lyricStart", 0) > i:
+            s["lyricStart"] += 1
+        for w in s.get("sourceWindows", []):
+            if w[0] > i:
+                w[0] += 1
+CUES = [
+    ("(thunder)", 92.28, 93.13, None),  # as long as the other three answers
+    ("the", 119.02, 119.26, None), ("highway", 119.28, 120.22, [119.28, 119.72]), ("Broke", 120.42, 120.70, None), ("limit,", 121.13, 121.58, [121.13, 121.37]),
+    ("through", 125.94, 126.22, None), ("to", 126.24, 126.42, None), ("Texas,", 126.48, 127.32, [126.48, 126.82]),
+    ("yeah,", 127.76, 128.12, None), ("Texas,", 128.24, 128.86, [128.24, 128.57]),
+    ("and", 128.95, 129.18, None), ("we", 129.21, 129.50, None), ("had", 129.53, 129.75, None), ("some", 129.85, 130.12, None), ("fun", 130.27, 131.05, None),
+    ("Thunderstruck", 222.93, 224.10, [222.93, 223.24, 223.50]), ("Thunderstruck", 226.44, 227.95, [226.44, 226.80, 227.03]),
+    ("thunderstruck", 230.00, 231.20, [230.00, 230.33, 230.62]), ("Thunderstruck", 233.56, 235.20, [233.56, 233.92, 234.15]),
+    ("it's", 238.88, 239.08, None), ("alright", 239.12, 239.90, [239.12, 239.36]),
+    ("We're", 241.24, 241.86, None), ("doin'", 242.40, 242.80, None), ("fine", 242.86, 243.50, None),
+    ("it's", 245.92, 246.12, None), ("alright", 246.17, 247.00, [246.17, 246.41]), ("fine", 250.80, 251.12, None),
+    ("Thunderstruck", 251.24, 252.60, [251.24, 251.58, 251.82]), ("Yeah,", 253.46, 254.02, None), ("yeah,", 254.07, 254.46, None), ("yeah,", 254.52, 254.75, None),
+    ("thunderstruck", 254.77, 256.35, [254.77, 255.08, 255.36]),
+    ("Thunderstruck", 257.18, 258.24, [257.18, 257.42, 257.80]), ("Thunderstruck", 258.28, 259.55, [258.28, 258.66, 258.95]),
+    ("(whoa,", 259.42, 260.45, None), ("Thunderstruck", 261.88, 263.20, [261.88, 262.22, 262.47]),
+    ("You've", 264.28, 264.66, None), ("been", 264.73, 265.12, None), ("Thunderstruck", 265.40, 266.50, [265.40, 265.74, 265.98]),
+    ("Thunderstruck", 268.93, 270.35, [268.93, 269.24, 269.47]), ("Thunderstruck", 272.41, 273.85, [272.41, 272.70, 272.95]),
+    ("thunderstruck", 275.92, 277.40, [275.92, 276.22, 276.45]), ("You've", 278.30, 278.66, None), ("been", 278.74, 279.12, None),
+    ("thunderstruck", 279.20, 282.45, [279.20, 279.66, 279.98]),
+]
+used = set()
+for text, a, b, starts in CUES:
+    i = min((i for i, w in enumerate(words) if w["text"] == text and i not in used), key=lambda i: abs(words[i]["t"] - a))
+    assert abs(words[i]["t"] - a) < 2.3, (text, a, words[i]["t"])
+    used.add(i)
+    put(words[i], a, b)
+    if starts:
+        words[i]["starts"] = starts
+LEAD = ["thunder-lead", "thunder-body", "thunder-aside"]
+for w in words:  # the chorus shouts "Thunder!" too, and the lead joins the four that follow the last opening call
     if w["voice"] == "thunder-gang" and "thunder" in w["text"].lower():
-        w["with"] = CROWD
+        w["with"] = CROWD + (LEAD if 50 < w["t"] < 64 else [])
+    if w["voice"] == "thunder-aside" and 237 < w["t"] < 251.2:  # "Said, yeah, it's alright / We're doin' fine": everyone
+        w["with"] = ["thunder-body", "thunder-lead", "thunder-gang"] + CROWD
 path.write_text(json.dumps(form, indent=1, ensure_ascii=False) + "\n")

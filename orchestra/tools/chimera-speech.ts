@@ -7,7 +7,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-export type Word = { t: number; dur: number; text: string; line: string; phrase: number; label: string; voice?: string; with?: string[] };
+export type Word = { t: number; dur: number; text: string; line: string; phrase: number; label: string; voice?: string; with?: string[]; starts?: number[] }; // starts: each syllable's own onset (s)
 export type Segment = { ipa: string; stress?: number };
 export type Syllable = { text: string; onset: Segment[]; nucleus: Segment; coda: Segment[]; wordEnd?: boolean; phraseEnd?: boolean; melisma?: boolean; pitch?: { at: string; len: number; max: number; st: number }[] };
 type SpeechSyllable = { start: number; end: number; accent: number; ipa: Syllable };
@@ -19,6 +19,7 @@ export type Guest = {
   // A stacked singer's own small timing (s) and tuning (cents) scatter, fixed per word by `seed`.
   human?: { time: number; cents: number; seed: number };
   shift?: number; // semitones added to a delivery's contour, for a singer an octave away
+  keys?: Record<string, number>; // and to one delivery's, for a singer shouting it in a key of their own
 };
 export type Cast = { guest: number; delivery: string };
 export type Delivery = {
@@ -31,6 +32,8 @@ export type Delivery = {
   vowels?: Record<string, string>; // vowels the singer modifies (IPA), as a belter opens "ee" up high
   // A fixed shape instead of the stem's: per syllable of the word, [position 0..1, semitones from `register`].
   contour?: [number, number][][];
+  scatter?: number;              // how much of a stacked singer's timing scatter is kept (1)
+  nudge?: number[];              // moves each syllable's scored start (s), so its vowel is heard on it
   attackLead: number;            // the mouth moves this long before the scored onset (s)
   breath?: number;               // a word ends at least this long before the voice's next one (s)
   confidence?: number;           // pitch frames trusted above this autocorrelation peak (0.70)
@@ -226,12 +229,13 @@ export function speechMelodies(cli: string, cwd: string, controlFile: string, wo
       if (vowel) syl.nucleus = { ...syl.nucleus, ipa: vowel };
     }
     const next = style.nextWord === "any" ? words[i + 1] : words.find((w, j) => j > i && casts[j].some((c) => c.guest === guest));
-    const scatter = human ? human.time * Math.sin((i + 1) * 12.9898 + human.seed * 78.233) : 0;
+    const scatter = human ? (d.scatter ?? 1) * human.time * Math.sin((i + 1) * 12.9898 + human.seed * 78.233) : 0;
     const a = Math.max(word.t + scatter, track.end), b = Math.min(word.t + word.dur, Math.max((next?.t ?? Infinity) - (d.breath ?? 0), a + 0.1 * Math.sign(d.breath ?? 0)));
     if (b <= a) throw new Error(`Empty word interval: ${word.text} at ${word.t}`);
     const span = (b - a) / syllables.length;
     const pickup = syllables.length === 2 && !syllables[0].nucleus.stress && syllables[1].nucleus.stress === 1 ? Math.min(span, style.pickup ?? span) : span;
-    const starts = syllables.map((_, k) => k === 1 && pickup < span ? boundary(a + pickup, 0.03) : k ? boundary(a + k * span, Math.min(0.055, span * 0.22)) : a);
+    if (word.starts && word.starts.length !== syllables.length) throw new Error(`${word.text} at ${word.t}: ${word.starts.length} starts for ${syllables.length} syllables`);
+    const starts = syllables.map((_, k) => word.starts ? Math.max(track.end, (k ? word.starts[k] + scatter : a) + (d.nudge?.[k] ?? 0)) : k === 1 && pickup < span ? boundary(a + pickup, 0.03) : k ? boundary(a + k * span, Math.min(0.055, span * 0.22)) : a);
     if (d.sung) {
       if (a - track.end > 1e-6) track.json.notes.push([0, (a - track.end) / beat]);
       let priorPitch = pitch(a, b, 65);
@@ -288,7 +292,7 @@ export function speechMelodies(cli: string, cwd: string, controlFile: string, wo
   for (const [phrase, { delivery, guest }] of speechGroups) {
     const d = style.deliveries[delivery], human = style.guests[guest].human;
     const { out, centre } = registers.get(delivery)!;
-    phrase.pitch = speechPitch(phrase, d, out, frames, hop, centre, human?.cents, human?.seed, style.guests[guest].shift);
+    phrase.pitch = speechPitch(phrase, d, out, frames, hop, centre, human?.cents, human?.seed, (style.guests[guest].shift ?? 0) + (style.guests[guest].keys?.[delivery] ?? 0));
     // CTC word onsets trail the scored gestures: allow the mouth to move beforehand.
     const attackLead = Math.min(phrase.start, d.attackLead);
     phrase.start -= attackLead;

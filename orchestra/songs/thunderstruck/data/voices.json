@@ -95,6 +95,42 @@
     },
     "gain": 0.6355
   },
+  "riff2": {
+    "spec": {
+      "preset": "reveille",
+      "pressure": 0.95,
+      "tension": 0.7,
+      "wetness": 0.3,
+      "flutter": 0.42,
+      "cheeks": 0.22,
+      "breath": 0.16,
+      "potency": 0.88,
+      "room": 0.241,
+      "decay": 0.063,
+      "surface": 2,
+      "stealth": 0,
+      "clench": 0
+    },
+    "gain": 0.36
+  },
+  "riff3": {
+    "spec": {
+      "preset": "reveille",
+      "pressure": 0.97,
+      "tension": 0.67,
+      "wetness": 0.24,
+      "flutter": 0.5,
+      "cheeks": 0.28,
+      "breath": 0.2,
+      "potency": 0.88,
+      "room": 0.241,
+      "decay": 0.063,
+      "surface": 1,
+      "stealth": 0,
+      "clench": 0
+    },
+    "gain": 0.36
+  },
   "rhythm": {
     "spec": {
       "preset": "chesterfield",
@@ -131,7 +167,7 @@
       "stealth": 0,
       "clench": 0
     },
-    "gain": 2.2
+    "gain": 1.7
   },
   "ten": {
     "spec": {
@@ -190,5 +226,24 @@
       "clench": 0
     },
     "gain": 1.533
+  },
+  "rasp": {
+    "spec": {
+      "preset": "gamble",
+      "pressure": 1,
+      "tension": 0.3,
+      "wetness": 1,
+      "flutter": 1,
+      "cheeks": 0.45,
+      "breath": 0.55,
+      "potency": 0.35,
+      "room": 0.2,
+      "decay": 0.08,
+      "surface": 2,
+      "swell": 0,
+      "stealth": 0,
+      "clench": 0
+    },
+    "gain": 0.36
   }
 }

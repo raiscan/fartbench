@@ -404,6 +404,25 @@ html, body {
   color: #ff9c6e;
 }
 
+.rpg-gas {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid #1c2e39;
+}
+.rpg-gas .rpg-limit-head b { color: #9be35a; font-size: 11px; font-variant-numeric: tabular-nums; }
+.gas-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 8px;
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.gas-line span:last-child { color: var(--ink); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }
+
 /* Karaoke Lyrics Banner */
 .karaoke-dock {
   justify-self: stretch;
@@ -930,6 +949,12 @@ body.reduced-motion .edge-tile {
             </div>
             <div class="limit-track"><div class="limit-fill" id="limitFill"></div></div>
           </div>
+          <div class="rpg-gas">
+            <div class="rpg-limit-head"><span>GAS · <span id="gasFlow">0.0 L/s</span></span><b id="gasLitres">0.0 L OUT</b></div>
+            <div class="gas-line" title="A person passes about 600–700 mL a day"><span>ONE PERSON NEEDS</span><span id="gasDays">0 days</span></div>
+            <div class="gas-line" title="A 28 cm party balloon holds about 14 L"><span>PARTY BALLOONS</span><span id="gasBalloons">0</span></div>
+            <div class="gas-line"><span>WINDIEST</span><span id="gasTop">—</span></div>
+          </div>
         </aside>
 
         <!-- Karaoke Lyrics Banner -->
@@ -972,6 +997,7 @@ body.reduced-motion .edge-tile {
     <strong>Parody notice:</strong> Non-commercial satirical homage; no original audio recordings are used.
     <span data-owa-credit><em>One-Winged Angel</em> composed by <strong>Nobuo Uematsu</strong> (<em>Final Fantasy VII</em>, <strong>Square</strong> (Squaresoft), 1997);
     orchestration after <strong>Andrés Soto</strong>.</span>
+    Musical director and vocal coach: <strong>raiscan</strong> (<a href="https://github.com/raiscan" target="_blank" rel="noopener">GitHub</a>, <a href="https://x.com/raiscan" target="_blank" rel="noopener">X</a>).
     Synthesis engine: <strong>Claude Opus 5.5</strong>'s entry in <a href="https://github.com/raiscan/fartbench" target="_blank" rel="noopener"><strong>FartBench</strong></a>, the flatulence-synthesiser benchmark (<a href="https://claude.ai/artifact/ExzwPue2Bzwq9pM2zMWGoM" target="_blank" rel="noopener">results</a>).
     Fig. 2 midsagittal plate: the <strong>FartBench reference</strong>.
     <span data-owa-credit>Score transcription: the three-model team (<strong>Claude Opus 5.5</strong>, <strong>GPT-6.2 Sol</strong>, <strong>Gemini 4 Neon</strong>).</span>
@@ -1384,6 +1410,32 @@ async function init() {
     const peakFrame = Math.min(totalFrames - 1, Math.floor((song.energyPeak ?? duration) * fps));
     const norm = Math.max(1, limitCurve[peakFrame]);
     for (let f = 0; f < totalFrames; f++) limitCurve[f] = clamp(limitCurve[f] / norm, 0, 1);
+  }
+
+  // Litres let out by each member up to each frame, so any seek reads the exact total (an estimate: the traces keep
+  // the loudest block of each frame).
+  const gasSum = new Float32Array(totalFrames * nTM);
+  for (let f = 0; f < totalFrames; f++) {
+    for (let m = 0; m < nTM; m++) {
+      const i = f * nTM + m;
+      gasSum[i] = (f ? gasSum[i - nTM] : 0) + ((tracesBin[i * nTF + fIdx.flow] / 255) * sc.flow) / fps;
+    }
+  }
+  const DAILY_LITRES = 0.65, BALLOON_LITRES = 14;
+  function updateGas(frame) {
+    let total = 0, before = 0, top = 0;
+    const base = frame * nTM, back = Math.max(0, frame - Math.round(fps / 2)) * nTM;
+    for (let m = 0; m < nTM; m++) {
+      total += gasSum[base + m];
+      before += gasSum[back + m];
+      if (gasSum[base + m] > gasSum[base + top]) top = m;
+    }
+    $("gasLitres").textContent = `${total.toFixed(1)} L OUT`;
+    $("gasFlow").textContent = `${((total - before) / Math.max(1 / fps, (base - back) / nTM / fps)).toFixed(1)} L/s`;
+    const days = total / DAILY_LITRES;
+    $("gasDays").textContent = days < 365 ? `${Math.floor(days)} days` : `${(days / 365.25).toFixed(1)} years`;
+    $("gasBalloons").textContent = String(Math.floor(total / BALLOON_LITRES));
+    $("gasTop").textContent = total > 0.05 ? `${rosterById.get(traceMembers[top])?.name ?? traceMembers[top]} ${Math.round((100 * gasSum[base + top]) / total)}%` : "—";
   }
 
   // ---------- Build RPG Telemetry Rows ----------
@@ -1859,6 +1911,8 @@ async function init() {
     $("limitPct").textContent = limPct >= 99 ? "MAX · 100%" : `${limPct}%`;
     $("rpgLimitWrap").classList.toggle("full", limPct >= 98);
     $("rpgRank").textContent = limPct >= 98 ? "CRITICAL" : avgDignity < 0.4 ? "COMPROMISED" : activeValves >= tutti ? "TUTTI" : "NOMINAL";
+
+    updateGas(started || RENDER ? frame : 0);
 
     // Update Karaoke Lyrics
     const cueTime = exactWordCues && RENDER && !started ? -Infinity : t;
