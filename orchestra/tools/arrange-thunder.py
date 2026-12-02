@@ -498,6 +498,40 @@ def arrange_rhythm_guitar(data, beats, downbeats, duration):
     return rhythm_notes
 
 
+# The end of verse 1 ("Sound of the drums" to "tore me apart", bars 53-60): both guitars strike ringing power chords, a
+# two-bar figure read off the stem's chord-band level and chroma. (bar of the two, sixteenth, length in sixteenths, chord)
+STROKES = [(0, 0, 8, "B5"), (0, 8, 4, "E5"), (0, 14, 4, "B5"), (1, 2, 3, "B5"), (1, 5, 3, "A5"), (1, 8, 4, "E5"), (1, 12, 4, "E5")]
+STROKE_BARS = (52, 60)
+
+
+def arrange_strokes(downbeats, side):
+    """The chords for one guitar: side 0 is the rhythm guitar, -1 and 1 its doubles, a few milliseconds and cents off."""
+    out = []
+    for bar in range(*STROKE_BARS):
+        sixteenth = (downbeats[bar + 1] - downbeats[bar]) / 16
+        for k, (of, at, length, chord) in enumerate(STROKES):
+            if of != (bar - STROKE_BARS[0]) % 2:
+                continue
+            t = downbeats[bar] + at * sixteenth + 0.005 * side + 0.003 * float(np.sin(bar * 5.1 + k * 12.9898 + side))
+            cents = (6 * side + 3 * float(np.sin(k + bar))) / 100
+            for vi, m in enumerate(CHORD_VOICINGS[chord][1]):
+                out.append(event(t, length * sixteenth - 0.012, m, (0.95, 0.85, 0.8)[vi], bend=[(0, cents), (1, cents)] if side else None, gain=0.6 if side else 0.95))
+    return out
+
+
+def with_strokes(notes, downbeats, side):
+    """The part with the strokes in place of whatever it played through those bars."""
+    a, b = (float(downbeats[k]) - 0.03 for k in STROKE_BARS)
+    kept = []
+    for n in notes:
+        if a <= n["t"] < b:
+            continue
+        if n["t"] < a < n["t"] + n["dur"]:
+            n = {**n, "dur": round(max(0.06, a - n["t"]), 4)}
+        kept.append(n)
+    return sorted(kept + arrange_strokes(downbeats, side), key=lambda n: (n["t"], n["midi"]))
+
+
 # The solo (bars 107-114) and the fills through the calls after it (bars 115-123), as (time, length, MIDI, bend in
 # semitones): the pitches and bends of a published tab (skyminds.net, "Thunderstruck"), each note placed by a
 # dynamic-programming alignment of the tab to the guitars stem's harmonic ridges and attacks.
@@ -833,9 +867,9 @@ def main():
         "cym": (drum_parts["cym"], "High-band air flux detection (including quiet intro quarter-note pulse) on 24 kHz drums stem."),
         "cb": (bass_part, "Autocorrelation-guided harmonic comb Viterbi ridge with 8th-note flux re-attack splitting on bass stem."),
         "riff": (riff_part, "Published B-string hammer-on/pull-off tab templates aligned to tracked beat grid and stem-verified on stereo-unmixed right guitar channel to bar 52, then continued on the grid to bar 156, with the slowing outro."),
-        "riff2": (arrange_riff_double(riff_part, downbeats, -1), "The riff from bar 66, a rougher double for the left channel."),
-        "riff3": (arrange_riff_double(riff_part, downbeats, 1), "The riff from bar 66, a rougher double for the right channel."),
-        "rhythm": (rhythm_part, "Power-chord template Viterbi tracker with strum-flux onset segmentation on left/mid guitar channels."),
+        "riff2": (with_strokes(arrange_riff_double(riff_part, downbeats, -1), downbeats, -1), "Power chords in bars 53-60 with the rhythm guitar; the riff from bar 66, a rougher double for the left channel."),
+        "riff3": (with_strokes(arrange_riff_double(riff_part, downbeats, 1), downbeats, 1), "Power chords in bars 53-60 with the rhythm guitar; the riff from bar 66, a rougher double for the right channel."),
+        "rhythm": (with_strokes(rhythm_part, downbeats, 0), "Power-chord template Viterbi tracker with strum-flux onset segmentation on left/mid guitar channels; bars 53-60 from a figure read off the stem (STROKES)."),
         "solo": (solo_part, "Published tab pitches and bends for the main solo (Bars 107-114) aligned to the guitars stem; the fills to Bar 123 on the beat grid, with the \"ah\" calls; the bent lead of 252-279 s off the stem's ridge."),
         "ten": (vox_parts["ten"], "Gang chant on the rhythm guitar's root, low octave: beat grid to bar 35, then the verse 1 answers and final 'ah's from the stem's onsets."),
         "alto": (vox_parts["alto"], "Gang chant an octave above ten."),
