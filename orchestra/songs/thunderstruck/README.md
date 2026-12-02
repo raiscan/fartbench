@@ -137,7 +137,7 @@ The trims in `songs.js` and the per-section word levels in `tools/chimera-rock.t
 | It's Alright | -4.4 | +1.3 | +5.7 |
 | Final Chorus | -4.3 | +1.0 | +5.3 |
 
-The 292.05 s master measures −15.2 LUFS integrated. Its limiter ceiling is −3 dBFS (`ceilingDb`), which keeps the Opus encode at −1.4 dBTP; the master WAV peaks at −2.4 dBTP.
+The 292.05 s master measures −15.2 LUFS integrated. Its limiter ceiling is −3 dBFS (`ceilingDb`), which keeps the Opus encode at −1.6 dBTP; the master WAV peaks at −2.4 dBTP.
 
 ## Stage and camera
 
