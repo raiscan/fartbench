@@ -116,11 +116,11 @@
     },
     {
       "id": "sop",
-      "name": "Backing high",
+      "name": "Backing double",
       "section": "choir",
       "range": [
-        67,
-        86
+        55,
+        76
       ],
       "voice": {
         "preset": "balloon",

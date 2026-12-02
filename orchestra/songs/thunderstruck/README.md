@@ -13,10 +13,10 @@ Five CHIMERA guests sing the lyric sheet. Every word in `data/form.json` names i
   - **Body** (`thunder-body`): the male body an octave down, a little smoother. It carries the words, and doubles the “It's alright” breakdown.
   - **Scream** (`thunder-scream`): the female body again at the sung pitch, breathier and rougher, 4 dB down. It joins on every chorus and “Thunderstruck” line and on the verses' rhyme words (63 of 176 lead words), and stays out of the rest of the verses.
   - Each has its own source, a few milliseconds and cents of deterministic scatter per word (`human` in `tools/chimera-rock.ts`), and its own place in the stereo picture. Body has its own tract; Lead and Scream share one.
-- **Gang** (`thunder-gang`) shouts the ten intro “Thunder!” calls and the four “(thunder)” answers in the first verse, around F♯, the fifth of the riff's B. It also sings the “(ah-ah, ah-ah-ah)” lines an octave below the stem's falsetto, on the nearest of B, A and F♯.
+- **Gang** (`thunder-gang`) shouts the ten intro “Thunder!” calls and the four “(thunder)” answers in the first verse, on F♯3, the fifth of the riff’s B: the stem’s shouts have no steady pitch, and their voices sit near 95–160 Hz. At B2 the sync check lost two of the fourteen. It also sings the “(ah-ah, ah-ah-ah)” lines, with Body below it: F♯3 over B2 up to the first verse, and the rhythm guitar's root in the final chorus. The chant is a crowd with no sung pitch. Its strong G♯5–B5 band is the vowel's resonance, which earlier versions had transcribed as the note.
 - **Asides** (`thunder-aside`) sings “Yeah”, “Ow”, “(whoa, baby, baby)” and the “Said, yeah, it's alright / We're doin' fine” breakdown at the stem's pitch, in the female body. It no longer uses CHIMERA's `fry`: that setting put the rendered pitch 2.6 semitones below its target.
 
-The lead, the asides and the “ah”s follow the stem's *notes* rather than its raw pitch contour (`notes` in `tools/chimera-speech.ts`). The stem's autocorrelation pitch flips an octave on rasp, consonants and bass bleed. The old lead's target jumped by more than 2.5 semitones between adjacent 10 ms frames 301 times inside phrases. One Viterbi path per phrase over semitones in A♭4–G♯5 now folds flips back once, ignores anything further out, prefers B minor pentatonic plus the A chord's C♯, and drops short leaping runs. A third of the stem's own deviation from each note is kept, up to 0.8 semitone, so bends survive. No voice's target now has such a jump.
+The lead and the asides follow the stem's *notes* rather than its raw pitch contour (`notes` in `tools/chimera-speech.ts`). The stem's autocorrelation pitch flips an octave on rasp, consonants and bass bleed. The old lead's target jumped by more than 2.5 semitones between adjacent 10 ms frames 301 times inside phrases. One Viterbi path per phrase over semitones in A♭4–G♯5 now folds flips back once, ignores anything further out, prefers B minor pentatonic plus the A chord's C♯, and drops short leaping runs. A third of the stem's own deviation from each note is kept, up to 0.8 semitone, so bends survive. No voice's target now has such a jump.
 
 The pitch targets were one source of stray tones; a second was a whistle. On a high pressed “ee” the fourth harmonic, near 2.6 kHz, stood up to 15 dB over everything below it. Lead, Scream and Asides open “ee” and “ay” as a belter does (`vowels`), and all three lead sources are less bright. Words also no longer split evenly between syllables when the first is an unstressed pickup (`pickup`): the “a” of “apart” had been held for 430 ms.
 
@@ -28,7 +28,7 @@ The planner lives in `tools/chimera-speech.ts`, generalised from Can't Flush Thi
 
 | Section | Start (s) | Content |
 | --- | ---: | --- |
-| Intro | 0.000 | The riff alone, then the drums |
+| Intro | 0.000 | The riff alone; six wordless “(ah-ah, ah-ah-ah)” calls from 9.075 s |
 | Thunder! | 29.300 | Six “Thunder (ah-ah, ah-ah-ah)”, four “Thunder” |
 | Verse 1 | 63.505 | “I was caught…” to “…tore me apart” |
 | Chorus 1 | 108.485 | “You've been thunderstruck” |
@@ -45,7 +45,9 @@ Section starts sit on the drum stem's downbeats from the band's beat grid. The s
 
 ## Lyric sync
 
-All 228 lyric tokens were forced-aligned against the vocal stem with the English Wav2Vec2 Base 960h CTC checkpoint (`tools/align-lyrics.py`, the generalised Flush aligner). Each section, and each line inside it, has its own window (`sourceWindows`). The aligned onsets *are* the form's word times; each word is held while the stem sounds, up to its voice's next word or 1.6 s. CHIMERA renders those times, and the karaoke, guest labels and articulator plates read the same times.
+All 228 lyric-sheet tokens were forced-aligned against the vocal stem with the English Wav2Vec2 Base 960h CTC checkpoint (`tools/align-lyrics.py`, the generalised Flush aligner). Each section, and each line inside it, has its own window (`sourceWindows`). The aligned onsets *are* the form's word times; each word is held while the stem sounds, up to its voice's next word or 1.6 s. CHIMERA renders those times, and the karaoke, guest labels and articulator plates read the same times.
+
+The aligner cannot place the gang's vowels, so `tools/chant-thunder.py` puts the chant on the beat grid afterwards: five quarter-note “ah”s from beat 4, every two bars, before the drums as well as after each of the first six “Thunder”s. The six intro calls are not on the lyric sheet; the script adds their 12 tokens to the form. The final chorus “ah”s keep their aligned times.
 
 To verify, each solo CHIMERA render was aligned again, one CTC path per voice through each section (`--whole-sections`), and compared with the cue (`tools/check-lyric-sync.py`). Per-line windows let a sustained phrase-final vowel be claimed by the next line's first consonant. The CTC check cannot place open vowels (“ah-ah”, “Ooh”) because they have no consonant to anchor them. Like Flush's bridge vowels, they are timed instead from the render's 5 ms envelope: the first frame after the preceding trough that reaches a fifth of the word's peak.
 
@@ -106,27 +108,28 @@ Every stacked word, per singer (a word's first singer is in the table above):
 
 The figures below for the shipped Opus mix were measured on the earlier three-singer mix and have not been repeated.
 
-The shipped Opus mix was checked as well. Aligning the encoded `mix.ogg` itself, through the band, put the 207 consonant words at a signed median of +20 ms from their cues. The mix's 1–4 kHz envelope lines up with the dry guest bus at 0 ms lag.
+An earlier Opus mix (before the five-singer cast) was checked as well; the check has not been repeated since. Aligning the encoded `mix.ogg` itself, through the band, put the 207 consonant words at a signed median of +20 ms from their cues. The mix's 1–4 kHz envelope lines up with the dry guest bus at 0 ms lag.
 
 ## Levels
 
 `tools/section-levels.py` compares each section's vocal-to-backing loudness (BS.1770, gated) in the original stems against our dry guest and band buses, which `render.ts` writes beside the mix. The record's vocal sits 3.6–7.6 LU under the band. The guests sit a further ~2.4 LU forward than that (`guestDb: −4.2`), so the synthesized words stay intelligible over the fart band. The section-to-section shape follows the record within ±1.3 LU.
 
-The trims in `songs.js` and the per-section word levels in `tools/chimera-rock.ts` follow this table, measured on a test mix of these CHIMERA renders with the band parts and voices of commit `a673fe7`.
+The trims in `songs.js` and the per-section word levels in `tools/chimera-rock.ts` follow this table, measured on the shipped mix.
 
 | Section | Original vocal − backing (LU) | Ours (LU) | Ours − original (LU) |
 | --- | ---: | ---: | ---: |
-| Thunder! | −6.5 | −3.8 | +2.7 |
-| Verse 1 | −3.6 | −1.6 | +2.0 |
-| Chorus 1 | −7.6 | −4.8 | +2.8 |
-| Verse 2 | −4.1 | −0.4 | +3.7 |
-| Chorus 2 | −7.3 | −4.9 | +2.4 |
-| Bridge | −5.4 | −3.7 | +1.7 |
-| Chorus 3 | −5.2 | −3.8 | +1.4 |
+| Intro | −2.7 | −1.2 | +1.5 |
+| Thunder! | −6.5 | −3.9 | +2.6 |
+| Verse 1 | −3.6 | −1.7 | +1.9 |
+| Chorus 1 | −7.6 | −5.0 | +2.6 |
+| Verse 2 | −4.1 | −0.2 | +3.9 |
+| Chorus 2 | −7.3 | −4.7 | +2.6 |
+| Bridge | −5.4 | −3.8 | +1.6 |
+| Chorus 3 | −5.2 | −3.6 | +1.6 |
 | It's Alright | −4.4 | −1.6 | +2.8 |
-| Final Chorus | −4.3 | −1.9 | +2.4 |
+| Final Chorus | −4.3 | −1.8 | +2.5 |
 
-The 292.05 s test master measures −15.3 LUFS integrated. Its limiter ceiling is −3 dBFS (`ceilingDb`), which keeps the Opus encode at −1.8 dBTP; the master WAV peaks at −2.4 dBTP.
+The 292.05 s master measures −15.3 LUFS integrated. Its limiter ceiling is −3 dBFS (`ceilingDb`), which keeps the Opus encode at −1.7 dBTP; the master WAV peaks at −2.4 dBTP.
 
 ## Stage and camera
 
@@ -168,6 +171,9 @@ export OMP_NUM_THREADS=2 TMPDIR="$ORCH_W/vox/ctc"
 agent-run --cores 2 --mem 1700M --est 30s --label "Thunderstruck source CTC" -- \
   python orchestra/tools/align-lyrics.py "$FORM" "$MODEL" "$ORCH_W/stems/vocals.wav" \
   "$ORCH_W/vox/ctc/source.json" --lyrics "$ORCH_W/lyrics.txt" --write-form
+
+# 1b. The gang chant on the beat grid (the private lyric sheet has six "(ah-ah, ah-ah-ah)" lines ahead of the first "Thunder").
+python orchestra/tools/chant-thunder.py "$FORM"
 
 # 2. Pitch and envelope controls from the vocal stem.
 python orchestra/tools/vocal-control.py "$ORCH_W/stems/vocals.wav" "$ORCH_W/thunderstruck-vocal-control.json" --hi 1000

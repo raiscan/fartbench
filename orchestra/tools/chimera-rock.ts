@@ -3,6 +3,7 @@
 // (`with`). Three singers shout the lead line together, on the stem's notes and an octave below;
 // the gang chants "Thunder!" and the "ah-ah" answers; the aside voice takes the interjections.
 // All use the timed speech planner and the patched CLI's per-voice `source`.
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { speechMelodies, type SpeechStyle, type Word } from "./chimera-speech.ts";
 
@@ -17,6 +18,14 @@ export const ROCK_GUESTS = [
   // the edge: a breathier, rougher voice at the sung pitch on the long and the last words
   { id: "thunder-scream", body: "female", name: "CHIMERA · Scream", source: { pressure: 13, tension: 0.64, roughness: 0.8, breathiness: 0.25, brightness: 0.3 }, human: { time: 0.008, cents: 10, seed: 3 } },
 ] as const;
+// The rhythm guitar root sounding longest over a word: B, A or E.
+function rootOver(word: Word) {
+  const notes = JSON.parse(readFileSync(join(import.meta.dir, "../songs/thunderstruck/parts/rhythm.json"), "utf8")).notes as { t: number; dur: number; midi: number }[];
+  const roots = notes.filter((n) => [11, 9, 4].includes(n.midi % 12) && !notes.some((m) => m.t === n.t && m.midi < n.midi));
+  const time: Record<string, number> = { B: 0, A: 0, E: 0 };
+  for (const n of roots) time[{ 11: "B", 9: "A", 4: "E" }[n.midi % 12]!] += Math.max(0, Math.min(n.t + n.dur, word.t + word.dur) - Math.max(n.t, word.t));
+  return Object.entries(time).sort((a, b) => b[1] - a[1])[0][0];
+}
 const guestIndex = (id?: string) => ROCK_GUESTS.findIndex((guest) => guest.id === id);
 
 // The lead's notes: the stem stays in B minor pentatonic with the A chord's C sharp, between A4 and G#5.
@@ -30,23 +39,29 @@ export const ROCK_STYLE: SpeechStyle = {
     shout: { ...SHOUT, vowels: { i: "ɪ", eɪ: "ɛ" } },
     body: { ...SHOUT, offset: -12 },
     scream: { ...SHOUT, vowels: { i: "ɪ", eɪ: "ɛ" } },
-    // "Thunder!" is shouted (the stem holds no steady pitch there), around F sharp, the fifth of the riff's B.
-    chant: { register: 66, range: 3, scale: 0, arc: 0.6, fall: 0.6, accent: 1.5, attackLead: 0.03, breath: 0.1 },
-    // the "ah"s are a breathy falsetto cluster from G#5 to B5 with no clear line: their nearest notes of B, F# and A,
-    // an octave down in the gang's chest voice
-    ah: { register: "measured", offset: -12, range: 5, scale: 0.8, arc: 0.3, fall: 0.3, accent: 1.2, attackLead: 0, breath: 0.1, confidence: 0.6, notes: { lo: 76, hi: 84, expression: 0.25, key: [11, 6, 9], outOfKey: 0.9, home: 83 } },
+    // "Thunder!" is shouted (the stem holds no steady pitch there; its voices sit near 95-160 Hz). F#3, the riff's fifth: at B2 the word check lost two of the fourteen.
+    chant: { register: 54, range: 3, scale: 0, arc: 0.6, fall: 0.6, accent: 1.5, attackLead: 0.03, breath: 0.1 },
+    // The "ah"s are a crowd with no sung pitch: the stem's G#5-B5 cluster is the vowel's resonance, over voices
+    // between about 115 and 185 Hz. The Gang takes F#3 and Body B2 below it, the riff's fifth and root.
+    ah: { register: 54, range: 2, scale: 0, arc: 0.3, fall: 0.3, accent: 1.2, attackLead: 0, breath: 0.06 },
+    // the last "ah"s follow the rhythm guitar's root
+    ahB: { register: 47, range: 2, scale: 0, arc: 0.3, fall: 0.3, accent: 1.2, attackLead: 0, breath: 0.06 },
+    ahA: { register: 45, range: 2, scale: 0, arc: 0.3, fall: 0.3, accent: 1.2, attackLead: 0, breath: 0.06 },
+    ahE: { register: 52, range: 2, scale: 0, arc: 0.3, fall: 0.3, accent: 1.2, attackLead: 0, breath: 0.06 },
+    ahLow: { register: 47, range: 2, scale: 0, arc: 0.3, fall: 0.3, accent: 1.2, attackLead: 0, breath: 0.06 },
     aside: { ...SHOUT, accent: 1.35, attackLead: 0.04, vowels: { i: "ɪ", eɪ: "ɛ" } },
   },
   cast(word) {
     return [word.voice, ...word.with ?? []].map((id) => {
       const guest = guestIndex(id);
       if (guest < 0) throw new Error(`No CHIMERA voice ${id} for ${word.text} at ${word.t}`);
-      const delivery = guest === 1 && /^\W*ah/i.test(word.text) ? "ah" : ["shout", "chant", "aside", "body", "scream"][guest];
+      const delivery = /^\W*ah/i.test(word.text) && guest === 1 ? word.t < 64 ? "ah" : `ah${rootOver(word)}` : /^\W*ah/i.test(word.text) && guest === 3 ? "ahLow" : ["shout", "chant", "aside", "body", "scream"][guest];
       return { guest, delivery };
     });
   },
   // Section balance against the backing, from tools/section-levels.py: dB on every singer of a lead word.
-  level: (word) => word.voice !== "thunder-lead" ? 0 :
+  // The wordless intro calls swell in by 7 dB, as they do on the stem.
+  level: (word) => word.label === "INTRO" ? -7 * Math.max(0, 1 - (word.t - 9) / 17.8) : word.label === "THUNDER!" ? -1.5 : word.voice !== "thunder-lead" ? 0 :
     word.label.startsWith("VERSE") ? 0.9 : word.label === "CHORUS" ? -3 : word.label === "BRIDGE" ? -1.6 : 0.6,
   centre: (word) => word.voice === "thunder-lead",
   centreRms: 0.012,

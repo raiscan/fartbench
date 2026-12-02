@@ -709,7 +709,52 @@ def arrange_solo_guitar(data, downbeats, duration):
     return solo_notes
 
 
-def arrange_backing_vocals(data, beats, downbeats, duration):
+def chant_events(downbeats):
+    """(start, end, kind, velocity) of the gang chant up to bar 35: five quarter-note "ah"s from beat 4, every two
+    bars (bars 5-16 swelling in, then after each of the first six "Thun-der!"s, bars 17-28), then four bare calls."""
+    def beat(bar, b):  # 1-based bar, 0-based beat that may run past the bar
+        bar, b = bar + b // 4, b % 4
+        return float(downbeats[bar - 1] + (downbeats[bar] - downbeats[bar - 1]) * b / 4)
+
+    out = []
+    for bar in range(5, 36, 2):
+        if bar >= 17:
+            out += [(beat(bar, k), beat(bar, k + 1) - 0.03, "thunder", 0.8) for k in (0, 1)]
+        if bar <= 27:
+            swell = 0.3 + 0.4 * min(1.0, (bar - 5) / 10)
+            out += [(beat(bar, 3 + k), beat(bar, 4 + k) - 0.04, "ah", swell) for k in range(5)]
+    return out
+
+
+VERSE_ANSWERS = [(70.6, 71.7), (77.8, 78.9), (85.0, 86.1), (92.2, 93.4)]
+FINAL_AHS = [(266.3225, 266.96), (268.0225, 269.53), (269.8425, 270.32),
+             (270.8025, 272.4025), (273.2825, 273.88), (274.2425, 276.3025)]
+
+
+def chord_spans(rhythm_notes, t0, t1):
+    """Split [t0, t1) at the rhythm guitar's chord changes: (start, end, root), root being B2, A2 or E3.
+    Short gaps between hits carry the chord before them; slivers under 60 ms join their neighbour."""
+    roots = {}
+    for n in rhythm_notes:
+        roots[n["t"]] = min(roots.get(n["t"], 127), n["midi"])
+    marks = [(t, m) for t, m in sorted(roots.items()) if m % 12 in (11, 9, 4)]
+    before = [m for t, m in marks if t <= t0]
+    spans = [[t0, before[-1] if before else 47]]
+    for t, m in marks:
+        if t0 < t < t1 and m % 12 != spans[-1][1] % 12:
+            spans.append([t, m])
+    out = []
+    for i, (a, m) in enumerate(spans):
+        b = spans[i + 1][0] if i + 1 < len(spans) else t1
+        root = {11: 47, 9: 45, 4: 52}[m % 12]
+        if out and b - a < 0.06:
+            out[-1][1] = b
+        else:
+            out.append([a, b, root])
+    return out
+
+
+def arrange_backing_vocals(data, beats, downbeats, duration, rhythm_notes):
     """Extract gang backing vocals ('Thunder!' chants and '(ah-ah, ah-ah-ah)' harmonies) into ten, alto, sop.
 
     Uses stereo side energy (vS) and S/M ratio to isolate wide gang vocals from Brian Johnson's center-panned lead vocal,
@@ -832,6 +877,33 @@ def arrange_backing_vocals(data, beats, downbeats, duration):
                     if hi_e >= 0.35 * max(lo_e, 1e-6) or t_mid >= 207.0:
                         out["sop"].append(event(t0, dur, p_sop, vel_base * 0.78))
 
+    # Before the first verse the chant has no sung pitch to transcribe: the A4/A5 salience is the "ah" vowel's
+    # resonance, and the voices' own rate is a 115-185 Hz spread. Replace it with a low B octave on the beat grid.
+    for vid in out:
+        out[vid] = [n for n in out[vid] if n["t"] >= 63.2]
+    # After that only the verse 1 "(thunder)" answers and the final gang "ah"s are the gang's; the stem shows no
+    # separate backing pitch elsewhere (the width is the lead's and the asides'). Both follow the guitar's root.
+    later, out["alto"], out["ten"], out["sop"] = out["ten"], [], [], []
+    for n in later:
+        t, end = n["t"], n["t"] + n["dur"]
+        for a, b in VERSE_ANSWERS:
+            if a <= t < b:
+                out["ten"].append(event(t, n["dur"], 47, n["vel"]))
+                out["alto"].append(event(t, n["dur"], 59, n["vel"] * 0.93))
+        for a, b in FINAL_AHS:
+            t0, t1 = max(t, a), min(end, b)
+            if t1 - t0 < 0.06:
+                continue
+            for p0, p1, root in chord_spans(rhythm_notes, t0, t1):
+                out["ten"].append(event(p0, p1 - p0, root, n["vel"]))
+                out["alto"].append(event(p0, p1 - p0, root + 12, n["vel"] * 0.93))
+    for start, end, kind, vel in chant_events(downbeats):
+        out["ten"].append(event(start, end - start, 47, vel * 0.88))
+        out["alto"].append(event(start, end - start, 59, vel * 0.82))
+
+    # The third valve doubles the octave, quieter: a crowd, not a harmony.
+    out["sop"] = [event(n["t"], n["dur"], n["midi"], n["vel"] * 0.7) for n in out["alto"]]
+
     # Avoid overlaps within each voice
     for vid in ("ten", "alto", "sop"):
         notes = sorted(out[vid], key=lambda x: x["t"])
@@ -865,7 +937,7 @@ def main():
     rhythm_part = arrange_rhythm_guitar(data, beats, downbeats, duration)
     riff_part, riff_bars = arrange_riff_guitar(data, beats, downbeats, duration, rhythm_notes=rhythm_part)
     solo_part = arrange_solo_guitar(data, downbeats, duration)
-    vox_parts = arrange_backing_vocals(data, beats, downbeats, duration)
+    vox_parts = arrange_backing_vocals(data, beats, downbeats, duration, rhythm_notes=rhythm_part)
 
     all_parts = {
         "bd": (drum_parts["bd"], "Multi-band low-frequency flux peak detection on 24 kHz drums stem."),
@@ -875,9 +947,9 @@ def main():
         "riff": (riff_part, "Published B-string hammer-on/pull-off tab templates aligned to tracked beat grid and stem-verified on stereo-unmixed right guitar channel, plus upper-register chord-riff hooks."),
         "rhythm": (rhythm_part, "Power-chord template Viterbi tracker with strum-flux onset segmentation on left/mid guitar channels."),
         "solo": (solo_part, "High-register monophonic harmonic-comb Viterbi ridge tracking the main guitar solo (Bars 106-116) and finale lead flurry (Bars 157-162)."),
-        "ten": (vox_parts["ten"], "Low gang backing chant ('Thunder!' and backing choir) isolated via stereo side channel of vocals stem."),
-        "alto": (vox_parts["alto"], "Mid gang backing harmony ('Thunder!' and '(ah-ah, ah-ah-ah)') isolated via stereo side channel of vocals stem."),
-        "sop": (vox_parts["sop"], "High falsetto backing ('(ah-ah, ah-ah-ah)' and upper gang harmonic) isolated via stereo side channel of vocals stem."),
+        "ten": (vox_parts["ten"], "Gang chant on the rhythm guitar's root, low octave: beat grid to bar 35, then the verse 1 answers and final 'ah's from the stem's onsets."),
+        "alto": (vox_parts["alto"], "Gang chant an octave above ten."),
+        "sop": (vox_parts["sop"], "Quiet unison double of the backing alto."),
     }
 
     parts_dir = args.song_dir / "parts"
