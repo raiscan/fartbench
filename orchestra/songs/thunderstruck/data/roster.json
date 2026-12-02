@@ -79,7 +79,7 @@
       "name": "Lead guitar",
       "section": "brass",
       "range": [
-        59,
+        52,
         91
       ],
       "voice": {
@@ -126,6 +126,19 @@
         "preset": "balloon",
         "tension": 0.95,
         "bend": 0
+      },
+      "stem": "vocals"
+    },
+    {
+      "id": "rasp",
+      "name": "Raspy fart",
+      "section": "choir",
+      "range": [
+        38,
+        62
+      ],
+      "voice": {
+        "preset": "gamble"
       },
       "stem": "vocals"
     }

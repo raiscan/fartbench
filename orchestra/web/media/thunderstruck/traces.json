@@ -11,7 +11,8 @@
   "solo",
   "ten",
   "alto",
-  "sop"
+  "sop",
+  "rasp"
  ],
  "fields": [
   "ap",
@@ -21,10 +22,10 @@
   "level"
  ],
  "scale": {
-  "ap": 6.6583,
+  "ap": 11.487,
   "P": 4.711,
-  "flow": 2.2405,
-  "level": 0.49707,
+  "flow": 4.6953,
+  "level": 0.87454,
   "f0": 4000
  },
  "layout": "frame-major",

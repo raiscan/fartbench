@@ -4,7 +4,7 @@ Twenty-four physically modelled fart synthesisers perform *One-Winged Angel* in 
 
 The song menu also offers *Can't Flush This*, an eight-valve arrangement for kick, snare, hi-hat, bass, synth keys, lead rap and two hook singers. The performance uses the same physical synthesis engine and live stage, with timed lyrics.
 
-*Thunderstruck* is a ten-valve rock band (riff, rhythm and lead guitars, bass, kick, snare, cymbals and three vocal valves), with nine CHIMERA singers performing the lyrics on forced-aligned word times.
+*Thunderstruck* is an eleven-valve rock band (riff, rhythm and lead guitars, bass, kick, snare, cymbals and four vocal valves), with nine CHIMERA singers performing the lyrics on forced-aligned word times.
 
 **Watch:** https://shrillfarttonic.com
 

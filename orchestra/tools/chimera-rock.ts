@@ -44,8 +44,9 @@ export const ROCK_STYLE: SpeechStyle = {
     scream: { ...SHOUT, vowels: { i: "ɪ", eɪ: "ɛ" } },
     // "Thunder!" from A3, the last syllable falling off a fifth and more
     chant: { ...GANG, register: 57, accent: 1.5, attackLead: 0.03, breath: 0.1, contour: THUNDER },
-    call: { ...GANG, contour: CALL },
-    answer: { ...GANG, contour: ANSWER },
+    // measured on the renders, so that every vowel lands on its beat: a first "ah" speaks at once, the rest after a glottal stop
+    call: { ...GANG, scatter: 0.25, attackLead: 0.04, nudge: [0.05, -0.02], contour: CALL },
+    answer: { ...GANG, scatter: 0.25, attackLead: 0.04, nudge: [-0.065, -0.022, -0.022], contour: ANSWER },
     aside: { ...SHOUT, accent: 1.35, attackLead: 0.04, vowels: { i: "ɪ", eɪ: "ɛ" } },
   },
   cast(word) {
@@ -53,14 +54,15 @@ export const ROCK_STYLE: SpeechStyle = {
       const guest = guestIndex(id);
       if (guest < 0) throw new Error(`No CHIMERA voice ${id} for ${word.text} at ${word.t}`);
       const ahs = word.text.match(/ah/gi)?.length ?? 0, chorus = id.startsWith("thunder-gang");
-      const delivery = /^\W*ah/i.test(word.text) ? ahs > 2 ? "answer" : "call" : chorus ? "chant" : ["shout", "", "aside", "body", "scream"][guest];
+      const backing = id === "thunder-gang5" ? "aside" : "body"; // the gang on a lyric line: the men an octave below the stem
+      const delivery = /^\W*ah/i.test(word.text) ? ahs > 2 ? "answer" : "call" : chorus ? /thunder/i.test(word.text) ? "chant" : backing : ["shout", "", "aside", "body", "scream"][guest];
       return { guest, delivery };
     });
   },
   // Section balance against the backing, from tools/section-levels.py: dB on every singer of a lead word.
   // The opening "ah" calls grow as on the stem (12 dB there, about 8 here), set so each also sits near the record's
   // balance with the band: a swell to 16 s, a step back when the drums come in, then a climb to the last call.
-  level: (word) => word.t < 64 && /^\W*ah/i.test(word.text) ? word.t < 16 ? -8.5 + 6 * (word.t - 9) / 7 : word.t < 29 ? -2.5 : -5.5 + 4.5 * Math.max(0, Math.min(1, (word.t - 38) / 11)) : word.label === "THUNDER!" ? -5 : word.voice !== "thunder-lead" ? 0 :
+  level: (word, guest) => word.t < 64 && /^\W*ah/i.test(word.text) ? word.t < 16 ? -8.5 + 6 * (word.t - 9) / 7 : word.t < 29 ? -2.5 : -5.5 + 4.5 * Math.max(0, Math.min(1, (word.t - 38) / 11)) : word.label === "THUNDER!" ? ([0, 2, 3].includes(guest) ? -2 : -5) : word.voice === "thunder-aside" && word.t > 237 && word.t < 251.2 ? (guest === 1 || guest > 4 ? -6 : -2) : word.voice !== "thunder-lead" ? 0 :
     word.label.startsWith("VERSE") ? 0.9 : word.label === "CHORUS" ? -3 : word.label === "BRIDGE" ? -1.6 : 0.6,
   centre: (word) => word.voice === "thunder-lead",
   centreRms: 0.012,
@@ -71,8 +73,8 @@ export const ROCK_STYLE: SpeechStyle = {
   pronounce(text) {
     // "please?" is held for 1.5 s twice: longer consonants keep it a word
     if (/^please$/i.test(text)) return [{ text, onset: ["p", "l", "l"].map((ipa) => ({ ipa })), nucleus: { ipa: "i", stress: 1 }, coda: [{ ipa: "z" }, { ipa: "z" }] }];
-    // "ah-ah-ah": open vowels split by glottal stops.
-    if (/^(ah-?)+$/i.test(text)) return text.split("-").filter(Boolean).map((_, k) => ({ text, onset: k ? [{ ipa: "ʔ" }] : [], nucleus: { ipa: "ɑ", stress: 1 }, coda: [] }));
+    // "ah-ah-ah": open vowels split by glottal stops; the answer starts with one too, as it follows the call at once.
+    if (/^(ah-?)+$/i.test(text)) return text.split("-").filter(Boolean).map((_, k) => ({ text, onset: k || text.length > 6 ? [{ ipa: "ʔ" }] : [], nucleus: { ipa: "ɑ", stress: 1 }, coda: [] }));
     if (/^ow$/i.test(text)) return [{ text, onset: [], nucleus: { ipa: "aʊ", stress: 1 }, coda: [] }];
   },
   spell: (text) => text.replace(/^doin'$/i, "doing"),

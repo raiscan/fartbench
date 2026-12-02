@@ -94,7 +94,7 @@ const THUNDER_SCALE = 1.08;
 const THUNDER_SEATING = seatRows([
   { tier: 0, r: 3.12, scale: 1.0 * THUNDER_SCALE, angles: [-60, -30, 30, 60], ids: ["rhythm", "riff", "solo", "cb"] },
   { tier: 1, r: 5.75, scale: 1.1 * THUNDER_SCALE, step: 26, ids: ["cym", "bd", "snare"] },
-  { tier: 2, r: 8.7, scale: 1.12 * THUNDER_SCALE, angles: [-24, 0, 24], ids: ["alto", "ten", "sop"] },
+  { tier: 2, r: 8.7, scale: 1.12 * THUNDER_SCALE, angles: [-30, -10, 10, 30], ids: ["alto", "ten", "rasp", "sop"] },
 ]);
 const THUNDER_GUEST_SEATS = [
   { x: 0, y: 0, z: 4.1, face: 0, scale: 0.8 },         // Lead (the rasp)

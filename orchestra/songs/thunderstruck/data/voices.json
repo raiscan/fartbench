@@ -131,7 +131,7 @@
       "stealth": 0,
       "clench": 0
     },
-    "gain": 2.2
+    "gain": 1.7
   },
   "ten": {
     "spec": {
@@ -190,5 +190,24 @@
       "clench": 0
     },
     "gain": 1.533
+  },
+  "rasp": {
+    "spec": {
+      "preset": "gamble",
+      "pressure": 1,
+      "tension": 0.3,
+      "wetness": 1,
+      "flutter": 1,
+      "cheeks": 0.45,
+      "breath": 0.55,
+      "potency": 0.35,
+      "room": 0.2,
+      "decay": 0.08,
+      "surface": 2,
+      "swell": 0,
+      "stealth": 0,
+      "clench": 0
+    },
+    "gain": 0.36
   }
 }

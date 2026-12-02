@@ -16,7 +16,7 @@ export const PIECE_DUR = Math.max(...form.sections.map((section: { end: number }
 await import(join(ROOT, "web/engine.js"));
 export const E: any = (globalThis as any).FartEngine;
 
-export type Note = { t: number; dur: number; midi: number; vel?: number; syl?: string; art?: string };
+export type Note = { t: number; dur: number; midi: number; vel?: number; syl?: string; art?: string; bend?: [number, number][] }; // bend: [position 0..1, semitones] points along the note
 export type Member = { id: string; name: string; section: string; range: [number, number] | null; voice: any; stem: string };
 
 const rosterFile = join(SCORE, "data/roster.json"); // a new song's CHIMERA front end can run before its band exists
@@ -59,6 +59,7 @@ export function noteSpec(m: Member, voice: any, n: Note, i: number, ioi = Infini
   const S = E.resolveSpec(sp);
   S.v.duration = E.clamp(dur, 0.03, 10);
   if (pitched) S.v.pitch = E.clamp(E.midiHz(n.midi), 20, 4000);
+  if (pitched && n.bend) S.auto.pitch = n.bend.map(([x, st]) => [x * S.v.duration, E.clamp(E.midiHz(n.midi + st), 20, 4000)]);
   S.v.seed = (S.v.seed + i * 7919) >>> 0;
   const vel = E.clamp(n.vel ?? 0.8, 0, 1);
   S.pmul = 0.55 + 0.45 * vel;
