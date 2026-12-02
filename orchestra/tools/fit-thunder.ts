@@ -381,23 +381,53 @@ function pitchStats(errs: number[]) {
 type P = { k: string; lo: number; hi: number; discrete?: number[] };
 function space(m: Member, start: any): P[] {
   const k = kind(m.id), t0 = start.tension;
+  if (m.id === "riff") {
+    // Bright, cutting, crisp lead-riff valve (no dark hollow cheeks or breathy mush)
+    return [
+      { k: "pressure", lo: 0.65, hi: 1.0 },
+      { k: "tension", lo: 0.42, hi: 0.82 },
+      { k: "wetness", lo: 0.03, hi: 0.08 },
+      { k: "flutter", lo: 0.08, hi: 0.14 },
+      { k: "cheeks", lo: 0.15, hi: 0.55 },
+      { k: "breath", lo: 0, hi: 0.08 },
+      { k: "potency", lo: 0.35, hi: 1.0 },
+      { k: "room", lo: 0.05, hi: 0.25 },
+      { k: "decay", lo: 0.02, hi: 0.14 },
+      { k: "surface", lo: 0, hi: 4, discrete: [0, 1, 2, 3, 4] },
+    ];
+  }
+  if (m.id === "cym") {
+    // Crisp high-air hi-hat/cymbal shimmer (stays bright and brief, never a low rumble)
+    return [
+      { k: "pressure", lo: 0.78, hi: 1.0 },
+      { k: "tension", lo: 0.28, hi: 0.68 },
+      { k: "wetness", lo: 0.35, hi: 0.70 },
+      { k: "flutter", lo: 0.55, hi: 0.85 },
+      { k: "cheeks", lo: 0.35, hi: 0.70 },
+      { k: "breath", lo: 0.48, hi: 0.72 },
+      { k: "potency", lo: 0.50, hi: 1.0 },
+      { k: "room", lo: 0.05, hi: 0.25 },
+      { k: "decay", lo: 0.02, hi: 0.12 },
+      { k: "duration", lo: 0.045, hi: 0.075 },
+      { k: "surface", lo: 0, hi: 4, discrete: [0, 1, 2, 3, 4] },
+    ];
+  }
   const ps: P[] = [
-    { k: "pressure", lo: 0.4, hi: 1 },
+    { k: "pressure", lo: 0.45, hi: 1 },
     { k: "tension", lo: Math.max(0, t0 - 0.35), hi: Math.min(1, t0 + 0.35) },
-    { k: "wetness", lo: 0.03, hi: m.id === "riff" ? 0.18 : 0.65 },
-    { k: "flutter", lo: 0.08, hi: m.id === "riff" ? 0.24 : 0.75 },
+    { k: "wetness", lo: 0.03, hi: 0.55 },
+    { k: "flutter", lo: 0.08, hi: 0.65 },
     { k: "cheeks", lo: 0.1, hi: 1 },
-    { k: "breath", lo: 0, hi: m.id === "riff" ? 0.22 : 0.6 },
+    { k: "breath", lo: 0, hi: m.id === "solo" ? 0.25 : 0.55 },
     { k: "potency", lo: 0, hi: 1 },
     { k: "room", lo: 0.05, hi: 0.55 },
-    { k: "decay", lo: 0, hi: m.id === "riff" ? 0.35 : 0.85 },
+    { k: "decay", lo: 0, hi: m.id === "cb" ? 0.35 : 0.75 },
     { k: "surface", lo: 0, hi: 4, discrete: [0, 1, 2, 3, 4] },
   ];
-  if (k === "sustained" && m.id !== "riff") ps.push({ k: "swell", lo: 0, hi: 0.12 });
+  if (k === "sustained") ps.push({ k: "swell", lo: 0, hi: m.id === "rhythm" || m.id === "solo" ? 0.04 : 0.10 });
   if (PERC_FIXED.has(m.id)) {
     if (m.id === "snare") ps.push({ k: "duration", lo: 0.06, hi: 0.11 });
-    else if (m.id === "bd") ps.push({ k: "duration", lo: 0.08, hi: 0.18 });
-    else if (m.id === "cym") ps.push({ k: "duration", lo: 0.045, hi: 0.12 });
+    else if (m.id === "bd") ps.push({ k: "duration", lo: 0.08, hi: 0.16 });
   }
   return ps;
 }
@@ -559,18 +589,53 @@ if (!args.includes("--levels-only")) {
   }
 }
 
-// Phase 3: Compute per-stem NNLS levels by rendering each member's full part!
-console.log("Computing per-stem NNLS mix gains...");
+// Phase 3: Compute active K-weighted energy per member + NNLS reference, calibrated to rock-band balance.
+// Because the 4 isolated YouTube stems were mastered independently (bass RMS 0.20 vs intro guitar RMS 0.04),
+// we calibrate active K-weighted levels to an AC/DC rock mix where the riff guitar cuts cleanly on top,
+// snare/kick punch hard, rhythm guitar + bass lock the bed, and backing choir sits behind CHIMERA vocals.
+console.log("Computing rendered part levels and rock-band mix balance...");
 const HOP = 0.5;
 const energies: Record<string, Float64Array> = {};
+const activeRmsDb: Record<string, number> = {};
 for (const m of roster) {
   const spec = fits[m.id]?.spec ?? m.voice;
   const r = renderPart(m, spec, parts[m.id], 0, PIECE_DUR);
-  energies[m.id] = frameEnergy(r.buf, HOP);
+  const fe = frameEnergy(r.buf, HOP);
+  energies[m.id] = fe;
+  const sorted = Array.from(fe).filter((v) => v > 1e-8).sort((a, b) => a - b);
+  const p75 = sorted.length ? sorted[Math.floor(sorted.length * 0.75)] : 1e-6;
+  activeRmsDb[m.id] = 10 * Math.log10(p75 + 1e-20);
 }
+// Target active 75th-percentile K-weighted dB per role (relative to riff = -16 dB; render.ts normalizes master to -15 LUFS):
+// Note: render.ts applies -4 dB SNARE_TRIM and -6 dB @ 800 Hz carve to snare & cym, so snare gets +4 dB pre-trim!
+const TARGET_DB: Record<string, number> = {
+  riff:   -15.5, // bright cutting hero riff on top
+  solo:   -15.0, // screaming lead solo spotlight
+  rhythm: -18.0, // thick 3-note power-chord bed under riff
+  cb:     -19.5, // punchy low-end rock bass
+  bd:     -16.5, // heavy kick/stomp (ducks low band <160 Hz)
+  snare:  -13.0, // pre-SNARE_TRIM (-4 dB) -> -17.0 dB crack in mix
+  cym:    -24.5, // crisp hi-hat/crash shimmer without washing out guitars
+  ten:    -25.5, // backing gang chant behind CHIMERA
+  alto:   -26.5, // backing mid harmony behind CHIMERA
+  sop:    -26.5, // backing high "(ah-ah)" behind CHIMERA
+};
 const levelReport: Record<string, any> = {};
 const gains: Record<string, number> = {};
 const stems = [...new Set(roster.map((m) => m.stem))];
+for (const m of roster) {
+  const target = TARGET_DB[m.id] ?? -20;
+  const g = Math.pow(10, (target - activeRmsDb[m.id]) / 20);
+  gains[m.id] = +E.clamp(g, 0.08, 2.2).toPrecision(4);
+  levelReport[m.id] = {
+    stem: m.stem,
+    gain: gains[m.id],
+    rawActiveDb: +activeRmsDb[m.id].toFixed(2),
+    targetActiveDb: target,
+    scaledActiveDb: +(activeRmsDb[m.id] + 20 * Math.log10(gains[m.id])).toFixed(2),
+  };
+}
+// Also report per-stem log-energy correlation against the private stems for verification!
 for (const s of stems) {
   const ms = roster.filter((m) => m.stem === s);
   const S = frameEnergy(readWavMono(STEM(s), 0, PIECE_DUR), HOP);
@@ -578,30 +643,7 @@ for (const s of stems) {
   const nf = Math.min(S.length, ...R.map((r) => r.length));
   const sorted = Array.from(S.slice(0, nf)).sort((a, b) => a - b), p95 = sorted[Math.floor(nf * 0.95)], eps = 1e-3 * p95;
   const use: number[] = []; for (let f = 0; f < nf; f++) if (S[f] > p95 * 1e-3 && R.some((r) => r[f] > 0)) use.push(f);
-  const wgt = (f: number) => 1 / (S[f] + eps) ** 2;
-  const act = R.map((r) => { const mx = Math.max(...r); return Math.max(1, use.filter((f) => r[f] > mx * 1e-3).length); });
-  const totS = use.reduce((a, f) => a + S[f], 0), totAct = act.reduce((a, b) => a + b, 0);
-  const w0 = R.map((r, i) => { const e = use.reduce((a, f) => a + r[f], 0); return e > 0 ? (totS * act[i] / totAct) / e : 0; });
-  const K = ms.length, Aq = Array.from({ length: K }, () => new Float64Array(K)), bq = new Float64Array(K), lam = new Float64Array(K);
-  for (const f of use) { const wf = wgt(f); for (let i = 0; i < K; i++) { bq[i] += wf * R[i][f] * S[f]; for (let j = 0; j < K; j++) Aq[i][j] += wf * R[i][f] * R[j][f]; } }
-  for (let i = 0; i < K; i++) lam[i] = 0.15 * Aq[i][i];
-  const w = Float64Array.from(w0);
-  for (let it = 0; it < 500; it++) for (let i = 0; i < K; i++) {
-    if (Aq[i][i] <= 0) { w[i] = 0; continue; }
-    let r = bq[i] + lam[i] * w0[i]; for (let j = 0; j < K; j++) if (j !== i) r -= Aq[i][j] * w[j];
-    w[i] = Math.max(0, r / (Aq[i][i] + lam[i]));
-  }
-  ms.forEach((m, i) => {
-    const g0 = Math.sqrt(w0[i]); let g = Math.sqrt(w[i]);
-    g = E.clamp(g, 0.25 * g0, 4 * g0);
-    // Backing vocal valves sit gently behind CHIMERA vocals (as in Flush: ~0.32x)
-    if (m.section === "choir") g *= 0.32;
-    // Riff guitar stays bright and prominent in the mix!
-    if (m.id === "riff") g *= 1.25;
-    gains[m.id] = +g.toPrecision(4);
-    levelReport[m.id] = { stem: s, gain: gains[m.id], prior: +g0.toPrecision(4), activeFrames: act[i] };
-  });
-  const pred = use.map((f) => ms.reduce((a, m, i) => a + levelReport[m.id].gain ** 2 * R[i][f], 0));
+  const pred = use.map((f) => ms.reduce((a, m, i) => a + gains[m.id] ** 2 * R[i][f], 0));
   const lx = use.map((f) => Math.log10(S[f] + eps)), ly = pred.map((p) => Math.log10(p + eps));
   const mean = (v: number[]) => v.reduce((a, b) => a + b, 0) / v.length, mx = mean(lx), my = mean(ly);
   let sxy = 0, sxx = 0, syy = 0; lx.forEach((x, k) => { sxy += (x - mx) * (ly[k] - my); sxx += (x - mx) ** 2; syy += (ly[k] - my) ** 2; });

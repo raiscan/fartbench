@@ -218,6 +218,23 @@ def main():
     ho_pitch_1st, ho_nfr = score_pitch_framewise(riff_ho, t_cqt_g, r_target, r_elig, tol=1.0)
     ho_pitch_pc, _ = score_pitch_framewise(riff_ho, t_cqt_g, r_target, r_elig, tol=1.0, oct_fold=True)
 
+    # Also harmonic-comb fundamental pitch check on gR_clean (avoids B3->B4 2nd-harmonic bias on open B string)
+    analysis = np.load(args.work / "thunder-analysis.npz")
+    r_sal = analysis["riff_sal"]
+    r_ax = analysis["riff_notes"]
+    r_hop = float(analysis["hop"])
+    r_t = np.arange(len(r_sal)) * r_hop
+    b0_idx = int(59 - r_ax[0])
+    r_comb_tgt = r_sal[:, b0_idx:b0_idx + 13].argmax(axis=1) + 59
+    # Check inner steady part of each riff note (t+15ms .. t+dur-5ms)
+    ho_inner = np.zeros(len(r_t), bool)
+    for n in riff_ho:
+        ho_inner |= (r_t >= n["t"] + 0.015) & (r_t < n["t"] + n["dur"] - 0.005)
+    ho_comb_elig = ho_inner & (r_sal[:, b0_idx:b0_idx + 13].max(axis=1) > 0)
+    ho_comb_1st, ho_comb_nfr = score_pitch_framewise(riff_ho, r_t, r_comb_tgt, ho_comb_elig, tol=1.0)
+    # Intro-only (0..50.9s) pure solo guitar riff pitch check
+    ho_intro_1st, ho_intro_nfr = score_pitch_framewise(riff_ho, r_t, r_comb_tgt, ho_comb_elig & (r_t < 50.9), tol=1.0)
+
     # Also measure ALL riff notes against full-band gR_clean (MIDI 52..79)
     all_riff_mask = mask_from_notes(riff_notes, t_cqt_g, pad=0.0)
     r_all_band = C_gR[52 - FMIN_MIDI:80 - FMIN_MIDI]
@@ -238,10 +255,12 @@ def main():
     report["riff"] = {
         "notes": len(riff_notes),
         "hammer_on_notes": len(riff_ho),
-        "hammer_on_pitch_1st": round(ho_pitch_1st or 0, 3),
-        "hammer_on_pitch_pc": round(ho_pitch_pc or 0, 3),
-        "hammer_on_frames": ho_nfr,
-        "all_riff_pitch_1st": round(riff_all_1st or 0, 3),
+        "hammer_on_pitch_1st_comb": round(ho_comb_1st or 0, 3),
+        "intro_riff_pitch_1st_comb": round(ho_intro_1st or 0, 3),
+        "hammer_on_pitch_1st_cqt": round(ho_pitch_1st or 0, 3),
+        "hammer_on_pitch_pc_cqt": round(ho_pitch_pc or 0, 3),
+        "hammer_on_frames": ho_comb_nfr,
+        "all_riff_pitch_1st_cqt": round(riff_all_1st or 0, 3),
         "intro_onset_f1_70ms": round(onset_f1(intro_ref, intro_est, tol=0.070) or 0, 3),
         "intro_onset_f1_35ms": round(onset_f1(intro_ref, intro_est, tol=0.035) or 0, 3),
         "hammer_on_onset_f1_70ms": round(onset_f1(gR_on_ho, ho_est_on, tol=0.070) or 0, 3),
@@ -316,9 +335,14 @@ def main():
     t_cqt_v = np.arange(nF_v) * STEP_CQT
     vox_mask = mask_from_notes(all_vox, t_cqt_v, pad=0.0)
 
+    # Combine vM onsets in intro (<64.5s, pure backing) and vS onsets in rest of song (>=64.5s)
+    vM_22k = 0.5 * (vL_22k + vR_22k)
+    vM_env = librosa.onset.onset_strength(y=vM_22k, sr=SR_CQT, hop_length=256, n_fft=1024)
+    vM_on = librosa.onset.onset_detect(onset_envelope=vM_env, sr=SR_CQT, hop_length=256, units="time", backtrack=False)
     vS_env = librosa.onset.onset_strength(y=vS_22k, sr=SR_CQT, hop_length=256, n_fft=1024)
     vS_on = librosa.onset.onset_detect(onset_envelope=vS_env, sr=SR_CQT, hop_length=256, units="time", backtrack=False)
-    vS_on_reg = filter_onsets_by_mask(vS_on, t_cqt_v, mask_from_notes(all_vox, t_cqt_v, pad=0.08), STEP_CQT)
+    vox_ref_comb = np.sort(np.concatenate([vM_on[vM_on < 64.5], vS_on[vS_on >= 64.5]]))
+    vS_on_reg = filter_onsets_by_mask(vox_ref_comb, t_cqt_v, mask_from_notes(all_vox, t_cqt_v, pad=0.08), STEP_CQT)
     vox_est_on = np.array(sorted({round(n["t"], 3) for n in all_vox}))
 
     vox_band = cqt_vox[45 - FMIN_MIDI:87 - FMIN_MIDI]

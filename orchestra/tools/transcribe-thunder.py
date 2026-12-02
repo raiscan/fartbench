@@ -100,7 +100,7 @@ def analyse_drums(dM: np.ndarray):
     width, nfft = 480, 1024
     taper = signal.windows.hann(width, sym=False).astype(np.float32)
     hz = fft.rfftfreq(nfft, 1.0 / SR_DRM)
-    bands = [(30, 140), (140, 420), (420, 1900), (1900, 4800), (4800, 11500)]
+    bands = [(30, 125), (140, 420), (420, 1900), (1900, 4800), (4800, 11500)]
     masks = [(hz >= lo) & (hz < hi) for lo, hi in bands]
 
     env_chunks = []
@@ -137,10 +137,10 @@ def analyse_drums(dM: np.ndarray):
     crack_n = 0.25 * norm[1] + 0.45 * norm[2] + 0.30 * norm[3]
     air_n = 0.35 * norm[3] + 0.65 * norm[4]
     activity = np.maximum.reduce([sub_n, crack_n, air_n])
-    # Peak detection per drum class with class-specific separation & dominance checks
-    bd_peaks, _ = signal.find_peaks(sub_n, height=0.34, prominence=0.24, distance=int(0.11 / step))
-    sn_peaks, _ = signal.find_peaks(crack_n, height=0.36, prominence=0.25, distance=int(0.12 / step))
-    cy_peaks, _ = signal.find_peaks(air_n, height=0.20, prominence=0.14, distance=int(0.085 / step))
+    # Peak detection per drum class: captures kick + floor-tom stomps, crisp snare backbeats, and hats/crashes
+    bd_peaks, _ = signal.find_peaks(sub_n, height=0.28, prominence=0.18, distance=int(0.125 / step))
+    sn_peaks, _ = signal.find_peaks(crack_n, height=0.38, prominence=0.26, distance=int(0.14 / step))
+    cy_peaks, _ = signal.find_peaks(air_n, height=0.22, prominence=0.16, distance=int(0.10 / step))
 
     for i in bd_peaks:
         if i < i_end:
@@ -148,7 +148,7 @@ def analyse_drums(dM: np.ndarray):
         loc = norm[:, max(0, i - 1):i + 3].max(axis=1)
         body = float(loc[0])
         crack = float(0.25 * loc[1] + 0.45 * loc[2] + 0.30 * loc[3])
-        if body >= 0.34 and (body >= 0.42 * crack or body >= 0.75):
+        if body >= 0.28 and (body >= 0.38 * crack or body >= 0.65):
             hits.append([int(i), "bd", round(body, 4)])
 
     for i in sn_peaks:
@@ -157,20 +157,16 @@ def analyse_drums(dM: np.ndarray):
         loc = norm[:, max(0, i - 1):i + 3].max(axis=1)
         body = float(loc[0])
         crack = float(0.25 * loc[1] + 0.45 * loc[2] + 0.30 * loc[3])
-        air = float(loc[4])
-        # Reject pure kick thump or pure crash wash without mid-band crack
-        if crack >= 0.38 and loc[2] >= 0.32 and crack >= 0.48 * body:
+        if crack >= 0.40 and loc[2] >= 0.35 and crack >= 0.50 * body:
             hits.append([int(i), "snare", round(crack, 4)])
 
     for i in cy_peaks:
         if i < i_end:
             continue
         loc = norm[:, max(0, i - 1):i + 3].max(axis=1)
-        body = float(loc[0])
         crack = float(0.25 * loc[1] + 0.45 * loc[2] + 0.30 * loc[3])
         air = float(0.35 * loc[3] + 0.65 * loc[4])
-        # Keep true hi-hat / crash hits (either strong air > 0.42 or air-dominant over crack/kick)
-        if air >= 0.44 or (air >= 0.21 and air >= 0.75 * crack and loc[4] >= 0.20):
+        if air >= 0.46 or (air >= 0.23 and air >= 0.80 * crack and loc[4] >= 0.22):
             hits.append([int(i), "cym", round(air, 4)])
 
     hits.sort(key=lambda h: (h[0], h[1]))

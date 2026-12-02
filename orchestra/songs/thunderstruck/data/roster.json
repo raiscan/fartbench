@@ -124,7 +124,8 @@
       ],
       "voice": {
         "preset": "balloon",
-        "tension": 0.95
+        "tension": 0.95,
+        "bend": 0
       },
       "stem": "vocals"
     }

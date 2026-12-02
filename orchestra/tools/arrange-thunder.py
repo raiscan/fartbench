@@ -21,16 +21,16 @@ RIFF_TEMPLATES = {
     "B2": [7, 0, 4, 0, 5, 0, 4, 0, 5, 0, 4, 0, 5, 0, 4, 0],
 }
 
-# AC/DC rhythm power-chord dictionary (root MIDI -> voicing MIDIs)
+# AC/DC rhythm power-chord dictionary (root MIDI -> 3-string rock power-chord voicing MIDIs: root + 5th + octave)
 CHORD_VOICINGS = {
-    "B5":  (47, [47, 54]),       # B2 + F#3
-    "A5":  (45, [45, 52]),       # A2 + E3
-    "E5":  (40, [40, 47]),       # E2 + B2
+    "B5":  (47, [47, 54, 59]),   # B2 + F#3 + B3
+    "A5":  (45, [45, 52, 57]),   # A2 + E3 + A3
+    "E5":  (40, [40, 47, 52]),   # E2 + B2 + E3
     "E5h": (52, [40, 47, 56]),   # Open E major ringing chord (E2 + B2 + G#3)
-    "D5":  (50, [50, 57]),       # D3 + A3
-    "G5":  (43, [43, 50]),       # G2 + D3
-    "F#5": (42, [42, 49]),       # F#2 + C#3
-    "C#5": (49, [49, 56]),       # C#3 + G#3
+    "D5":  (50, [50, 57, 62]),   # D3 + A3 + D4
+    "G5":  (43, [43, 50, 55]),   # G2 + D3 + G3
+    "F#5": (42, [42, 49, 54]),   # F#2 + C#3 + F#3
+    "C#5": (49, [49, 56, 61]),   # C#3 + G#3 + C#4
 }
 
 
@@ -148,36 +148,33 @@ def arrange_bass(data, beats, duration):
 
     raw = viterbi_ridge(
         notes, sal_gated, flux, hop,
-        thr_pct=85, thr_mul=0.16, rest_cost=1.4, stay_base=1.1, step_cost=0.16,
-        min_frames=6, reattack_ratio=1.15, reattack_dist=14, flux_pct=78
+        thr_pct=85, thr_mul=0.16, rest_cost=1.45, stay_base=1.25, step_cost=0.18,
+        min_frames=7, reattack_ratio=1.28, reattack_dist=18, flux_pct=82
     )
 
-    # Also split long same-pitch runs at clear eighth-note flux/RMS dips (rock 8th-note pumping!)
-    flux_thr = float(np.percentile(flux[gate], 68)) if np.any(gate) else 0.01
-    flux_peaks, _ = signal.find_peaks(flux, height=flux_thr, prominence=flux_thr * 0.45, distance=15)
-    flux_set = set(flux_peaks.tolist())
+    # Split long same-pitch runs only on strong eighth-note flux attacks (prevents over-splitting steady sustains)
+    flux_thr = float(np.percentile(flux[gate], 78)) if np.any(gate) else 0.01
+    flux_peaks, _ = signal.find_peaks(flux, height=flux_thr, prominence=flux_thr * 0.55, distance=19)
 
     final = []
     for n in raw:
         a = int(round(n["t"] / hop))
         b = int(round((n["t"] + n["dur"]) / hop))
-        if b - a >= 32:
-            # Find internal 8th-note flux peaks or RMS valleys
-            sub_peaks = [p for p in flux_peaks if a + 13 <= p <= b - 12]
-            # Also check RMS valleys if flux missed steady legato 8ths
-            if not sub_peaks and b - a >= 40:
-                vals, _ = signal.find_peaks(-ac_rms[a:b], distance=16, prominence=rms_ref * 0.07)
-                sub_peaks = [a + int(v) for v in vals if 13 <= v <= (b - a) - 12]
+        if b - a >= 36:
+            sub_peaks = [p for p in flux_peaks if a + 17 <= p <= b - 15]
+            if not sub_peaks and b - a >= 46:
+                vals, _ = signal.find_peaks(-ac_rms[a:b], distance=19, prominence=rms_ref * 0.09)
+                sub_peaks = [a + int(v) for v in vals if 16 <= v <= (b - a) - 14]
             edges = [a] + sorted(sub_peaks) + [b]
             for l, r in zip(edges, edges[1:]):
-                if r - l < 7:
+                if r - l < 9:
                     continue
                 vel = float(np.clip(0.45 + 0.48 * np.percentile(ac_rms[l:r], 85) / rms_ref, 0.42, 1.0))
-                t0 = max(0.0, l * hop - 0.012)
+                t0 = max(0.0, l * hop - 0.010)
                 dur = min((r - l) * hop, duration - t0)
                 final.append(event(t0, dur, n["midi"], vel))
         else:
-            t0 = max(0.0, n["t"] - 0.012)
+            t0 = max(0.0, n["t"] - 0.010)
             dur = min(n["dur"], duration - t0)
             vel = float(np.clip(0.45 + 0.48 * np.percentile(ac_rms[a:max(a+1,b)], 85) / rms_ref, 0.42, 1.0))
             final.append(event(t0, dur, n["midi"], vel))
@@ -261,75 +258,69 @@ def arrange_riff_guitar(data, beats, downbeats, duration):
                 best_score = sc
                 best_name = name
 
-        # Confirm hammer-on riff bar: >= 0.65 template match (or >= 0.56 in continuous intro/verse1 Bars 1-52)
-        thresh = 0.55 if bar_i < 52 else 0.68
-        if best_score >= thresh:
+        # Confirm hammer-on riff bar: continuous Bars 1-52 (>=0.55), plus genuine later Riff B returns (Bars 61-62, 69-70)
+        is_post_riff = (bar_i >= 52) and (best_name in ("B1", "B2")) and (best_score >= 0.72) and (bar_i in (60, 61, 68, 69))
+        if (bar_i < 52 and best_score >= 0.55) or is_post_riff:
             riff_bars.add(bar_i)
             tmpl = RIFF_TEMPLATES[best_name]
             bar_events = []
             for idx_s, ((t0, t1), fret) in enumerate(zip(slots, tmpl)):
-                # Snap onset to local flux_5ms peak within +/- 22ms
-                f_lo = max(0, int(round((t0 - 0.022) / 0.005)))
-                f_hi = min(len(flux_5ms), int(round((t0 + 0.022) / 0.005)) + 1)
+                # Angus's hammer-on/pull-off groove sits ~18ms after strict 16th grid on pull-offs (odd slots)
+                t_center = t0 + (0.018 if (idx_s % 2 == 1) else 0.008)
+                f_lo = max(0, int(round((t_center - 0.028) / 0.005)))
+                f_hi = min(len(flux_5ms), int(round((t_center + 0.028) / 0.005)) + 1)
                 if f_hi > f_lo and flux_5ms[f_lo:f_hi].max() > 0:
                     pk = f_lo + int(np.argmax(flux_5ms[f_lo:f_hi]))
-                    # Only snap if peak is clearly above local mean (real attack)
-                    if flux_5ms[pk] > 1.35 * flux_5ms[f_lo:f_hi].mean():
+                    if flux_5ms[pk] > 1.25 * flux_5ms[f_lo:f_hi].mean():
                         t_snap = pk * 0.005
                     else:
-                        t_snap = t0
+                        t_snap = t_center
                 else:
-                    t_snap = t0
+                    t_snap = t_center
 
                 # Pitch: follow template unless stem strongly overrides with a clear different pitch
                 vec = slot_vecs[idx_s]
                 det = slot_frets[idx_s]
                 use_fret = fret
                 if det != fret and not (fret == 12 and det == 0 and idx_s == 0):
-                    # If stem's detected pitch is > 2.8x stronger than template pitch (and not an adjacent smear)
-                    if vec[det] > 2.8 * max(vec[fret], 1e-6) and abs(det - fret) >= 2:
-                        # Keep template in clean intro Bars 1-28 unless truly absent, allow override later
+                    if vec[det] > 3.0 * max(vec[fret], 1e-6) and abs(det - fret) >= 2:
                         if bar_i >= 28 and det in (0, 4, 5, 7, 8, 9, 10, 12):
                             use_fret = det
 
                 midi = 59 + use_fret
                 e_slot = float(env_5ms[max(0, int(t_snap / 0.005)):min(len(env_5ms), int(t1 / 0.005) + 1)].mean())
                 vel = float(np.clip(0.58 + 0.36 * (e_slot / (env_ref + 1e-8)), 0.52, 0.98))
-                # Accent fretted melody notes slightly over open B pedal for unmistakable riff clarity!
                 if use_fret == 0:
                     vel = max(0.48, vel * 0.86)
                 bar_events.append((t_snap, t1, midi, vel))
 
             for i_e, (ts, te, m, v) in enumerate(bar_events):
-                nxt = bar_events[i_e + 1][0] if i_e + 1 < len(bar_events) else te
-                dur = max(0.055, min(te - ts, nxt - ts - 0.004))
+                # Fill smoothly up to the next snapped note so there are no unintended silent micro-gaps!
+                nxt = bar_events[i_e + 1][0] if i_e + 1 < len(bar_events) else (te + 0.015)
+                dur = max(0.055, min(0.165, nxt - ts - 0.002))
                 riff_notes.append(event(ts, dur, m, v, art="riff"))
 
     # 2. Outside hammer-on riff bars (and outside Solo Bars 106-115 and Ending Solo Bars 157-162):
     # Track bright upper-register Angus hooks / main chord-riff top notes in gR_clean!
-    # Mask out hammer-on riff bars and solo bars
     mask_other = np.ones(T, dtype=bool)
     for bar_i in riff_bars:
         a = max(0, int(round(downbeats[bar_i] / hop)))
         b = min(T, int(round(downbeats[bar_i + 1] / hop)))
         mask_other[a:b] = False
-    # Exclude Intro before Bar 53 and Main Solo (189.5-208.0s) and Ending Solo (280.0-292s)
     mask_other[:int(round(downbeats[52] / hop))] = False
     mask_other[int(round(189.5 / hop)):int(round(208.0 / hop))] = False
     mask_other[int(round(280.0 / hop)):] = False
 
     sal_other = sal.copy()
     sal_other[~mask_other, :] = 0.0
-    # Focus on upper-mid guitar register (MIDI 57..76: A3..E5) so it sits cleanly above rhythm guitar!
     hi_mask = (notes_axis >= 57) & (notes_axis <= 76)
     sal_other[:, ~hi_mask] = 0.0
-    # Gate quiet stop bars (like Bar 90)
-    sal_other[gR_rms < 0.035, :] = 0.0
+    sal_other[gR_rms < 0.040, :] = 0.0
 
     other_hooks = viterbi_ridge(
         notes_axis, sal_other, data["riff_flux"], hop,
-        thr_pct=85, thr_mul=0.22, rest_cost=1.35, stay_base=0.95, step_cost=0.14,
-        min_frames=8, reattack_ratio=1.32, reattack_dist=11, flux_pct=82
+        thr_pct=86, thr_mul=0.26, rest_cost=1.55, stay_base=1.25, step_cost=0.16,
+        min_frames=11, reattack_ratio=1.45, reattack_dist=16, flux_pct=86
     )
     for n in other_hooks:
         n["vel"] = round(min(0.92, n["vel"] * 0.92), 3)
@@ -407,13 +398,13 @@ def arrange_rhythm_guitar(data, beats, downbeats, duration):
     seq = ndimage.median_filter(seq, size=7)
 
     # Detect strum attacks from rhythm flux
-    f_thr = float(np.percentile(flux[active], 72)) if np.any(active) else 0.01
-    attacks, _ = signal.find_peaks(flux, height=f_thr, prominence=f_thr * 0.42, distance=14)
+    f_thr = float(np.percentile(flux[active], 76)) if np.any(active) else 0.01
+    attacks, _ = signal.find_peaks(flux, height=f_thr, prominence=f_thr * 0.48, distance=17)
     boundaries = set(np.flatnonzero(np.diff(seq, prepend=-1)).tolist())
     for k in attacks:
         if seq[k] >= C:
             continue
-        if min((abs(k - j) for j in boundaries), default=100) < 12:
+        if min((abs(k - j) for j in boundaries), default=100) < 14:
             continue
         boundaries.add(int(k))
 
@@ -421,28 +412,26 @@ def arrange_rhythm_guitar(data, beats, downbeats, duration):
     rhythm_notes = []
     for a, b in zip(edges, edges[1:]):
         ci = int(seq[a])
-        if ci >= C or (b - a) < 7:
+        if ci >= C or (b - a) < 8:
             continue
-        # Cap overly long sustained holds by checking if rms decayed way down
         loc_rms = rms[a:b]
         pk_rms = float(loc_rms.max())
         if pk_rms < 0.036:
             continue
-        # Trim silent tail
         above = np.flatnonzero(loc_rms >= max(0.025, pk_rms * 0.20))
         if len(above) == 0:
             continue
         b_eff = a + int(above[-1]) + 1
-        t0 = max(0.0, a * hop - 0.010)
+        t0 = max(0.0, a * hop - 0.008)
         dur = min((b_eff - a) * hop, duration - t0, 2.2)
-        if dur < 0.06:
+        if dur < 0.065:
             continue
-        vel = float(np.clip(0.45 + 0.45 * (pk_rms / (rms_ref + 1e-8)), 0.42, 0.96))
+        vel = float(np.clip(0.42 + 0.44 * (pk_rms / (rms_ref + 1e-8)), 0.38, 0.92))
         cname = chord_names[ci]
         _, voicing = CHORD_VOICINGS[cname]
-        # Emit crisp 2-note power chord (root + 5th; for E5h emit E2 + B2 + G#3 on loud chorus hits)
+        # Emit crisp 3-note rock power chord (root + 5th + octave, balanced velocity so 3 notes don't clip)
         for vi, m in enumerate(voicing):
-            v_scale = 0.88 if vi == 0 else (0.72 if vi == 1 else 0.62)
+            v_scale = 0.78 if vi == 0 else (0.64 if vi == 1 else 0.58)
             rhythm_notes.append(event(t0, dur, m, vel * v_scale))
 
     rhythm_notes.sort(key=lambda x: (x["t"], x["midi"]))
@@ -457,24 +446,38 @@ def arrange_solo_guitar(data, downbeats, duration):
     flux = data["solo_flux"]
     T, K = sal.shape
 
-    # Restrict solo part to the true solo windows so it stays a focused, unmistakable lead spotlight!
     mask = np.zeros(T, dtype=bool)
-    # Main guitar solo: Bar 106 beat 3 (~190.5s) through Bar 116 end (~208.5s)
     mask[int(round(190.2 / hop)):int(round(208.2 / hop))] = True
-    # Ending lead guitar flurry: Bar 157 (~280.0s) through final ring-out (~290.2s)
     mask[int(round(280.0 / hop)):int(round(290.2 / hop))] = True
 
     sal[~mask, :] = 0.0
-    # Focus lead solo in high screaming register (MIDI 64..88: E4..E6)
     lo_ok = (notes_axis >= 62) & (notes_axis <= 88)
     sal[:, ~lo_ok] = 0.0
 
-    # Normalize against solo region itself!
+    # Smooth salience slightly (30ms) so vibrato & pick noise don't fragment singing lead notes
+    sal = ndimage.uniform_filter1d(sal, size=3, axis=0)
     solo_notes = viterbi_ridge(
         notes_axis, sal, flux, hop,
-        thr_pct=88, thr_mul=0.14, rest_cost=1.1, stay_base=0.72, step_cost=0.11, max_step=2.5,
-        min_frames=5, reattack_ratio=1.28, reattack_dist=8, flux_pct=85
+        thr_pct=88, thr_mul=0.17, rest_cost=1.45, stay_base=1.35, step_cost=0.15, max_step=2.8,
+        min_frames=8, reattack_ratio=1.45, reattack_dist=14, flux_pct=85
     )
+    # Snap solo note starts to nearby solo_flux pick transients within ±35ms so attacks lock to Angus's picking!
+    for idx_n, n in enumerate(solo_notes):
+        fi = int(round(n["t"] / hop))
+        lo_f, hi_f = max(0, fi - 4), min(len(flux), fi + 4)
+        if hi_f > lo_f:
+            pk = lo_f + int(np.argmax(flux[lo_f:hi_f]))
+            if flux[pk] > 1.35 * flux[lo_f:hi_f].mean():
+                t_new = pk * hop
+                dt = t_new - n["t"]
+                if abs(dt) <= 0.035:
+                    n["t"] = round(t_new, 4)
+                    n["dur"] = round(max(0.05, n["dur"] - dt), 4)
+    solo_notes.sort(key=lambda x: x["t"])
+    for i in range(len(solo_notes) - 1):
+        gap = solo_notes[i + 1]["t"] - solo_notes[i]["t"]
+        if solo_notes[i]["dur"] > gap - 0.005:
+            solo_notes[i]["dur"] = round(max(0.045, gap - 0.005), 4)
     for n in solo_notes:
         n["dur"] = round(min(n["dur"], duration - n["t"]), 4)
         n["vel"] = round(min(1.0, n["vel"] * 1.05), 3)
@@ -551,15 +554,15 @@ def arrange_backing_vocals(data, beats, downbeats, duration):
         return int(lo_m + int(np.argmax(vec * w)))
 
     for a, b in islands:
-        if b - a < 8:
+        if b - a < 12:
             continue
-        # Detect syllable attacks inside this backing phrase
+        # Detect clean syllable attacks (240ms min spacing: 'Thun-der!' and '(ah-ah, ah-ah-ah)')
         loc_flux = flux[a:b]
-        pks, _ = signal.find_peaks(loc_flux, height=flux_thr * 0.75, prominence=flux_thr * 0.45, distance=13)
-        cuts = [a] + [a + int(p) for p in pks if 10 <= p <= (b - a) - 8] + [b]
+        pks, _ = signal.find_peaks(loc_flux, height=flux_thr * 1.45, prominence=flux_thr * 1.10, distance=24)
+        cuts = [a] + [a + int(p) for p in pks if 18 <= p <= (b - a) - 14] + [b]
 
         for l, r in zip(cuts, cuts[1:]):
-            if r - l < 7:
+            if r - l < 10:
                 continue
             t0 = max(0.0, l * hop - 0.010)
             dur = min((r - l) * hop, duration - t0, 1.2)
