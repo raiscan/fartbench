@@ -7,7 +7,7 @@ export { ROOT };
 
 const reference = song.score ? join(ROOT, "web/local") : "/home/farrell/scratch/agent-tmp/runtime/task-S3sXQcwj";
 export const W = process.env.ORCH_W || reference;
-export const SCRATCH = join(W, song.score ? "cant-flush-this-render" : "team-opus-audio");
+export const SCRATCH = join(W, song.scratch ?? (song.score ? "cant-flush-this-render" : "team-opus-audio"));
 export const SR = 44100;
 export const form = JSON.parse(readFileSync(join(SCORE, "data/form.json"), "utf8"));
 export const PIECE_DUR = Math.max(...form.sections.map((section: { end: number }) => section.end));
@@ -19,7 +19,8 @@ export const E: any = (globalThis as any).FartEngine;
 export type Note = { t: number; dur: number; midi: number; vel?: number; syl?: string; art?: string };
 export type Member = { id: string; name: string; section: string; range: [number, number] | null; voice: any; stem: string };
 
-export const roster: Member[] = JSON.parse(readFileSync(join(SCORE, "data/roster.json"), "utf8")).members;
+const rosterFile = join(SCORE, "data/roster.json"); // a new song's CHIMERA front end can run before its band exists
+export const roster: Member[] = existsSync(rosterFile) ? JSON.parse(readFileSync(rosterFile, "utf8")).members : [];
 export const byId = (id: string) => roster.find((m) => m.id === id)!;
 export function loadPart(id: string): Note[] {
   const p = JSON.parse(readFileSync(join(SCORE, "parts", id + ".json"), "utf8"));

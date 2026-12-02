@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Align the known Flush lyrics with Wav2Vec2 CTC, independently per section."""
+"""Align a song's known lyrics with Wav2Vec2 CTC, independently per section.
+
+Each token's voice is its `voice` field (a CHIMERA guest id). Can't Flush This
+predates that field, so its tokens fall back to the original casting rules.
+Given a vocal stem, every token is aligned in one source track; given a
+directory, each voice is aligned in its own solo render, `<voice>.wav`.
+With --write-form, the source onsets become the form's word times.
+"""
 import argparse
 import json
 import re
@@ -97,10 +104,37 @@ def align(model, labels, audio, section, words):
 
 
 def cast(word, aside):
+    if "voice" in word:
+        return word["voice"]
     stop = re.match(r"^\(?stop[.,]", word["line"], re.I)
     if word["label"] == "ANGELIC BRIDGE" and not stop:
-        return "bridge"
-    return "calls" if aside or stop or re.match(r"^no flow\b", word["line"], re.I) else "lead"
+        return "flush-bridge"
+    return "flush-calls" if aside or stop or re.match(r"^no flow\b", word["line"], re.I) else "flush-lead"
+
+
+def write_form(path, form, rows, audio):
+    """Set each word's time to its source onset, and hold it while the stem sounds.
+
+    CTC letters cluster at a sung vowel's attack, so the hold follows the
+    stem's 10 ms envelope until it falls 15 dB below the word's peak, the
+    voice's next word starts, or 1.6 s pass.
+    """
+    words = form["lyrics"]
+    hop = RATE // 100
+    frames = audio[:len(audio) // hop * hop].reshape(-1, hop)
+    env = 20 * np.log10(frames.pow(2).mean(1).sqrt().numpy() + 1e-9)
+    voices = [word.get("voice") for word in words]
+    for i, (word, row) in enumerate(zip(words, rows, strict=True)):
+        later = [rows[j]["t"] for j in range(i + 1, len(words)) if voices[j] == voices[i]]
+        limit = min(later[0] if later else np.inf, row["t"] + 1.6)
+        a, b = round(row["t"] * 100), round(row["end"] * 100)
+        peak = env[a:max(b, a + 1)].max()
+        k = b
+        while k < len(env) and k / 100 < limit and env[k] > peak - 15:
+            k += 1
+        word["t"] = round(row["t"], 4)
+        word["dur"] = round(max(row["end"] - row["t"], min(k / 100, limit) - row["t"], 0.04), 4)
+    path.write_text(json.dumps(form, indent=1, ensure_ascii=False) + "\n")
 
 
 def main():
@@ -111,6 +145,9 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--lyrics", type=Path, help="Validate transcript against the private lyric sheet")
+    parser.add_argument("--write-form", action="store_true", help="Write the source onsets into the form")
+    parser.add_argument("--whole-sections", action="store_true",
+                        help="Align each solo voice through whole sections instead of the source windows")
     args = parser.parse_args()
     form = json.loads(args.form.read_text())
     words = form["lyrics"]
@@ -137,7 +174,7 @@ def main():
         aside |= w["text"].startswith("(")
         voices.append(cast(w, aside) if solo else "source")
         aside &= ")" not in w["text"]
-    audio = {voice: read_audio(args.audio / f"flush-{voice}.wav" if solo else args.audio)
+    audio = {voice: read_audio(args.audio / f"{voice}.wav" if solo else args.audio)
              for voice in sorted(set(voices))}
     output = [None] * len(words)
     sections = form["sections"]
@@ -150,6 +187,10 @@ def main():
         if solo and "sourceWindows" not in section and number + 1 < len(sections):
             # Give trailing consonants room without picking up the next verse.
             windows = [[first[number], bounds["start"], section["end"]]]
+        if solo and args.whole_sections and windows:
+            # One path per voice through the whole section, so sustained tails at
+            # line boundaries stay with their own words.
+            windows = [[first[number], windows[0][1], windows[-1][2]]]
         for voice, wave in audio.items():
             if solo:
                 wave = torch.nn.functional.pad(wave, (0, max(0, round(bounds["end"] * RATE) - len(wave))))
@@ -159,7 +200,10 @@ def main():
                 if not indices:
                     continue
                 if solo:
-                    start, end = max(0, start - .20), end + .20
+                    # Margin for early attacks and trailing consonants, but never into
+                    # the voice's next scored word (its mouth moves up to 40 ms early).
+                    later = [words[i]["t"] for i in range(last_word, len(words)) if voices[i] == voice]
+                    start, end = max(0, start - .20), min(end + .20, later[0] - .05 if later else np.inf)
                 rows = align(model, bundle.get_labels(), wave, dict(start=start, end=end),
                              [words[i] for i in indices])
                 for i, row in zip(indices, rows, strict=True):
@@ -167,6 +211,9 @@ def main():
         print(section["name"], section["start"], flush=True)
     assert all(row is not None for row in output)
     args.output.write_text(json.dumps(output, indent=2) + "\n")
+    if args.write_form:
+        assert not solo, "--write-form takes the source stem"
+        write_form(args.form, form, output, audio["source"])
 
 
 if __name__ == "__main__":

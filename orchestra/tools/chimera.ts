@@ -12,6 +12,13 @@ import { join } from "node:path";
 import { MEDIA, song } from "./song-paths.ts";
 import { ROOT, SCRATCH, W, form, wavInfo, readWavMono } from "./audio-lib.ts";
 import { FLUSH_GUESTS, flushMelodies } from "./chimera-flush.ts";
+import { ROCK_GUESTS, rockMelodies } from "./chimera-rock.ts";
+
+// The English songs' front ends: their guests and timed melodies from the aligned form.
+const ENGLISH: Record<string, { guests: readonly { id: string; body: string; name: string }[]; melodies: typeof flushMelodies }> = {
+  "cant-flush-this": { guests: FLUSH_GUESTS, melodies: flushMelodies },
+  thunderstruck: { guests: ROCK_GUESTS, melodies: rockMelodies },
+};
 
 export const GUESTS = [
   { id: "sop", body: "female", name: "CHIMERA · Soprano" },
@@ -65,8 +72,9 @@ if (import.meta.main) {
   const cli = arg("--cli"); if (!cli) { console.error("--cli <chimera binary> is required"); process.exit(2); }
   const only = arg("--only")?.split(","), out = join(SCRATCH, "chimera"), media = MEDIA;
   const cwd = process.env.CHIMERA_REPO ?? process.cwd();
-  const english = song.layout === "cant-flush-this" ? flushMelodies(cli, cwd, W, form.lyrics) : null;
-  const cast = english ? FLUSH_GUESTS : GUESTS;
+  const front = song.layout ? ENGLISH[song.layout] : undefined;
+  const english = front ? front.melodies(cli, cwd, W, form.lyrics) : null;
+  const cast = front ? front.guests : GUESTS;
   mkdirSync(out, { recursive: true });
   mkdirSync(media, { recursive: true });
   const renderGuest = async (g: typeof cast[number]) => {

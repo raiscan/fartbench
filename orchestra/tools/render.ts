@@ -157,10 +157,22 @@ if (stages.includes("mix")) {
     for (let i = 0; i < N; i++) { SL[i] += b[i] * sl; SR_[i] += b[i] * sr; }
   }
   // Physically modelled guest voices from tools/chimera.ts.
-  const CH = join(SCRATCH, "chimera"), GUEST_PAN: Record<string, number> = { sop: -0.3, alto: -0.1, ten: 0.1, bass_ch: 0.3, "flush-lead": 0, "flush-calls": 0.17, "flush-bridge": 0 };
+  const CH = join(SCRATCH, "chimera"), GUEST_PAN: Record<string, number> = { sop: -0.3, alto: -0.1, ten: 0.1, bass_ch: 0.3, "flush-lead": 0, "flush-calls": 0.17, "flush-bridge": 0, "thunder-lead": 0, "thunder-gang": 0.24, "thunder-aside": -0.2 };
   const guests = song.guests.filter((id) => existsSync(join(CH, id + ".wav")));
   if (song.guestDb !== undefined && guests.length !== song.guests.length && process.env.ORCH_GUESTS !== "0") {
     throw new Error("Run tools/chimera.ts for this song before mixing");
+  }
+  // Stale-render guard: songs whose words name their CHIMERA voice must mix renders made from
+  // this form. Every rendered word starts at its cue (or right after the voice's previous word).
+  for (const id of guests) {
+    const words = (form.lyrics as { t: number; text: string; voice?: string }[]).filter((w) => w.voice === id && /[a-z]/i.test(w.text));
+    if (!words.length) continue;
+    const vel: [number, number, number][] = JSON.parse(readFileSync(join(CH, id + ".vel.json"), "utf8"));
+    const off = words.map((w, k) => Math.abs((vel[k]?.[0] ?? Infinity) - w.t));
+    if (vel.length !== words.length || Math.max(...off) > 0.25) {
+      throw new Error(`${join(CH, id)}: CHIMERA render does not match form.json (${vel.length}/${words.length} words, worst ${(Math.max(...off) * 1000).toFixed(0)} ms); re-run tools/chimera.ts or fix ORCH_W`);
+    }
+    console.log(`guests: ${id} matches form.json (${words.length} words, worst start ${(Math.max(...off) * 1000).toFixed(1)} ms) from ${CH}`);
   }
   if (guests.length && process.env.ORCH_GUESTS !== "0") {
     const bufs = guests.map((id) => {
@@ -180,12 +192,16 @@ if (stages.includes("mix")) {
     const pick = (x: Float32Array) => { const y = new Float32Array(n); let k = 0; for (let i = 0; i < N; i++) if (on[i]) y[k++] = x[i]; return y; };
     const orchL = lufs([pick(L), pick(Rr)]), guestL = lufs([pick(gL)]);
     const kG = Math.pow(10, (orchL + GUEST_DB - guestL) / 20);
+    // The dry band and guest buses, for section-levels.py (private, beside the mix).
+    writeWav(join(SCRATCH, "bus-band.wav"), [L, Rr]);
+    const VL = new Float32Array(N), VR = new Float32Array(N);
     guests.forEach((id, j) => {
       const trim = Math.pow(10, (song.guestTrimDb?.[id] ?? 0) / 20); // per-voice offset from the shared guest level
       const b = bufs[j].map((v) => v * trim), th = (GUEST_PAN[id] + 1) * Math.PI / 4, gl = kG * Math.cos(th) * Math.SQRT2, gr = kG * Math.sin(th) * Math.SQRT2;
       const ths = (GUEST_PAN[id] * 0.5 + 1) * Math.PI / 4, send = kG * SEND.choir * 0.85, sl = send * Math.cos(ths) * Math.SQRT2, sr = send * Math.sin(ths) * Math.SQRT2;
-      for (let i = 0; i < N; i++) { L[i] += b[i] * gl; Rr[i] += b[i] * gr; SL[i] += b[i] * sl; SR_[i] += b[i] * sr; }
+      for (let i = 0; i < N; i++) { L[i] += b[i] * gl; Rr[i] += b[i] * gr; SL[i] += b[i] * sl; SR_[i] += b[i] * sr; VL[i] += b[i] * gl; VR[i] += b[i] * gr; }
     });
+    writeWav(join(SCRATCH, "bus-vocals.wav"), [VL, VR]);
     console.log(`guests: CHIMERA ${guests.join(", ")} at ${GUEST_DB >= 0 ? "+" : ""}${GUEST_DB} dB against the orchestra while they sing (${(n / SR).toFixed(0)} s; orchestra ${orchL.toFixed(1)} LUFS, guests ${guestL.toFixed(1)} LUFS before gain ${(20 * Math.log10(kG)).toFixed(1)} dB)`);
   }
   // Deep drums follow the recording section by section: for every bass-drum / timpani hit, how far the drums

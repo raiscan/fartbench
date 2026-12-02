@@ -2,7 +2,7 @@
 // Pinned CDN import per brief; manages 24 live Fig. 2 member cards with frustum-culled ~20 fps updates.
 
 import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js";
-import { GUEST_SEATS, getLayout, flushCamera } from "./layout.js";
+import { GUEST_SEATS, getLayout } from "./layout.js";
 
 const SECTION_COLORS = {
   choir: "#ff8fc8",
@@ -396,7 +396,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     const u = sec ? clamp((t - sec.start) / secDur, 0, 1) : 0;
 
     if (bandCamera) {
-      const shot = flushCamera(t, sec ?? sections[0], cameraScore, camera.aspect < 1.7, reducedMotion);
+      const shot = layout.shot(t, sec ?? sections[0], cameraScore, camera.aspect < 1.7, reducedMotion);
       targetPos.set(...shot.pos);
       targetLook.set(...shot.look);
       return { fov: shot.fov, damp: 3, shake: 0, flare: 0, label: shot.label };

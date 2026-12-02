@@ -434,7 +434,7 @@ for (const a of rawAssignments) {
 merged.sort((a, b) => a.t0 - b.t0 || a.slot - b.slot);
 
 const assignments = song.fixedSlots
-  ? [...roster.map(({ id }) => id), ...song.guests].map((member, slot) => ({ slot, member, t0: 0, t1: DURATION }))
+  ? (song.tiles ?? [...roster.map(({ id }) => id), ...song.guests]).map((member: string, slot: number) => ({ slot, member, t0: 0, t1: DURATION }))
   : merged;
 if (song.fixedSlots && assignments.length !== K) throw new Error(`Expected ${K} players for fixed edge slots`);
 
@@ -495,6 +495,7 @@ const scoreMeta = {
   duration: DURATION,
   bpm: form.bpm,
   ...(form.barOrigin ? { barOrigin: form.barOrigin } : { bar39Time: 69.21 }),
+  ...((form as any).downbeats ? { downbeats: (form as any).downbeats } : {}),
   roster: compactRoster,
   sections: form.sections,
   lyrics: form.lyrics,
