@@ -26,7 +26,7 @@ Defined in `data/roster.json` using standard orchestra sections (`percussion`, `
 | `cym` | Hats & cymbals | `percussion` | `null` | `drums` | `gamble` | Intro quarter-note pulse, 8th-note hi-hats, downbeat crashes |
 | `cb` | Bass | `strings` | `[28, 55]` | `bass` | `outboard` (`burst: 0`) | Cliff Williams's driving 8th-note bass line (enters Bar 21, 36.5 s) |
 | `riff` | Riff guitar | `strings` | `[52, 79]` | `guitars` | `reveille` | Angus's B-string hammer-on/pull-off riff, bars 1–156 (resting in the bar 90 stop) and twice more, slowing, over the last chord |
-| `riff2`, `riff3` | Riff left, Riff right | `strings` | `[52, 79]` | `guitars` | `reveille`, rougher | The riff again from bar 66, a few ms and cents off, one in each channel (pan ∓0.85) |
+| `riff2`, `riff3` | Riff left, Riff right | `strings` | `[40, 79]` | `guitars` | `reveille`, rougher | The riff again from bar 66, a few ms and cents off, one in each channel (pan ∓0.85) |
 | `rhythm` | Rhythm guitar | `strings` | `[40, 68]` | `guitars` | `chesterfield` | Malcolm's 3-note power chords (`B5`, `A5`, `E5`, `E`, `D5`, `G5`, `F♯5`, `C♯5`; enters Bar 29, 50.9 s) |
 | `solo` | Lead guitar | `brass` | `[52, 91]` | `guitars` | `squeaker` | Angus's solo (bars 107–114) the fills through the calls after it (to bar 123) and the bent lead of 252–279 s, with bends and vibrato |
 | `ten` | Thunder chant | `choir` | `[45, 67]` | `vocals` | `chesterfield` | Gang chant on the rhythm guitar's root (B2, A2 or E3) |
