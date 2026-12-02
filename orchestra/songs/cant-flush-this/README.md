@@ -2,11 +2,49 @@
 
 The Shrillfarttonic Orchasstra's second song is a non-commercial parody homage to “U Can't Touch This” (1990). Words and music of the original are credited to MC Hammer (Stanley Burrell), Rick James and Alonzo Miller. The backing riff comes from Rick James's “Super Freak.”
 
-The bass carries the recurring descending riff. A dry, bright front-seat synth valve doubles its measured attacks up in the register where the notes cut through the drums. The same valve plays the monophonic keys fills between the riff notes. Kick, snare, hi-hat and bass continue to follow their stem transcriptions. The two hook valves and rap valve sit behind the English voices in the mix.
+The bass carries the recurring descending riff. A dry, bright front-seat synth valve doubles its measured attacks up in the register where the notes cut through the drums. The same valve plays the monophonic keys fills between the riff notes. Kick, snare, hi-hat and bass continue to follow their stem transcriptions. The hook alto and rap valve sit behind the English voices in the mix. The soprano seat is now a two-voice horn section (arrangement, see below) that stabs the riff in the choruses and plays the hook when the band takes it.
 
 Three CHIMERA voices perform the lyric sheet. The Lead raps the verses and chants the hook. Calls speaks the parenthetical responses, “No flow” and the plumber breaks. Angelic Bridge sings the sustained vowels. Each voice has its own live articulator plate and edge tile. The eight valves and three vocalists fill all eleven edge slots.
 
-The camera changes on downbeats and section entrances, moves toward the lead during verses, and frames the band for the hooks. The bridge goes to the back row. “Stop” and “plumber” cut to the Calls plate on their respective cues. The outro pulls sideways and back. Flush render mode derives its shot and plate states from the current frame to support chunked capture.
+The camera changes on downbeats and section entrances, moves toward the lead during verses, and frames the band for the hooks. The bridge goes to the back row. “Stop” and “plumber” cut to the Calls plate on their respective cues; after the break the bar count frames the full band on the “time!” slam. The outro pulls sideways and back. Flush render mode derives its shot and plate states from the current frame to support chunked capture.
+
+## Instrument choruses and the plumber break (arrangement)
+
+`orchestra/tools/arrange-flush-choruses.py` rebuilds the score from the transcription at `c36fcc0`. Everything it adds is **arrangement, not transcription**, and carries `"src": "arrangement"` in the part files. Everything else is the stem transcription, moved only by the break.
+
+| Where | Added (A minor, 133.14 BPM grid) |
+| --- | --- |
+| Chorus 1 (bars 17–20) | Unison horns on the riff's D–C–B–A, crash on bar 17, snare fill into verse 2 |
+| Chorus 2 (bars 35–39) | Horns in diatonic thirds on the riff bars, keys riff an octave higher, crashes on 35/37/39, fill into bar 40 |
+| Bar 40 “(Stop. Plumber!)” | Stab on the downbeat, the band drops out under the call, crash and horns as it slams back on bar 41 |
+| Chorus 3 (bars 49–52) | Horns in thirds on every riff note, keys octave, crashes, claps (snare flams on 2 and 4), the horn hook in bar 52 |
+| The break (bars 60–63) | See below |
+| Outro (bars 74–83) | Instrumental chorus: horns, keys octave, crashes, claps, the horn hook every other bar, a fill and a tutti button on bar 84 |
+
+The horn section uses the One-Winged Angel trumpet's fitted voice with a fast swell. Its riff voice is the transcribed keys riff an octave up, at the transcribed attacks; the upper voice is a diatonic third above. The hook figure G–E–C (with E–C–A below) is the vocal stem's median pitch on the hook words “Can't”, “flush”, “this” (55.5, 52.6, 48.5 MIDI over 11–13 hook instances), two octaves up, on beats 3½, 4 and 4½ where the vocal hook sits. The soprano valve's old part only doubled the alto an octave higher about 20 dB under the mix, so it was replaced. The keys' six transcribed B5–C6 fills are capped at velocity 0.75: one of them already pushed the shipped master to −0.5 dBTP.
+
+### The plumber break
+
+The source played straight through “Stop, plumber-time!”. Three bars (5.408 s) are now inserted at the bar-60 downbeat. Everything from bar 60, beat 3.75 (just before “Now”) moves three bars later; the song is 153.69 s.
+
+| Bar | Time (s) | What happens |
+| --- | --- | --- |
+| 60.1 | 107.254 | “Stop!” (Calls) with a tutti stab: kick, snare, crash, bass A, keys Am, horns Am. The band then cuts out dead. |
+| 60.2–61.3 | 107.70–110.41 | Silence apart from the stab's hall tail: −16 dB re the song RMS by beat 2, −49 dB by the end of bar 60, −55 to −79 dB through bar 61 |
+| 61.4, 61.4½ | 110.409, 110.634 | “plum-ber” pickup (Calls, doubled by the rap valve) |
+| 62.1 | 110.859 | “TIME!”: crash, kick and snare on the downbeat; the band slams back in on the transcribed riff from the top (source bar 61, one bar later) with the horns in thirds; the horns play the hook on 62.3½–4½ |
+| 63 | 112.66 | The transcribed answer bar (source bar 62) to beat 3.75, then the source resumes with “Now” at 113.990 |
+
+The three break words form their own section, “Plumber Time”, and its own karaoke line, “Stop, plumber time!”. The section starts after the bar-61 downbeat so the band camera lands on FULL BAND for the slam.
+
+### Measurements
+
+- Every transcribed note outside the break and the bar-40 drop-out maps back to its `c36fcc0` time and pitch exactly. Bars 62–63 copy source bars 61–62.
+- Against private stems, horn riff voice: 83 attacks, 84.3% within 70 ms of a bass-stem onset, 100% of pitch classes within a semitone of the bass stem's pYIN (median 38 cents). Keys octave double: 77 attacks, 84.4%, 100%. The transcribed keys riff scores 77.1% and 100% in the same test. Hook figure: −0.54, −0.57 and −0.55 semitones from the vocal-stem medians.
+- In the rendered horn track, 107 of 111 horn chords sound every written tone louder than its semitone neighbours; the keys octave double scores 84/84.
+- Horns at the stab instants sit −9.6 dB (chorus 1), −7.0 (choruses 2 and 3), −5.2 (break) and −4.9 dB (outro) re the rest of the band, so the choruses build.
+- The Opus master measured −15.0 LUFS integrated and −1.4 dBTP. Section loudness against `c36fcc0`: intro −0.2, verses −0.1 to 0.0, choruses 0.0/+0.2/+0.1, bridge 0.0, outro +1.1 dB (the instrumental chorus). The break measures −14.3 LUFS.
+- Sync (solo CHIMERA, `align-flush.py`, cue error): all 232 tokens 20.0 / 40.0 ms median / p90. Break words 7.3 / 11.5 / 12.5 ms. Final verse 16.4 / 36.4 / 116.4 ms (“I've”, −116 ms). The post-break lead envelope correlates 0.989 with the previous verified render shifted by the insert (best lag +1–2 ms), so that outlier is aligner variance on an 80 ms word. Vocals in the mix sit at 0 ms lag against the renders. Render mode matched all 232 karaoke and guest cues at 100 kHz and on the first 60 fps frame.
 
 ## Transcription references
 
@@ -60,7 +98,7 @@ still use the planner's local envelope estimate.
 1. Run `orchestra/tools/refine-flush.py REFERENCE orchestra/songs/cant-flush-this` from the repository root. It follows a single harmonic ridge in `other.wav` and extracts the private vocal pitch and onset controls.
 2. Build the CHIMERA CLI from revision `1061b9872ef02d9d1be41ee0794a6487559ceb20` with [the timed speech patch](../../tools/chimera-timed-speech.patch) applied in the CHIMERA checkout. Use `cargo build --release --locked -p chimera-cli`. The stock `render speech` and `render text` commands generate their own timing and do not export articulators. The patch lets the existing tracked renderer take timed English speech input.
 3. Set `ORCH_W` to the reference directory and `CHIMERA_REPO` to that CHIMERA checkout with its CMU pronunciation dictionary. Run `bun orchestra/tools/chimera.ts --song cant-flush-this --cli PATH`. The IPA speech planner uses the stem-aligned word anchors on the 133.14 BPM backing and looks for inner syllable boundaries in the stem envelope. It allocates short consonants and vowels, with faster articulator movement and extra breath pressure on stresses and rhymes. A compressed, smoothed f0 contour follows the reference intonation in a low male register. Calls use more pressure and the chant uses a narrower pitch range. Only the bridge uses sung notes and melismas. Audio and articulators come from the same CHIMERA render.
-4. Run `bun orchestra/web/schedule.ts --song cant-flush-this`, then `bun orchestra/tools/render.ts --song cant-flush-this --jobs 2`. `ORCH_W` must point at the directory holding the *current* CHIMERA renders (`cant-flush-this-render/chimera/`); the shipped mix uses the forced-aligned renders, so a remix against older renders puts the vocals out of sync. Use `agent-run` for stem analysis, the CLI build, CHIMERA synthesis, mixing and measurements.
+4. For this arrangement, run `python orchestra/tools/arrange-flush-choruses.py C36FCC0_SCORE orchestra/songs/cant-flush-this --control REFERENCE/flush-vocal-control.json ORCH_W/flush-vocal-control.json` first; it writes the score and the vocal control warped onto the new timeline, which CHIMERA reads from `ORCH_W`. Then run `bun orchestra/web/schedule.ts --song cant-flush-this`, then `bun orchestra/tools/render.ts --song cant-flush-this --jobs 2`. `ORCH_W` must point at the directory holding the *current* CHIMERA renders (`cant-flush-this-render/chimera/`); the shipped mix uses the forced-aligned renders, so a remix against older renders puts the vocals out of sync. Use `agent-run` for stem analysis, the CLI build, CHIMERA synthesis, mixing and measurements.
 5. For before/after rap measurements, pass the directories containing the previous and current solo CHIMERA WAVs to `python orchestra/tools/check-flush.py REFERENCE orchestra/songs/cant-flush-this --rap BEFORE_CHIMERA AFTER_CHIMERA`. The script also prints the correlation and paired frame count for every phrase. Use `PREVIOUS_KEYS_JSON` in place of `--rap BEFORE_CHIMERA AFTER_CHIMERA` to reproduce the backing comparisons.
 
 ## Word onset verification
@@ -180,7 +218,7 @@ Phrase IDs refer to `data/form.json`. A dash means fewer than 12 simultaneously 
 
 The verse and call attacks match more often. Hook attacks and contour correlation declined with the flatter chant. The four-word intro pickup had zero onset matches within 70 ms. Shortened vowels and more unvoiced articulation reduced overlap with source voicing in all four groups. This pass was checked acoustically and without speaker playback.
 
-The 148.28 s synthesized Opus mix measured −15.0 LUFS integrated and −1.4 dBTP. Articulator and karaoke checks matched all 231 tokens (207 lead, 21 calls, three bridge). Four seeded One-Winged Angel render frames and its tracked web assets matched the starting revision byte-for-byte.
+Before the instrument choruses, the 148.28 s synthesized Opus mix measured −15.0 LUFS integrated and −1.4 dBTP. Articulator and karaoke checks matched all 231 tokens (207 lead, 21 calls, three bridge). Four seeded One-Winged Angel render frames and its tracked web assets matched the starting revision byte-for-byte.
 
 ## Earlier backing and vocal transcription measurements
 
@@ -208,6 +246,6 @@ The lead doubles 253 measured bass attacks across 33 riff entries and adds 217 m
 
 Vocal pitch coverage counts source-voiced frames, including frames where synthesis is unvoiced. The baseline uses valve note events. The new values use acoustic pitch and detected attacks in the solo CHIMERA renders. The hook has CHIMERA voicing in 64.3% of source-voiced frames. The bridge holds the vowel across note changes and reproduces 94.5% of source-voiced pitch frames. Its sustained output articulates fewer internal attacks than the source. Some fast syllable boundaries and hook pitches remain approximate.
 
-The 148.28 s performance master measured −14.9 LUFS integrated and −0.4 dBTP in Opus. The guest bus was set 3.5 dB above the dry non-kick orchestra during the sung regions. The valve traces contain 4,449 frames at 30 fps. The three CHIMERA tracks cover 209 lead words, 19 calls and three bridge vowel cues. Their 25 fps articulator timelines cover all 231 words and match the karaoke cues.
+Before the instrument choruses, the 148.28 s performance master measured −14.9 LUFS integrated and −0.4 dBTP in Opus. The guest bus was set 3.5 dB above the dry non-kick orchestra during the sung regions. The valve traces contain 4,449 frames at 30 fps. The three CHIMERA tracks cover 209 lead words, 19 calls and three bridge vowel cues. Their 25 fps articulator timelines cover all 231 words and match the karaoke cues.
 
 Render-mode checks covered verse, hook, bridge, “Stop” and “plumber-time” at 1440×810 and 432×768. All ten cold and warmed PNG pairs matched byte-for-byte. Four seeded One-Winged Angel render frames matched the starting revision byte-for-byte, and its shipped mix, score metadata and traces kept their original bytes.
