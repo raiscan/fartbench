@@ -134,21 +134,21 @@
   },
   "sop": {
     "spec": {
-      "preset": "balloon",
-      "pressure": 0.363,
-      "tension": 0.976,
-      "wetness": 0.06,
-      "flutter": 0.09,
-      "cheeks": 0.209,
-      "breath": 0,
-      "potency": 0.237,
-      "room": 0.7,
-      "decay": 0.072,
-      "surface": 3,
-      "swell": 0.04,
+      "preset": "reveille",
+      "pressure": 0.974,
+      "tension": 0.732,
+      "wetness": 0.139,
+      "flutter": 0.533,
+      "cheeks": 0.206,
+      "breath": 0.181,
+      "potency": 0.332,
+      "room": 0.05,
+      "decay": 0.18,
+      "surface": 2,
+      "swell": 0.02,
       "stealth": 0,
       "clench": 0
     },
-    "gain": 0.11399999999999999
+    "gain": 0.5
   }
 }

@@ -127,7 +127,7 @@
   {
    "name": "Angelic Bridge",
    "start": 94.67,
-   "end": 108.44,
+   "end": 109.1068,
    "lyricStart": 183,
    "sourceWindows": [
     [
@@ -144,37 +144,45 @@
      185,
      101.79,
      106.45
-    ],
+    ]
+   ]
+  },
+  {
+   "name": "Plumber Time",
+   "start": 109.1068,
+   "end": 113.9014,
+   "lyricStart": 186,
+   "sourceWindows": [
     [
      186,
-     107.35,
-     108.24
+     107.0042,
+     111.4002
     ]
    ]
   },
   {
    "name": "Verse",
-   "start": 108.44,
-   "end": 125.86,
-   "lyricStart": 188,
+   "start": 113.9014,
+   "end": 131.2678,
+   "lyricStart": 189,
    "sourceWindows": [
     [
-     188,
-     108.24,
-     124.4
+     189,
+     113.6514,
+     129.8078
     ]
    ]
   },
   {
    "name": "Outro",
-   "start": 125.86,
-   "end": 148.28,
-   "lyricStart": 228,
+   "start": 131.2678,
+   "end": 153.6878,
+   "lyricStart": 229,
    "sourceWindows": [
     [
-     228,
-     125.94,
-     127.6
+     229,
+     131.3478,
+     133.0078
     ]
    ]
   }
@@ -1669,23 +1677,31 @@
    "label": "ANGELIC BRIDGE"
   },
   {
-   "t": 107.5525,
-   "dur": 0.26,
+   "t": 107.2542,
+   "dur": 0.3,
    "text": "Stop,",
    "phrase": 186,
-   "line": "Stop, plumber-time!",
-   "label": "ANGELIC BRIDGE"
+   "line": "Stop, plumber time!",
+   "label": "PLUMBER TIME"
   },
   {
-   "t": 107.8525,
-   "dur": 0.36,
-   "text": "plumber-time!",
+   "t": 110.4088,
+   "dur": 0.4,
+   "text": "plumber",
    "phrase": 186,
-   "line": "Stop, plumber-time!",
-   "label": "ANGELIC BRIDGE"
+   "line": "Stop, plumber time!",
+   "label": "PLUMBER TIME"
   },
   {
-   "t": 108.5825,
+   "t": 110.8594,
+   "dur": 0.45,
+   "text": "time!",
+   "phrase": 186,
+   "line": "Stop, plumber time!",
+   "label": "PLUMBER TIME"
+  },
+  {
+   "t": 113.9903,
    "dur": 0.22,
    "text": "Now",
    "phrase": 188,
@@ -1693,7 +1709,7 @@
    "label": "VERSE"
   },
   {
-   "t": 109.0025,
+   "t": 114.4103,
    "dur": 0.24,
    "text": "this",
    "phrase": 188,
@@ -1701,7 +1717,7 @@
    "label": "VERSE"
   },
   {
-   "t": 109.3825,
+   "t": 114.7903,
    "dur": 0.16,
    "text": "I'm",
    "phrase": 188,
@@ -1709,7 +1725,7 @@
    "label": "VERSE"
   },
   {
-   "t": 109.6825,
+   "t": 115.0903,
    "dur": 0.16,
    "text": "outta",
    "phrase": 188,
@@ -1717,7 +1733,7 @@
    "label": "VERSE"
   },
   {
-   "t": 109.9225,
+   "t": 115.3303,
    "dur": 0.24,
    "text": "luck,",
    "phrase": 188,
@@ -1725,7 +1741,7 @@
    "label": "VERSE"
   },
   {
-   "t": 110.5025,
+   "t": 115.9103,
    "dur": 0.06,
    "text": "and",
    "phrase": 188,
@@ -1733,7 +1749,7 @@
    "label": "VERSE"
   },
   {
-   "t": 110.6425,
+   "t": 116.0503,
    "dur": 0.12,
    "text": "it’s",
    "phrase": 188,
@@ -1741,7 +1757,7 @@
    "label": "VERSE"
   },
   {
-   "t": 110.8425,
+   "t": 116.2503,
    "dur": 0.36,
    "text": "time",
    "phrase": 188,
@@ -1749,7 +1765,7 @@
    "label": "VERSE"
   },
   {
-   "t": 111.2425,
+   "t": 116.6503,
    "dur": 0.04,
    "text": "to",
    "phrase": 188,
@@ -1757,7 +1773,7 @@
    "label": "VERSE"
   },
   {
-   "t": 111.4625,
+   "t": 116.8703,
    "dur": 0.3,
    "text": "scoot,",
    "phrase": 188,
@@ -1765,7 +1781,7 @@
    "label": "VERSE"
   },
   {
-   "t": 112.1825,
+   "t": 117.5903,
    "dur": 0.3,
    "text": "Gonna",
    "phrase": 198,
@@ -1773,7 +1789,7 @@
    "label": "VERSE"
   },
   {
-   "t": 112.5625,
+   "t": 117.9703,
    "dur": 0.26,
    "text": "sneak",
    "phrase": 198,
@@ -1781,7 +1797,7 @@
    "label": "VERSE"
   },
   {
-   "t": 113.0625,
+   "t": 118.4703,
    "dur": 0.12,
    "text": "out",
    "phrase": 198,
@@ -1789,7 +1805,7 @@
    "label": "VERSE"
   },
   {
-   "t": 113.3425,
+   "t": 118.7503,
    "dur": 0.1,
    "text": "the",
    "phrase": 198,
@@ -1797,7 +1813,7 @@
    "label": "VERSE"
   },
   {
-   "t": 113.5425,
+   "t": 118.9503,
    "dur": 0.24,
    "text": "back",
    "phrase": 198,
@@ -1805,7 +1821,7 @@
    "label": "VERSE"
   },
   {
-   "t": 113.8825,
+   "t": 119.2903,
    "dur": 0.32,
    "text": "before",
    "phrase": 198,
@@ -1813,7 +1829,7 @@
    "label": "VERSE"
   },
   {
-   "t": 114.3225,
+   "t": 119.7303,
    "dur": 0.02,
    "text": "I",
    "phrase": 198,
@@ -1821,7 +1837,7 @@
    "label": "VERSE"
   },
   {
-   "t": 114.4825,
+   "t": 119.8903,
    "dur": 0.38,
    "text": "hurl",
    "phrase": 198,
@@ -1829,7 +1845,7 @@
    "label": "VERSE"
   },
   {
-   "t": 115.0825,
+   "t": 120.4903,
    "dur": 0.06,
    "text": "in",
    "phrase": 198,
@@ -1837,7 +1853,7 @@
    "label": "VERSE"
   },
   {
-   "t": 115.3025,
+   "t": 120.7103,
    "dur": 0.26,
    "text": "view,",
    "phrase": 198,
@@ -1845,7 +1861,7 @@
    "label": "VERSE"
   },
   {
-   "t": 115.7825,
+   "t": 121.1903,
    "dur": 0.2,
    "text": "Cause",
    "phrase": 208,
@@ -1853,7 +1869,7 @@
    "label": "VERSE"
   },
   {
-   "t": 116.1025,
+   "t": 121.5103,
    "dur": 0.04,
    "text": "it",
    "phrase": 208,
@@ -1861,7 +1877,7 @@
    "label": "VERSE"
   },
   {
-   "t": 116.1825,
+   "t": 121.5903,
    "dur": 0.42,
    "text": "smells",
    "phrase": 208,
@@ -1869,7 +1885,7 @@
    "label": "VERSE"
   },
   {
-   "t": 116.6625,
+   "t": 122.0703,
    "dur": 0.14,
    "text": "so",
    "phrase": 208,
@@ -1877,7 +1893,7 @@
    "label": "VERSE"
   },
   {
-   "t": 116.9425,
+   "t": 122.3503,
    "dur": 0.34,
    "text": "bad",
    "phrase": 208,
@@ -1885,7 +1901,7 @@
    "label": "VERSE"
   },
   {
-   "t": 117.4625,
+   "t": 122.8703,
    "dur": 0.08,
    "text": "it's",
    "phrase": 208,
@@ -1893,7 +1909,7 @@
    "label": "VERSE"
   },
   {
-   "t": 117.6025,
+   "t": 123.0103,
    "dur": 0.32,
    "text": "gunna",
    "phrase": 208,
@@ -1901,7 +1917,7 @@
    "label": "VERSE"
   },
   {
-   "t": 118.0425,
+   "t": 123.4503,
    "dur": 0.32,
    "text": "kill",
    "phrase": 208,
@@ -1909,7 +1925,7 @@
    "label": "VERSE"
   },
   {
-   "t": 118.5225,
+   "t": 123.9303,
    "dur": 0.18,
    "text": "my",
    "phrase": 208,
@@ -1917,7 +1933,7 @@
    "label": "VERSE"
   },
   {
-   "t": 118.9425,
+   "t": 124.3503,
    "dur": 0.24,
    "text": "wife",
    "phrase": 208,
@@ -1925,7 +1941,7 @@
    "label": "VERSE"
   },
   {
-   "t": 119.5225,
+   "t": 124.9303,
    "dur": 0.1,
    "text": "And",
    "phrase": 218,
@@ -1933,7 +1949,7 @@
    "label": "VERSE"
   },
   {
-   "t": 119.7425,
+   "t": 125.1503,
    "dur": 0.08,
    "text": "I've",
    "phrase": 218,
@@ -1941,7 +1957,7 @@
    "label": "VERSE"
   },
   {
-   "t": 119.8625,
+   "t": 125.2703,
    "dur": 0.34,
    "text": "gotta",
    "phrase": 218,
@@ -1949,7 +1965,7 @@
    "label": "VERSE"
   },
   {
-   "t": 120.3225,
+   "t": 125.7303,
    "dur": 0.16,
    "text": "get",
    "phrase": 218,
@@ -1957,7 +1973,7 @@
    "label": "VERSE"
   },
   {
-   "t": 120.7025,
+   "t": 126.1103,
    "dur": 0.1,
    "text": "out",
    "phrase": 218,
@@ -1965,7 +1981,7 @@
    "label": "VERSE"
   },
   {
-   "t": 121.0025,
+   "t": 126.4103,
    "dur": 0.44,
    "text": "before",
    "phrase": 218,
@@ -1973,7 +1989,7 @@
    "label": "VERSE"
   },
   {
-   "t": 121.5225,
+   "t": 126.9303,
    "dur": 0.04,
    "text": "it",
    "phrase": 218,
@@ -1981,7 +1997,7 @@
    "label": "VERSE"
   },
   {
-   "t": 121.8225,
+   "t": 127.2303,
    "dur": 0.14,
    "text": "ends",
    "phrase": 218,
@@ -1989,7 +2005,7 @@
    "label": "VERSE"
   },
   {
-   "t": 122.1225,
+   "t": 127.5303,
    "dur": 0.14,
    "text": "my",
    "phrase": 218,
@@ -1997,7 +2013,7 @@
    "label": "VERSE"
   },
   {
-   "t": 122.3625,
+   "t": 127.7703,
    "dur": 0.26,
    "text": "life",
    "phrase": 218,
@@ -2005,7 +2021,7 @@
    "label": "VERSE"
   },
   {
-   "t": 126.3625,
+   "t": 131.7703,
    "dur": 0.2,
    "text": "Can't",
    "phrase": 228,
@@ -2013,7 +2029,7 @@
    "label": "OUTRO"
   },
   {
-   "t": 126.6225,
+   "t": 132.0303,
    "dur": 0.2,
    "text": "flush",
    "phrase": 228,
@@ -2021,7 +2037,7 @@
    "label": "OUTRO"
   },
   {
-   "t": 126.8625,
+   "t": 132.2703,
    "dur": 0.2,
    "text": "this!",
    "phrase": 228,

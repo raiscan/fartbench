@@ -88,15 +88,15 @@
     },
     {
       "id": "sop",
-      "name": "Hook soprano",
-      "section": "choir",
+      "name": "Horn section",
+      "section": "brass",
       "range": [
-        51,
+        55,
         84
       ],
       "voice": {
-        "preset": "balloon",
-        "tension": 0.95
+        "preset": "reveille",
+        "swell": 0.02
       },
       "stem": "vocals"
     }
