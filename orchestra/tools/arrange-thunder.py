@@ -489,21 +489,31 @@ SOLO = [
     (200.272, 0.256, 59, 0), (200.528, 0.405, 62, 2), (200.933, 0.245, 62, 0), (201.179, 0.789, 59, 0), (201.968, 0.405, 81, 2), (202.373, 0.107, 81, 0),
     (202.48, 0.085, 78, 0), (202.565, 0.267, 76, 2), (202.832, 0.149, 76, 0), (202.981, 0.096, 74, 0), (203.077, 0.277, 76, 2), (203.355, 0.128, 81, 0),
     (203.483, 0.085, 78, 0), (203.568, 0.085, 76, 0), (203.653, 0.085, 77, 0), (203.739, 0.16, 76, 0), (203.899, 0.107, 74, 0), (204.005, 0.107, 71, 0),
-    (204.112, 0.32, 74, 2), (204.432, 0.352, 74, 2), (204.784, 0.6, 74, 2), (206.757, 0.341, 59, 0), (207.099, 0.213, 62, 0), (207.312, 0.235, 59, 0),
-    (207.547, 0.405, 62, 0), (207.952, 0.107, 64, 0), (208.059, 0.085, 62, 0), (208.144, 0.437, 64, 2), (208.581, 0.256, 64, 0), (208.837, 0.32, 62, 0),
-    (209.157, 0.6, 59, 0), (210.011, 0.427, 59, 0), (210.437, 0.117, 62, 0), (210.555, 0.523, 59, 0), (211.077, 0.309, 62, 0), (211.387, 0.085, 64, 0),
-    (211.472, 0.085, 62, 0), (211.557, 0.64, 64, 2), (212.197, 0.181, 64, 0), (212.379, 0.256, 62, 0), (212.635, 0.6, 59, 0), (213.968, 0.235, 59, 0),
-    (214.203, 0.181, 62, 0), (214.384, 0.288, 59, 0), (214.672, 0.405, 62, 0), (215.077, 0.192, 64, 0), (215.269, 0.085, 62, 0), (215.355, 0.405, 64, 2),
-    (215.76, 0.203, 64, 0), (215.963, 0.309, 62, 0), (216.272, 0.6, 59, 0), (217.115, 0.448, 59, 0), (217.563, 0.149, 62, 0), (217.712, 0.523, 59, 0),
-    (218.235, 0.277, 62, 0), (218.512, 0.085, 64, 0), (218.597, 0.181, 62, 0), (218.779, 0.576, 64, 2), (219.355, 0.149, 64, 0), (219.504, 0.213, 62, 0),
-    (219.717, 0.395, 59, 0), (220.05, 1.9, 59, 0),
+    (204.112, 0.32, 74, 2), (204.432, 0.352, 74, 2), (204.784, 0.6, 74, 2),
 ]
 
 
-def arrange_solo_guitar():
-    """Angus Young's lead guitar solo; its bends rise over the first half of the note, and long notes shake."""
+# The lead guitar's answer in each of the four calls after the solo, as (beat, beats, MIDI, bend): the "ah" tune an
+# octave up, with its long notes on the "ah"s' beats (3 to 7 of the two bars).
+FILL = [(2.5, 0.5, 59, 0), (3, 0.5, 62, 0), (3.5, 0.5, 59, 0), (4, 1, 62, 0), (5, 0.5, 64, 0), (5.5, 0.5, 62, 0),
+        (6, 1, 64, 2), (7, 0.5, 64, 0), (7.5, 0.5, 62, 0), (8, 0.5, 59, 0)]
+FILL_END = 221.95  # the last call's closing note rings to here
+
+
+def arrange_solo_guitar(downbeats):
+    """Angus Young's lead guitar solo, then the fills on the beat grid; bends rise over the first half of the note,
+    and long notes shake."""
+    def beat(bar, b):
+        bar, b = bar + int(b // 4), b % 4
+        return float(downbeats[bar - 1] + (downbeats[bar] - downbeats[bar - 1]) * b / 4)
+
+    notes = list(SOLO)
+    for bar in (115, 117, 119, 121):
+        notes += [(beat(bar, b), beat(bar, b + n) - beat(bar, b) - 0.02, midi, up) for b, n, midi, up in FILL]
+    t, _, midi, up = notes[-1]
+    notes[-1] = (t, FILL_END - t, midi, up)
     out = []
-    for t, dur, midi, up in SOLO:
+    for t, dur, midi, up in notes:
         bend = [(0, 0), (0.5, up), (1, up)] if up else None
         if not up and dur >= 0.6:  # vibrato at 5.5 Hz after a quarter second
             k = np.arange(0, dur - 0.25, 1 / 22)
@@ -728,7 +738,7 @@ def main():
     bass_part = arrange_bass(data, beats, duration)
     rhythm_part = arrange_rhythm_guitar(data, beats, downbeats, duration)
     riff_part, riff_bars = arrange_riff_guitar(data, beats, downbeats, duration)
-    solo_part = arrange_solo_guitar()
+    solo_part = arrange_solo_guitar(downbeats)
     vox_parts = arrange_backing_vocals(data, beats, downbeats, duration, rhythm_notes=rhythm_part)
 
     rasp_part = arrange_rasp(downbeats)
@@ -740,7 +750,7 @@ def main():
         "cb": (bass_part, "Autocorrelation-guided harmonic comb Viterbi ridge with 8th-note flux re-attack splitting on bass stem."),
         "riff": (riff_part, "Published B-string hammer-on/pull-off tab templates aligned to tracked beat grid and stem-verified on stereo-unmixed right guitar channel to bar 52, then continued on the grid to bar 156, with the slowing outro."),
         "rhythm": (rhythm_part, "Power-chord template Viterbi tracker with strum-flux onset segmentation on left/mid guitar channels."),
-        "solo": (solo_part, "Published tab pitches and bends for the main solo (Bars 107-114) and the fills to Bar 123, aligned to the guitars stem."),
+        "solo": (solo_part, "Published tab pitches and bends for the main solo (Bars 107-114) aligned to the guitars stem; the fills to Bar 123 on the beat grid, with the \"ah\" calls."),
         "ten": (vox_parts["ten"], "Gang chant on the rhythm guitar's root, low octave: beat grid to bar 35, then the verse 1 answers and final 'ah's from the stem's onsets."),
         "alto": (vox_parts["alto"], "Gang chant an octave above ten."),
         "rasp": (rasp_part, "The gang's 'ah' calls on the beat grid, with the guide vocal's notes and bends."),

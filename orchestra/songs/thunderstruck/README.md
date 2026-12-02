@@ -120,24 +120,24 @@ An earlier Opus mix (before the nine-singer cast) was checked as well; the check
 
 ## Levels
 
-`tools/section-levels.py` compares each section's vocal-to-backing loudness (BS.1770, gated) in the original stems against our dry guest and band buses, which `render.ts` writes beside the mix. The record's vocal sits 3.6–7.6 LU under the band. The guests sit up to 2.8 LU further forward than that (`guestDb: −4.2`), so the synthesized words stay intelligible over the fart band. The section-to-section shape follows the record within ±1.5 LU.
+`tools/section-levels.py` compares each section's vocal-to-backing loudness (BS.1770, gated) in the original stems against our dry guest and band buses, which `render.ts` writes beside the mix. The record's vocal sits 3.6–7.6 LU under the band. The guests sit up to 5.9 LU further forward than that (`guestDb: −1.2`, raised 3 dB by ear), so the synthesized words stay intelligible over the fart band. The section-to-section shape follows the record within ±1.7 LU.
 
 The trims in `songs.js` and the per-section word levels in `tools/chimera-rock.ts` follow this table, measured on the shipped mix.
 
 | Section | Original vocal − backing (LU) | Ours (LU) | Ours − original (LU) |
 | --- | ---: | ---: | ---: |
-| Intro | -2.7 | -3.2 | -0.5 |
-| Thunder! | -6.5 | -5.4 | +1.1 |
-| Verse 1 | -3.6 | -2.7 | +0.9 |
-| Chorus 1 | -7.6 | -5.3 | +2.3 |
-| Verse 2 | -4.1 | -1.2 | +2.9 |
-| Chorus 2 | -7.3 | -5.4 | +1.9 |
-| Bridge | -5.4 | -4.7 | +0.7 |
-| Chorus 3 | -5.2 | -3.3 | +1.9 |
-| It's Alright | -4.4 | -2.3 | +2.1 |
-| Final Chorus | -4.3 | -1.9 | +2.4 |
+| Intro | -2.7 | -0.1 | +2.6 |
+| Thunder! | -6.5 | -2.4 | +4.1 |
+| Verse 1 | -3.6 | +0.3 | +3.9 |
+| Chorus 1 | -7.6 | -2.3 | +5.3 |
+| Verse 2 | -4.1 | +1.8 | +5.9 |
+| Chorus 2 | -7.3 | -2.4 | +4.9 |
+| Bridge | -5.4 | -1.6 | +3.8 |
+| Chorus 3 | -5.2 | -0.2 | +5.0 |
+| It's Alright | -4.4 | +0.8 | +5.2 |
+| Final Chorus | -4.3 | +1.2 | +5.5 |
 
-The 292.05 s master measures −15.4 LUFS integrated. Its limiter ceiling is −3 dBFS (`ceilingDb`), which keeps the Opus encode at −1.5 dBTP; the master WAV peaks at −2.4 dBTP.
+The 292.05 s master measures −15.2 LUFS integrated. Its limiter ceiling is −3 dBFS (`ceilingDb`), which keeps the Opus encode at −1.7 dBTP; the master WAV peaks at −2.4 dBTP.
 
 ## Stage and camera
 
@@ -153,13 +153,15 @@ The eleven edge tiles hold the three guitars and bass, the three drums, the thre
 
 The camera is a pure function of the score clock (`thunderCamera`), so every frame is reproducible and render mode can capture any chunk. It cuts on the drum stem's downbeats, and section starts sit on downbeats:
 
-- Intro: one continuous push from the room onto the riff guitar, with wide cuts in the drum build.
-- Thunder!: each gang “Thunder” (and each “(thunder)” answer later) cuts over the drums to the five Gang plates on the loft. Between the calls the shots alternate between wide, riff and drums by bar.
-- Verses: the three lead singers, with rhythm, bass and drums cutaways every fourth bar. Each aside cuts to the Asides plate.
-- Choruses: a crane sweep over the stage alternates with the lead singers and the wide shot every bar.
-- Guitar solo: the camera sweeps round the front of the lead guitar's card and rises over the section, with a crane on every fourth bar.
-- It's Alright: drums, wide, bass and rhythm.
+- Intro: headstock, riff guitar (one continuous push from the room), glass floor, then riff, fly and wide cuts.
+- Thunder!: each gang “Thunder” (and each “(thunder)” answer later) cuts over the drums to the five Gang plates on the loft. Between the calls the bars alternate drumstick, headstock, fly and glass floor.
+- Verses: the three lead singers, with rhythm, headstock, fly and drumstick cutaways. Each aside cuts to the Asides plate.
+- Choruses: crane, glass floor, pods and drumstick alternate with the lead singers by bar.
+- Guitar solo: the sweep round the lead guitar's card, the fly, headstock and glass floor.
+- It's Alright: drumstick, pods, bass and rhythm.
 - Outro: a slow pull-back curtain call.
+
+Four set-ups (`mountedShot` and `pods` in `layout.js`) carry over the record's video, directed by David Mallet at Brixton Academy in August 1990: small cameras on the guitar's headstock (so heavy the neck drooped) and on a drumstick, the see-through floor with the duckwalk above it, and fans in stacked viewing pods ([Songfacts](https://www.songfacts.com/facts/ac-dc/thunderstruck), [Loudwire](https://loudwire.com/acdc-thunderstruck-video-surpasses-1-billion-youtube-views/), [iHeart](https://1059therock.iheart.com/content/2020-11-03-watch-acdc-go-behind-the-scenes-on-shot-in-the-dark-music-video-set/)). The fly is ours: the camera sits on the glass with the card as its ground (`up` is the card's normal), scuttling between beats. The mounted cameras hold still under reduced motion.
 
 ## Reproduce
 
