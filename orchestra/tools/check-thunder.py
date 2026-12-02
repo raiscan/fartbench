@@ -6,6 +6,7 @@ Usage:
 """
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import librosa
@@ -99,6 +100,137 @@ def cqt_metrics(notes_list, cqt, lo, hi, region_mask=None):
     }
 
 
+def is_real_stem_sustain(sig, sr, t0, dur):
+    """Return (ok, metrics) verifying whether sig[t0:t0+dur] is a genuine single sustained note
+    rather than merged rhythmic strums or notes bridged over silent gaps.
+    """
+    a = max(0, int(t0 * sr))
+    e = min(len(sig), int((t0 + dur) * sr))
+    seg = sig[a:e]
+    if len(seg) < int(0.4 * sr):
+        return False, {"reason": "too_short_stem"}
+    w = max(1, int(0.05 * sr))
+    h = max(1, int(0.01 * sr))
+    env = np.sqrt(np.maximum(0.0, signal.fftconvolve(seg ** 2, np.ones(w, dtype=np.float32) / w, mode="same")))[::h]
+    inner = env[10:max(11, len(env) - 10)]
+    pk = float(env.max()) + 1e-9
+    min_ratio = float(inner.min() / pk)
+    t_ax = np.arange(len(inner)) * 0.01
+    if len(inner) >= 50:
+        poly = np.polyfit(t_ax, inner, 1)
+        detr = inner - np.polyval(poly, t_ax)
+        sp = np.abs(fft.rfft(detr * np.hanning(len(detr)), 2048)) ** 2
+        fr = fft.rfftfreq(2048, 0.01)
+        mod_rms = float(np.sqrt(np.mean(detr ** 2)) / (float(inner.mean()) + 1e-9))
+        rhy_frac = float(sp[(fr >= 1.8) & (fr <= 6.0)].sum() / (sp[fr >= 0.3].sum() + 1e-12))
+    else:
+        mod_rms, rhy_frac = 0.0, 0.0
+    w2 = max(1, int(0.015 * sr))
+    e2 = np.sqrt(np.maximum(0.0, signal.fftconvolve(seg ** 2, np.ones(w2, dtype=np.float32) / w2, mode="same")))[::h]
+    fl = np.maximum(0.0, np.diff(e2, prepend=e2[:1]))[15:-10]
+    n_re = int(len(signal.find_peaks(fl, height=float(np.percentile(e2, 85)) * 0.14, distance=18)[0])) if len(fl) > 20 else 0
+    is_sust = (
+        (min_ratio >= 0.18)
+        and (n_re < 3)
+        and not (dur > 2.6 and rhy_frac >= 0.30 and mod_rms >= 0.08)
+        and (dur <= 5.5)
+    )
+    return is_sust, {
+        "min_ratio": round(min_ratio, 3),
+        "mod_rms": round(mod_rms, 3),
+        "rhy_frac": round(rhy_frac, 3),
+        "n_reattacks": n_re,
+    }
+
+
+def check_strays(parts_map, stem_sigs, sr_stem, vM_22k, vS_22k, sr_v):
+    """Scan all 10 parts for stray notes:
+    1. Isolated blips: notes/islands < 0.45s with > 1.0s silence on both sides (pitched & backing parts).
+    2. Off-key / octave-spike outliers: notes in out-of-key pitch classes (C, F, A#) or brief >=12st spikes.
+    3. Silent-stem / bleed notes: notes sounding where their stem (or backing vS & S/M after 63.2s) is silent/bleed.
+    4. Over-long notes (> 2.0s) not backed by a genuine smooth stem sustain (fails check-thunder.py!).
+    """
+    out_key_pcs = {0, 5, 10}  # C, F, A# (foreign to Thunderstruck's B/E/A harmony)
+    res = {}
+    for pid, notes in parts_map.items():
+        isolated = []
+        off_key = []
+        octave_spikes = []
+        silent_stem = []
+        overlong = []
+
+        # Group into phrases separated by > 1.0s
+        phrases = []
+        for n in notes:
+            if phrases and n["t"] - (phrases[-1][-1]["t"] + phrases[-1][-1]["dur"]) > 1.0:
+                phrases.append([n])
+            else:
+                if not phrases:
+                    phrases.append([n])
+                else:
+                    phrases[-1].append(n)
+        for ph in phrases:
+            t0, t1 = ph[0]["t"], ph[-1]["t"] + ph[-1]["dur"]
+            if pid not in ("bd", "snare", "cym") and (t1 - t0) < 0.45:
+                isolated.append({"t": round(t0, 2), "dur": round(t1 - t0, 2), "n": len(ph)})
+
+        # Off-key & octave spikes (pitched parts)
+        if pid not in ("bd", "snare", "cym"):
+            for i, n in enumerate(notes):
+                if n["midi"] is None:
+                    continue
+                if (n["midi"] % 12) in out_key_pcs:
+                    off_key.append({"t": round(n["t"], 2), "dur": round(n["dur"], 2), "midi": n["midi"]})
+                if pid in ("solo", "riff") and n.get("art") != "riff" and 0 < i < len(notes) - 1 and n["dur"] <= 0.20:
+                    p, q = notes[i - 1], notes[i + 1]
+                    if p["midi"] is not None and q["midi"] is not None:
+                        if (n["t"] - (p["t"] + p["dur"]) < 0.35 and q["t"] - (n["t"] + n["dur"]) < 0.35 and
+                                abs(n["midi"] - p["midi"]) >= 12 and abs(n["midi"] - q["midi"]) >= 12):
+                            octave_spikes.append({"t": round(n["t"], 2), "dur": round(n["dur"], 2), "midi": n["midi"]})
+
+        # Silent-stem / lead-bleed check
+        sig = stem_sigs[pid]
+        for n in notes:
+            if pid in ("ten", "alto", "sop"):
+                a = max(0, int(n["t"] * sr_v))
+                b = min(len(vM_22k), int((n["t"] + max(n["dur"], 0.05)) * sr_v))
+                rm = float(np.sqrt(np.mean(vM_22k[a:b] ** 2))) if b > a else 0.0
+                rs = float(np.sqrt(np.mean(vS_22k[a:b] ** 2))) if b > a else 0.0
+                if n["t"] < 63.2:
+                    if max(rm, rs) < 0.010:
+                        silent_stem.append({"t": round(n["t"], 2), "vM": round(rm, 4), "vS": round(rs, 4)})
+                else:
+                    # After 63.2s, backing valves must have real stereo side energy (not center lead bleed)
+                    if rs < 0.020 or (rs / (rm + 1e-6)) < 0.24:
+                        silent_stem.append({"t": round(n["t"], 2), "vM": round(rm, 4), "vS": round(rs, 4), "ratio": round(rs / (rm + 1e-6), 2)})
+            else:
+                a = max(0, int(n["t"] * sr_stem[pid]))
+                b = min(len(sig), int((n["t"] + max(n["dur"], 0.05)) * sr_stem[pid]))
+                rm = float(np.sqrt(np.mean(sig[a:b] ** 2))) if b > a else 0.0
+                if rm < 0.008:
+                    silent_stem.append({"t": round(n["t"], 2), "rms": round(rm, 5)})
+            if n["dur"] > 2.0:
+                ok_sust, info = is_real_stem_sustain(sig, sr_stem[pid], n["t"], n["dur"])
+                if not ok_sust:
+                    overlong.append({"t": round(n["t"], 2), "dur": round(n["dur"], 2), "midi": n["midi"], **info})
+
+        res[pid] = {
+            "isolated_blips": len(isolated),
+            "off_key_notes": len(off_key),
+            "octave_spikes": len(octave_spikes),
+            "silent_or_bleed": len(silent_stem),
+            "overlong_notes": len(overlong),
+            "examples": {
+                "isolated": isolated[:8],
+                "off_key": off_key[:8],
+                "octave_spikes": octave_spikes[:8],
+                "silent_or_bleed": silent_stem[:8],
+                "overlong": overlong[:8],
+            },
+        }
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("stems", type=Path)
@@ -106,6 +238,7 @@ def main():
     ap.add_argument("song_dir", type=Path, nargs="?",
                     default=Path(__file__).resolve().parents[1] / "songs/thunderstruck")
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--dry-dir", type=Path, help="Optional directory of dry .f32 renders to scan for synth artefacts.")
     args = ap.parse_args()
 
     parts_dir = args.song_dir / "parts"
@@ -226,10 +359,14 @@ def main():
     r_t = np.arange(len(r_sal)) * r_hop
     b0_idx = int(59 - r_ax[0])
     r_comb_tgt = r_sal[:, b0_idx:b0_idx + 13].argmax(axis=1) + 59
-    # Check inner steady part of each riff note (t+15ms .. t+dur-5ms)
+    # Check inner steady part of each riff note (t+15ms .. min(t+dur, next_t)-5ms)
+    # so legato crossfade overlap (+6ms) does not include the next note's onset transient.
     ho_inner = np.zeros(len(r_t), bool)
-    for n in riff_ho:
-        ho_inner |= (r_t >= n["t"] + 0.015) & (r_t < n["t"] + n["dur"] - 0.005)
+    for i_ho, n in enumerate(riff_ho):
+        nxt_t = riff_ho[i_ho + 1]["t"] if i_ho + 1 < len(riff_ho) else (n["t"] + n["dur"])
+        end_t = min(n["t"] + n["dur"], nxt_t) - 0.005
+        if end_t > n["t"] + 0.015:
+            ho_inner |= (r_t >= n["t"] + 0.015) & (r_t < end_t)
     ho_comb_elig = ho_inner & (r_sal[:, b0_idx:b0_idx + 13].max(axis=1) > 0)
     ho_comb_1st, ho_comb_nfr = score_pitch_framewise(riff_ho, r_t, r_comb_tgt, ho_comb_elig, tol=1.0)
     # Intro-only (0..50.9s) pure solo guitar riff pitch check
@@ -360,9 +497,93 @@ def main():
         **cqt_metrics(all_vox, cqt_vox, 45, 86, region_mask=vox_mask),
     }
 
+    # ------------------------------------------------------------------ 5. STRAY-NOTE & BLEED CHECK
+    parts_map = {
+        "bd": bd_notes, "snare": sn_notes, "cym": cy_notes,
+        "cb": cb_notes, "riff": riff_notes, "rhythm": rhy_notes, "solo": solo_notes,
+        "ten": ten_notes, "alto": alto_notes, "sop": sop_notes,
+    }
+    stem_sigs = {
+        "bd": drm_24k, "snare": drm_24k, "cym": drm_24k,
+        "cb": bass_12k, "riff": gR_22k, "rhythm": gL_22k, "solo": 0.5 * (gL_22k + gR_22k),
+        "ten": vS_22k, "alto": vS_22k, "sop": vS_22k,
+    }
+    sr_stem = {
+        "bd": 24000, "snare": 24000, "cym": 24000,
+        "cb": 12000, "riff": SR_CQT, "rhythm": SR_CQT, "solo": SR_CQT,
+        "ten": SR_CQT, "alto": SR_CQT, "sop": SR_CQT,
+    }
+    report["strays"] = check_strays(parts_map, stem_sigs, sr_stem, vM_22k, vS_22k, SR_CQT)
+    overlong_total = sum(v["overlong_notes"] for v in report["strays"].values())
+    report["overlong_fail"] = overlong_total > 0
+
+    if args.dry_dir and args.dry_dir.exists():
+        dry_art = {}
+        sr_dry = 44100
+        for pid, notes in parts_map.items():
+            fp = args.dry_dir / f"{pid}.f32"
+            if not fp.exists():
+                continue
+            x = np.fromfile(fp, dtype=np.float32)
+            if pid in ("bd", "snare", "cym"):
+                specs = []
+                for n in notes[:60]:
+                    a = int(n["t"] * sr_dry)
+                    if a + 4096 <= len(x):
+                        specs.append(np.abs(fft.rfft(x[a:a + 4096] * np.hanning(4096))) ** 2)
+                if specs:
+                    sp = np.mean(specs, axis=0)
+                    fr = fft.rfftfreq(4096, 1.0 / sr_dry)
+                    tot = float(sp.sum()) + 1e-12
+                    dry_art[pid] = {
+                        "low_30_200_frac": round(float(sp[(fr >= 30) & (fr < 200)].sum() / tot), 3),
+                        "hi_2k_16k_frac": round(float(sp[(fr >= 2000) & (fr < 16000)].sum() / tot), 3),
+                        "peak_hz": round(float(fr[int(np.argmax(sp))]), 1),
+                    }
+            else:
+                w3k_n = pew_n = rogue_n = 0
+                for n in notes:
+                    if n["midi"] is None or n["dur"] < 0.055:
+                        continue
+                    a = int((n["t"] + min(0.015, n["dur"] * 0.2)) * sr_dry)
+                    b = int((n["t"] + n["dur"] * 0.88) * sr_dry)
+                    if b - a < 512 or b >= len(x):
+                        continue
+                    seg = x[a:b]
+                    sp = np.abs(fft.rfft(seg * np.hanning(len(seg)), 8192)) ** 2
+                    fr = fft.rfftfreq(8192, 1.0 / sr_dry)
+                    tot = float(sp[(fr >= 40) & (fr <= 12000)].sum()) + 1e-12
+                    t_mid = n["t"] + 0.5 * n["dur"]
+                    f0s = [440.0 * 2.0 ** ((o["midi"] - 69.0) / 12.0) for o in notes
+                           if o["midi"] is not None and o["t"] - 0.01 <= t_mid <= o["t"] + o["dur"] + 0.01]
+                    hmask = np.zeros(len(fr), dtype=bool)
+                    for f0 in (f0s or [440.0 * 2.0 ** ((n["midi"] - 69.0) / 12.0)]):
+                        for k in range(1, 12):
+                            fk = k * f0
+                            if fk > 12000:
+                                break
+                            bw = max(18.0, 0.055 * fk)
+                            hmask |= (fr >= fk - bw) & (fr <= fk + bw)
+                    nh = sp * (~hmask)
+                    if float(nh[(fr >= 2400) & (fr <= 3600)].sum() / tot) > 0.12:
+                        w3k_n += 1
+                    if (float(nh[(fr >= 170) & (fr <= 210)].sum() / tot) > 0.08 or
+                            float(nh[(fr >= 1070) & (fr <= 1230)].sum() / tot) > 0.08):
+                        pew_n += 1
+                    if len(f0s) == 1:
+                        pk_f = float(fr[int(np.argmax(nh))])
+                        if float(nh[(fr >= pk_f - 40) & (fr <= pk_f + 40)].sum() / tot) > 0.15:
+                            rogue_n += 1
+                dry_art[pid] = {"whistle_3k": w3k_n, "pew_partial": pew_n, "rogue_tone": rogue_n}
+        report["dry_artefacts"] = dry_art
+
     print(json.dumps(report, indent=2))
     if args.json:
         args.json.write_text(json.dumps(report, indent=2) + "\n")
+    if report["overlong_fail"]:
+        bad = {k: v["examples"]["overlong"] for k, v in report["strays"].items() if v["overlong_notes"] > 0}
+        print(f"FAIL: over-long notes (>2.0s without genuine stem sustain) found: {bad}", file=sys.stderr)
+        sys.exit(1)
 
 
 if __name__ == "__main__":

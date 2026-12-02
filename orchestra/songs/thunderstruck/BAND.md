@@ -42,12 +42,12 @@ The hammer-on/pull-off B-string fret patterns and core `B5–A5–E5` chord prog
 
 ### Stem Alignment & Separation Strategy
 1. **Stereo guitar unmixing (`guitars.wav`):** Inspection revealed clean stereo panning between Angus Young (panned right, `L/R = 0.45` in intro) and Malcolm Young (panned left, `L/R = 2.08` in Verse 1, `L/R` correlation `0.091`). High-passing `R - 0.32 * L` above 215 Hz isolates Angus's hammer-on riff even underneath Malcolm's B5 chords in Bars 29–52.
-2. **Riff guitar (`riff`):** Aligned the four B-string 16th-note cells (`A1`, `A2`, `B1`, `B2`) onto the tracked beat grid, snapped every 16th-note onset to the 5 ms right-channel flux peak within ±28 ms (preserving Angus's slight pull-off micro-timing groove and opening open-B3 pickup at `0.470 s`), and verified each bar against the stem. Confirmed 53 hammer-on riff bars (Bars 1–52 continuously + Bar 61 return) plus upper-register chord-riff hooks in Choruses and Bridge.
-3. **Rhythm guitar (`rhythm`):** Enters at Bar 29 (`50.92 s`), respects the dramatic Bar 90 stop (`160.8–162.6 s`), and tracks 3-note rock power chords (root + 5th + octave) from the left/mid guitar channels via Viterbi chord tracking and strum-flux peak segmentation.
-4. **Lead guitar (`solo`):** High-register (`> 280 Hz`, MIDI 62–88) Viterbi harmonic ridge over the main guitar solo (`190.2–208.2 s`) and finale flurry (`280.0–290.2 s`), with note starts snapped to pick-transient flux peaks.
-5. **Bass (`cb`):** Autocorrelation-guided harmonic-comb Viterbi tracking (MIDI 28–55) on `bass.wav` with 8th-note flux re-attack splitting.
-6. **Drums (`bd`, `snare`, `cym`):** 24 kHz (5 ms hop) 5-band flux detector separating low kick/floor-tom (`30–125 Hz`), snare crack (`140–4800 Hz`), and high hi-hat/crash air (`4800–11500 Hz`), plus a separate quiet threshold for the Bars 1–16 intro quarter-note pulse.
-7. **Gang backing vocals (`ten`, `alto`, `sop`):** Stereo side signal `vS = 0.5 * (vL - vR)` cleanly separates wide stereo gang chants (`"Thunder!"`, `"(ah-ah, ah-ah-ah)"`, Bridge, and Outro harmonies; `S/M = 0.25–0.65`) from Brian Johnson's mono center lead vocal (`S/M = 0.08–0.12`). Backing valves stay silent during solo verses and pre-choruses so CHIMERA carries the lead unencumbered.
+2. **Riff guitar (`riff`):** Aligned the four B-string 16th-note cells (`A1`, `A2`, `B1`, `B2`) onto the tracked beat grid, snapped every 16th-note onset to the 5 ms right-channel flux peak within ±28 ms (preserving Angus's pull-off micro-timing groove and opening open-B3 pickup at `0.470 s`), and verified all 53 hammer-on riff bars (Bars 1–52 continuously + Bar 61 return) using distinctive non-B5 fret weighting (`4, 5, 8, 9, 10`) under Malcolm's B5 chords (preventing B5-bleed overrides in Bars 29–52 and Bar 44/48 misclassifications). Consecutive hammer-on 16th notes use a `+6 ms` legato crossfade (matching Angus's real stem envelope smoothness: `p25/p75 = 0.655` vs stem `0.666`, `p10/p90 = 0.335` vs prior choppy `0.201`) with subtle beat-1/3 pulse, lighter open-B pull-offs, and builds into Bars 17 and 29. From Bar 53 to Bar 156 (`94.1–280.0 s`, outside Bar 61 and the main solo), Angus's right-channel guitar is transcribed on the tracked 8th-note grid locked harmonically to Malcolm's active power chord (`B5`/`A5`/`E5`/`F♯5`/`G♯5`), resting cleanly on drop-outs (Bar 62, Verse 2 Bars 67–70, Pre-Chorus rests, Bar 90 stop) and re-attacking on strum flux, RMS lifts, and quarter-note boundaries (eliminating the four merged 7–11 s `F♯4` drones at `112.13, 126.53, 133.73, 140.93 s`).
+3. **Rhythm guitar (`rhythm`):** Enters at Bar 29 (`50.92 s`), respects the dramatic Bar 90 stop (`160.8–162.6 s`), and tracks 3-note rock power chords (`B5`, `A5`, `E5`, `E`, `F♯5`, `G♯5`) from the left/mid guitar channels via Viterbi chord tracking (`switch cost = 3.0`) and strum-flux peak segmentation.
+4. **Lead guitar (`solo`):** High-register in-key Viterbi harmonic ridge over the main guitar solo (`190.2–208.2 s`, MIDI `62–83`) and finale flurry (`280.0–290.2 s`, MIDI `62–78`), suppressing extreme upper-octave (`≥ MIDI 82`) 2nd-harmonic flips and splitting repeated-pick runs (`> 1.4 s`, including the `285.90 s` Outro flurry) on `solo_flux` pick transients.
+5. **Bass (`cb`):** Autocorrelation-guided harmonic-comb Viterbi tracking (MIDI 28–55) on `bass.wav` with 8th-note flux re-attack splitting and cleanup of brief (`≤ 0.13 s`) ±1 st pick-transient wobbles (`C2`/`A♯1`/`F1` -> `B1`/`A1`/`E1`).
+6. **Drums (`bd`, `snare`, `cym`):** 24 kHz (5 ms hop) multi-band detector: `bd` uses a 36 ms Hann-windowed `30–130 Hz` RMS rise + flux detector (preventing 20 ms STFT aliasing ripples on reverberant decay tails from firing ghost kicks, yielding the exact `[3, 2, 3, 2]` stadium stomp in Bars 17–35 and crisp beats 1 & 3 kicks in the full kit), `snare` tracks `140–4800 Hz` crack, and `cym` tracks `4.8–11.5 kHz` air with a restrained quarter-note intro closed hi-hat pulse (`0.55–28.8 s`, swelling into Bar 17).
+7. **Gang backing vocals (`ten`, `alto`, `sop`):** Stereo side signal `vS = 0.5 * (vL - vR)` and S/M ratio (`≥ 0.33` / phrase duration `≥ 0.45 s` after `63.2 s`) cleanly separate wide stereo gang chants from Brian Johnson's mono center lead vocal, removing all isolated verse/bridge/chorus bleed blips while keeping the verified real intro `"ah-ah"` falsetto build (`Bars 5–16`, `9.1–29.3 s` in `alto`/`sop`, with `ten` entering cleanly at Bar 17 `29.3 s`), the four Verse 1 `"(thunder)"` answers, Chorus 3, `"It's Alright"`, and Final Chorus harmonies. Wideband semitone-band salience (`±0.45 st`) avoids cancelling multi-voice vibrato width, with in-key harmonic anchoring (`B, C♯, D, E, F♯, G, G♯, A`).
 
 ## Transcription Accuracy Measurements
 
@@ -55,55 +55,49 @@ Measured by `orchestra/tools/check-thunder.py` against the isolated 48 kHz stems
 
 | Part / Group | Notes | Pitch within ±1 st (exact) | Pitch within ±1 st (oct-folded) | Onset F1 (±70 ms) | Chroma (global / 8 s) | Notes |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| `riff` (hammer-on intro, `0–50.9 s`) | 449 | **85.2%** (comb) | — | **0.805** (`0.798` @ ±35 ms) | — | Pure solo guitar intro |
-| `riff` (all 53 hammer-on bars) | 849 | **72.1%** (comb) / 69.7% (CQT) | **76.5%** | **0.795** | — | Includes under Malcolm's B5 (Bars 29–52) |
-| `riff` (full part) | 1,150 | **78.0%** (CQT) | — | **0.672** | **0.771** / 0.740 | Synthesized valve vs score: **525/525 (100.0%)** |
-| `rhythm` | 2,019 (673 hits) | **61.4%** | **96.5%** | **0.633** | **0.760** / 0.746 | 3-note power chords (`B5`, `A5`, `E5`, `E`, etc.) |
-| `solo` | 102 | **70.5%** | **74.7%** | **0.366** | **0.682** / 0.689 | Main solo (`190.2–208.2 s`) + finale (`280–290.2 s`) |
-| `cb` (bass) | 1,011 | **85.1%** | **95.9%** | **0.806** | **0.704** / 0.708 | Independent FFT check: **10.0 ¢ median**, **98.0%** ≤ 50 ¢ |
-| `bd` (kick) | 715 | — | — | **0.681** (`0.639` @ ±35 ms) | — | vs `35–130 Hz` low band (`≥ 28.8 s`) |
-| `snare` | 458 | — | — | **0.825** (`0.825` @ ±35 ms) | — | vs `350–2400 Hz` crack band (`≥ 28.8 s`) |
+| `riff` (hammer-on intro, `0–50.9 s`) | 449 | **81.3%** (comb) | — | **0.805** (`0.798` @ ±35 ms) | — | Pure solo guitar intro (`+6 ms` legato) |
+| `riff` (all 53 hammer-on bars) | 849 | **67.6%** (comb) / 66.9% (CQT) | **73.4%** | **0.795** | — | Bars 1–52 exact `A1/A2/B1/B2` + Bar 61 |
+| `riff` (full part, incl. grid hooks) | 1,444 | **68.7%** (CQT) | — | **0.665** | **0.767** / 0.731 | Zero stuck tones (max post-94 s dur `0.45 s`); dry F0 `p90 = 1.7 ¢` |
+| `rhythm` | 1,989 (663 hits) | **61.0%** | **96.3%** | **0.636** | **0.760** / 0.748 | 3-note power chords (`B5`, `A5`, `E5`, `E`, `F♯5`, `G♯5`) |
+| `solo` | 110 | **68.5%** | **74.3%** | **0.454** | **0.690** / 0.689 | Main solo (`190.2–208.2 s`) + split finale (`280–290.2 s`) |
+| `cb` (bass) | 1,011 | **85.2%** | **96.0%** | **0.806** | **0.699** / 0.703 | Independent FFT check: **10.0 ¢ median**, **97.7%** ≤ 50 ¢ |
+| `bd` (kick / stomp) | 295 | — | — | **0.457** (`0.455` @ ±35 ms) | — | Exact `[3, 2, 3, 2]` intro stomp & 1/3 rock kicks (420 tail ghosts removed) |
+| `snare` | 459 | — | — | **0.824** (`0.824` @ ±35 ms) | — | vs `350–2400 Hz` crack band (`≥ 28.8 s`) |
 | `cym` (hats & cymbals) | 1,008 | — | — | **0.837** (`0.837` @ ±35 ms) | — | vs `5–11.5 kHz` air band (incl. intro pulse) |
-| `ten` + `alto` + `sop` (backing) | 629 (`185/222/222`) | **54.1%** | **73.5%** | **0.406** | **0.909** / 0.849 | Backing regions only (`vS`-isolated) |
+| `drums` (full kit combined) | 1,762 | — | — | **0.674** (`0.674` @ ±35 ms) | — | Up from `0.567` after removing kick reverb-tail ghosts |
+| `ten` + `alto` + `sop` (backing) | 493 (`139/177/177`) | **58.0%** | **71.7%** | **0.422** | **0.716** / 0.627 | Zero lead-bleed blips or off-key outliers |
 
-### Shared Yardstick (`orchestra/tools/check_part.py`, 8 s windows)
+### Stray-Note & Over-Long Sustain Guard (`check-thunder.py`)
 
-| Stem Group | Parts | Notes | Chroma | Onset F1 | Missing | Extra |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| `drums.wav` | `bd`, `snare`, `cym` | 2,181 | — | 0.564 | 0.793 | 0.000 |
-| `bass.wav` | `cb` | 1,011 | 0.708 | 0.716 | 0.058 | 0.000 |
-| `guitars.wav` | `riff`, `rhythm`, `solo` | 3,271 | 0.748 | 0.639 | 0.054 | 0.000 |
-| `vocals.wav` | `ten`, `alto`, `sop` | 629 | 0.738 | 0.215 | 0.412 | 0.000 |
-
-*(Note: `vocals.wav` `missing = 0.412` is intentional because the backing valves stay silent during Brian Johnson's solo verses and pre-choruses; `drums.wav` `missing` reflects fixed percussion hit durations vs continuous cymbal/room decay.)*
+`orchestra/tools/check-thunder.py` checks all 10 parts for isolated blips (`< 0.45 s` with `> 1.0 s` silence either side), out-of-key (`C/F/A♯`) pitch outliers, isolated `≥ 12 st` octave spikes, silent/lead-bleed regions, and over-long notes (`> 2.0 s` without genuine smooth stem sustain — exiting non-zero if any fail). All 10 parts pass with **0** isolated blips, **0** off-key notes, **0** octave spikes, **0** silent/bleed notes, and **0** failing over-long notes (`overlong_fail: false`; genuine Outro holds in `cb` at `280.12 / 284.26 s` and `rhythm` at `280.12 / 285.14 s` pass stem sustain verification).
 
 ## Voice Fitting (`data/voices.json`)
 
-Fitted against 44.1 kHz resampled mono stems via `orchestra/tools/fit-thunder.ts` using the same harmonic-profile / 7-band percussion fingerprint, YIN pitch check, fart guard rails, and distinctness criterion (`τ = 0.25`) as `fit_voices.ts`. All 10 voices improved over their starting presets, with **0 pairs below `0.25`** (minimum pair distance `0.315` for `alto`/`sop`; `riff`/`rhythm` separated from `0.264` to `0.927`).
+Fitted against 44.1 kHz resampled mono stems via `orchestra/tools/fit-thunder.ts` with anti-artefact guard rails: oak-pew (`surface: 1`, resonant at 190 / 1150 Hz) is excluded from pitched voices, pitched `tension` is capped below the low/mid squeak-hop threshold (`≤ 0.84` on `riff`, `≤ 0.68` on `ten`/`alto`, `≤ 0.72` on `solo`), `cym` uses high breath (`0.96`) and high tension (`0.72`) with low wetness (`0.061`) to eliminate the 97 Hz buzz and wet bubbles in the exposed intro (`30–200 Hz` energy dropped from `41.0%` to `11.2%`; `2–16 kHz` shimmer rose from `40.9%` to `69.7%`), and `riff` uses higher tension (`0.761`), smaller cheeks (`0.141`), and high potency (`0.880`) to triple `500–2000 Hz` Marshall presence (`7.7% -> 20.1%`). All 10 voices improved over their starting presets, with **0 pairs below `0.25`** (minimum pair distance `0.398` for `riff`/`solo`; `riff`/`rhythm` separated to `1.117`).
 
 | Member | Fit Before | Fit After | YIN Pitch Median | Exposed Notes | Mix Gain | Scaled Active Level |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `bd` | 1.014 | **0.849** | — | 10 | 1.690 | −16.5 dB |
-| `snare` | 1.821 | **1.271** | — | 10 | 1.990 | −13.0 dB (−17.0 post-trim) |
-| `cym` | 2.046 | **1.894** | — | 10 | 0.4656 | −24.5 dB |
-| `cb` | 1.217 | **1.048** | **1.0 ¢** | 10 | 1.118 | −19.5 dB |
-| `riff` | 1.456 | **1.352** | **1.1 ¢** | 10 | 0.7943 | −15.5 dB |
-| `rhythm` | 1.378 | **1.063** | **19.0 ¢** | 10 | 0.8597 | −18.0 dB |
-| `solo` | 1.649 | **1.192** | **11.7 ¢** | 10 | 2.200 | −15.3 dB |
-| `ten` | 1.737 | **0.954** | **2.0 ¢** | 4 | 0.3792 | −25.5 dB |
-| `alto` | 1.526 | **1.147** | **4.4 ¢** | 7 | 0.4393 | −26.5 dB |
-| `sop` | 1.089 | **0.914** | **6.6 ¢** | 10 | 0.4172 | −26.5 dB |
+| `bd` | 1.014 | **0.849** | — | 10 | 2.200 | −18.3 dB |
+| `snare` | 1.821 | **1.271** | — | 10 | 1.994 | −13.0 dB (−17.0 post-trim) |
+| `cym` | 1.519 | **1.247** | — | 10 | 0.4876 | −26.0 dB |
+| `cb` | 1.217 | **1.048** | **1.0 ¢** | 10 | 1.119 | −19.5 dB |
+| `riff` | 1.431 | **1.379** | **1.1 ¢** | 10 | 0.6355 | −15.5 dB |
+| `rhythm` | 1.378 | **1.063** | **19.0 ¢** | 10 | 0.8505 | −18.0 dB |
+| `solo` | 1.666 | **1.466** | **10.9 ¢** | 10 | 2.200 | −15.2 dB |
+| `ten` | 2.041 | **1.878** | **2.1 ¢** | 6 | 0.2759 | −25.5 dB |
+| `alto` | 1.339 | **1.143** | **1.7 ¢** | 6 | 0.3603 | −26.5 dB |
+| `sop` | 1.141 | **0.836** | **4.4 ¢** | 8 | 1.533 | −27.0 dB |
 
-- **Riff valve verification:** Rendering the first 60 s of `riff.json` with its fitted `reveille` voice (`pressure: 0.76, tension: 0.429, wetness: 0.079, flutter: 0.14, breath: 0.08, potency: 0.402, decay: 0.061, surface: 2`) produced **525/525 hammer-on notes (100.0%)** within ±1 semitone of the written score (`peak = 0.805`, `rms = 0.200`).
-- **Level calibration:** Because the four isolated stems were independently mastered (`bass.wav` RMS `0.20` vs intro `guitars.wav` RMS `0.04`), gains were calibrated on each rendered part's active 75th-percentile K-weighted energy so `riff` (`−15.5 dB`) and `solo` (`−15.3 dB`) cut cleanly above `rhythm` (`−18.0 dB`) and `cb` (`−19.5 dB`), `bd`/`snare` hit solidly (`−16.5`/`−17.0 dB` post-`SNARE_TRIM`), `cym` adds light shimmer (`−24.5 dB`), and the three backing choir valves sit tastefully behind CHIMERA vocals (`−25.5` to `−26.5 dB`).
+- **Dry per-member render artefact scan (`check-thunder.py --dry-dir`):** Zero `3 kHz` squeak whistles or oak-pew partials on `cb`, `riff`, `rhythm`, `ten`, `alto`, and `sop`; `ten` squeak octave hops dropped from `120/185` (`65%`) to **0/139 (`0%`)**, `alto` rogue/pew artefacts dropped from `4/3` to **0/0**, and `solo` pew partials dropped from `4` to **0** (rogue tones `8 -> 3`, F0 `p90` `46.1 ¢ -> 33.6 ¢`).
+- **Level calibration:** Because the four isolated stems were independently mastered (`bass.wav` RMS `0.20` vs intro `guitars.wav` RMS `0.04`), gains were calibrated on each rendered part's active 75th-percentile K-weighted energy so `riff` (`−15.5 dB`) and `solo` (`−15.2 dB`) cut cleanly above `rhythm` (`−18.0 dB`) and `cb` (`−19.5 dB`), `bd`/`snare` hit solidly (`−18.3`/`−17.0 dB` post-`SNARE_TRIM`), `cym` adds light shimmer (`−26.0 dB`; `−32 dB` re riff in Bars 1–4), and the three backing choir valves sit tastefully behind CHIMERA vocals (`−25.5` to `−27.0 dB`).
 
 ## Known Gaps
 
-- **Solo onset F1 (`0.366`):** Angus's solo uses sustained blues string bends, vibrato, and legato hammer-ons over loud rhythm chords; broadband onset detection on `guitars.wav` fires heavily on the backing rhythm strums while missing soft legato bends, lowering onset F1 even though pitch accuracy is `70.5%` (`74.7%` pitch-class).
-- **Hammer-on riff under Malcolm's B5 (Bars 29–52):** Stereo unmixing (`R - 0.32 * L`) removes most left-panned bleed, but room reverb from Malcolm's B5 chord still lowers measured pitch agreement from `85.2%` (solo intro) to `72.1%` across all 53 hammer-on bars; the written notes themselves follow the verified riff cleanly.
-- **Backing vocal pitch (`54.1%` exact / `73.5%` octave-folded) and onset F1 (`0.406`):** `"Thunder!"` is a raspy multi-voice gang shout with strong upper formant noise (`780–950 Hz`) rather than pure pitched choir singing, and the soft breathy `"(ah-ah, ah-ah-ah)"` attacks have gradual envelopes compared to percussive onsets. Global chroma in backing regions is `0.909`.
-- **Kick onset F1 (`0.681`):** Low-end floor-tom and snare-bottom resonance in `drums.wav` (`35–130 Hz`) produces extra reference peaks (`992` vs `715` detected kicks); `snare` (`0.825`) and `cym` (`0.837`) are tighter.
-- **Cymbal timbre fit (`1.894`):** High-frequency metallic crash wash (`> 6 kHz`) cannot be fully replicated by a pressure-driven slit valve under the fart guard rails, though the `gamble` fit moves centroid and decay in the right direction.
+- **Solo onset F1 (`0.454`):** Angus's solo uses sustained blues string bends, vibrato, and legato hammer-ons over loud rhythm chords; broadband onset detection on `guitars.wav` still fires on backing rhythm strums while missing soft legato bends, though splitting the Outro picked flurry lifted onset F1 from `0.366` to `0.454`.
+- **Hammer-on riff under Malcolm's B5 (Bars 29–52):** Stereo unmixing (`R - 0.32 * L`) removes most left-panned bleed, but room reverb from Malcolm's B5 chord lowers measured pitch agreement from `81.3%` (solo intro) to `67.6%` across all 53 hammer-on bars; the written notes themselves follow the verified `A1/A2/B1/B2` riff cleanly.
+- **Backing vocal pitch (`58.0%` exact / `71.7%` octave-folded) and onset F1 (`0.422`):** `"Thunder!"` is a raspy multi-voice gang shout with strong upper formant spread (`780–1050 Hz`) rather than pure pitched choir singing, and the breathy `"(ah-ah, ah-ah-ah)"` attacks have gradual envelopes compared to percussive onsets.
+- **Kick onset F1 (`0.457` vs `992` librosa low-band peaks):** `librosa.onset.onset_detect` on `35–130 Hz` fires heavily on floor-tom reverb decay ripples and snare-bottom resonance (`992` peaks vs `295` true kick/stomp hits); removing the 420 reverberant-tail ghost kicks lifted combined `drums` onset F1 from `0.567` to `0.674` and achieved `0.886` drum-stem energy correlation.
+- **Cymbal timbre fit (`1.247`):** High-frequency metallic crash wash (`> 6 kHz`) cannot be fully replicated by a pressure-driven slit valve under the fart guard rails, though raising breathiness (`0.96`) and tension (`0.72`) improved fit from `1.894` to `1.247` and moved `69.7%` of energy into `2–16 kHz`.
 
 ## Reproduce
 

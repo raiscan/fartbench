@@ -382,49 +382,84 @@ type P = { k: string; lo: number; hi: number; discrete?: number[] };
 function space(m: Member, start: any): P[] {
   const k = kind(m.id), t0 = start.tension;
   if (m.id === "riff") {
-    // Bright, cutting, crisp lead-riff valve (no dark hollow cheeks or breathy mush)
+    // Bright, cutting Marshall-like riff valve: higher tension/potency & smaller cheeks push energy into 0.5-2.5 kHz
+    // while keeping tension <= 0.84 (Tc*0.9 <= 0.756 < 0.78) so low/mid notes never trigger squeak octave hops.
     return [
-      { k: "pressure", lo: 0.65, hi: 1.0 },
-      { k: "tension", lo: 0.42, hi: 0.82 },
-      { k: "wetness", lo: 0.03, hi: 0.08 },
-      { k: "flutter", lo: 0.08, hi: 0.14 },
-      { k: "cheeks", lo: 0.15, hi: 0.55 },
-      { k: "breath", lo: 0, hi: 0.08 },
-      { k: "potency", lo: 0.35, hi: 1.0 },
+      { k: "pressure", lo: 0.80, hi: 1.0 },
+      { k: "tension", lo: 0.72, hi: 0.84 },
+      { k: "wetness", lo: 0.03, hi: 0.07 },
+      { k: "flutter", lo: 0.09, hi: 0.14 },
+      { k: "cheeks", lo: 0.10, hi: 0.28 },
+      { k: "breath", lo: 0, hi: 0.05 },
+      { k: "potency", lo: 0.80, hi: 1.0 },
       { k: "room", lo: 0.05, hi: 0.25 },
-      { k: "decay", lo: 0.02, hi: 0.14 },
-      { k: "surface", lo: 0, hi: 4, discrete: [0, 1, 2, 3, 4] },
+      { k: "decay", lo: 0.02, hi: 0.09 },
+      { k: "surface", lo: 0, hi: 2, discrete: [0, 2] },
     ];
   }
   if (m.id === "cym") {
-    // Crisp high-air hi-hat/cymbal shimmer (stays bright and brief, never a low rumble)
+    // Crisp high-air hi-hat/cymbal chick: high breath + high tension + low wetness kills the 97 Hz buzz & wet bubbles
+    // so the intro quarter-note pulse (0.55-29.3s) sounds like a tight closed hi-hat instead of a low thud.
     return [
-      { k: "pressure", lo: 0.78, hi: 1.0 },
-      { k: "tension", lo: 0.28, hi: 0.68 },
-      { k: "wetness", lo: 0.35, hi: 0.70 },
-      { k: "flutter", lo: 0.55, hi: 0.85 },
-      { k: "cheeks", lo: 0.35, hi: 0.70 },
-      { k: "breath", lo: 0.48, hi: 0.72 },
-      { k: "potency", lo: 0.50, hi: 1.0 },
-      { k: "room", lo: 0.05, hi: 0.25 },
-      { k: "decay", lo: 0.02, hi: 0.12 },
-      { k: "duration", lo: 0.045, hi: 0.075 },
-      { k: "surface", lo: 0, hi: 4, discrete: [0, 1, 2, 3, 4] },
+      { k: "pressure", lo: 0.85, hi: 1.0 },
+      { k: "tension", lo: 0.72, hi: 0.92 },
+      { k: "wetness", lo: 0.04, hi: 0.15 },
+      { k: "flutter", lo: 0.45, hi: 0.75 },
+      { k: "cheeks", lo: 0.10, hi: 0.25 },
+      { k: "breath", lo: 0.86, hi: 0.96 },
+      { k: "potency", lo: 0.85, hi: 1.0 },
+      { k: "room", lo: 0.05, hi: 0.20 },
+      { k: "decay", lo: 0.02, hi: 0.10 },
+      { k: "duration", lo: 0.045, hi: 0.060 },
+      { k: "surface", lo: 0, hi: 2, discrete: [0, 2] },
+    ];
+  }
+  if (m.id === "solo") {
+    // Clean, singing lead guitar without squeak-hop jitter or oak-pew stuck partials
+    return [
+      { k: "pressure", lo: 0.55, hi: 0.95 },
+      { k: "tension", lo: 0.45, hi: 0.72 },
+      { k: "wetness", lo: 0.03, hi: 0.14 },
+      { k: "flutter", lo: 0.10, hi: 0.22 },
+      { k: "cheeks", lo: 0.15, hi: 0.65 },
+      { k: "breath", lo: 0, hi: 0.14 },
+      { k: "potency", lo: 0.30, hi: 1.0 },
+      { k: "room", lo: 0.10, hi: 0.45 },
+      { k: "decay", lo: 0.04, hi: 0.18 },
+      { k: "surface", lo: 0, hi: 3, discrete: [0, 2, 3] },
+      { k: "swell", lo: 0, hi: 0.03 },
+    ];
+  }
+  if (m.id === "ten" || m.id === "alto" || m.id === "sop") {
+    // Clean backing vocal valves: no oak-pew (surface=1) 190/1150 Hz stuck partials,
+    // and cap tension <= 0.68 (ten/alto) / 0.76 (sop) + low flutter to prevent squeak octave hops.
+    return [
+      { k: "pressure", lo: 0.55, hi: 0.98 },
+      { k: "tension", lo: m.id === "sop" ? 0.58 : 0.38, hi: m.id === "sop" ? 0.76 : 0.68 },
+      { k: "wetness", lo: 0.03, hi: m.id === "sop" ? 0.08 : 0.18 },
+      { k: "flutter", lo: 0.10, hi: m.id === "sop" ? 0.18 : 0.24 },
+      { k: "cheeks", lo: 0.20, hi: 0.85 },
+      { k: "breath", lo: 0.05, hi: 0.38 },
+      { k: "potency", lo: 0.15, hi: 1.0 },
+      { k: "room", lo: 0.05, hi: 0.35 },
+      { k: "decay", lo: 0.08, hi: 0.35 },
+      { k: "surface", lo: 0, hi: 3, discrete: [0, 2, 3] },
+      { k: "swell", lo: 0, hi: 0.06 },
     ];
   }
   const ps: P[] = [
     { k: "pressure", lo: 0.45, hi: 1 },
-    { k: "tension", lo: Math.max(0, t0 - 0.35), hi: Math.min(1, t0 + 0.35) },
+    { k: "tension", lo: Math.max(0, t0 - 0.35), hi: Math.min(m.range ? 0.76 : 1, t0 + 0.35) },
     { k: "wetness", lo: 0.03, hi: 0.55 },
     { k: "flutter", lo: 0.08, hi: 0.65 },
     { k: "cheeks", lo: 0.1, hi: 1 },
-    { k: "breath", lo: 0, hi: m.id === "solo" ? 0.25 : 0.55 },
+    { k: "breath", lo: 0, hi: 0.55 },
     { k: "potency", lo: 0, hi: 1 },
     { k: "room", lo: 0.05, hi: 0.55 },
     { k: "decay", lo: 0, hi: m.id === "cb" ? 0.35 : 0.75 },
-    { k: "surface", lo: 0, hi: 4, discrete: [0, 1, 2, 3, 4] },
+    { k: "surface", lo: 0, hi: 3, discrete: m.range ? [0, 2, 3] : [0, 2, 3, 4] },
   ];
-  if (k === "sustained") ps.push({ k: "swell", lo: 0, hi: m.id === "rhythm" || m.id === "solo" ? 0.04 : 0.10 });
+  if (k === "sustained") ps.push({ k: "swell", lo: 0, hi: m.id === "rhythm" ? 0.04 : 0.10 });
   if (PERC_FIXED.has(m.id)) {
     if (m.id === "snare") ps.push({ k: "duration", lo: 0.06, hi: 0.11 });
     else if (m.id === "bd") ps.push({ k: "duration", lo: 0.08, hi: 0.16 });
@@ -615,10 +650,10 @@ const TARGET_DB: Record<string, number> = {
   cb:     -19.5, // punchy low-end rock bass
   bd:     -16.5, // heavy kick/stomp (ducks low band <160 Hz)
   snare:  -13.0, // pre-SNARE_TRIM (-4 dB) -> -17.0 dB crack in mix
-  cym:    -24.5, // crisp hi-hat/crash shimmer without washing out guitars
+  cym:    -26.0, // crisp hi-hat/crash shimmer without washing out intro guitar
   ten:    -25.5, // backing gang chant behind CHIMERA
   alto:   -26.5, // backing mid harmony behind CHIMERA
-  sop:    -26.5, // backing high "(ah-ah)" behind CHIMERA
+  sop:    -27.0, // backing high "(ah-ah)" behind CHIMERA
 };
 const levelReport: Record<string, any> = {};
 const gains: Record<string, number> = {};
