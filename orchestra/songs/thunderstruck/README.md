@@ -145,7 +145,7 @@ The thirteen band valves and the nine CHIMERA plates sit on the orchestra's rise
 
 - Downstage: the three lead singers side by side at 0.8 scale, Body left, Lead centre, Scream right. At that height the wide shots still see the guitars over them.
 - Floor: rhythm, riff, lead guitar and bass.
-- First riser: cymbals, kick and snare. The cymbals sit in the bathtub.
+- First riser: cymbals, kick and snare, with a riff double at each end. The cymbals sit in the bathtub.
 - Second riser: the backing alto, “Thunder” chant, raspy and high valves, with the Asides plate at the left end.
 - The five Gang plates stand along the loft above the vocal valves.
 
