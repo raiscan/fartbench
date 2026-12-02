@@ -548,7 +548,33 @@ FILL = [(2.5, 0.5, 59, 0), (3, 0.5, 62, 0), (3.5, 0.5, 59, 0), (4, 1, 62, 0), (5
 FILL_END = 221.95  # the last call's closing note rings to here
 
 
-def arrange_solo_guitar(downbeats):
+def on_grid(notes, beats):
+    """The bent lead's notes moved to the sixteenths, in order (32nds only where the runs are faster): each start's
+    nearest slot over the whole line, by dynamic programming. The readings scatter by up to half a sixteenth."""
+    slots = np.interp(np.arange(0, len(beats) - 1, 1 / 8), np.arange(len(beats)), beats)
+    lo, hi = np.searchsorted(slots, [notes[0][0] - 0.3, notes[-1][0] + 0.3])
+    slots, odd = slots[lo:hi], np.arange(lo, hi) % 2
+    cost = np.abs(slots - notes[0][0]) + 0.025 * odd
+    back = []
+    for n in notes[1:]:
+        best = np.minimum.accumulate(cost)
+        arg = np.array([int(np.argmin(cost[: k + 1])) for k in range(len(cost))])
+        back.append(np.r_[0, arg[:-1]])
+        cost = np.r_[np.inf, best[:-1]] + np.abs(slots - n[0]) + 0.025 * odd
+    path = [int(np.argmin(cost))]
+    for b in reversed(back):
+        path.append(int(b[path[-1]]))
+    starts = [float(slots[k]) for k in reversed(path)]
+    out = []
+    for k, (a, b, pitch) in enumerate(notes):
+        following = k + 1 < len(notes)
+        joined = following and notes[k + 1][0] - b < 0.06
+        end = starts[k + 1] - 0.01 if joined else min(starts[k] + b - a, starts[k + 1] - 0.01 if following else np.inf)
+        out.append((starts[k] - 0.01, end - 0.01, pitch))  # the valve speaks about 10 ms after its note starts
+    return out
+
+
+def arrange_solo_guitar(downbeats, beats):
     """Angus Young's lead guitar solo, then the fills on the beat grid; bends rise over the first half of the note,
     and long notes shake."""
     def beat(bar, b):
@@ -574,7 +600,7 @@ def arrange_solo_guitar(downbeats):
             k = np.arange(0, dur - 0.25, 1 / 22)
             bend = [(0, 0), *(((0.25 + x) / dur, 0.35 * float(np.sin(2 * np.pi * 5.5 * x))) for x in k)]
         out.append(sound(t, dur, midi, bend))
-    for a, b, pitch in LEAD:
+    for a, b, pitch in on_grid(LEAD, beats):
         midi, line = round(pitch[0]), pitch * 2 if len(pitch) == 1 else pitch
         out.append(sound(a, b - a, midi, [(k / (len(line) - 1), p - midi) for k, p in enumerate(line)], 2.0))  # the squeaks up there are soft
     return out
@@ -796,7 +822,7 @@ def main():
     bass_part = arrange_bass(data, beats, duration)
     rhythm_part = arrange_rhythm_guitar(data, beats, downbeats, duration)
     riff_part, riff_bars = arrange_riff_guitar(data, beats, downbeats, duration)
-    solo_part = arrange_solo_guitar(downbeats)
+    solo_part = arrange_solo_guitar(downbeats, beats)
     vox_parts = arrange_backing_vocals(data, beats, downbeats, duration, rhythm_notes=rhythm_part)
 
     rasp_part = arrange_rasp(downbeats)
