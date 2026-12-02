@@ -46,6 +46,45 @@ The three break words form their own section, “Plumber Time”, and its own ka
 - The Opus master measured −15.0 LUFS integrated and −1.4 dBTP. Section loudness against `c36fcc0`: intro −0.2, verses −0.1 to 0.0, choruses 0.0/+0.2/+0.1, bridge 0.0, outro +1.1 dB (the instrumental chorus). The break measures −14.3 LUFS.
 - Sync (solo CHIMERA, `align-flush.py`, cue error): all 232 tokens 20.0 / 40.0 ms median / p90. Break words 7.3 / 11.5 / 12.5 ms. Final verse 16.4 / 36.4 / 116.4 ms (“I've”, −116 ms). The post-break lead envelope correlates 0.989 with the previous verified render shifted by the insert (best lag +1–2 ms), so that outlier is aligner variance on an 80 ms word. Vocals in the mix sit at 0 ms lag against the renders. Render mode matched all 232 karaoke and guest cues at 100 kHz and on the first 60 fps frame.
 
+## Chorus re-timing (lyric cues)
+
+The base CTC model collapsed several ad-lib phrases. In chorus 3 its windows started after the words, so every cue from “Can't” to “this” sat on the wrong syllable. CHIMERA gabbled “(This fuckin sucks man) I can't flush this” into 90.9–92.4 s, over riff bleed. `orchestra/tools/retime-flush.py` re-anchors those words. Its onsets come from `orchestra/tools/realign-flush.py` (Wav2Vec2 Large LV60K 960h, same windows and report format as `align-flush.py`) in corrected `sourceWindows`. Vocal-dominant envelope segments (vocal stem ≥ 8 dB over `other.wav` in the same band), spectrograms of the stem and of `full.mp3`, and a free Whisper large-v3 transcription confirm the onsets. Whisper heard “…hell no, can't flush this / … sucks, man / I can't touch this”.
+
+| Word | Before t / dur (s) | After t / dur (s) | Voice |
+| --- | ---: | ---: | --- |
+| Can't | 87.2525 / 0.22 | 86.7125 / 0.21 | Lead |
+| flush | 87.6925 / 1.08 | 86.9725 / 0.23 | Lead |
+| this | 88.8525 / 0.20 | 87.2525 / 0.25 | Lead |
+| (This | 89.4025 / 0.42 | 88.1625 / 0.37 | Calls |
+| fuckin | 89.9025 / 0.58 | 88.5625 / 0.40 | Calls |
+| sucks | 90.5425 / 0.16 | 89.0625 / 0.36 | Calls |
+| man) | 90.7225 / 0.08 | 89.4425 / 0.36 | Calls |
+| I | 90.9025 / 0.02 | 89.9625 / 0.31 | Lead |
+| can't | 90.9425 / 0.18 | 90.3725 / 0.24 | Lead |
+| flush | 91.2625 / 0.20 | 90.6325 / 0.19 | Lead |
+| this | 91.8825 / 0.56 | 90.8525 / 0.22 | Lead |
+
+The chorus-3 hook is a cappella (the band drops out from 86.5 to 87.25 s). The ad-lib follows it and ends before the sung “I”, so the Calls and Lead voices do not overlap. The vocal-stem activity after 91.07 s is keys bleed, which `other.wav` has at the same time. The large model puts the “I” letter at the end of its 0.3 s vowel (90.27 s), as it does with the bridge vowels, so the cue uses the envelope rise instead.
+
+Every source token below 0.15 CTC confidence was checked the same way. The script also fixes:
+
+- **Chorus 1:** “Can't” sat 1.07 s early on an ad-lib vowel, which spread “Can't … flush this” over 1.7 s. The chant is at 32.66 / 32.88 / 33.10 s. “no)” moves from 31.29 to 31.11 s and now covers its 0.45 s sung vowel.
+- **Chorus 2:** “(Gotta” started on the “oh, oh, oh” ad-libs (62.56 s, 1.32 s long) and now starts at 63.68 s. “man)” moves from 66.52 to 66.95 s. The last “Can't” moves from 66.94 to 68.68 s, where it was 1.76 s ahead of its “flush”.
+- **Verse 1:** the window ended at 28.78 s inside “free!”. “me” and “free!” move from 28.21 and 28.31 s (40 ms and 0.28 s long) to 28.37 and 28.71 s.
+- **Verse 2:** the “it's” onset moves from the vowel peak (41.74 s) to the burst after “huge” (41.66 s).
+
+The other low-confidence tokens (the intro “My”s, “I've”, “I”, “won't”, “in”, “(Stop. Plumber!)”, “I'm” and the final verse's “outta”, “to”, “I”, “view”, “it”) lie within 60 ms of the large model's result in corrected windows, or the large model is the one that is off. The intro “My”s are an example: its greedy decode hears “by” at the existing cues. Those tokens keep their onsets. The bridge keeps its envelope spans.
+
+Every other spoken word now lasts at least 0.10 s where the next cue leaves room (37 words had 20–80 ms CTC spans). Stretching words to the stem envelope's offset was tried and rejected because it put the rendered CTC onsets 80–180 ms late.
+
+Results (solo CHIMERA vs. cue, median / p90 / max absolute error, all 232 tokens including the three bridge vowels):
+
+- Large model (`realign-flush.py`): 10.0 / 27.5 / 4152.5 ms. Outliers over 60 ms are the bridge vowel, chorus-3 “I” (+100), “no)” (+460, tagged at the end of its long vowel) and chorus-2 “Can't” (−110, −120 before the change).
+- Base model (`align-flush.py`): 20.0 / 40.0 / 4052.5 ms.
+- Pacing: Pearson r of 20 ms envelopes (vocal stem vs. Lead+Calls), live → new. Chorus-3 hook 0.32 → 0.75, chorus-3 ad-lib line −0.07 → +0.44, chorus 1 0.19 → 0.34, chorus 2 0.38 → 0.46 and 0.56 → 0.60, “me free!” 0.56 → 0.66. Best lags are within ±20 ms.
+- Vocals in the mix sit at 0 ms lag against the new renders in every fixed phrase (cross-correlation peak/median 36–60), against 6–11 for the old renders. Articulator level vs. audio: r 0.956 / 0.978 / 0.999 at 0 ms (lead, calls, bridge). Render mode showed the right karaoke word and guest label for all 25 re-anchored words at 100 kHz and on the first 60 fps frame. Paused media seeks matched as well.
+- Master −15.0 LUFS, −1.3 dBTP (Opus). Section loudness vs. the previous master: intro, verses, bridge, break and outro within +0.3 dB, chorus 1 −0.2. Chorus 2 is −1.1 dB and chorus 3 −0.7 dB because the old render held long, wrong calls vowels (“(Gotta” 1.32 s, “flush” 1.08 s). The guest gain is unchanged (+6.3 dB vs. +6.2).
+
 ## Transcription references
 
 - The keyboard riff's pitch order comes from Hall Music Productions' transcription. Emil Ortenmark's bass tab supplies the two riff variants and the breakdown as search references. The arrangement uses the bass stem's measured E–G response and retains its performed timing, variations and omissions. [Keyboard riff, p. 17](https://hallmusicproductions.com/binders/108%20Guitar%20Riffs%20on%20Piano%281.02%29.pdf#page=22) · [Bass transcription](https://www.basstabz.com/u-cant-touch-this/)
@@ -99,7 +138,8 @@ still use the planner's local envelope estimate.
 2. Build the CHIMERA CLI from revision `1061b9872ef02d9d1be41ee0794a6487559ceb20` with [the timed speech patch](../../tools/chimera-timed-speech.patch) applied in the CHIMERA checkout. Use `cargo build --release --locked -p chimera-cli`. The stock `render speech` and `render text` commands generate their own timing and do not export articulators. The patch lets the existing tracked renderer take timed English speech input.
 3. Set `ORCH_W` to the reference directory and `CHIMERA_REPO` to that CHIMERA checkout with its CMU pronunciation dictionary. Run `bun orchestra/tools/chimera.ts --song cant-flush-this --cli PATH`. The IPA speech planner uses the stem-aligned word anchors on the 133.14 BPM backing and looks for inner syllable boundaries in the stem envelope. It allocates short consonants and vowels, with faster articulator movement and extra breath pressure on stresses and rhymes. A compressed, smoothed f0 contour follows the reference intonation in a low male register. Calls use more pressure and the chant uses a narrower pitch range. Only the bridge uses sung notes and melismas. Audio and articulators come from the same CHIMERA render.
 4. For this arrangement, run `python orchestra/tools/arrange-flush-choruses.py C36FCC0_SCORE orchestra/songs/cant-flush-this --control REFERENCE/flush-vocal-control.json ORCH_W/flush-vocal-control.json` first; it writes the score and the vocal control warped onto the new timeline, which CHIMERA reads from `ORCH_W`. Then run `bun orchestra/web/schedule.ts --song cant-flush-this`, then `bun orchestra/tools/render.ts --song cant-flush-this --jobs 2`. `ORCH_W` must point at the directory holding the *current* CHIMERA renders (`cant-flush-this-render/chimera/`); the shipped mix uses the forced-aligned renders, so a remix against older renders puts the vocals out of sync. Use `agent-run` for stem analysis, the CLI build, CHIMERA synthesis, mixing and measurements.
-5. For before/after rap measurements, pass the directories containing the previous and current solo CHIMERA WAVs to `python orchestra/tools/check-flush.py REFERENCE orchestra/songs/cant-flush-this --rap BEFORE_CHIMERA AFTER_CHIMERA`. The script also prints the correlation and paired frame count for every phrase. Use `PREVIOUS_KEYS_JSON` in place of `--rap BEFORE_CHIMERA AFTER_CHIMERA` to reproduce the backing comparisons.
+5. To re-time the collapsed chorus cues, run `python orchestra/tools/retime-flush.py orchestra/songs/cant-flush-this/data/form.json` on the arranged score before step 3's CHIMERA render. Check them with `TORCH_HOME=REFERENCE/torch python orchestra/tools/realign-flush.py FORM AUDIO OUT.json`, where AUDIO is the vocal stem or the solo CHIMERA directory.
+6. For before/after rap measurements, pass the directories containing the previous and current solo CHIMERA WAVs to `python orchestra/tools/check-flush.py REFERENCE orchestra/songs/cant-flush-this --rap BEFORE_CHIMERA AFTER_CHIMERA`. The script also prints the correlation and paired frame count for every phrase. Use `PREVIOUS_KEYS_JSON` in place of `--rap BEFORE_CHIMERA AFTER_CHIMERA` to reproduce the backing comparisons.
 
 ## Word onset verification
 
