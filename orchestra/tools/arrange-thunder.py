@@ -609,6 +609,21 @@ def on_grid(notes, beats):
     return out
 
 
+LEAD_BIAS = 0.1  # the ridge reads a tenth of a semitone sharp: the median of the single-pitch notes' readings
+
+
+def in_tune(line):
+    """A bent-lead note's pitch line, in tune: every point it rests on (a single pitch, the start and end of a bend, the
+    turns of a shake) on the nearest semitone, and only the points passing between them, in the middle of a bend, left
+    where the ridge read them. The ridge scatters by up to half a semitone, so read literally the held notes sound out."""
+    q = [p - LEAD_BIAS for p in line]
+    out = []
+    for i, p in enumerate(q):
+        passing = 0 < i < len(q) - 1 and (q[i - 1] < p < q[i + 1] or q[i - 1] > p > q[i + 1]) and abs(q[i + 1] - q[i - 1]) > 0.6
+        out.append(p if passing else float(round(p)))
+    return out
+
+
 def arrange_solo_guitar(downbeats, beats):
     """Angus Young's lead guitar solo, then the fills on the beat grid; bends rise over the first half of the note,
     and long notes shake."""
@@ -636,8 +651,9 @@ def arrange_solo_guitar(downbeats, beats):
             bend = [(0, 0), *(((0.25 + x) / dur, 0.35 * float(np.sin(2 * np.pi * 5.5 * x))) for x in k)]
         out.append(sound(t, dur, midi, bend))
     for a, b, pitch in on_grid(LEAD, beats):
-        midi, line = round(pitch[0]), pitch * 2 if len(pitch) == 1 else pitch
-        out.append(sound(a, b - a, midi, [(k / (len(line) - 1), p - midi) for k, p in enumerate(line)], 2.0))  # the squeaks up there are soft
+        line = in_tune(pitch * 2 if len(pitch) == 1 else pitch)
+        midi = round(line[0])
+        out.append(sound(a, b - a, midi, [(k / (len(line) - 1), p - midi) for k, p in enumerate(line)]))
     return out
 
 

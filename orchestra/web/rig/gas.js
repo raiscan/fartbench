@@ -216,6 +216,20 @@ const QUALITY = {
   lite: { dt: 0.14, steps: 3, max: 240, bubbles: 2, life: 0.75 },
 };
 /** plumes for a stage of players; `reduced` (prefers-reduced-motion; a value or a function): slower, thinner, no flashes */
+/**
+ * The jet a note leaves with, from the valve's own state at that instant (the Fig. 2 trace):
+ *  speed: exit speed by Bernoulli, v = sqrt(2P/rho), so it goes as the square root of the mouth pressure; given
+ *         against a typical 2.4 kPa, so 1 is an ordinary note, about 1.4 a fortissimo and about 0.6 a whisper.
+ *  open:  the plume's starting width against an ordinary note, as the square root of the aperture (mm): a wide-open
+ *         low blat starts fat, a pinched high note thin.
+ *  cone:  the half-angle (radians) the puffs fan out over, growing with the opening; a free jet spreads at about
+ *         12 degrees, and a wide, flapping aperture throws its puffs wider than that.
+ */
+export function jetOf(pressure, aperture) {
+  const speed = clamp(Math.sqrt(Math.max(0, +pressure || 0) / 2.4), 0.35, 1.6);
+  const open = clamp(Math.sqrt(Math.max(0, +aperture || 0) / 0.8), 0.35, 2.2);
+  return { speed, open, cone: 0.08 + 0.15 * open };
+}
 export function createGas(THREE, { quality = "full", reduced: wantsReduced = false } = {}) {
   let reduced = typeof wantsReduced === "function" ? !!wantsReduced() : !!wantsReduced, gain = 1;
   const Q = QUALITY[quality] ?? QUALITY.full, dt = Q.dt, emitters = [];
@@ -265,6 +279,16 @@ export function createGas(THREE, { quality = "full", reduced: wantsReduced = fal
       const L = Math.hypot(e.dir[o], e.dir[o + 1], e.dir[o + 2]) || 1;
       for (let i = 0; i < 3; i++) e.dir[o + i] /= L;
       e.lv[s] = clamp(+e.level(t) || 0, 0, 1);
+      const j = e.jet ? e.jet(t) : null, J = j ? jetOf(j.pressure, j.aperture) : { speed: 1, open: 1, cone: 0.2 };
+      e.sp[s] = J.speed; e.op[s] = J.open;
+      // fan this puff out inside the note's cone, about the outlet's axis
+      const d = [e.dir[o], e.dir[o + 1], e.dir[o + 2]], g1 = 6.28 * hash2(k, e.salt + 4), g2 = J.cone * Math.sqrt(hash2(k, e.salt + 5));
+      let p1 = [d[1] * 0 - d[2] * 1, d[2] * 0 - d[0] * 0, d[0] * 1 - d[1] * 0];
+      if (Math.hypot(...p1) < 0.2) p1 = [0, d[2], -d[1]];
+      const l1 = Math.hypot(...p1) || 1; p1 = p1.map((v) => v / l1);
+      const p2 = [d[1] * p1[2] - d[2] * p1[1], d[2] * p1[0] - d[0] * p1[2], d[0] * p1[1] - d[1] * p1[0]];
+      const c = Math.cos(g2), sn = Math.sin(g2);
+      for (let i = 0; i < 3; i++) e.dir[o + i] = c * d[i] + sn * (Math.cos(g1) * p1[i] + Math.sin(g1) * p2[i]);
     }
     return s;
   }
@@ -306,9 +330,9 @@ export function createGas(THREE, { quality = "full", reduced: wantsReduced = fal
       const life = e.life * (0.85 + 0.3 * h3), u = a / life;
       if (u >= 1) continue;
       // out along the outlet, dragged to a stop; then its own weight, easing in and thinning with dilution
-      const tau = 0.28, reach = L.reach * S * (0.25 + 0.75 * blow) * (0.9 + 0.2 * h1) * (reduced ? 0.7 : 1), e1 = Math.exp(-a / tau), go = reach * (1 - e1), vel = reach * e1 / tau;
+      const tau = 0.28, reach = L.reach * S * (0.25 + 0.75 * blow) * e.sp[s] * (0.9 + 0.2 * h1) * (reduced ? 0.7 : 1), e1 = Math.exp(-a / tau), go = reach * (1 - e1), vel = reach * e1 / tau;
       const bt = 0.45, climb = (reduced ? 0.6 : 1) * e.lift * S * (a - bt * (1 - Math.exp(-a / bt)));
-      const r = (0.045 + 0.05 * blow) * L.size * S * (1 + 4.4 * L.grow * Math.pow(u, 0.7) * (0.55 + 0.45 * h2));
+      const r = (0.045 + 0.05 * blow) * L.size * S * (0.65 + 0.35 * e.op[s]) * (1 + 4.4 * L.grow * Math.pow(u, 0.7) * (0.55 + 0.45 * h2));
       const sway = (reduced ? 0.3 : 1) * 0.16 * S * u, ph = 6.28 * e.seed + 1.7 * a + 0.35 * k * dt;
       let x = X + dx * go + (h1 - 0.5) * 0.9 * r + sway * Math.sin(ph), y = Y + dy * go + climb + (h2 - 0.5) * 0.9 * r, z = Z + dz * go + (h3 - 0.5) * 0.9 * r + sway * Math.cos(1.3 * ph + 1);
       // a heavy puff that has reached the floor spreads over it instead of going on down
@@ -327,12 +351,12 @@ export function createGas(THREE, { quality = "full", reduced: wantsReduced = fal
   }
   return {
     group,
-    addEmitter({ id, member, song, at, outlet, flow, level, bath, floorY = 0, scale = 1 }) {
+    addEmitter({ id, member, song, at, outlet, flow, level, jet, bath, floorY = 0, scale = 1 }) {
       const pose = at ?? outlet?.at ?? ((t) => { const o = outlet(t); return o.at ? o.at(t) : o; });
       const mix = mixOf(member, song), life = mix.look.life * Q.life, seed = hash(`${song}/${id}`), span = 1.15 * life + (bath ? 1.6 : 0), n = Math.ceil(span / dt) + 4;
       const e = {
-        id, mix, look: mix.look, at: pose, flow, level: level ?? (() => 0), waterY: bath ? bath.waterY : null, floorY, scale, life, span, n, seed, salt: (seed * 1e6) | 0,
-        lift: buoyantSpeed(mix.density), keys: new Float64Array(n).fill(NaN), q: new Float32Array(n), lv: new Float32Array(n), pos: new Float32Array(3 * n), dir: new Float32Array(3 * n),
+        id, mix, look: mix.look, at: pose, flow, jet, level: level ?? (() => 0), waterY: bath ? bath.waterY : null, floorY, scale, life, span, n, seed, salt: (seed * 1e6) | 0,
+        lift: buoyantSpeed(mix.density), keys: new Float64Array(n).fill(NaN), q: new Float32Array(n), lv: new Float32Array(n), sp: new Float32Array(n), op: new Float32Array(n), pos: new Float32Array(3 * n), dir: new Float32Array(3 * n),
       };
       emitters.push(e);
       return { id, mix, set({ floorY, bath, scale } = {}) { if (floorY !== undefined) e.floorY = floorY; if (bath !== undefined) e.waterY = bath ? bath.waterY : null; if (scale !== undefined) e.scale = scale; }, invalidate() { e.keys.fill(NaN); } };

@@ -137,7 +137,9 @@ The trims in `songs.js` and the per-section word levels in `tools/chimera-rock.t
 | It's Alright | -4.4 | +1.3 | +5.7 |
 | Final Chorus | -4.3 | +1.0 | +5.3 |
 
-The 292.05 s master measures −15.2 LUFS integrated. Its limiter ceiling is −3 dBFS (`ceilingDb`), which keeps the Opus encode at −1.7 dBTP; the master WAV peaks at −2.5 dBTP.
+The 292.05 s master measures −15.2 LUFS integrated. Its limiter ceiling is −3 dBFS (`ceilingDb`), which keeps the Opus encode at −1.5 dBTP; the master WAV peaks at −1.6 dBTP.
+
+After the solo's "ah" calls, the second half of Chorus 3 (220–236 s, the lead alone) fell 3–4 dB under the record against the song as a whole: the lead and the band sat 3.5 and 2 dB low there. `rides` in `songs.js` lifts them by those amounts, eased over half a second, which brings both within 1 dB of the record.
 
 ## Stage and camera
 
@@ -151,12 +153,12 @@ The thirteen band valves and the nine CHIMERA plates sit on the orchestra's rise
 
 The eleven edge tiles hold the three guitars and bass, the three drums, the three lead singers and the Gang (`tiles` in `songs.js`). The vocal valves and the Asides play on stage without a tile. On phones, the tiles form the 3×4 grid, and in render mode the twelfth cell is the address card.
 
-The camera is a pure function of the score clock (`thunderCamera`), so every frame is reproducible and render mode can capture any chunk. It cuts on the drum stem's downbeats, and section starts sit on downbeats:
+The camera is a pure function of the score clock (`thunderCamera`), so every frame is reproducible and render mode can capture any chunk. It cuts on the drum stem's downbeats, and section starts sit on downbeats. Each shot holds four bars (about seven seconds), and its move (push, crane, sweep, the fly's crawl) runs across the whole hold rather than restarting each bar:
 
 - Intro: headstock, riff guitar (one continuous push from the room), glass floor, then riff, fly and wide cuts.
-- Thunder!: each gang “Thunder” (and each “(thunder)” answer later) cuts over the drums to the five Gang plates on the loft. Between the calls the bars alternate drumstick, headstock, fly and glass floor.
-- Verses: the three lead singers, with rhythm, headstock, fly and drumstick cutaways. Each aside cuts to the Asides plate.
-- Choruses: crane, glass floor, pods and drumstick alternate with the lead singers by bar.
+- Thunder!: the shot over the drums to the Gang on the loft alternates with drumstick, headstock, fly and glass floor.
+- Verses: the three lead singers, with rhythm, headstock and fly cutaways. The asides cut to the Asides singer, one held shot (at least two bars) for each cluster.
+- Choruses: crane, glass floor, pods and drumstick alternate with the lead singers.
 - Guitar solo: the sweep round the lead guitar's card, the fly, headstock and glass floor.
 - It's Alright: drumstick, pods, bass and rhythm.
 - Outro: a slow pull-back curtain call.

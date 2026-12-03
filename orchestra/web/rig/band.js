@@ -82,6 +82,7 @@ export async function createBand(THREE, scene, opts) {
       id: f.member.id, member: f.member, song, scale: f.seat.scale ?? 1, floorY: f.seat.y,
       at: (t) => { outletAt(f, t, reduced, a, b); return { pos: a.toArray(), dir: b.toArray() }; },
       flow: (t) => sampler.state(f.member.id, t).flow, level: (t) => sampler.state(f.member.id, t).level,
+      jet: (t) => sampler.state(f.member.id, t),  // its pressure and aperture: the jet the note leaves with
       bath: f.tub ? { waterY: f.group.position.y + TUB.water * f.k } : null,
     });
   }

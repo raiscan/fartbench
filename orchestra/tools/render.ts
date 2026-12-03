@@ -140,6 +140,19 @@ function ebur(path: string) {
   const t = r.stderr.slice(r.stderr.lastIndexOf("Summary")); const I = /I:\s+(-?[\d.]+) LUFS/.exec(t), P = /Peak:\s+(-?[\d.]+) dBFS/.exec(t);
   return { I: I ? +I[1] : NaN, TP: P ? +P[1] : NaN };
 }
+/** A gain curve from [start s, end s, dB] lifts, each eased in and out over half a second; null when there are none. */
+function rideCurve(rides?: [number, number, number][]) {
+  if (!rides?.length) return null;
+  const g = new Float32Array(N).fill(1), ramp = 0.5;
+  for (const [t0, t1, db] of rides) {
+    const k = Math.pow(10, db / 20);
+    for (let i = Math.max(0, Math.floor((t0 - ramp) * SR)); i < Math.min(N, Math.ceil((t1 + ramp) * SR)); i++) {
+      const t = i / SR, u = Math.min(1, Math.max(0, (t - t0 + ramp) / ramp), Math.max(0, (t1 + ramp - t) / ramp));
+      g[i] *= 1 + (k - 1) * (0.5 - 0.5 * Math.cos(Math.PI * u));
+    }
+  }
+  return g;
+}
 if (stages.includes("mix")) {
   const voices = loadVoices(), L = new Float32Array(N), Rr = new Float32Array(N), SL = new Float32Array(N), SR_ = new Float32Array(N), DL = new Float32Array(N), DR = new Float32Array(N), KEY = new Float32Array(N);
   for (const m of roster) {
@@ -192,6 +205,11 @@ if (stages.includes("mix")) {
     const pick = (x: Float32Array) => { const y = new Float32Array(n); let k = 0; for (let i = 0; i < N; i++) if (on[i]) y[k++] = x[i]; return y; };
     const orchL = lufs([pick(L), pick(Rr)]), guestL = lufs([pick(gL)]);
     const kG = Math.pow(10, (orchL + GUEST_DB - guestL) / 20);
+    // Timed lifts against the record's section levels (song.rides), measured after the guest level is set so they
+    // move only their own passages: the band's dry and hall-send buses, and each guest.
+    const band = rideCurve(song.rides?.band), vox = rideCurve(song.rides?.guests);
+    if (band) for (let i = 0; i < N; i++) { L[i] *= band[i]; Rr[i] *= band[i]; SL[i] *= band[i]; SR_[i] *= band[i]; }
+    if (vox) for (const b of bufs) for (let i = 0; i < N; i++) b[i] *= vox[i];
     // The dry band and guest buses, for section-levels.py (private, beside the mix).
     writeWav(join(SCRATCH, "bus-band.wav"), [L, Rr]);
     const VL = new Float32Array(N), VR = new Float32Array(N);

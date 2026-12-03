@@ -4,7 +4,7 @@ import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createSampler } from "../web/rig/performer.js";
-import { RANGES, SPECIES, buoyantSpeed, createGas, mixOf } from "../web/rig/gas.js";
+import { RANGES, SPECIES, buoyantSpeed, createGas, jetOf, mixOf } from "../web/rig/gas.js";
 
 const WEB = join(import.meta.dir, "../web");
 const json = (f) => JSON.parse(readFileSync(join(WEB, f), "utf8"));
@@ -27,7 +27,7 @@ const member = (id) => meta.roster.find((m) => m.id === id);
 const pose = (t) => ({ pos: [0.2 * Math.sin(t), 0.8, 0.1 * Math.cos(2 * t)], dir: [0, -0.4, 0.9] });
 const stage = (opts = {}, ids = meta.roster.map((m) => m.id)) => {
   const gas = createGas(THREE, opts);
-  ids.forEach((id) => gas.addEmitter({ id, member: member(id), song: "thunderstruck", at: pose, flow: (t) => sampler.state(id, t).flow, level: (t) => sampler.state(id, t).level, floorY: 0, scale: 1.08, bath: id === "cym" ? { waterY: 1.05 } : null }));
+  ids.forEach((id) => gas.addEmitter({ id, member: member(id), song: "thunderstruck", at: pose, flow: (t) => sampler.state(id, t).flow, level: (t) => sampler.state(id, t).level, jet: (t) => sampler.state(id, t), floorY: 0, scale: 1.08, bath: id === "cym" ? { waterY: 1.05 } : null }));
   return gas;
 };
 const draw = (gas, t) => { gas.update(camera, t); return [...gas.puffs()]; };
@@ -112,4 +112,13 @@ test("reduced motion is read each frame", () => {
   const gas = stage({ reduced: () => reduced }), full = draw(gas, 200);
   reduced = true; expect(draw(gas, 200)).not.toEqual(full);
   reduced = false; expect(draw(gas, 200)).toEqual(full);
+});
+
+test("a note's jet follows its own pressure and aperture", () => {
+  const soft = jetOf(0.6, 0.8), loud = jetOf(3.8, 0.8), pinched = jetOf(2.4, 0.15), wide = jetOf(2.4, 3.5);
+  expect(loud.speed).toBeGreaterThan(soft.speed * 1.8);             // Bernoulli: twice the speed at four times the pressure
+  expect(jetOf(2.4, 0.8).speed).toBeCloseTo(1, 5);
+  expect(wide.cone).toBeGreaterThan(pinched.cone * 2);
+  expect(wide.open).toBeGreaterThan(pinched.open);
+  for (const j of [soft, loud, pinched, wide, jetOf(NaN, -1)]) for (const v of Object.values(j)) expect(Number.isFinite(v)).toBe(true);
 });
