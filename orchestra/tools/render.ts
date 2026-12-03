@@ -129,9 +129,11 @@ function limiter(L: Float32Array, R: Float32Array, ceil: number) {
   const mn = new Float32Array(n); const dq: number[] = []; let h = 0;   // sliding min over [i, i+La]
   for (let i = n - 1; i >= 0; i--) { while (dq.length > h && req[dq[dq.length - 1]] >= req[i]) dq.pop(); dq.push(i); while (dq[h] > i + La) h++; mn[i] = req[dq[h]]; if (h > 4096) { dq.splice(0, h); h = 0; } }
   // box average of the sliding min over the last La samples (≤ the required gain at i, so no overs)
-  let acc = La, g = 1, minG = 1; const kr = 1 - Math.exp(-1 / (0.08 * SR));
+  let acc = La, g = 1, minG = 1; const kr = 1 - Math.exp(-1 / (0.08 * SR)), hop = Math.round(SR / 100), gr = new Float32Array(Math.ceil(n / hop)).fill(1);
   for (let i = 0; i < n; i++) { acc += mn[i] - (i >= La ? mn[i - La] : 1); const av = acc / La;
-    const tgt = av; g = tgt < g ? tgt : g + (tgt - g) * kr; if (g > tgt) g = tgt; L[i] *= g; R[i] *= g; minG = Math.min(minG, g); }
+    const tgt = av; g = tgt < g ? tgt : g + (tgt - g) * kr; if (g > tgt) g = tgt; L[i] *= g; R[i] *= g; minG = Math.min(minG, g); const j = (i / hop) | 0; if (g < gr[j]) gr[j] = g; }
+  // its gain at 100 Hz (the least in each 10 ms), beside the mix, to find where it works hardest
+  writeFileSync(join(SCRATCH, "limiter-gain.f32"), Buffer.from(gr.buffer));
   return minG;
 }
 const ff = (a: string[]) => { const r = spawnSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", ...a], { stdio: "inherit" }); if (r.status !== 0) throw new Error("ffmpeg failed: " + a.join(" ")); };

@@ -10,17 +10,19 @@ export const ROCK_GUESTS = [
   // A pressed, high-pressure source with period-doubling roughness: the raspy shout at the stem's own pitch,
   // where the female body keeps the words and the male body loses a quarter of them (README.md).
   { id: "thunder-lead", body: "female", name: "CHIMERA · Lead", source: { pressure: 15, tension: 0.7, roughness: 0.65, breathiness: 0.15, brightness: 0.35 }, human: { time: 0.004, cents: 6, seed: 1 } },
-  { id: "thunder-gang", body: "male", name: "CHIMERA · Gang", source: { pressure: 13, tension: 0.74, roughness: 0.35, breathiness: 0.2, brightness: 0.5 } },
+  // The gang's sources are breathy and dark, not pressed: pressed and bright, the low "ah" calls closed the folds so
+  // hard that the waveform stepped hundreds of times a second, which sounded like clipping (README.md).
+  { id: "thunder-gang", body: "male", name: "CHIMERA · Gang", source: { pressure: 9, tension: 0.6, roughness: 0.35, breathiness: 0.35, brightness: 0.25 } },
   { id: "thunder-aside", body: "female", name: "CHIMERA · Asides", source: { pressure: 14, tension: 0.72, roughness: 0.5, brightness: 0.4 } },
   // the chest: a male shout an octave down, which carries the words
   { id: "thunder-body", body: "male", name: "CHIMERA · Body", source: { pressure: 15, tension: 0.68, roughness: 0.6, breathiness: 0.12, brightness: 0.3 }, human: { time: 0.006, cents: 8, seed: 2 } },
   // the edge: a breathier, rougher voice at the sung pitch on the long and the last words
   { id: "thunder-scream", body: "female", name: "CHIMERA · Scream", source: { pressure: 13, tension: 0.64, roughness: 0.8, breathiness: 0.25, brightness: 0.3 }, human: { time: 0.008, cents: 10, seed: 3 } },
   // the gang's other four: each a little off in time and pitch, and bending by its own amount
-  { id: "thunder-gang2", body: "male", name: "CHIMERA · Gang 2", keys: { chant: 1.7 }, source: { pressure: 14, tension: 0.7, roughness: 0.45, breathiness: 0.25, brightness: 0.35 }, human: { time: 0.022, cents: 18, seed: 4 } },
-  { id: "thunder-gang3", body: "male", name: "CHIMERA · Gang 3", keys: { chant: -2.3 }, source: { pressure: 12, tension: 0.78, roughness: 0.25, breathiness: 0.3, brightness: 0.6 }, human: { time: 0.028, cents: 24, seed: 5 } },
-  { id: "thunder-gang4", body: "male", name: "CHIMERA · Gang 4", source: { pressure: 15, tension: 0.7, roughness: 0.5, breathiness: 0.25, brightness: 0.4 }, human: { time: 0.025, cents: 20, seed: 6 } },
-  { id: "thunder-gang5", body: "female", name: "CHIMERA · Gang 5", shift: 12, keys: { chant: -1.2 }, source: { pressure: 12, tension: 0.66, roughness: 0.5, breathiness: 0.35, brightness: 0.3 }, human: { time: 0.03, cents: 22, seed: 7 } },
+  { id: "thunder-gang2", body: "male", name: "CHIMERA · Gang 2", keys: { chant: 1.7 }, source: { pressure: 10, tension: 0.58, roughness: 0.45, breathiness: 0.4, brightness: 0.2 }, human: { time: 0.022, cents: 18, seed: 4 } },
+  { id: "thunder-gang3", body: "male", name: "CHIMERA · Gang 3", keys: { chant: -2.3 }, source: { pressure: 8, tension: 0.64, roughness: 0.25, breathiness: 0.45, brightness: 0.2 }, human: { time: 0.028, cents: 24, seed: 5 } },
+  { id: "thunder-gang4", body: "male", name: "CHIMERA · Gang 4", source: { pressure: 11, tension: 0.58, roughness: 0.5, breathiness: 0.4, brightness: 0.22 }, human: { time: 0.025, cents: 20, seed: 6 } },
+  { id: "thunder-gang5", body: "female", name: "CHIMERA · Gang 5", shift: 12, keys: { chant: -1.2 }, source: { pressure: 8, tension: 0.55, roughness: 0.5, breathiness: 0.5, brightness: 0.18 }, human: { time: 0.03, cents: 22, seed: 7 } },
 ] as const;
 // The gang chant's notes and bends, measured from a guide vocal sung over the record (medians over seven "ah" calls
 // and ten "Thunder!"s) and checked against the record where Brian joins in (bar 115: 44-46-49, then 49-50-51-52).
