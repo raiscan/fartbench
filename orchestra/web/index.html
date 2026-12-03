@@ -517,7 +517,8 @@ html, body {
   min-width: 84px;
   cursor: pointer;
 }
-.btn-play:hover { filter: brightness(1.08); }
+.btn-play:enabled:hover { filter: brightness(1.08); }
+.btn-play:disabled { opacity: 0.65; cursor: default; }
 .btn-icon {
   font: 600 12px/1 var(--mono);
   background: var(--panel);
@@ -902,7 +903,7 @@ body.reduced-motion .edge-tile {
     <span class="sub">24 physically modelled valves · 7:11 full performance</span>
   </div>
   <div class="top-controls">
-    <span class="pill standin" id="mediaModePill">LOADING…</span>
+    <span class="pill standin" id="mediaModePill" role="status">LOADING…</span>
     <select id="songSelect" aria-label="Choose song"></select>
     <select id="sectionJump" aria-label="Jump to section"></select>
     <button id="motionBtn" type="button" aria-pressed="false" title="Toggle reduced camera motion">Motion: Full</button>
@@ -972,7 +973,7 @@ body.reduced-motion .edge-tile {
 
       <!-- Playback Transport -->
       <div class="transport">
-        <button class="btn-play" id="playBtn" type="button">▶ Play</button>
+        <button class="btn-play" id="playBtn" type="button" disabled>Loading…</button>
         <div class="scrubber-wrap">
           <div class="scrubber" id="scrubber" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0" aria-valuemax="431.1" aria-valuenow="0">
             <div class="scrubber-track">
@@ -1021,7 +1022,6 @@ body.reduced-motion .edge-tile {
 
 <script src="chimera-plate.js"></script>
 <script type="module">
-import { createStage } from "./stage.js";
 import { DEFAULT_SONG, SONGS, getSong } from "./songs.js";
 import { getLayout } from "./layout.js";
 
@@ -1098,26 +1098,43 @@ $("motionBtn").addEventListener("click", () => { reducedMotion = !reducedMotion;
 syncMotionUI();
 
 // ---------- Load Media Contract Assets ----------
-async function loadAssets() {
-  const [meta, schedule, tracesMeta, tracesBuf] = await Promise.all([
-    fetch(`${song.media}/score-meta.json`).then((r) => r.json()),
-    fetch(`${song.media}/schedule.json`).then((r) => r.json()),
-    fetch(`${song.media}/traces.json`).then((r) => r.json()),
-    fetch(`${song.media}/traces.bin`).then((r) => {
-      if (r.ok && !(r.headers.get("content-type") || "").includes("text/html")) return r.arrayBuffer();
-      // Hosts that won't serve .bin get a base64 copy (media/traces.b64.txt).
-      return fetch(`${song.media}/traces.b64.txt`).then((b) => b.text()).then((t) => Uint8Array.from(atob(t.trim()), (c) => c.charCodeAt(0)).buffer);
-    }),
-  ]);
-  // the special guests (optional: the page still plays without them)
-  const guests = (await Promise.all(song.guests.map((id) =>
-    fetch(`${song.media}/chimera-${id}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)))).filter(Boolean);
+function fetchAsset(name) {
+  const url = `${song.media}/${name}`;
+  return fetch(url).then((response) => {
+    if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
+    return response;
+  });
+}
+
+async function loadTraces() {
+  const response = await fetch(`${song.media}/traces.bin`);
+  if (response.ok && !response.headers.get("content-type")?.includes("text/html")) {
+    return new Uint8Array(await response.arrayBuffer());
+  }
+  // Hosts that won't serve .bin get a base64 copy.
+  const fallback = await fetchAsset("traces.b64.txt");
+  return Uint8Array.from(atob((await fallback.text()).trim()), (c) => c.charCodeAt(0));
+}
+
+async function loadGuests() {
+  // Guest tracks and the head renderer are optional.
+  const tracks = await Promise.all(song.guests.map((id) =>
+    fetchAsset(`chimera-${id}.json`).then((r) => r.json()).catch(() => null)));
+  const guests = tracks.filter(Boolean);
   for (const gst of guests) {
     gst.first = gst.syl.length ? gst.syl[0][0] : Infinity;
     gst.ranges = Object.fromEntries(gst.keys.map((k, i) => [k, [gst.lo[i], gst.hi[i]]]));
     gst.rest = Object.fromEntries(gst.keys.map((k, i) => [k, gst.lo[i] + (gst.frames[0][i] / 255) * (gst.hi[i] - gst.lo[i])])); // the pose before the first frame
   }
-  return { meta, schedule, tracesMeta, tracesBin: new Uint8Array(tracesBuf), guests };
+  if (guests.length) {
+    try {
+      const { loadHeads } = await import("./chimera-heads.js");
+      window.__chimeraMakeHead = await loadHeads("media/chimera.wasm");
+    } catch (e) {
+      console.warn("CHIMERA heads unavailable:", e);
+    }
+  }
+  return guests;
 }
 
 // ---------- Build Lyric Phrases for Karaoke ----------
@@ -1364,12 +1381,27 @@ class EdgeTile {
 
 // ---------- Main Boot ----------
 async function init() {
-  const { meta, schedule, tracesMeta, tracesBin, guests } = await loadAssets();
-  // CHIMERA's own head renderer for the guest plates (falls back to our sketch if it can't load)
-  if (guests.length) {
-    try { const { loadHeads } = await import("./chimera-heads.js"); window.__chimeraMakeHead = await loadHeads("media/chimera.wasm"); }
-    catch (e) { console.warn("CHIMERA heads unavailable:", e); }
-  }
+  const playBtn = $("playBtn");
+  const mediaPill = $("mediaModePill");
+  const muteBtn = $("muteBtn");
+  let audioEl = null;
+  let audioFailed = false;
+  let transportReady = false;
+  let pendingPlay = null;
+  let isPlaying = false;
+
+  // Preload the mix as soon as we know it exists, in parallel with the stage and traces.
+  const [meta, schedule, tracesMeta, tracesBin, guests, { createStage }] = await Promise.all([
+    fetchAsset("score-meta.json").then((r) => r.json()),
+    fetchAsset("schedule.json").then((r) => r.json()),
+    fetchAsset("traces.json").then((r) => r.json()).then((traces) => {
+      if (!traces.standIn && !RENDER) preloadAudio();
+      return traces;
+    }),
+    loadTraces(),
+    loadGuests(),
+    import("./stage.js"),
+  ]);
   const duration = meta.duration || 431.1;
   const roster = meta.roster;
   const activeSections = SECTION_LIST.filter((s) => roster.some((m) => m.section === s.key));
@@ -1674,56 +1706,60 @@ async function init() {
     renderedPhraseKeys = active.map((p) => `${p.line}@${p.start}`).join("|");
   }
 
-  // ---------- Master Clock: Real Audio (when non-standIn) or Silent Clock ----------
-  let audioEl = null;
-  let useAudio = false;
-  const mediaPill = $("mediaModePill");
-  const muteBtn = $("muteBtn");
-
-  if (RENDER) { document.body.classList.add("render-mode"); if (window.ORCH_RENDER.fixedFrame) document.body.classList.add("flush-render"); mediaPill.textContent = "AUDIO SYNC"; mediaPill.className = "pill live"; }
-  if (!tracesMeta.standIn && !RENDER) {
-    audioEl = document.createElement("audio");
-    audioEl.preload = "auto";
-    const sOgg = document.createElement("source");
-    sOgg.src = `${song.media}/mix.ogg`;
-    sOgg.type = "audio/ogg; codecs=opus";
-    const sMp3 = document.createElement("source");
-    sMp3.src = `${song.media}/mix.mp3`;
-    sMp3.type = "audio/mpeg";
-    audioEl.append(sOgg, sMp3);
-    audioEl.addEventListener("canplay", () => {
-      useAudio = true;
-      muteBtn.hidden = false;
-      mediaPill.textContent = "AUDIO SYNC";
-      mediaPill.className = "pill live";
-    });
-    audioEl.addEventListener("ended", () => pause());
-    audioEl.load();
-    mediaPill.textContent = "AUDIO READY";
-    mediaPill.className = "pill live";
-  } else if (!RENDER) {
-    mediaPill.textContent = "STAND-IN CLOCK";
-    mediaPill.className = "pill standin";
-  }
-
-  let isPlaying = false;
+  // ---------- Playback Transport ----------
   let started = false; // every outside slot shows STANDBY until the first play or seek
   let clockT = 0;
   let lastPerfMs = performance.now();
 
-  function getTime() {
-    if (useAudio && audioEl && Number.isFinite(audioEl.currentTime)) {
-      return clamp(audioEl.currentTime, 0, duration);
+  function setMediaStatus(label, live = false) {
+    mediaPill.textContent = label;
+    mediaPill.className = live ? "pill live" : "pill standin";
+  }
+
+  function syncPlayButton() {
+    playBtn.disabled = !transportReady || audioFailed || pendingPlay !== null;
+    playBtn.textContent = audioFailed ? "Audio unavailable"
+      : pendingPlay ? "Starting…"
+      : isPlaying ? "❚❚ Pause" : "▶ Play";
+  }
+
+  function preloadAudio() {
+    audioEl = document.createElement("audio");
+    audioEl.preload = "auto";
+    const ogg = document.createElement("source");
+    ogg.src = `${song.media}/mix.ogg`;
+    ogg.type = "audio/ogg; codecs=opus";
+    const mp3 = document.createElement("source");
+    mp3.src = `${song.media}/mix.mp3`;
+    mp3.type = "audio/mpeg";
+
+    function onAudioError() {
+      audioFailed = true;
+      if (!transportReady) return;
+      muteBtn.hidden = true;
+      pause();
+      setMediaStatus("AUDIO UNAVAILABLE");
     }
-    return clockT;
+
+    // With child sources, a failed final candidate reports its error on the source.
+    mp3.addEventListener("error", onAudioError);
+    audioEl.addEventListener("error", onAudioError);
+    audioEl.addEventListener("canplay", () => {
+      if (transportReady && !audioFailed) setMediaStatus("AUDIO SYNC", true);
+    }, { once: true });
+    audioEl.addEventListener("ended", pause);
+    audioEl.append(ogg, mp3);
+    audioEl.load();
+  }
+
+  function getTime() {
+    return audioEl ? clamp(audioEl.currentTime, 0, duration) : clockT;
   }
 
   function setTime(t) {
     if (t > 0) started = true;
     clockT = clamp(t, 0, duration);
-    if (useAudio && audioEl) {
-      try { audioEl.currentTime = clockT; } catch {}
-    }
+    if (audioEl && !audioFailed) audioEl.currentTime = clockT;
     // Reset section dignities deterministically for seek position
     const f = clamp(Math.floor(clockT * fps), 0, totalFrames - 1);
     const lim = limitCurve[f];
@@ -1733,24 +1769,48 @@ async function init() {
     renderFrame(performance.now(), 0.016, true);
   }
 
-  function play() {
-    if (clockT >= duration - 0.1) setTime(0);
-    isPlaying = true; started = true;
-    lastPerfMs = performance.now();
-    if (useAudio && audioEl) {
-      audioEl.currentTime = clockT;
-      audioEl.play().catch(() => {});
+  async function play() {
+    if (playBtn.disabled || isPlaying) return;
+    if (audioEl?.ended || getTime() >= duration - 0.1) setTime(0);
+
+    if (audioEl) {
+      // Start from the user gesture even if the browser is still buffering the mix.
+      const request = audioEl.play();
+      pendingPlay = request;
+      syncPlayButton();
+      try {
+        await request;
+      } catch (error) {
+        if (pendingPlay !== request) return;
+        pendingPlay = null;
+        syncPlayButton();
+        setMediaStatus("PLAYBACK ERROR");
+        console.warn("Orchestra playback failed:", error);
+        return;
+      }
+      if (pendingPlay !== request) return;
+      pendingPlay = null;
+      setMediaStatus("AUDIO SYNC", true);
     }
-    $("playBtn").textContent = "❚❚ Pause";
+    isPlaying = true;
+    started = true;
+    lastPerfMs = performance.now();
+    syncPlayButton();
   }
 
   function pause() {
+    pendingPlay = null;
     isPlaying = false;
-    if (useAudio && audioEl) audioEl.pause();
-    $("playBtn").textContent = "▶ Play";
+    audioEl?.pause();
+    syncPlayButton();
   }
 
-  $("playBtn").addEventListener("click", () => (isPlaying ? pause() : play()));
+  function togglePlayback() {
+    if (isPlaying) pause();
+    else play();
+  }
+
+  playBtn.addEventListener("click", togglePlayback);
   muteBtn.addEventListener("click", () => {
     if (!audioEl) return;
     audioEl.muted = !audioEl.muted;
@@ -1780,7 +1840,7 @@ async function init() {
   window.addEventListener("keydown", (e) => {
     if (e.code === "Space" && !/INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement?.tagName || "")) {
       e.preventDefault();
-      isPlaying ? pause() : play();
+      if (!e.repeat) togglePlayback();
     }
   });
 
@@ -1985,7 +2045,7 @@ async function init() {
   function loop(nowMs) {
     const dtSec = clamp((nowMs - lastPerfMs) / 1000, 0, 0.1);
     lastPerfMs = nowMs;
-    if (isPlaying && !useAudio) {
+    if (isPlaying && !audioEl) {
       clockT += dtSec;
       if (clockT >= duration) {
         clockT = duration;
@@ -1996,8 +2056,18 @@ async function init() {
     requestAnimationFrame(loop);
   }
 
+  if (RENDER) {
+    document.body.classList.add("render-mode");
+    if (window.ORCH_RENDER.fixedFrame) document.body.classList.add("flush-render");
+  }
   // Initial paint at t = 0
   setTime(0);
+  transportReady = true;
+  if (audioFailed) setMediaStatus("AUDIO UNAVAILABLE");
+  else if (RENDER || audioEl?.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) setMediaStatus("AUDIO SYNC", true);
+  else setMediaStatus(audioEl ? "LOADING AUDIO…" : "STAND-IN CLOCK");
+  muteBtn.hidden = !audioEl || audioFailed;
+  syncPlayButton();
   if (!RENDER) requestAnimationFrame(loop);
   // Render mode: CSS transitions run on the virtual clock too (paused, then stepped by dt each frame)
   const animClock = new WeakMap();
@@ -2018,7 +2088,7 @@ async function init() {
       // Subtracting pre-roll can put a frame a few ulps before an exact cue.
       const t = clamp(exactWordCues ? Math.round(elapsed * 1e9) / 1e9 : elapsed, 0, duration);
       const on = k / vfps >= pre;
-      if (on !== isPlaying) { isPlaying = on; $("playBtn").textContent = on ? "❚❚ Pause" : "▶ Play"; }
+      if (on !== isPlaying) { isPlaying = on; syncPlayButton(); }
       started = on; clockT = t;
       renderFrame(100000 + k * 1000 * dt, dt, false);
       stepCssAnimations(1000 * dt);
@@ -2062,6 +2132,7 @@ async function init() {
 init().catch((err) => {
   console.error("Orchestra boot failed:", err);
   $("mediaModePill").textContent = "LOAD ERROR";
+  $("playBtn").textContent = "Load error";
 });
 </script>
 </body>
