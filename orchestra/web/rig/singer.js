@@ -18,7 +18,7 @@
 import { Rig } from "./body.js";
 import { pose as fullPose } from "./pose.js";
 import { RigView } from "./view.js";
-import { FLOOR, beatAt, performerScore, solve, stance, breathe, clamp, lerp, ramp, smooth, wave, lastAt, qrot, add, mix3 } from "./performer.js";
+import { FLOOR, beatAt, performerScore, roamed, solve, stance, breathe, clamp, lerp, ramp, smooth, wave, lastAt, qrot, add, mix3 } from "./performer.js";
 
 const BODY_URL = new URL("./body.rig.bin", import.meta.url).href;
 let loading = null;
@@ -264,7 +264,7 @@ export function singerPose(kind, t, score, state) {
   const jaw = clamp(((state?.a?.jaw ?? 0.3) - 0.3) / 1.1, 0, 1) * v.on;
   const make = { lead, body, scream, aside, gang }[kind] ?? body;
   const { s, R, L, shrug = 0, face } = make({ v, g, b, z, jaw, t, score });
-  const out = solve(s, (S, frames) => ({ R: handAt(R, "R", frames, shrug), L: handAt(L, "L", frames, shrug) }));
+  const out = solve(roamed(s, t, score), (S, frames) => ({ R: handAt(R, "R", frames, shrug), L: handAt(L, "L", frames, shrug) }));
   out.face = { lid: 0, brow: 0, look: 0, ...face };
   // the jaw lifts the head back a little, as a singer's opens
   out.neck.flex = clamp(out.neck.flex - 5 * jaw, -60, 50);

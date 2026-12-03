@@ -11,6 +11,7 @@ import { wearValve } from "./wear.js";
 import { createValve3D } from "./valve3d.js";
 import { FLOOR, createSampler, performerPose, performerScore, roleOf } from "./performer.js";
 import { TUB, createTub } from "./tub.js";
+import { planRoam, roamAt } from "./roam.js";
 
 /** stage units per body cm, at a seat's scale 1 */
 export const UNIT = 0.0112;
@@ -24,6 +25,13 @@ export async function createBand(THREE, scene, opts) {
   const ghost = base.clone(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), M = new THREE.Matrix4();
   const placeAt = (group, seat) => { group.position.set(seat.x, seat.y - FLOOR * UNIT * (seat.scale ?? 1), seat.z); group.rotation.y = (seat.face ?? 0) - Math.PI / 2; group.scale.setScalar(UNIT * (seat.scale ?? 1)); };
 
+  // who moves about the stage (layout.roam, keyed by member or guest id): the plan, and the frame it moves the root in
+  const roamOf = (id, seat, rot, k) => {
+    const cfg = opts.roam?.[id];
+    return cfg ? { plan: planRoam(meta, { id, home: [seat.x, seat.z], ...cfg }), rot, k } : null;
+  };
+  /** keep a mover's culling sphere on it */
+  const follow = (who, t) => { if (!who.roam) return; const r = roamAt(who.roam.plan, t); who.sphere.center.x = r.x; who.sphere.center.z = r.z; };
   const figures = meta.roster.map((member) => {
     const accent = colours[member.section] ?? "#5fd0ff", seat = seating[member.id], role = roleOf(song, member, bath);
     const rig = base.clone(), view = new RigView(THREE, rig, { accent }), group = new THREE.Group(), root = new THREE.Group();
@@ -33,10 +41,15 @@ export async function createBand(THREE, scene, opts) {
     const worn = wearValve(THREE, rig, view, valve);
     valve.setLook({ shell: 0, gas: opts.createGas ? 0.5 : 1 });
     const outfit = opts.outfitOf?.(song, member.id) ?? null, clothes = outfit && opts.dress ? opts.dress(THREE, rig, view, outfit, { head: "blank" }) : null;
-    const scores = [false, true].map((reduced) => performerScore(meta, member.id, { reduced }));
+    // a walk across the stage (layout.cross, world metres) in the figure's own root frame: unturned, unscaled
+    const walk = opts.cross?.[member.id], r = group.rotation.y, u = UNIT * (seat.scale ?? 1);
+    const local = (v) => [(v[0] * Math.cos(r) - v[1] * Math.sin(r)) / u, (v[0] * Math.sin(r) + v[1] * Math.cos(r)) / u];
+    const cross = walk ? { to: local(walk.to), bow: local(walk.bow) } : null;
+    const roam = roamOf(member.id, seat, group.rotation.y, u);
+    const scores = [false, true].map((reduced) => performerScore(meta, member.id, { reduced, cross, roam }));
     const tub = role === "bath" ? createTub(THREE, { accent }) : null;
     if (tub) root.add(tub.group);
-    const k = UNIT * (seat.scale ?? 1), f = { member, seat, role, rig, view, group, root, valve, worn, clothes, scores, tub, k, sphere: new THREE.Sphere(new THREE.Vector3(seat.x, seat.y + 0.85 * (seat.scale ?? 1), seat.z), 1.7 * (seat.scale ?? 1)), last: NaN };
+    const k = UNIT * (seat.scale ?? 1), f = { member, seat, role, rig, view, group, root, valve, worn, clothes, scores, tub, k, roam, sphere: new THREE.Sphere(new THREE.Vector3(seat.x, seat.y + 0.85 * (seat.scale ?? 1), seat.z), 1.7 * (seat.scale ?? 1) + (walk ? Math.hypot(...walk.to) + Math.hypot(...walk.bow) : 0)), last: NaN };
     // where the gas leaves, in the hips bone's frame: constant, so a past outlet needs no skinning
     rig.pose(pose({})); worn.mount.updateMatrix();
     const hips = rig.bone("hips");
@@ -57,7 +70,8 @@ export async function createBand(THREE, scene, opts) {
       group.position.set(seat.x, seat.y - FLOOR * k, seat.z); group.rotation.y = (seat.face ?? 0) - Math.PI / 2; group.scale.setScalar(k);
       group.add(root); root.add(s.group); scene.add(group);
       const outfit = opts.outfitOf?.(song, g.id) ?? null, clothes = outfit && opts.dress ? opts.dress(THREE, s.rig, s.view, outfit, { head: "chimera", headBox: s.headBox }) : null;
-      singers.push({ guest: g, kind, s, group, root, clothes, pose: singerPose, scores: [false, true].map((reduced) => singerScore(meta, g.id, { reduced })), sphere: new THREE.Sphere(new THREE.Vector3(seat.x, seat.y + 1, seat.z), 1.8) });
+      const roam = roamOf(g.id, seat, group.rotation.y, k);
+      singers.push({ guest: g, kind, s, group, root, clothes, roam, pose: singerPose, scores: [false, true].map((reduced) => singerScore(meta, g.id, { reduced, roam })), sphere: new THREE.Sphere(new THREE.Vector3(seat.x, seat.y + 1, seat.z), 1.8) });
     }
   }
   const byId = new Map(figures.map((f) => [f.member.id, f]));
@@ -75,13 +89,14 @@ export async function createBand(THREE, scene, opts) {
 
   let reduced = false, gas = null;
   if (opts.createGas) {
-    gas = opts.createGas(THREE, { quality: opts.gasQuality ?? "full", reduced: () => reduced });
+    gas = opts.createGas(THREE, { quality: opts.gasQuality ?? "full", reduced: () => reduced, duration: meta.duration });
     scene.add(gas.group);
     const a = new THREE.Vector3(), b = new THREE.Vector3();
     for (const f of figures) gas.addEmitter({
-      id: f.member.id, member: f.member, song, scale: f.seat.scale ?? 1, floorY: f.seat.y,
+      id: f.member.id, member: f.member, song, scale: f.seat.scale ?? 1, floorY: f.seat.y, feet: [f.seat.x, f.seat.z],   // where what lingers pools
       at: (t) => { outletAt(f, t, reduced, a, b); return { pos: a.toArray(), dir: b.toArray() }; },
       flow: (t) => sampler.state(f.member.id, t).flow, level: (t) => sampler.state(f.member.id, t).level,
+      jet: (t) => sampler.state(f.member.id, t),  // its pressure and aperture: the jet the note leaves with
       bath: f.tub ? { waterY: f.group.position.y + TUB.water * f.k } : null,
     });
   }
@@ -93,6 +108,7 @@ export async function createBand(THREE, scene, opts) {
     update({ camera, frustum, t, dt, reducedMotion, guestStates = [] }) {
       reduced = !!reducedMotion;
       for (const f of figures) {
+        follow(f, t);
         const seen = !frustum || frustum.intersectsSphere(f.sphere);
         f.group.visible = seen;
         if (!seen) continue;
@@ -110,6 +126,7 @@ export async function createBand(THREE, scene, opts) {
         f.view.update();
       }
       singers.forEach((g, j) => {
+        follow(g, t);
         const seen = !frustum || frustum.intersectsSphere(g.sphere);
         g.group.visible = seen;
         if (!seen) return;

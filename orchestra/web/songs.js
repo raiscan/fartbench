@@ -32,8 +32,10 @@ export const SONGS = {
     guests: ["thunder-lead", "thunder-gang", "thunder-aside", "thunder-body", "thunder-scream", "thunder-gang2", "thunder-gang3", "thunder-gang4", "thunder-gang5"],
     // the eleven edge tiles (the vocal valves and the Asides play on stage without one)
     tiles: ["riff", "rhythm", "solo", "cb", "bd", "snare", "cym", "thunder-body", "thunder-lead", "thunder-scream", "thunder-gang"],
+    // Chorus 3 after the "ah" calls: the lead and band sat 3.5 and 2 dB under the record's level there (section-levels).
+    rides: { guests: [[221.3, 236.2, 3.5]], band: [[220.5, 236.2, 2]] },
     guestDb: -1.2, // the guests sit ~6 LU further forward against the band than the record's vocals (section-levels.py)
-    guestTrimDb: { "thunder-gang": 1.7, "thunder-aside": 1.4, "thunder-scream": -4, "thunder-gang2": -3, "thunder-gang3": -4, "thunder-gang4": -2.5, "thunder-gang5": -9 }, // section balance against the record (section-levels.py)
+    guestTrimDb: { "thunder-gang": 3.2, "thunder-aside": 1.4, "thunder-scream": -4, "thunder-gang2": -1.5, "thunder-gang3": -2.5, "thunder-gang4": -1, "thunder-gang5": -7.5 }, // section balance against the record (section-levels.py); the gang +1.5 dB for its softer, unpressed source
     pan: { riff2: -0.85, riff3: 0.85 },
     ceilingDb: -3,
     fixedSlots: true,
