@@ -1126,15 +1126,16 @@ async function loadGuests() {
     gst.ranges = Object.fromEntries(gst.keys.map((k, i) => [k, [gst.lo[i], gst.hi[i]]]));
     gst.rest = Object.fromEntries(gst.keys.map((k, i) => [k, gst.lo[i] + (gst.frames[0][i] / 255) * (gst.hi[i] - gst.lo[i])])); // the pose before the first frame
   }
-  if (guests.length) {
-    try {
-      const { loadHeads } = await import("./chimera-heads.js");
-      window.__chimeraMakeHead = await loadHeads("media/chimera.wasm");
-    } catch (e) {
-      console.warn("CHIMERA heads unavailable:", e);
-    }
-  }
   return guests;
+}
+
+async function loadGuestHeads() {
+  try {
+    const { loadHeads } = await import("./chimera-heads.js");
+    window.__chimeraMakeHead = await loadHeads("media/chimera.wasm");
+  } catch (e) {
+    console.warn("CHIMERA heads unavailable:", e);
+  }
 }
 
 // ---------- Build Lyric Phrases for Karaoke ----------
@@ -1366,7 +1367,7 @@ class EdgeTile {
     }
 
     if (!forceDraw && !RENDER && nowMs - this.lastDrawMs < 50) return false;
-    if (!forceDraw && !RENDER && !sounding && !this.wasSounding) return false;
+    if (!forceDraw && !RENDER && !sounding && !this.wasSounding && !layer.figs.some(({ fig }) => fig.needsHead)) return false;
 
     for (const item of layer.figs) {
       const st = stateById.get(item.id);
@@ -1402,6 +1403,7 @@ async function init() {
     loadGuests(),
     import("./stage.js"),
   ]);
+  if (RENDER && guests.length) await loadGuestHeads();
   const duration = meta.duration || 431.1;
   const roster = meta.roster;
   const activeSections = SECTION_LIST.filter((s) => roster.some((m) => m.section === s.key));
@@ -2068,7 +2070,11 @@ async function init() {
   else setMediaStatus(audioEl ? "LOADING AUDIO…" : "STAND-IN CLOCK");
   muteBtn.hidden = !audioEl || audioFailed;
   syncPlayButton();
-  if (!RENDER) requestAnimationFrame(loop);
+  if (!RENDER) {
+    requestAnimationFrame(loop);
+    // The plates can show their sketches while the optional renderer loads.
+    if (guests.length) loadGuestHeads();
+  }
   // Render mode: CSS transitions run on the virtual clock too (paused, then stepped by dt each frame)
   const animClock = new WeakMap();
   function stepCssAnimations(dtMs) {
