@@ -1,0 +1,17 @@
+{
+  "origin": "https://shrillfarttonic.com",
+  "songs": {
+    "thunderstruck": {
+      "title": "Shrillfarttonic Orchasstra · Thunderstruck",
+      "description": "Thirteen physically modelled fart synthesisers play the full 4:52 Thunderstruck as a rock band on a scaffolded stage: three riff guitars, rhythm and lead, bass, drums and nine CHIMERA singers on the gang vocals. Each player is a live anatomical plate.",
+      "image": "/og/thunderstruck.jpg",
+      "imageAlt": "The rock band mid-chorus: anatomical fart plates around a 3D stage ringed with scaffolding, CHIMERA's singers up on the walkways"
+    },
+    "cant-flush-this": {
+      "title": "Shrillfarttonic Orchasstra · Can't Flush This",
+      "description": "Eight physically modelled fart synthesisers perform the full 2:33 Can't Flush This in a tiled public bathroom: kick, snare, bass, synth keys, a lead rap and a hook from CHIMERA, with an angelic bridge before Plumber Time. Each player is a live anatomical plate.",
+      "image": "/og/cant-flush-this.jpg",
+      "imageAlt": "The band mid-chorus in a 3D tiled bathroom of stalls, toilets, a bathtub and a plunger, ringed by anatomical fart plates, with the lyric “(Oh no) Can't flush this!”"
+    }
+  }
+}
