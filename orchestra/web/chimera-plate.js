@@ -10,19 +10,24 @@
   class GuestPlate {
     constructor(canvas, { title = "CHIMERA", subtitle = "SPECIAL GUEST", ranges = null, body = "female", rest = null } = {}) {
       this.c = canvas; this.g = canvas.getContext("2d"); this.title = title; this.subtitle = subtitle;
-      // CHIMERA's own renderer when its engine has loaded (chimera-heads.js + media/chimera.wasm), else our sketch
-      this.head = window.__chimeraMakeHead ? window.__chimeraMakeHead(body, canvas, 640, 360) : null;
+      this.body = body;
       this.lastA = null; this.lastMs = 0;
       // Video render mode: the pose and the eyes come from the frame being drawn, never from earlier frames
       this.fixed = !!window.ORCH_RENDER?.fixedFrame; this.rest = rest;
-      if (this.fixed && this.head) this.fixEyes();
       this.r = ranges; // { key: [lo, hi] } so the motion is shown over each singer's own range
     }
     // value of key k as 0..1 over this singer's range
     n(a, k, d = 0.5) { if (!a || a[k] == null) return d; const r = this.r && this.r[k]; return r && r[1] > r[0] ? clamp((a[k] - r[0]) / (r[1] - r[0]), 0, 1) : d; }
 
+    get needsHead() { return this.head === undefined && !!window.__chimeraMakeHead; }
+
     draw(nowMs, st) {
+      if (this.needsHead) {
+        this.head = window.__chimeraMakeHead(this.body, this.c, 640, 360) || null;
+        if (this.fixed && this.head) this.fixEyes();
+      }
       if (this.head) return this.drawChimera(nowMs, st);
+      if (st?.a) this.lastA = st.a;
       const g = this.g, W = this.c.width, H = this.c.height, s = H / 144;
       const a = st && st.a, lvl = st ? clamp(st.level || 0, 0, 1) : 0;
       const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, BG1); bg.addColorStop(1, BG0);

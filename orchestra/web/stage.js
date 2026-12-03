@@ -818,7 +818,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
       c.glowMat.opacity = 0.2 + c.smooth * 0.8;
       if (!c.group.visible) continue;
       const active = !!(st && st.a && (st.level > 0.02 || (bandCamera && st.syl)));
-      if ((active || c.wasActive || jumped || fixedRender) && (jumped || bandCamera || RTS.on || nowMs - c.lastDrawMs >= 40)) {
+      if ((active || c.wasActive || jumped || fixedRender || c.plate.needsHead) && (jumped || bandCamera || RTS.on || nowMs - c.lastDrawMs >= 40)) {
         c.plate.draw(nowMs, fixedRender ? st : active ? st : null); c.texture.needsUpdate = true; c.lastDrawMs = nowMs; c.wasActive = active;
       }
     }
