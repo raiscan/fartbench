@@ -87,7 +87,7 @@ export function performerScore(meta, id, opts = {}) {
   for (const t of onsets) { left = t - prev < 0.2 ? !left : false; (left ? L : R).push(t); prev = t; }
   const barLen = 240 / meta.bpm, origin = meta.barOrigin ?? { bar: 39, time: meta.bar39Time ?? 0 };
   const downbeats = meta.downbeats?.length ? meta.downbeats : Array.from({ length: Math.ceil(meta.duration / barLen) + 2 }, (_, k) => (origin.time % barLen) + k * barLen);
-  const score = { id, onsets, right: R, left: L, downbeats, sections: meta.sections ?? [], duration: meta.duration, seed: hash(id), reduced: !!opts.reduced };
+  const score = { id, onsets, right: R, left: L, downbeats, sections: meta.sections ?? [], duration: meta.duration, seed: hash(id), reduced: !!opts.reduced, cross: opts.cross ?? null };
   score.cues = leadCues(score);
   score.walks = walkCues(score);
   return score;
@@ -114,8 +114,13 @@ function leadCues(score) {
   for (const s of score.sections) {
     for (let k = Math.max(0, lastAt(d, s.start + 0.05)), c = 0; k + 1 < d.length && d[k] < s.end - 0.05; k++, c++) {
       let kind = null;
-      if (score.id === "solo") { if (s.name === "Guitar Solo") kind = ["swagger", "duck", "droop", "swagger", "knee"][c % 5]; }
-      else if (s.name === "Intro") kind = c < 4 ? "droop" : c >= 8 && c < 11 ? "duck" : null;
+      if (score.id === "solo") {
+        if (s.name !== "Guitar Solo") continue;
+        // with somewhere to go (score.cross), the solo opens with a duckwalk across the stage and back: one cue of four bars
+        if (score.cross && c < 4) { if (c === 0 && k + 4 < d.length) out.push({ kind: "cross", t0: d[k], t1: d[k + 4], bar: k }); continue; }
+        kind = (score.cross ? ["knee", "swagger", "swagger", "droop"] : ["swagger", "duck", "droop", "swagger", "knee"])[(score.cross ? c - 4 : c) % (score.cross ? 4 : 5)];
+      }
+      else if (s.name === "Intro") kind = c >= 8 && c < 11 ? "duck" : null;  // bouncing on the beat from the first bar
       else if (s.name === "Thunder!") kind = [null, "droop", null, "duck"][c % 4];
       else if (s.name.startsWith("Verse")) kind = c % 8 === 3 ? "droop" : null;
       else if (s.name.includes("Chorus")) kind = c % 8 === 2 ? "duck" : null;
@@ -391,10 +396,29 @@ function leadStance(t, d, score, g) {
     if (t < c.t0 - 0.25 || t > c.t1 + 0.25 || !g) continue;
     const w = windowOf(c, t), u = clamp((t - c.t0) / (c.t1 - c.t0), 0, 1), lb = 4 * u, dir = c.bar % 2 ? 1 : -1;
     left -= w;
-    list.push([w, leadMove(c.kind, u, lb, dir)]);
+    list.push([w, c.kind === "cross" ? crossMove(u, score.cross) : leadMove(c.kind, u, lb, dir)]);
   }
   list.push([Math.max(0, left) * here, play], [Math.max(0, left) * (1 - here), rest]);
   return brace(blend(list), d, j, 0.6 + 0.4 * g);
+}
+/** Where the duckwalk across the stage is at u (0..1 over its cue): out along the path in a hop a beat for the first
+ *  half, round on the spot, and back. `cross` is { to, bow } in the figure's own root frame (band.js): the far end, and
+ *  how far the middle bows out towards the audience. Returns the root offset [x, z], the heading (the root's turn,
+ *  degrees) and the hop phase. */
+export function crossAt(u, cross) {
+  const beats = 16 * clamp(u, 0, 1), half = 8, out = beats < half, b = out ? beats : beats - half;
+  const hopped = (Math.floor(Math.min(half - 1e-4, b)) + smooth(fract(Math.min(half - 1e-4, b)))) / half;
+  const s = out ? hopped : 1 - hopped, [tx, tz] = cross.to, [bx, bz] = cross.bow;
+  const x = tx * s + 4 * bx * s * (1 - s), z = tz * s + 4 * bz * s * (1 - s);
+  const dx = tx + 4 * bx * (1 - 2 * s), dz = tz + 4 * bz * (1 - 2 * s);
+  // face the way it goes (the rig faces +x at turn 0); round through the audience side at the far end, over a beat
+  const ahead = Math.atan2(-dz, dx) * 180 / Math.PI, spin = smooth(clamp(beats - (half - 0.5), 0, 1));
+  return { x, z, turn: ahead + 180 * spin, hop: Math.sin(Math.PI * fract(b)) ** 2 * (b >= half ? 0 : 1), b };
+}
+function crossMove(u, cross) {
+  const c = crossAt(u, cross), S = leadMove("duck", 0.5, c.b % 4, 1);
+  Object.assign(S, { rx: c.x, rz: c.z, rt: c.turn, y: -27 + 6 * c.hop });
+  return S;
 }
 function leadMove(kind, u, lb, dir) {
   const tap = 0.5 - 0.5 * wave(lb), sway = Math.sin(Math.PI * lb / 2);

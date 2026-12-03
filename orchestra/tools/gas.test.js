@@ -4,7 +4,7 @@ import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createSampler } from "../web/rig/performer.js";
-import { RANGES, SPECIES, buoyantSpeed, createGas, jetOf, mixOf } from "../web/rig/gas.js";
+import { HAZE, RANGES, SPECIES, buoyantSpeed, createGas, jetOf, mixOf } from "../web/rig/gas.js";
 
 const WEB = join(import.meta.dir, "../web");
 const json = (f) => JSON.parse(readFileSync(join(WEB, f), "utf8"));
@@ -26,8 +26,8 @@ const sampler = createSampler(meta, json("media/thunderstruck/traces.json"), new
 const member = (id) => meta.roster.find((m) => m.id === id);
 const pose = (t) => ({ pos: [0.2 * Math.sin(t), 0.8, 0.1 * Math.cos(2 * t)], dir: [0, -0.4, 0.9] });
 const stage = (opts = {}, ids = meta.roster.map((m) => m.id)) => {
-  const gas = createGas(THREE, opts);
-  ids.forEach((id) => gas.addEmitter({ id, member: member(id), song: "thunderstruck", at: pose, flow: (t) => sampler.state(id, t).flow, level: (t) => sampler.state(id, t).level, jet: (t) => sampler.state(id, t), floorY: 0, scale: 1.08, bath: id === "cym" ? { waterY: 1.05 } : null }));
+  const gas = createGas(THREE, { duration: meta.duration, ...opts });
+  ids.forEach((id, i) => gas.addEmitter({ id, member: member(id), song: "thunderstruck", at: pose, flow: (t) => sampler.state(id, t).flow, level: (t) => sampler.state(id, t).level, jet: (t) => sampler.state(id, t), floorY: 0, scale: 1.08, bath: id === "cym" ? { waterY: 1.05 } : null, feet: [i - 6, -2] }));
   return gas;
 };
 const draw = (gas, t) => { gas.update(camera, t); return [...gas.puffs()]; };
@@ -121,4 +121,63 @@ test("a note's jet follows its own pressure and aperture", () => {
   expect(wide.cone).toBeGreaterThan(pinched.cone * 2);
   expect(wide.open).toBeGreaterThan(pinched.open);
   for (const j of [soft, loud, pinched, wide, jetOf(NaN, -1)]) for (const v of Object.values(j)) expect(Number.isFinite(v)).toBe(true);
+});
+
+// ------------------------------------------------------------------ what lingers
+const hazeOf = (gas, t) => { const h = gas.haze(t); return JSON.parse(JSON.stringify(h)); };
+
+test("the pools and the haze at t are the same cold, played into, and after seeking back", () => {
+  for (const quality of ["full", "lite"]) {
+    const cold = (t) => { const g = stage({ quality }); return [draw(g, t), hazeOf(g, t), g.pooled]; };
+    const want = [30, 130, 255, 285].map(cold);
+    expect(want[2][2]).toBeGreaterThan(0);
+    const played = stage({ quality });
+    for (let t = 0; t <= 285.001; t += 0.25) played.update(camera, t);
+    for (const [i, t] of [285, 255, 130, 30].entries()) {
+      const [p, h, n] = want[3 - i];
+      expect(draw(played, t)).toEqual(p); expect(hazeOf(played, t)).toEqual(h); expect(played.pooled).toBe(n);
+    }
+    // the haze asked without a frame drawn first
+    expect(hazeOf(stage({ quality }), 255)).toEqual(want[2][1]);
+  }
+});
+
+test("the haze only thickens: from the dark fog at the start to a coloured one by the outro", () => {
+  const gas = stage();
+  let last = -1, lastD = 0;
+  for (let t = -1; t <= meta.duration + 5; t += 0.5) {
+    const h = gas.haze(t);
+    expect(h.amount).toBeGreaterThanOrEqual(last); expect(h.density).toBeGreaterThanOrEqual(lastD);
+    for (const c of [...h.color, ...h.tint]) expect(Number.isFinite(c)).toBe(true);
+    last = h.amount; lastD = h.density;
+  }
+  const start = hazeOf(gas, 0), end = hazeOf(gas, meta.duration);
+  expect(start.density).toBeCloseTo(HAZE.density, 6);
+  start.color.forEach((c, i) => expect(c).toBeCloseTo(HAZE.base[i], 6));
+  expect(end.amount).toBeGreaterThan(0.6);
+  expect(end.density).toBeLessThanOrEqual(HAZE.top);
+  expect(Math.max(...end.color) - Math.min(...end.color)).toBeGreaterThan(0.02);   // a colour, not grey
+  // reduced motion: thinner
+  let reduced = true; const calm = stage({ reduced: () => reduced }); calm.update(camera, 255);
+  expect(calm.haze(255).amount).toBeLessThan(gas.haze(255).amount);
+});
+
+test("a pool grows with what its player has let out and stops growing; lite draws fewer of them", () => {
+  const one = (quality, flow) => { const g = createGas(THREE, { quality, duration: 300 }); g.addEmitter({ id: "bd", member: member("bd"), song: "thunderstruck", at: pose, flow, level: () => 0, feet: [0, 0], floorY: 0.5 }); return g; };
+  const steady = one("full", (t) => (t > 1 ? 1 : 0));
+  const size = (t) => { const p = draw(steady, t); let r = 0; for (let i = 0; i < p.length; i += steady.stride) if (p[i + 12] < 0.7 && Math.hypot(p[i], p[i + 2]) < 0.01) r = p[i + 3]; return r; };
+  expect(draw(steady, 0.5).length).toBe(0);
+  expect(size(60)).toBeGreaterThan(size(10));
+  expect(size(280)).toBeLessThan(1.75);                 // saturated: it never buries anyone
+  expect(size(280) - size(200)).toBeLessThan(0.2 * size(280));
+  // long after a burst only the pool is left: lying on the floor, low and flat
+  const burst = one("full", (t) => (t > 1 && t < 20 ? 1.5 : 0)), p = draw(burst, 200);
+  expect(burst.pooled).toBe(p.length / burst.stride);
+  expect(burst.pooled).toBeGreaterThan(0);
+  for (let i = 0; i < p.length; i += burst.stride) { expect(p[i + 1]).toBeGreaterThan(0.5); expect(p[i + 1]).toBeLessThan(0.75); expect(p[i + 12]).toBeLessThan(0.7); expect(p[i + 14]).toBe(0.5); }
+  const full = stage(), lite = stage({ quality: "lite" });
+  full.update(camera, 255); lite.update(camera, 255);
+  expect(lite.pooled).toBeGreaterThan(0);
+  expect(lite.pooled).toBeLessThan(full.pooled);
+  expect(lite.count).toBeLessThan(full.count);
 });

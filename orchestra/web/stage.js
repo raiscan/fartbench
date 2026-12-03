@@ -2,7 +2,7 @@
 // Pinned CDN import per brief; manages 24 live Fig. 2 member cards with frustum-culled ~20 fps updates.
 
 import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js";
-import { GUEST_SEATS, getLayout } from "./layout.js";
+import { ARC_Z, GUEST_SEATS, getLayout } from "./layout.js";
 
 const SECTION_COLORS = {
   choir: "#ff8fc8",
@@ -37,6 +37,42 @@ const TEX_H = 144 * CTS;
 
 function clamp(x, a, b) {
   return x < a ? a : x > b ? b : x;
+}
+
+// The scaffolding ringing a rock stage (layout.scaffold): for each walkway, a steel-mesh deck on an arc about the
+// stage's centre, truss posts at its inner and outer edges down to the floor, a hand rail, and cross-braces between
+// the posts. Three draw calls a walkway at most: the deck, one instanced mesh for all posts, one line set.
+function makeScaffold(levels) {
+  const group = new THREE.Group(), steel = new THREE.MeshStandardMaterial({ color: 0x55636e, roughness: 0.35, metalness: 0.75 });
+  const deckMat = new THREE.MeshStandardMaterial({ color: 0x18232c, roughness: 0.6, metalness: 0.55, emissive: 0x0b1820, emissiveIntensity: 0.6 });
+  const lines = [], posts = [], STEP = 12, RAIL = 1.05, deg = Math.PI / 180;
+  const p = (r, a, y) => new THREE.Vector3(r * Math.sin(a * deg), y, ARC_Z - r * Math.cos(a * deg));
+  for (const L of levels) {
+    const ri = L.r - L.w / 2, ro = L.r + L.w / 2, shape = new THREE.Shape();
+    shape.absarc(0, 0, ro, (90 - L.a1) * deg, (90 - L.a0) * deg, false);
+    shape.absarc(0, 0, ri, (90 - L.a0) * deg, (90 - L.a1) * deg, true);
+    const deck = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.1, bevelEnabled: false, curveSegments: 40 }).rotateX(-Math.PI / 2), deckMat);
+    deck.position.set(0, L.y - 0.1, ARC_Z);
+    group.add(deck);
+    const n = Math.round((L.a1 - L.a0) / STEP);
+    for (let k = 0; k <= n; k++) {
+      const a = L.a0 + ((L.a1 - L.a0) * k) / n;
+      for (const r of [ri, ro]) {
+        posts.push([p(r, a, 0), L.y + RAIL]);
+        if (k < n) {
+          const b = L.a0 + ((L.a1 - L.a0) * (k + 1)) / n;
+          lines.push(p(r, a, L.y + RAIL), p(r, b, L.y + RAIL), p(r, a, L.y + RAIL / 2), p(r, b, L.y + RAIL / 2));           // rails
+          if (r === ro || L.y > 3) lines.push(p(r, a, 0), p(r, b, L.y - 0.1), p(r, b, 0), p(r, a, L.y - 0.1));              // cross-braces
+        }
+      }
+      lines.push(p(ri, a, L.y - 0.1), p(ro, a, L.y - 0.1));                                                                    // deck joists
+    }
+  }
+  const post = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 1, 0.07), steel, posts.length), m = new THREE.Matrix4();
+  posts.forEach(([at, h], i) => post.setMatrixAt(i, m.compose(new THREE.Vector3(at.x, h / 2, at.z), new THREE.Quaternion(), new THREE.Vector3(1, h, 1))));
+  group.add(post);
+  group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lines), new THREE.LineBasicMaterial({ color: 0x7d8f9c, transparent: true, opacity: 0.55 })));
+  return group;
 }
 
 function makeRiserArc(innerR, outerR, height, yBase, segments = 48) {
@@ -127,6 +163,8 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
   const tier2 = new THREE.Mesh(makeRiserArc(7.2, 10.6, 1.6, 0.0), riserMat2);
   const tier3 = new THREE.Mesh(makeRiserArc(10.8, 13.6, 2.82, 0.0), riserMat3);
   stageGroup.add(tier1, tier2, tier3);
+  // a song staged with scaffolding keeps only the floor and the drum riser
+  tier2.visible = tier3.visible = !layout.scaffold;
 
   // Subtle glowing brass/cyan architectural riser lip trims
   const trimSpecs = [
@@ -141,8 +179,11 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
       pts.push(new THREE.Vector3(Math.cos(a) * ts.r, ts.y, 4.6 - Math.sin(a) * ts.r));
     }
     const mat = new THREE.LineBasicMaterial({ color: ts.color, transparent: true, opacity: ts.opacity });
-    stageGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat);
+    line.visible = !layout.scaffold || ts.r < 5;
+    stageGroup.add(line);
   }
+  if (layout.scaffold) stageGroup.add(makeScaffold(layout.scaffold));
 
   // Backdrop vertical organ-pipe / acoustic baffle fins behind the choir loft
   const finGeo = new THREE.BoxGeometry(0.16, 7.2, 0.22);
@@ -374,7 +415,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     const phone = matchMedia("(max-width: 700px)").matches;
     band = await createBand(THREE, scene, {
       ...performance, seating, bath, colours: SECTION_COLORS, fixed: fixedRender, detail: phone ? "lite" : "full",
-      guests, guestSeats, wasmUrl: new URL("media/chimera.wasm", import.meta.url).href,
+      cross: layout.cross, guests, guestSeats, wasmUrl: new URL("media/chimera.wasm", import.meta.url).href,
       dress: clothes.dress, outfitOf: clothes.outfitOf, createGas: gas.createGas, gasQuality: phone ? "lite" : "full",
     });
   })().catch((e) => {
@@ -777,6 +818,9 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
       const size = renderer.domElement.width + "x" + renderer.domElement.height;
       if (size !== bandSize) { bandSize = size; band.resize(lastW, lastH, renderer.getPixelRatio()); }
       band.update({ camera, frustum, t, dt: dtSec, reducedMotion, guestStates });
+      // the lingering gas's haze: the fog (and the room behind it) take the blend of everything let out so far
+      const hz = band.gas?.haze?.(t);
+      if (hz) { scene.fog.color.setRGB(hz.color[0], hz.color[1], hz.color[2]); scene.fog.density = hz.density; scene.background.copy(scene.fog.color); }
     }
     renderer.render(scene, camera);
     return { camCueLabel, updatedCards: updated };

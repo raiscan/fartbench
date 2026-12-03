@@ -33,10 +33,14 @@ export async function createBand(THREE, scene, opts) {
     const worn = wearValve(THREE, rig, view, valve);
     valve.setLook({ shell: 0, gas: opts.createGas ? 0.5 : 1 });
     const outfit = opts.outfitOf?.(song, member.id) ?? null, clothes = outfit && opts.dress ? opts.dress(THREE, rig, view, outfit, { head: "blank" }) : null;
-    const scores = [false, true].map((reduced) => performerScore(meta, member.id, { reduced }));
+    // a walk across the stage (layout.cross, world metres) in the figure's own root frame: unturned, unscaled
+    const walk = opts.cross?.[member.id], r = group.rotation.y, u = UNIT * (seat.scale ?? 1);
+    const local = (v) => [(v[0] * Math.cos(r) - v[1] * Math.sin(r)) / u, (v[0] * Math.sin(r) + v[1] * Math.cos(r)) / u];
+    const cross = walk ? { to: local(walk.to), bow: local(walk.bow) } : null;
+    const scores = [false, true].map((reduced) => performerScore(meta, member.id, { reduced, cross }));
     const tub = role === "bath" ? createTub(THREE, { accent }) : null;
     if (tub) root.add(tub.group);
-    const k = UNIT * (seat.scale ?? 1), f = { member, seat, role, rig, view, group, root, valve, worn, clothes, scores, tub, k, sphere: new THREE.Sphere(new THREE.Vector3(seat.x, seat.y + 0.85 * (seat.scale ?? 1), seat.z), 1.7 * (seat.scale ?? 1)), last: NaN };
+    const k = UNIT * (seat.scale ?? 1), f = { member, seat, role, rig, view, group, root, valve, worn, clothes, scores, tub, k, sphere: new THREE.Sphere(new THREE.Vector3(seat.x, seat.y + 0.85 * (seat.scale ?? 1), seat.z), 1.7 * (seat.scale ?? 1) + (walk ? Math.hypot(...walk.to) + Math.hypot(...walk.bow) : 0)), last: NaN };
     // where the gas leaves, in the hips bone's frame: constant, so a past outlet needs no skinning
     rig.pose(pose({})); worn.mount.updateMatrix();
     const hips = rig.bone("hips");
@@ -75,11 +79,11 @@ export async function createBand(THREE, scene, opts) {
 
   let reduced = false, gas = null;
   if (opts.createGas) {
-    gas = opts.createGas(THREE, { quality: opts.gasQuality ?? "full", reduced: () => reduced });
+    gas = opts.createGas(THREE, { quality: opts.gasQuality ?? "full", reduced: () => reduced, duration: meta.duration });
     scene.add(gas.group);
     const a = new THREE.Vector3(), b = new THREE.Vector3();
     for (const f of figures) gas.addEmitter({
-      id: f.member.id, member: f.member, song, scale: f.seat.scale ?? 1, floorY: f.seat.y,
+      id: f.member.id, member: f.member, song, scale: f.seat.scale ?? 1, floorY: f.seat.y, feet: [f.seat.x, f.seat.z],   // where what lingers pools
       at: (t) => { outletAt(f, t, reduced, a, b); return { pos: a.toArray(), dir: b.toArray() }; },
       flow: (t) => sampler.state(f.member.id, t).flow, level: (t) => sampler.state(f.member.id, t).level,
       jet: (t) => sampler.state(f.member.id, t),  // its pressure and aperture: the jet the note leaves with

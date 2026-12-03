@@ -4,10 +4,15 @@
 //   gas.addEmitter({ id, member, song, at: (t) => ({ pos, dir }), flow: (t) => litresPerSecond, level: (t) => 0..1,
 //                    bath: { waterY }, floorY, scale });
 //   gas.update(camera, t);                              // each frame; renderer.render after
+//   const h = gas.haze(t);                              // the room's haze at t: { amount, color (linear), density }
 //
 // A frame is a pure function of t: puff k of an emitter leaves at the lattice time k·dt, and everything about it later is
 // closed form in its age. `at` is asked once and `flow` three times per lattice time (kept in a ring, so seeking only refills it).
 // Each puff is an ellipsoid of noise raymarched on its own quad, lit from above, sorted back to front in one draw.
+//
+// What lingers: a share of what each player has let out so far pools around their feet (or on the bath's water), and all
+// of it together tints the room. Both come from each emitter's running total of flow, a prefix sum over fixed 0.1 s
+// buckets filled in order on demand (a cache of a pure function of t, so a cold seek and a played frame agree).
 //
 // What is real: the composition ranges, molar masses, and the density ratio that sets which way and how hard a plume goes.
 // What is staged: the false colours (these gases are colourless), the plumes' sizes and lives.
@@ -212,9 +217,13 @@ void main() {
 }`;
 
 const QUALITY = {
-  full: { dt: 0.085, steps: 6, max: 560, bubbles: 3, life: 1 },
-  lite: { dt: 0.14, steps: 3, max: 240, bubbles: 2, life: 0.75 },
+  full: { dt: 0.085, steps: 6, max: 560, bubbles: 3, life: 1, pool: 3 },
+  lite: { dt: 0.14, steps: 3, max: 240, bubbles: 2, life: 0.75, pool: 1 },
 };
+const BUCKET = 0.1;                      // s: the running totals' step
+const RECENT = 40;                       // s: how long a pool remembers a burst beyond its permanent share
+/** the room's fog with nothing let out (stage.js's FogExp2(0x05090d, 0.019), linear) and how far the haze takes it */
+export const HAZE = { base: [0.0015, 0.0027, 0.004], density: 0.019, top: 0.041, glow: 0.14, full: 420 };
 /** plumes for a stage of players; `reduced` (prefers-reduced-motion; a value or a function): slower, thinner, no flashes */
 /**
  * The jet a note leaves with, from the valve's own state at that instant (the Fig. 2 trace):
@@ -230,7 +239,7 @@ export function jetOf(pressure, aperture) {
   const open = clamp(Math.sqrt(Math.max(0, +aperture || 0) / 0.8), 0.35, 2.2);
   return { speed, open, cone: 0.08 + 0.15 * open };
 }
-export function createGas(THREE, { quality = "full", reduced: wantsReduced = false } = {}) {
+export function createGas(THREE, { quality = "full", reduced: wantsReduced = false, duration = 0 } = {}) {
   let reduced = typeof wantsReduced === "function" ? !!wantsReduced() : !!wantsReduced, gain = 1;
   const Q = QUALITY[quality] ?? QUALITY.full, dt = Q.dt, emitters = [];
   const group = new THREE.Group();
@@ -260,7 +269,10 @@ export function createGas(THREE, { quality = "full", reduced: wantsReduced = fal
   });
   const mesh = new THREE.Mesh(geo, mat);
   mesh.frustumCulled = false; mesh.renderOrder = 6; mesh.raycast = () => {};
-  mesh.onBeforeRender = (_, scene) => { U.uFogDensity.value = scene.fog?.isFogExp2 ? scene.fog.density : 0; };
+  mesh.onBeforeRender = (_, scene) => {
+    U.uFogDensity.value = scene.fog?.isFogExp2 ? scene.fog.density : 0;
+    if (scene.fog) U.uFogColor.value.set(scene.fog.color.r, scene.fog.color.g, scene.fog.color.b);   // the haze's colour
+  };
   group.add(mesh);
 
   let count = 0;
@@ -349,25 +361,94 @@ export function createGas(THREE, { quality = "full", reduced: wantsReduced = fal
       put(e, x, y, z, r * (under > 0 ? 1.2 - 0.2 * flat : 1), dx / e1len(dx, dy, dz), dy / e1len(dx, dy, dz), dz / e1len(dx, dy, dz), stretch, 1.15 * L.dense * fade, flat, h1 + e.seed, floor, lit, 0, u, L.rough, vapour * (1 - u));
     }
   }
+  // the running totals: cum[j] litres let out by j·BUCKET, rec[j] the same forgetting over RECENT s
+  const KEEP = Math.exp(-BUCKET / RECENT);
+  function fill(e, j) {
+    if (j >= e.cum.length) {
+      const n = Math.max(j + 1, 2 * e.cum.length), c = new Float64Array(n), r = new Float64Array(n);
+      c.set(e.cum); r.set(e.rec); e.cum = c; e.rec = r;
+    }
+    for (let i = e.filled; i < j; i++) {
+      const f = Math.max(0, +e.flow((i + 0.5) * BUCKET) || 0) * BUCKET;
+      e.cum[i + 1] = e.cum[i] + f; e.rec[i + 1] = e.rec[i] * KEEP + f;
+    }
+    if (j > e.filled) e.filled = j;
+  }
+  /** litres e has let out by t (e.C), and its recent share (e.R) */
+  function total(e, t) {
+    const x = clamp(t, 0, duration > 0 ? duration : Infinity) / BUCKET, j = Math.floor(x), u = x - j;
+    if (!(x > 0)) { e.C = 0; e.R = 0; return; }
+    fill(e, j + 1);
+    e.C = e.cum[j] + u * (e.cum[j + 1] - e.cum[j]);
+    e.R = e.rec[j] + u * (e.rec[j + 1] - e.rec[j]);
+    if (duration > 0 && t > duration) e.R *= Math.exp(-(t - duration) / RECENT);
+  }
+  let pooled = 0;
+  /** what has settled round e's feet: a few big flat puffs, wider and thicker as it has let out more, never past its knees */
+  function pool(e, t) {
+    if (!e.feet) return;
+    const A = e.share * e.C, s1 = 1 - Math.exp(-A / 30), s2 = 1 - Math.exp(-e.share * e.R / 6), p = 0.7 * s1 + 0.3 * s2;
+    if (p < 0.02) return;
+    const S = e.scale, wet = e.waterY !== null, floor = wet ? e.waterY : e.floorY;
+    const breathe = 1 + (reduced ? 0.015 : 0.05) * Math.sin(0.55 * t + 6.28 * e.seed) + (reduced ? 0 : 0.025 * Math.sin(1.31 * t + 3.1 * e.seed));
+    let r = S * (0.35 + 1.0 * s1 + 0.2 * s2) * breathe;
+    if (wet) r = Math.min(r, 0.42 * S);
+    const h = S * (0.07 + 0.16 * s1 + 0.04 * s2) * (e.lift < 0 ? 1 : 0.75), q = clamp(h / r, 0.12, 0.6);
+    const a = (reduced ? 0.8 : 1) * (0.22 + 0.65 * p) * e.look.dense, lift = e.lift < 0 ? 0 : 0.04 * S;
+    for (let i = 0; i < Q.pool; i++) {
+      // the first in the middle; the others lobes, drifting slowly round it as it grows
+      const lobe = i > 0, ang = 6.28 * (e.seed + i / Q.pool) + (reduced ? 0 : 0.015 * t), d = lobe ? 0.62 * r * (0.4 + 0.6 * s1) : 0;
+      const rr = lobe ? r * (0.5 + 0.15 * hash2(i, e.salt + 11)) : r, aa = lobe ? a * 0.8 * s1 : a;
+      const x = e.feet[0] + d * Math.cos(ang), z = e.feet[1] + d * Math.sin(ang), y = floor + lift + 0.45 * rr * q;
+      const before = count;
+      put(e, x, y, z, rr, 0, 1, 0, 1, aa, rr === r ? q : clamp(h / rr, 0.12, 0.6), e.seed + 0.37 * i, floor, 0, 0, 0.35, e.look.rough, wet ? 0.55 : 0);
+      pooled += count - before;
+    }
+  }
+  const hz = { amount: 0, tint: [0, 0, 0], color: [0, 0, 0], density: HAZE.density };
+  /** the room at t: an output-weighted blend of every mixture let out so far, thicker with the song's progress and the
+   *  total (both never fall, so neither does the haze's amount or density) */
+  function haze(t) {
+    let sum = 0, r = 0, g = 0, b = 0;
+    for (let i = 0; i < emitters.length; i++) {
+      const e = emitters[i]; total(e, t);
+      const c = e.mix.color; sum += e.C; r += e.C * c[0]; g += e.C * c[1]; b += e.C * c[2];
+    }
+    const done = duration > 0 ? clamp(t / duration, 0, 1) : 0, gas = 1 - Math.exp(-sum / HAZE.full);
+    const amount = (reduced ? 0.6 : 1) * Math.pow(done, 1.25) * (0.35 + 0.65 * gas);
+    if (sum > 1e-6) { r /= sum; g /= sum; b /= sum; } else { r = g = b = 0.5; }
+    // keep it a colour: away from its own grey, as mixOf does
+    const grey = (r + g + b) / 3;
+    hz.tint[0] = clamp(grey + 2.2 * (r - grey), 0.02, 1); hz.tint[1] = clamp(grey + 2.2 * (g - grey), 0.02, 1); hz.tint[2] = clamp(grey + 2.2 * (b - grey), 0.02, 1);
+    for (let i = 0; i < 3; i++) hz.color[i] = HAZE.base[i] + (HAZE.glow * hz.tint[i] - HAZE.base[i]) * amount;
+    hz.amount = amount;
+    hz.density = HAZE.density + (HAZE.top - HAZE.density) * amount;
+    return hz;
+  }
   return {
     group,
-    addEmitter({ id, member, song, at, outlet, flow, level, jet, bath, floorY = 0, scale = 1 }) {
+    addEmitter({ id, member, song, at, outlet, flow, level, jet, bath, floorY = 0, scale = 1, feet = null }) {
       const pose = at ?? outlet?.at ?? ((t) => { const o = outlet(t); return o.at ? o.at(t) : o; });
       const mix = mixOf(member, song), life = mix.look.life * Q.life, seed = hash(`${song}/${id}`), span = 1.15 * life + (bath ? 1.6 : 0), n = Math.ceil(span / dt) + 4;
       const e = {
         id, mix, look: mix.look, at: pose, flow, jet, level: level ?? (() => 0), waterY: bath ? bath.waterY : null, floorY, scale, life, span, n, seed, salt: (seed * 1e6) | 0,
+        feet: feet ? [feet[0], feet[1]] : null, cum: new Float64Array(duration > 0 ? Math.ceil(duration / BUCKET) + 2 : 1024), rec: null, filled: 0, C: 0, R: 0,
         lift: buoyantSpeed(mix.density), keys: new Float64Array(n).fill(NaN), q: new Float32Array(n), lv: new Float32Array(n), sp: new Float32Array(n), op: new Float32Array(n), pos: new Float32Array(3 * n), dir: new Float32Array(3 * n),
       };
+      e.rec = new Float64Array(e.cum.length);
+      e.share = e.lift < 0 ? 1 : 0.45;           // heavy gas stays down; most of a light one goes up into the room
       emitters.push(e);
-      return { id, mix, set({ floorY, bath, scale } = {}) { if (floorY !== undefined) e.floorY = floorY; if (bath !== undefined) e.waterY = bath ? bath.waterY : null; if (scale !== undefined) e.scale = scale; }, invalidate() { e.keys.fill(NaN); } };
+      return { id, mix, set({ floorY, bath, scale, feet } = {}) { if (feet !== undefined) e.feet = feet ? [feet[0], feet[1]] : null; if (floorY !== undefined) e.floorY = floorY; if (bath !== undefined) e.waterY = bath ? bath.waterY : null; if (scale !== undefined) e.scale = scale; }, invalidate() { e.keys.fill(NaN); } };
     },
     /** the gas at t, seen from the camera */
     update(camera, t) {
       const want = typeof wantsReduced === "function" ? !!wantsReduced() : !!wantsReduced;
       if (want !== reduced) { reduced = want; for (const e of emitters) e.keys.fill(NaN); }   // the poses differ too
       U.uGain.value = gain * (reduced ? 0.6 : 1);
-      count = 0;
+      count = 0; pooled = 0;
       U.uTime.value = t;
+      // the pools first, so a crowded frame drops fresh puffs rather than them
+      for (let i = 0; i < emitters.length; i++) { total(emitters[i], t); pool(emitters[i], t); }
       for (let i = 0; i < emitters.length; i++) build(emitters[i], t);
       const m = camera.matrixWorldInverse.elements;
       for (let i = 0; i < count; i++) { const o = i * STRIDE; depth[i] = m[2] * rows[o] + m[6] * rows[o + 1] + m[10] * rows[o + 2]; }
@@ -383,10 +464,13 @@ export function createGas(THREE, { quality = "full", reduced: wantsReduced = fal
     },
     /** nothing here depends on the canvas's size; kept so the caller can treat it like the valve */
     resize() {},
+    haze,
     setLook(l = {}) { if (l.gain !== undefined) gain = l.gain; },
     /** the puffs drawn last, back to front (for tests) */
     puffs() { return buffer.array.slice(0, count * STRIDE); },
     get count() { return count; },
+    /** how many of them were the pools */
+    get pooled() { return pooled; },
     stride: STRIDE,
     dispose() { geo.dispose(); mat.dispose(); noise.dispose(); group.removeFromParent(); emitters.length = 0; },
   };

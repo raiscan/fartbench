@@ -21,7 +21,7 @@ function seatRows(rows) {
   return Object.fromEntries(rows.flatMap((row) => row.ids.map((id, i) => {
     const deg = row.angles ? row.angles[i] : (i - (row.ids.length - 1) / 2) * row.step;
     const a = deg * Math.PI / 180;
-    return [id, { x: row.r * Math.sin(a), y: TIERS[row.tier].h, z: ARC_Z - row.r * Math.cos(a), scale: row.scale, face: -a * (row.turn ?? 1) }]; // turn: how far round to the arc's centre
+    return [id, { x: row.r * Math.sin(a), y: row.y ?? TIERS[row.tier].h, z: ARC_Z - row.r * Math.cos(a), scale: row.scale, face: -a * (row.turn ?? 1) }]; // turn: how far round to the arc's centre
   })));
 }
 export const SEATING = seatRows(ROWS);
@@ -87,35 +87,47 @@ function flushCameraScore(meta) {
   };
 }
 
-// ---------- Thunderstruck: guitars and bass across the floor, drums on the first riser,
-// the vocal valves behind them; CHIMERA's three lead singers side by side downstage, the Gang up in the loft above
-// the valves and the Asides on the left riser. The whole band sits a size up from the orchestra.
+// ---------- Thunderstruck, staged like the record's video: the band on the deck (guitars and bass across the floor,
+// the snare and the bathtub on the drum riser, CHIMERA's three lead singers side by side downstage), and everyone
+// else up in the scaffolding that rings the stage: the riff doubles, the kick and the vocal valves on its lower
+// walkway, the Gang and the Asides on the upper one. The whole band sits a size up from the orchestra.
 const THUNDER_SCALE = 1.08;
+// the scaffold's walkways: arcs about the stage's centre (0, ARC_Z), from `a0` to `a1` degrees, `w` deep
+export const THUNDER_SCAFFOLD = [
+  { r: 8.9, y: 2.4, w: 1.5, a0: -100, a1: 100 },
+  { r: 11.3, y: 4.6, w: 1.5, a0: -100, a1: 100 },
+];
+const [LOW, HIGH] = THUNDER_SCAFFOLD;
 const THUNDER_SEATING = seatRows([
   { tier: 0, r: 3.12, scale: 1.0 * THUNDER_SCALE, turn: 0.35, angles: [-78, -42, 42, 78], ids: ["rhythm", "riff", "solo", "cb"] },
-  { tier: 1, r: 5.75, scale: 1.1 * THUNDER_SCALE, turn: 0.5, angles: [-70, -26, 0, 26, 70], ids: ["riff2", "cym", "bd", "snare", "riff3"] },
-  { tier: 2, r: 8.7, scale: 1.12 * THUNDER_SCALE, angles: [-30, -10, 10, 30], ids: ["alto", "ten", "rasp", "sop"] },
+  { tier: 1, r: 5.75, scale: 1.1 * THUNDER_SCALE, turn: 0.5, angles: [-20, 20], ids: ["snare", "cym"] },
+  { tier: 0, y: LOW.y, r: LOW.r, scale: 1.12 * THUNDER_SCALE, turn: 0.6, angles: [-84, -56, -28, 0, 28, 56, 84], ids: ["riff2", "alto", "ten", "bd", "rasp", "sop", "riff3"] },
 ]);
+// The record's video has Angus duckwalking across the stage: the solo guitarist's path for it, in metres from his seat
+// (the far end, and how far the middle bows out towards the audience). It passes in front of the riff guitarist and
+// stops short of him, behind the singers. The walk and the camera that follows it both read this.
+const THUNDER_CROSS = { solo: { to: [-3.3, 0.7], bow: [0, 0.6] } };
+const onHigh = (deg) => { const a = (deg * Math.PI) / 180; return { x: HIGH.r * Math.sin(a), y: HIGH.y, z: ARC_Z - HIGH.r * Math.cos(a), face: -a * 0.6 }; };
 const THUNDER_GUEST_SEATS = [
   { x: 0, y: 0, z: 4.5, face: 0 },         // Lead (the rasp)
-  { x: 0, y: 2.82, z: -6.7, face: 0 },       // Gang, on the loft
-  { x: -5.6, y: 1.6, z: -0.2, face: 0.86 },  // Asides, on the left of the second riser
+  onHigh(0),                               // Gang, at the top of the scaffold
+  onHigh(-56),                             // Asides, up on the left
   { x: -1.15, y: 0, z: 4.15, face: 0.1 },   // Body
   { x: 1.15, y: 0, z: 4.15, face: -0.1 },   // Scream
-  // the gang's other four, either side of it along the loft
-  ...[-11.5, 11.5, -23, 23].map((deg) => { const a = (deg * Math.PI) / 180, r = 11.3; return { x: r * Math.sin(a), y: 2.82, z: 4.6 - r * Math.cos(a), face: -a }; }),
+  ...[-14, 14, -28, 28].map(onHigh),       // the gang's other four, either side of it
 ];
 const at = (id, dy = 0.95) => { const s = THUNDER_SEATING[id]; return [s.x, s.y + dy, s.z]; };
-const LEAD = [0, 0.78, 4.1], GANG = [0, 3.6, -6.7], ASIDE = [-5.6, 2.3, -0.2];
+const guestAt = (k, dy) => { const g = THUNDER_GUEST_SEATS[k]; return [g.x, g.y + dy, g.z]; };
+const LEAD = [0, 0.78, 4.1], GANG = guestAt(1, 0.9), ASIDE = guestAt(2, 0.9);
 const THUNDER_SHOTS = {
   wide: { label: "FULL BAND", pos: [0, 4.9, 10.6], look: [0, 1.5, -0.9], fov: 45 },
   riff: { label: "RIFF GUITAR", pos: [-0.6, 2.5, 4.9], look: at("riff"), fov: 36 },
   lead: { label: "LEAD VOCALS · CHIMERA", pos: [0.2, 1.7, 9.5], look: LEAD, fov: 36 },
   rhythm: { label: "RHYTHM GUITAR", pos: [-4.6, 2.0, 6.6], look: at("rhythm"), fov: 34 },
   bass: { label: "BASS", pos: [4.6, 2.0, 6.6], look: at("cb"), fov: 34 },
-  drums: { label: "DRUMS", pos: [0, 3.0, 5.9], look: at("bd", 1.2), fov: 44 },
-  gang: { label: "THUNDER! · GANG", pos: [0, 4.7, 0.6], look: GANG, fov: 52 }, // over the drums to the loft
-  aside: { label: "ASIDES · CHIMERA", pos: [-1.6, 2.8, 3.3], look: ASIDE, fov: 36 },
+  drums: { label: "DRUMS", pos: [0, 3.0, 5.9], look: at("snare", 1.0), fov: 44 },
+  gang: { label: "THUNDER! · GANG", pos: [0, 4.4, 2.2], look: GANG, fov: 54 }, // over the drums, up to the top of the scaffold
+  aside: { label: "ASIDES · CHIMERA", pos: [-2.8, 4.2, 3.4], look: ASIDE, fov: 38 },
   crane: { label: "THUNDERSTRUCK", pos: [0, 7.6, 9.6], look: [0, 1.4, -1.6], fov: 50 },
   pods: { label: "FROM THE PODS", pos: [8.6, 7.4, 11.6], look: [0, 1.5, -1.4], fov: 44 },
   neck: { label: "SEAT CAM" },
@@ -123,6 +135,7 @@ const THUNDER_SHOTS = {
   floor: { label: "GLASS FLOOR" },
   fly: { label: "FLY ON THE CHEEK" },
   solo: { label: "GUITAR SOLO", pos: [2.6, 1.6, 5.2], look: at("solo"), fov: 34 },
+  duck: { label: "DUCKWALK" },
   outro: { label: "CURTAIN CALL", pos: [0, 4.2, 9.4], look: [0, 1.6, -0.9], fov: 46 },
 };
 // Bar lines from the drum stem's downbeats (the studio tempo drifts), else the form's tempo.
@@ -192,7 +205,7 @@ function thunderCamera(t, section, score, phone, reducedMotion) {
   else if (name === "Thunder!") id = pick(["gang", "stick", "gang", "neck", "gang", "fly", "gang", "floor"]);
   else if (name.startsWith("Verse")) id = pick(["lead", "rhythm", "lead", "neck", "lead", "fly"]);
   else if (name === "Bridge") id = "lead";
-  else if (name === "Guitar Solo") id = pick(["solo", "fly", "neck"]);
+  else if (name === "Guitar Solo") id = k === 0 ? "duck" : pick(["solo", "fly", "neck"]);  // the duckwalk takes its first four bars
   else if (name === "It's Alright") id = pick(["stick", "pods", "bass", "rhythm"]);
   else if (name === "Outro") id = "outro";
   else id = pick(["crane", "lead", "floor", "lead", "pods", "lead", "stick", "lead"]); // the choruses
@@ -207,6 +220,12 @@ function thunderCamera(t, section, score, phone, reducedMotion) {
     const u = reducedMotion ? 1 : ease(Math.min(1, elapsed / length));
     pos = mix([-5.2, 3.6, 11.5], [-0.7, 1.9, 4.0], u); // ends in front of the lead singers
     fov = 40 - 6 * u;
+  } else if (id === "duck") {
+    // high over the singers at the lip of the stage, panning along with the duckwalk (performer.js crossAt: out in eight hops, back in eight)
+    const u = reducedMotion ? 0 : Math.min(1, ((count % HOLD) + into) / HOLD), s = u < 0.5 ? 2 * u : 2 - 2 * u;
+    const { to, bow } = THUNDER_CROSS.solo, [sx, sy, sz] = at("solo", 0.75);
+    const x = sx + to[0] * s + 4 * bow[0] * s * (1 - s), z = sz + to[1] * s + 4 * bow[1] * s * (1 - s);
+    pos = [0.6 * x, 4.3, z + 4.6]; look = [x, sy - 0.3, z]; fov = 42; drift = 0;  // over the singers' heads, downstage of him
   } else if (id === "solo") {
     // The solo sweeps round the front of the lead guitar's card, from the stage's centre line out to
     // its right, rising and falling once over the section.
@@ -246,6 +265,6 @@ export const BATH = ["cl", "cym", "vc", "vla", "picc"];
 
 export function getLayout(id) {
   if (id === "cant-flush-this") return { seating: FLUSH_SEATING, bath: ["cb"], camera: "band", guestSeats: FLUSH_GUEST_SEATS, shot: flushCamera, cameraScore: flushCameraScore };
-  if (id === "thunderstruck") return { seating: THUNDER_SEATING, bath: ["cym"], performers: true, camera: "band", guestSeats: THUNDER_GUEST_SEATS, shot: thunderCamera, cameraScore: thunderCameraScore };
+  if (id === "thunderstruck") return { scaffold: THUNDER_SCAFFOLD, cross: THUNDER_CROSS, seating: THUNDER_SEATING, bath: ["cym"], performers: true, camera: "band", guestSeats: THUNDER_GUEST_SEATS, shot: thunderCamera, cameraScore: thunderCameraScore };
   return { seating: SEATING, bath: BATH, camera: "orchestra" };
 }
