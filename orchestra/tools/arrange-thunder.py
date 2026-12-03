@@ -502,7 +502,7 @@ def arrange_rhythm_guitar(data, beats, downbeats, duration):
 # two-bar figure, "baaah, bum. baah baah bum": the user's two takes tapped on web/local/stroke-tap.html, reconciled
 # (their starts agreed to a sixteenth; the lengths are their middle, each "bum" short).
 # (bar of the two, sixteenth, length in sixteenths, chord)
-STROKES = [(0, 0, 5, "B5"), (0, 7, 2, "E5"), (1, 1, 2, "B5"), (1, 4, 1, "A5"), (1, 8, 2, "E5")]
+STROKES = [(0, 0, 5, "B5"), (0, 7, 2, "E5"), (1, 1, 2, "B5"), (1, 4, 2, "A5"), (1, 8, 2, "E5")]
 STROKE_BARS = (52, 60)
 
 
