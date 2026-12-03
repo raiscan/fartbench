@@ -1044,6 +1044,7 @@ fetch("version.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null
 <script type="module">
 import { DEFAULT_SONG, SONGS, getSong } from "./songs.js";
 import { getLayout } from "./layout.js";
+import { CHIMERA_WASM_URL } from "./chimera-wasm.js";
 
 const RENDER = window.ORCH_RENDER.on, TS = window.ORCH_RENDER.ts;
 const SECTION_COLORS = {
@@ -1152,7 +1153,7 @@ async function loadGuests() {
 async function loadGuestHeads() {
   try {
     const { loadHeads } = await import("./chimera-heads.js");
-    window.__chimeraMakeHead = await loadHeads("media/chimera.wasm");
+    window.__chimeraMakeHead = await loadHeads(CHIMERA_WASM_URL);
   } catch (e) {
     console.warn("CHIMERA heads unavailable:", e);
   }

@@ -6,6 +6,7 @@ import { plugin } from "bun";
 import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { CHIMERA_WASM_URL } from "../web/chimera-wasm.js";
 
 const URL_OF_THREE = "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js";
 const copy = process.env.THREE_MODULE ?? join(tmpdir(), "three-0.160.0.module.min.js");
@@ -95,7 +96,7 @@ test("the lead stamps on the beat and throws the head back on the long notes", (
 });
 
 test("the worn head: one mesh for a body's singers, a hat's box, and lines that depend on the frame alone", async () => {
-  const make = await S.loadSingers(`file://${join(WEB, "media/chimera.wasm")}`);
+  const make = await S.loadSingers(CHIMERA_WASM_URL);
   const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 1000);
   cam.position.set(150, 90, 60);
   cam.lookAt(0, 80, 0);

@@ -1,0 +1,2 @@
+# Compatibility for older renderer URLs. A new engine can change this target.
+/media/chimera.wasm /media/chimera/4891854d995f241a/chimera.wasm.bin 302

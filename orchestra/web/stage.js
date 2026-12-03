@@ -3,6 +3,7 @@
 
 import * as THREE from "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js";
 import { ARC_Z, GUEST_SEATS, getLayout } from "./layout.js";
+import { CHIMERA_WASM_URL } from "./chimera-wasm.js";
 
 const SECTION_COLORS = {
   choir: "#ff8fc8",
@@ -422,7 +423,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     const [{ createBand }, clothes, gas] = await Promise.all([import("./rig/band.js"), optional("./rig/clothes.js"), optional("./rig/gas.js")]);
     band = await createBand(THREE, scene, {
       ...performance, seating, bath, colours: SECTION_COLORS, fixed: fixedRender, detail: phone ? "lite" : "full",
-      cross: layout.cross, roam: layout.roam, instrument: layout.instrument, guests, guestSeats, wasmUrl: new URL("media/chimera.wasm", import.meta.url).href,
+      cross: layout.cross, roam: layout.roam, instrument: layout.instrument, guests, guestSeats, wasmUrl: CHIMERA_WASM_URL,
       poseOf: layout.poseOf, dancerSeats: layout.dancerSeats, poseScore: cameraScore, gasTint: layout.gasTint, gasGain: layout.gasGain,
       dress: clothes.dress, outfitOf: clothes.outfitOf, createGas: gas.createGas, gasQuality: phone ? "lite" : "full",
     });
