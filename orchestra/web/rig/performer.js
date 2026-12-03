@@ -14,12 +14,13 @@
 // ../../tools/chimera-heads/CHIMERA-LICENSE), and the measurements below are its body.rig.bin's (CC0, MakeHuman).
 // Frame: body cm, x forward, y up, z out of the body's right side; the floor is at FLOOR.
 
-export const ROLES = ["lead", "rhythm", "bass", "kick", "snare", "hat", "singer", "seated", "idle"];
+export const ROLES = ["lead", "rhythm", "bass", "kick", "snare", "hat", "singer", "seated", "bath", "idle"];
 export const FLOOR = -82.2;
 
-/** The role a roster member plays. */
-export function roleOf(song, member) {
+/** The role a roster member plays; `bath`: the song's players in bathtubs (layout.js). */
+export function roleOf(song, member, bath = []) {
   const id = member.id;
+  if (bath.includes(id)) return "bath";
   if (song === "thunderstruck") {
     const r = { riff: "lead", riff2: "lead", riff3: "lead", solo: "lead", rhythm: "rhythm", cb: "bass", bd: "kick", snare: "snare", cym: "hat" }[id];
     if (r) return r;
@@ -470,10 +471,10 @@ function drumStance(role, t, d, score, g) {
 // --- singers and valve players ----------------------------------------------------
 function singerStance(t, d, score, g) {
   const b = beatAt(score, t), here = presence(score, t), j = jolt(score.onsets, t), slow = clamp(d.slow, 0, 1.2);
-  const up = breathe(stance({ y: -2, Rz: 14, Lz: -14, Rs: 12, Ls: 12, sf: 2, nf: 4 + 5 * g * here * wave(b) }), score, t);
-  // braced: hands on the knees, seat back, looking up at the conductor; deeper with the pressure
+  const up = breathe(stance({ y: -2, Rz: 14, Lz: -14, Rs: 12, Ls: 12, sf: 2, nf: 4 + 5 * g * here * wave(b), rt: BACK }), score, t);
+  // braced: hands on the knees, seat back, looking up, back to the audience; deeper with the pressure
   const w = clamp(0.8 * here + 0.3 * slow, 0, 1), k = d.p;
-  const set = stance({ y: -23 - 5 * k - 2 * j, x: -18 - 3 * k, tip: 38 + 6 * k, sf: 32 - 5 * j, nf: -42 - 6 * k + 4 * g * wave(b), Rx: 3, Lx: 3, Rz: 19, Lz: -19, Rs: 24, Ls: 24, hand: 1, z: 1.5 * g * Math.sin(Math.PI * b / 2) });
+  const set = stance({ y: -23 - 5 * k - 2 * j, x: -18 - 3 * k, tip: 38 + 6 * k, sf: 32 - 5 * j, nf: -42 - 6 * k + 4 * g * wave(b), Rx: 3, Lx: 3, Rz: 19, Lz: -19, Rs: 24, Ls: 24, hand: 1, z: 1.5 * g * Math.sin(Math.PI * b / 2), rt: BACK });
   const s = blend([[1 - smooth(w), up], [smooth(w), set]]);
   // a loud note kicks a leg up behind
   const kick = g * ramp(0.62, 0.95, slow), side = score.seed < 0.5 ? "R" : "L", z = side === "R" ? 1 : -1;
@@ -507,6 +508,22 @@ function seatedHands(S, frames, knees, out) {
   return { R: one("R"), L: one("L") };
 }
 
+// --- the bath -----------------------------------------------------------------------
+/** sitting in the tub (tub.js), side on, knees up and arms along the rims; each note lifts the seat and a toe */
+function bathStance(t, d, score, g) {
+  const b = beatAt(score, t), here = presence(score, t), k = g ? 1 : 0.35, down = here * k * (1 - lift(score.onsets, t)), e = g * here, j = jolt(score.onsets, t);
+  const s = breathe(stance({
+    y: FLOOR + 15.5, x: -22, tip: -20, sf: 22, nf: 6 + 7 * e * wave(b), nt: -24, Rx: 54, Lx: 46, Ry: FLOOR + 22, Ly: FLOOR + 22, Rz: 13, Lz: -13, Rs: 8, Ls: 8, Rp: 24, Lp: 24, rt: 90,
+  }), score, t, 0.7);
+  s.y += 3.5 * (here * k - down) + 1.2 * j * Math.min(1, d.l + 0.2); s.tip += 3 * down + 3 * d.p; s.st = 5 * e * Math.sin(Math.PI * b / 2);
+  s.Lp += -14 * e * (0.5 - 0.5 * wave(b));
+  return s;
+}
+function bathHands(S, frames) {
+  const one = (k) => ({ at: [-12, FLOOR + 70, 38 * k], pole: qrot(frames.upperchest.q, [-0.6, -0.2, 0.8 * k]), turn: 60, wrist: -15 });
+  return { R: one(1), L: one(-1) };
+}
+
 // ------------------------------------------------------------------ the one entry
 /** The pose of a player of `role` at `t` seconds. `state`: the Fig. 2 state now (createSampler's adds `drive`), or null.
  *  `score`: performerScore()'s. Gives B's partial Pose ({body, spine, neck, arms, legs}), `root` (cm and degrees: where
@@ -518,6 +535,7 @@ export function performerPose(role, t, state, score) {
   if (role === "rhythm" || role === "bass") return solve(bandStance(role, t, d, score, g), rockHands);
   if (role === "kick" || role === "snare" || role === "hat") return solve(drumStance(role, t, d, score, g), rockHands);
   if (role === "singer") return solve(singerStance(t, d, score, g), singerHands);
+  if (role === "bath") return solve(bathStance(t, d, score, g), bathHands);
   if (role === "seated") return solve(seatedStance(t, d, score, g), seatedHands);
   return solve(breathe(stance({ Rz: 12, Lz: -12 }), score, t), singerHands);
 }
@@ -543,3 +561,6 @@ export function createProps(THREE, opts = {}) {
     dispose() { geo.dispose(); mat.dispose(); group.removeFromParent(); },
   };
 }
+
+// the solver and its small maths, for singer.js
+export { solve, stance, blend, breathe, clamp, lerp, smooth, ramp, wave, lastAt, qrot, add, mix3, ANK };

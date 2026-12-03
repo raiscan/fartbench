@@ -27,7 +27,7 @@ async function bring(name, url) {
 
 const got = Object.fromEntries((await Promise.all([
   bring("three", THREE_URL), bring("songs", "../songs.js"), bring("layout", "../layout.js"), bring("performer", "./performer.js"),
-  bring("body", "./body.js"), bring("pose", "./pose.js"), bring("view", "./view.js"), bring("wear", "./wear.js"), bring("valve3d", "./valve3d.js"),
+  bring("body", "./body.js"), bring("pose", "./pose.js"), bring("view", "./view.js"), bring("wear", "./wear.js"), bring("valve3d", "./valve3d.js"), bring("tub", "./tub.js"),
 ])).map((m) => [m.name, m]));
 const label = (m) => `${m.name === "three" ? "three.js (cdnjs)" : m.name === "songs" || m.name === "layout" ? `${m.name}.js` : `rig/${m.name}.js`}: ${m.error}`;
 const needed = ["three", "songs", "layout", "performer", "body", "pose", "view"].map((n) => got[n]).filter((m) => m.error);
@@ -50,6 +50,7 @@ async function main() {
   const { FLOOR, ROLES, beatAt, createProps, createSampler, performerPose, performerScore, roleOf } = got.performer.mod;
   const { Rig } = got.body.mod, { neutral, pose, PRESETS, RANGE, serializePose } = got.pose.mod, { RigView } = got.view.mod;
   const wearValve = got.wear.mod?.wearValve, createValve3D = query.get("solo") === "1" ? null : got.valve3d.mod?.createValve3D;
+  const createTub = got.tub.mod?.createTub;
   if (missing.length) message("Showing the bodies without their valves", missing.map(label), true);
 
   const COLOURS = { choir: "#ff8fc8", strings: "#ffb35c", brass: "#ffd36b", woodwinds: "#9be35a", keys: "#b9a3ff", percussion: "#5fd0ff" };
@@ -119,7 +120,7 @@ async function main() {
   class Figure {
     constructor(member, crowd) {
       this.member = member;
-      this.role = roleOf(song.id, member);
+      this.role = roleOf(song.id, member, layout.bath);
       this.accent = COLOURS[member.section] ?? COLOURS.percussion;
       this.rig = base.clone();
       this.view = new RigView(THREE, this.rig, { accent: this.accent });
@@ -133,6 +134,10 @@ async function main() {
         this.valve.fixed = FIXED;
         this.worn = wearValve(THREE, this.rig, this.view, this.valve);
         if (!this.worn.mount.parent) this.root.add(this.worn.mount);
+      }
+      if (this.role === "bath" && createTub) {
+        this.tub = createTub(THREE, { accent: this.accent });
+        this.root.add(this.tub.group);
       }
       this.hold = null;                                        // a pose set by hand; null: performing
       this.tween = null;
@@ -167,6 +172,7 @@ async function main() {
         this.props.update(q);
         p = pose(q);
       }
+      if (this.tub) { this.tub.group.visible = !this.hold; this.tub.update(t, state.level, this.score); }
       this.now = p;
       this.rig.pose(p);
       this.rig.skin(this.view.posed);
@@ -181,7 +187,7 @@ async function main() {
       const { rig, root } = this, T = rig.bones.flatMap((b, i) => (b.helper ? [] : [rig.P[i].clone(), new THREE.Vector3().fromArray(b.tail).sub(rig.H[i]).applyQuaternion(rig.S[i]).add(rig.P[i])]));
       return T.map((v) => v.applyMatrix4(root.matrixWorld));
     }
-    dispose() { this.worn?.dispose(); this.valve?.dispose(); this.props.dispose(); this.view.dispose(); this.group.removeFromParent(); }
+    dispose() { this.tub?.dispose(); this.worn?.dispose(); this.valve?.dispose(); this.props.dispose(); this.view.dispose(); this.group.removeFromParent(); }
   }
   function hashOf(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; }
 

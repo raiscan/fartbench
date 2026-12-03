@@ -21,7 +21,7 @@ function seatRows(rows) {
   return Object.fromEntries(rows.flatMap((row) => row.ids.map((id, i) => {
     const deg = row.angles ? row.angles[i] : (i - (row.ids.length - 1) / 2) * row.step;
     const a = deg * Math.PI / 180;
-    return [id, { x: row.r * Math.sin(a), y: TIERS[row.tier].h, z: ARC_Z - row.r * Math.cos(a), scale: row.scale, face: -a }];
+    return [id, { x: row.r * Math.sin(a), y: TIERS[row.tier].h, z: ARC_Z - row.r * Math.cos(a), scale: row.scale, face: -a * (row.turn ?? 1) }]; // turn: how far round to the arc's centre
   })));
 }
 export const SEATING = seatRows(ROWS);
@@ -92,16 +92,16 @@ function flushCameraScore(meta) {
 // the valves and the Asides on the left riser. The whole band sits a size up from the orchestra.
 const THUNDER_SCALE = 1.08;
 const THUNDER_SEATING = seatRows([
-  { tier: 0, r: 3.12, scale: 1.0 * THUNDER_SCALE, angles: [-60, -30, 30, 60], ids: ["rhythm", "riff", "solo", "cb"] },
-  { tier: 1, r: 5.75, scale: 1.1 * THUNDER_SCALE, angles: [-70, -26, 0, 26, 70], ids: ["riff2", "cym", "bd", "snare", "riff3"] },
+  { tier: 0, r: 3.12, scale: 1.0 * THUNDER_SCALE, turn: 0.35, angles: [-78, -42, 42, 78], ids: ["rhythm", "riff", "solo", "cb"] },
+  { tier: 1, r: 5.75, scale: 1.1 * THUNDER_SCALE, turn: 0.5, angles: [-70, -26, 0, 26, 70], ids: ["riff2", "cym", "bd", "snare", "riff3"] },
   { tier: 2, r: 8.7, scale: 1.12 * THUNDER_SCALE, angles: [-30, -10, 10, 30], ids: ["alto", "ten", "rasp", "sop"] },
 ]);
 const THUNDER_GUEST_SEATS = [
-  { x: 0, y: 0, z: 4.1, face: 0, scale: 0.8 },         // Lead (the rasp)
+  { x: 0, y: 0, z: 4.5, face: 0 },         // Lead (the rasp)
   { x: 0, y: 2.82, z: -6.7, face: 0 },       // Gang, on the loft
   { x: -5.6, y: 1.6, z: -0.2, face: 0.86 },  // Asides, on the left of the second riser
-  { x: -1.8, y: 0, z: 4.3, face: 0.14, scale: 0.8 },   // Body
-  { x: 1.8, y: 0, z: 4.3, face: -0.14, scale: 0.8 },   // Scream
+  { x: -1.15, y: 0, z: 4.15, face: 0.1 },   // Body
+  { x: 1.15, y: 0, z: 4.15, face: -0.1 },   // Scream
   // the gang's other four, either side of it along the loft
   ...[-11.5, 11.5, -23, 23].map((deg) => { const a = (deg * Math.PI) / 180, r = 11.3; return { x: r * Math.sin(a), y: 2.82, z: 4.6 - r * Math.cos(a), face: -a }; }),
 ];
@@ -118,10 +118,10 @@ const THUNDER_SHOTS = {
   aside: { label: "ASIDES · CHIMERA", pos: [-1.6, 2.8, 3.3], look: ASIDE, fov: 36 },
   crane: { label: "THUNDERSTRUCK", pos: [0, 7.6, 9.6], look: [0, 1.4, -1.6], fov: 50 },
   pods: { label: "FROM THE PODS", pos: [8.6, 7.4, 11.6], look: [0, 1.5, -1.4], fov: 44 },
-  neck: { label: "HEADSTOCK CAM" },
-  stick: { label: "DRUMSTICK CAM" },
+  neck: { label: "SEAT CAM" },
+  stick: { label: "SNARE CAM" },
   floor: { label: "GLASS FLOOR" },
-  fly: { label: "FLY ON THE SCREEN" },
+  fly: { label: "FLY ON THE CHEEK" },
   solo: { label: "GUITAR SOLO", pos: [2.6, 1.6, 5.2], look: at("solo"), fov: 34 },
   outro: { label: "CURTAIN CALL", pos: [0, 4.2, 9.4], look: [0, 1.6, -0.9], fov: 46 },
 };
@@ -244,6 +244,6 @@ export const BATH = ["cl", "cym", "vc", "vla", "picc"];
 
 export function getLayout(id) {
   if (id === "cant-flush-this") return { seating: FLUSH_SEATING, bath: ["cb"], camera: "band", guestSeats: FLUSH_GUEST_SEATS, shot: flushCamera, cameraScore: flushCameraScore };
-  if (id === "thunderstruck") return { seating: THUNDER_SEATING, bath: ["cym"], camera: "band", guestSeats: THUNDER_GUEST_SEATS, shot: thunderCamera, cameraScore: thunderCameraScore };
+  if (id === "thunderstruck") return { seating: THUNDER_SEATING, bath: ["cym"], performers: true, camera: "band", guestSeats: THUNDER_GUEST_SEATS, shot: thunderCamera, cameraScore: thunderCameraScore };
   return { seating: SEATING, bath: BATH, camera: "orchestra" };
 }

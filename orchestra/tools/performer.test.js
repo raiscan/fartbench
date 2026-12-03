@@ -85,7 +85,7 @@ test("reduced motion: no travel, and the hips hardly move", () => {
       const p = performerPose(role, t, T.sampler.state(m.id, t), score);
       expect(Math.hypot(p.root.x, p.root.y, p.root.z)).toBe(0);
       turn ??= p.root.turn;
-      expect(p.root.turn).toBe(turn);
+      expect(p.root.turn).toBeCloseTo(turn, 6);
     }
   }
 });

@@ -65,7 +65,7 @@ function makeRiserArc(innerR, outerR, height, yBase, segments = 48) {
   return geo;
 }
 
-export function createStage({ container, roster, sections, sephirothHits, getReducedMotion, guests = [], layout = getLayout(), cameraScore }) {
+export function createStage({ container, roster, sections, sephirothHits, getReducedMotion, guests = [], layout = getLayout(), cameraScore, performance = null }) {
   const { seating, bath, camera: cameraStyle, guestSeats = GUEST_SEATS } = layout;
   const bandCamera = cameraStyle === "band";
   const fixedRender = bandCamera && RTS.on;
@@ -243,6 +243,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
 
     // Card assembly (lifts slightly on acoustic hits)
     const cardPivot = new THREE.Group();
+    cardPivot.visible = stand.visible = !layout.performers; // the rigs stand in their place (rig/band.js)
     const baseY = 0.54 + h * 0.5;
     cardPivot.position.y = baseY;
     group.add(cardPivot);
@@ -364,6 +365,23 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
       const side = sung(2) + sung(3) > sung(0) + sung(1) ? 1 : -1;
       return { t0: sc.start, t1: sc.start + 3.6, side, label: /^Outro/i.test(sc.name) ? "FAREWELL · CHIMERA" : "GUEST CLOSE-UP · CHIMERA" };
     }) : [];
+
+  // ---------- The band as 3D performers (layout.performers) ----------
+  let band = null, bandSize = "";
+  const ready = layout.performers && performance ? (async () => {
+    const optional = (url) => import(url).catch((e) => { console.error(url, e); return {}; });
+    const [{ createBand }, clothes, gas] = await Promise.all([import("./rig/band.js"), optional("./rig/clothes.js"), optional("./rig/gas.js")]);
+    const phone = matchMedia("(max-width: 700px)").matches;
+    band = await createBand(THREE, scene, {
+      ...performance, seating, bath, colours: SECTION_COLORS, fixed: fixedRender, detail: phone ? "lite" : "full",
+      guests, guestSeats, wasmUrl: new URL("media/chimera.wasm", import.meta.url).href,
+      dress: clothes.dress, outfitOf: clothes.outfitOf, createGas: gas.createGas, gasQuality: phone ? "lite" : "full",
+    });
+  })().catch((e) => {
+    console.error("The 3D band did not load; showing the plates.", e);
+    for (const c of cards) c.cardPivot.visible = true;
+    layout = { ...layout, performers: false };
+  }) : Promise.resolve();
 
   // ---------- Scripted Battle Camera ----------
   const camPos = new THREE.Vector3(0, 4.4, 13.5);
@@ -710,7 +728,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     }
 
     // Staggered canvas + texture updates (up to MAX_UPDATES_PER_FRAME, or all visible on seek jump)
-    const budget = jumped || RTS.on ? cards.length : MAX_UPDATES_PER_FRAME;
+    const budget = layout.performers ? 0 : jumped || RTS.on ? cards.length : MAX_UPDATES_PER_FRAME;
     let updated = 0;
     for (let step = 0; step < cards.length && updated < budget; step++) {
       const i = (updateCursor + step) % cards.length;
@@ -745,7 +763,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
       c.shown += (want - c.shown) * (jumped || fixedRender || reducedMotion ? 1 : 1 - Math.exp(-3 * Math.min(dtSec, 0.1)));
       const lv = st && st.a ? st.level : 0;
       c.smooth += (lv - c.smooth) * (jumped || fixedRender ? 1 : 0.3);
-      c.group.visible = c.shown > 0.01;
+      c.group.visible = c.shown > 0.01 && !layout.performers; // as bodies on the band's stage
       c.pivot.position.y = 0.35 + GUEST_H / 2 - (1 - c.shown) * (GUEST_H + 0.6) + (reducedMotion ? 0 : c.smooth * 0.12);
       c.glowMat.opacity = 0.2 + c.smooth * 0.8;
       if (!c.group.visible) continue;
@@ -755,6 +773,11 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
       }
     }
 
+    if (band) {
+      const size = renderer.domElement.width + "x" + renderer.domElement.height;
+      if (size !== bandSize) { bandSize = size; band.resize(lastW, lastH, renderer.getPixelRatio()); }
+      band.update({ camera, frustum, t, dt: dtSec, reducedMotion, guestStates });
+    }
     renderer.render(scene, camera);
     return { camCueLabel, updatedCards: updated };
   }
@@ -792,5 +815,5 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     renderer.dispose();
   }
 
-  return { update, resize, dispose, auditStep, getCueLabel: () => camCueLabel };
+  return { update, resize, dispose, ready, auditStep, getCueLabel: () => camCueLabel };
 }

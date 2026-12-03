@@ -421,6 +421,7 @@ html, body {
   color: var(--dim);
   white-space: nowrap;
 }
+.gas-line[hidden] { display: none; }
 .gas-line span:last-child { color: var(--ink); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; }
 
 /* Karaoke Lyrics Banner */
@@ -954,6 +955,7 @@ body.reduced-motion .edge-tile {
             <div class="gas-line" title="A person passes about 600–700 mL a day"><span>ONE PERSON NEEDS</span><span id="gasDays">0 days</span></div>
             <div class="gas-line" title="A 28 cm party balloon holds about 14 L"><span>PARTY BALLOONS</span><span id="gasBalloons">0</span></div>
             <div class="gas-line"><span>WINDIEST</span><span id="gasTop">—</span></div>
+            <div class="gas-line" id="gasMixLine" title="The windiest player’s mix by volume, dry, inside published ranges; the colours on stage are false" hidden><span>MIX %</span><span id="gasMix" style="text-transform:none">—</span></div>
           </div>
         </aside>
 
@@ -1436,7 +1438,10 @@ async function init() {
     $("gasDays").textContent = days < 365 ? `${Math.floor(days)} days` : `${(days / 365.25).toFixed(1)} years`;
     $("gasBalloons").textContent = String(Math.floor(total / BALLOON_LITRES));
     $("gasTop").textContent = total > 0.05 ? `${rosterById.get(traceMembers[top])?.name ?? traceMembers[top]} ${Math.round((100 * gasSum[base + top]) / total)}%` : "—";
+    if (mixOf) $("gasMix").textContent = total > 0.05 ? mixOf(rosterById.get(traceMembers[top]), songId).label : "—";
   }
+  let mixOf = null;
+  if (layout.performers) import("./rig/gas.js").then((m) => { mixOf = m.mixOf; $("gasMixLine").hidden = false; }).catch(() => {});
 
   // ---------- Build RPG Telemetry Rows ----------
   const rpgRowsEl = $("rpgRows");
@@ -1543,7 +1548,9 @@ async function init() {
     guests,
     layout,
     cameraScore: layout.cameraScore?.(meta),
+    performance: { song: songId, meta, traces: tracesMeta, bytes: tracesBin },
   });
+  await stage.ready; // the 3D band, where the song has one
   // per-frame guest state: CHIMERA's articulators in its own units, loudness, and the syllable being sung
   const exactWordCues = !!song.fixedSlots; // the lyric songs: karaoke and guest labels hold exactly the scored word intervals
   const guestCursor = guests.map(() => 0);
