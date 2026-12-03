@@ -47,9 +47,11 @@ export async function createBand(THREE, scene, opts) {
     const cross = walk ? { to: local(walk.to), bow: local(walk.bow) } : null;
     const roam = roamOf(member.id, seat, group.rotation.y, u);
     const scores = [false, true].map((reduced) => performerScore(meta, member.id, { reduced, cross, roam }));
+    const instrument = opts.instrument?.(THREE, member.id, role, rig);
+    if (instrument) root.add(instrument.group);
     const tub = role === "bath" ? createTub(THREE, { accent }) : null;
     if (tub) root.add(tub.group);
-    const k = UNIT * (seat.scale ?? 1), f = { member, seat, role, rig, view, group, root, valve, worn, clothes, scores, tub, k, roam, sphere: new THREE.Sphere(new THREE.Vector3(seat.x, seat.y + 0.85 * (seat.scale ?? 1), seat.z), 1.7 * (seat.scale ?? 1) + (walk ? Math.hypot(...walk.to) + Math.hypot(...walk.bow) : 0)), last: NaN };
+    const k = UNIT * (seat.scale ?? 1), f = { member, seat, role, rig, view, group, root, valve, worn, clothes, scores, tub, instrument, k, roam, sphere: new THREE.Sphere(new THREE.Vector3(seat.x, seat.y + 0.85 * (seat.scale ?? 1), seat.z), 1.7 * (seat.scale ?? 1) + (walk ? Math.hypot(...walk.to) + Math.hypot(...walk.bow) : 0)), last: NaN };
     // where the gas leaves, in the hips bone's frame: constant, so a past outlet needs no skinning
     rig.pose(pose({})); worn.mount.updateMatrix();
     const hips = rig.bone("hips");
@@ -123,6 +125,7 @@ export async function createBand(THREE, scene, opts) {
         }
         f.worn.update(camera, state, dt, t);
         f.clothes?.update();
+        f.instrument?.update();
         f.view.update();
       }
       singers.forEach((g, j) => {
@@ -140,6 +143,6 @@ export async function createBand(THREE, scene, opts) {
     },
     /** the members' hips in the world (the camera audit) */
     resize(w, h, dpr) { for (const f of figures) f.valve.resize(w, h); for (const g of singers) g.s.resize(w, h); gas?.resize?.(w, h, dpr); },
-    dispose() { for (const f of figures) { f.clothes?.dispose(); f.worn.dispose(); f.valve.dispose(); f.view.dispose(); f.tub?.dispose(); f.group.removeFromParent(); } for (const g of singers) { g.clothes?.dispose(); g.s.dispose(); g.group.removeFromParent(); } gas?.dispose(); },
+    dispose() { for (const f of figures) { f.clothes?.dispose(); f.worn.dispose(); f.valve.dispose(); f.view.dispose(); f.tub?.dispose(); f.instrument?.dispose(); f.group.removeFromParent(); } for (const g of singers) { g.clothes?.dispose(); g.s.dispose(); g.group.removeFromParent(); } gas?.dispose(); },
   };
 }

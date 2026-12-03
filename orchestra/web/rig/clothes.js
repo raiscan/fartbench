@@ -18,6 +18,7 @@
  *   each frame, after rig.pose and rig.skin: clothes.update()
  * A pure function of the pose: no history, no chance.
  */
+import { ANGEL_OUTFITS } from "./angel.js";
 import { vertexNormals } from "./body.js";
 import { ROW } from "./view.js";
 
@@ -82,6 +83,7 @@ const gang = (top, hat, o = {}) => ({ cloth: [["shirt", top, { sleeve: o.sleeve 
 
 /** What each player and guest wears, by song and id */
 export const OUTFITS = {
+  "one-winged-angel": ANGEL_OUTFITS,
   thunderstruck: {
     // the lead guitarist's school uniform, on the four valves that play the part
     riff: uniform("maroon", "capMaroon", "tieGold", { satchel: true, slack: true }),
@@ -548,6 +550,8 @@ export function dress(THREE, rig, view, outfit, opts = {}) {
   };
   const group = new THREE.Group();
   group.name = "clothes";
+  const outer = outfit.outer?.(THREE, rig);
+  if (outer) group.add(outer.mesh);
   const parts = [];
   const add = (g, vertexShader) => {
     const material = new THREE.ShaderMaterial({ vertexShader, fragmentShader: FRAG, uniforms, transparent: true, toneMapped: false, side: THREE.DoubleSide });
@@ -584,6 +588,7 @@ export function dress(THREE, rig, view, outfit, opts = {}) {
     },
     /** after rig.pose and rig.skin: the hat, shoes and satchel to their bones (the cloth is the skin's) */
     update() {
+      outer?.update();
       group.visible = view.front.visible && view.uniforms.uGain.value > 0;
       bones.forEach((b, k) => {
         const m = uniforms.uSlots.value[k];
@@ -600,6 +605,7 @@ export function dress(THREE, rig, view, outfit, opts = {}) {
       if (look.alpha !== undefined) uniforms.uSolid.value = look.alpha;
     },
     dispose() {
+      outer?.dispose();
       if (self.disposed) return;
       self.disposed = true;
       group.removeFromParent();
