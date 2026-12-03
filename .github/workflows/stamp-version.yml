@@ -1,0 +1,29 @@
+# Stamps orchestra/web/version.json (the build number shown on shrillfarttonic.com) after every push to the live
+# branch, whoever pushed and however (merge, pull request). Its own commit pushes with GITHUB_TOKEN, which starts no
+# further workflow runs; Cloudflare Pages then deploys the stamped commit.
+name: Stamp site version
+on:
+  push:
+    branches: [shrillfarttonic]
+permissions:
+  contents: write
+concurrency:
+  group: stamp-version
+  cancel-in-progress: false
+jobs:
+  stamp:
+    if: ${{ !startsWith(github.event.head_commit.message, 'Stamp site version') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: shrillfarttonic
+          fetch-depth: 0
+      - run: orchestra/tools/stamp-version.sh
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add orchestra/web/version.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Stamp site version $(jq -r .version orchestra/web/version.json)"
+          git push origin HEAD:shrillfarttonic
