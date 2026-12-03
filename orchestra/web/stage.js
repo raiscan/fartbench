@@ -103,6 +103,7 @@ function makeRiserArc(innerR, outerR, height, yBase, segments = 48) {
 
 export function createStage({ container, roster, sections, sephirothHits, getReducedMotion, guests = [], layout = getLayout(), cameraScore, performance = null }) {
   const { seating, bath, camera: cameraStyle, guestSeats = GUEST_SEATS } = layout;
+  const phone = matchMedia("(max-width: 700px)").matches;
   const bandCamera = cameraStyle === "band";
   const fixedRender = bandCamera && RTS.on;
   const scene = new THREE.Scene();
@@ -130,6 +131,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
   // ---------- Stage Architecture ----------
   const stageGroup = new THREE.Group();
   scene.add(stageGroup);
+  stageGroup.visible = !layout.replaceArchitecture;
 
   // Main concert floor
   const floorGeo = new THREE.CircleGeometry(18, 64);
@@ -172,6 +174,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     { r: 7.22, y: 1.63, color: 0xffd36b, opacity: 0.38 },
     { r: 10.82, y: 2.85, color: 0xff8fc8, opacity: 0.48 },
   ];
+  const trimMats = [];
   for (const ts of trimSpecs) {
     const pts = [];
     for (let i = 0; i <= 64; i++) {
@@ -180,6 +183,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     }
     const mat = new THREE.LineBasicMaterial({ color: ts.color, transparent: true, opacity: ts.opacity });
     const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat);
+    trimMats.push(mat);
     line.visible = !layout.scaffold || ts.r < 5;
     stageGroup.add(line);
   }
@@ -195,7 +199,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     fin.scale.y = Math.max(0.45, hScale);
     fin.position.set(Math.cos(a) * 14.4, 2.2 + fin.scale.y * 2.2, 4.6 - Math.sin(a) * 14.4);
     fin.lookAt(0, fin.position.y, 4.6);
-    stageGroup.add(fin);
+    if (!layout.scenery) stageGroup.add(fin);
   }
 
   // Subtle ambient harmonic motes drifting above the hall
@@ -218,7 +222,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     depthWrite: false,
   });
   const motes = new THREE.Points(moteGeo, moteMat);
-  scene.add(motes);
+  if (!layout.scenery) scene.add(motes);
 
   // ---------- Lighting ----------
   const hemi = new THREE.HemisphereLight(0x9bd6f5, 0x141d24, 0.9);
@@ -238,6 +242,10 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
   const sephLightR = new THREE.PointLight(0xffc04d, 0.0, 26, 1.5);
   sephLightR.position.set(5.5, 4.6, -6.5);
   scene.add(sephLightL, sephLightR);
+  const scenery = layout.scenery?.(THREE, scene, {
+    phone, renderer, score: cameraScore, hits: sephirothHits ?? [], floorMat, riserMats: [riserMat1, riserMat2, riserMat3],
+    trimMats, hemi, keyLight, rimLight, flareLights: [sephLightL, sephLightR],
+  });
 
   // ---------- 24 Member Cards (Live Fig. 2 Textures) ----------
   const cards = [];
@@ -412,10 +420,10 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
   const ready = layout.performers && performance ? (async () => {
     const optional = (url) => import(url).catch((e) => { console.error(url, e); return {}; });
     const [{ createBand }, clothes, gas] = await Promise.all([import("./rig/band.js"), optional("./rig/clothes.js"), optional("./rig/gas.js")]);
-    const phone = matchMedia("(max-width: 700px)").matches;
     band = await createBand(THREE, scene, {
       ...performance, seating, bath, colours: SECTION_COLORS, fixed: fixedRender, detail: phone ? "lite" : "full",
-      cross: layout.cross, roam: layout.roam, guests, guestSeats, wasmUrl: new URL("media/chimera.wasm", import.meta.url).href,
+      cross: layout.cross, roam: layout.roam, instrument: layout.instrument, guests, guestSeats, wasmUrl: new URL("media/chimera.wasm", import.meta.url).href,
+      poseOf: layout.poseOf, dancerSeats: layout.dancerSeats, poseScore: cameraScore, gasTint: layout.gasTint, gasGain: layout.gasGain,
       dress: clothes.dress, outfitOf: clothes.outfitOf, createGas: gas.createGas, gasQuality: phone ? "lite" : "full",
     });
   })().catch((e) => {
@@ -455,7 +463,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     const u = sec ? clamp((t - sec.start) / secDur, 0, 1) : 0;
 
     if (bandCamera) {
-      const shot = layout.shot(t, sec ?? sections[0], cameraScore, camera.aspect < 1.7, reducedMotion);
+      const shot = layout.shot(t, sec ?? sections[0], cameraScore, camera.aspect < 1.7, reducedMotion, camera.aspect);
       targetPos.set(...shot.pos);
       targetLook.set(...shot.look);
       return { fov: shot.fov, damp: 3, shake: 0, flare: 0, label: shot.label, roll: shot.roll, up: shot.up };
@@ -800,6 +808,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     // Guests: rise into place for their entrance, glow and lift while singing, redraw at ~25 fps
     for (let j = 0; j < guestCards.length; j++) {
       const c = guestCards[j], st = guestStates[j];
+      if (layout.replaceArchitecture && layout.performers) { c.group.visible = false; continue; }
       const want = t >= guestEntry - 1.2 ? 1 : 0;
       c.shown += (want - c.shown) * (jumped || fixedRender || reducedMotion ? 1 : 1 - Math.exp(-3 * Math.min(dtSec, 0.1)));
       const lv = st && st.a ? st.level : 0;
@@ -814,14 +823,16 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
       }
     }
 
+    let hz;
     if (band) {
       const size = renderer.domElement.width + "x" + renderer.domElement.height;
       if (size !== bandSize) { bandSize = size; band.resize(lastW, lastH, renderer.getPixelRatio()); }
       band.update({ camera, frustum, t, dt: dtSec, reducedMotion, guestStates });
       // the lingering gas's haze: the fog (and the room behind it) take the blend of everything let out so far
-      const hz = band.gas?.haze?.(t);
-      if (hz) { scene.fog.color.setRGB(hz.color[0], hz.color[1], hz.color[2]); scene.fog.density = hz.density; scene.background.copy(scene.fog.color); }
+      hz = band.gas?.haze?.(t);
+      if (hz && !scenery) { scene.fog.color.setRGB(hz.color[0], hz.color[1], hz.color[2]); scene.fog.density = hz.density; scene.background.copy(scene.fog.color); }
     }
+    scenery?.update(t, reducedMotion, hz);
     renderer.render(scene, camera);
     return { camCueLabel, updatedCards: updated };
   }
@@ -856,6 +867,8 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
 
   function dispose() {
     for (const c of cards) c.texture.dispose();
+    band?.dispose();
+    scenery?.dispose();
     renderer.dispose();
   }
 

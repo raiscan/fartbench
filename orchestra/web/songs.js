@@ -4,6 +4,7 @@ export const DEFAULT_SONG = "one-winged-angel";
 export const SONGS = {
   [DEFAULT_SONG]: {
     title: "One-Winged Angel",
+    v2: true,
     score: "",
     media: "media",
     guests: ["sop", "alto", "ten", "bass_ch"],
@@ -11,6 +12,7 @@ export const SONGS = {
     energyPeak: 412,
   },
   "cant-flush-this": {
+    v2: true,
     title: "Can't Flush This",
     score: "songs/cant-flush-this",
     layout: "cant-flush-this",

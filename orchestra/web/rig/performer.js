@@ -13,21 +13,23 @@
 // motion are CHIMERA's rig (src/rig/{rig,pose}.ts, commit 1061b98, MIT, Copyright (c) 2026 Jameson Hodge: see
 // ../../tools/chimera-heads/CHIMERA-LICENSE), and the measurements below are its body.rig.bin's (CC0, MakeHuman).
 // Frame: body cm, x forward, y up, z out of the body's right side; the floor is at FLOOR.
+import { angelRole } from "./angel.js";
 import { roamAt } from "./roam.js";
 
-export const ROLES = ["lead", "rhythm", "bass", "kick", "snare", "hat", "singer", "seated", "bath", "idle"];
+export const ROLES = ["lead", "rhythm", "bass", "kick", "snare", "hat", "singer", "seated", "bath", "idle", "strings", "winds", "keys", "orchestral-percussion", "chorister"];
 export const FLOOR = -82.2;
 
 /** The role a roster member plays; `bath`: the song's players in bathtubs (layout.js). */
 export function roleOf(song, member, bath = []) {
   const id = member.id;
   if (bath.includes(id)) return "bath";
+  if (song === "one-winged-angel") return angelRole(member.section);
   if (song === "thunderstruck") {
     const r = { riff: "lead", riff2: "lead", riff3: "lead", solo: "lead", rhythm: "rhythm", cb: "bass", bd: "kick", snare: "snare", cym: "hat" }[id];
     if (r) return r;
   }
   if (song === "cant-flush-this") {
-    const r = { bd: "kick", snare: "snare", cym: "hat", cb: "bass" }[id];
+    const r = { bd: "kick", snare: "snare", cym: "hat", cb: "bass", pno: "keys", sop: "winds" }[id];
     if (r) return r;
   }
   if (id === "snare" || id === "timp" || id === "bells") return "snare";
@@ -533,6 +535,51 @@ function seatedHands(S, frames, knees, out) {
   return { R: one("R"), L: one("L") };
 }
 
+// Hands meet the instruments at the top of the seated stance.
+function orchestraHands(role, t, d, score) {
+  const activity = clamp(d.slow * 0.9, 0, 1);
+  const beat = beatAt(score, t);
+  return (S, frames, knees, out) => {
+    const hands = seatedHands(S, frames, knees, out);
+    for (const side of ["R", "L"]) {
+      const k = side === "R" ? 1 : -1;
+      let at, amount = activity;
+      if (role === "strings") {
+        const low = score.id === "vc" || score.id === "cb";
+        const stroke = (score.reduced ? 0.4 : 1) * activity * wave(beat / 2 + score.seed);
+        at = side === "L" ? [low ? 35 : 32, low ? 2 : 10, -17 + 4 * d.f]
+          : [low ? 36 : 29, (low ? -21 : 1) + 3 * stroke, 5 + 18 * stroke];
+        amount = 0.78 + 0.22 * activity;
+      } else if (role === "winds") {
+        const flute = score.id === "fl" || score.id === "picc";
+        at = [flute ? 16 : 23, (flute ? 20 : 15) - 7 * d.f, flute ? 14 + 11 * k : 6 * k];
+        amount = 0.58 + 0.42 * Math.max(activity, presence(score, t) * 0.64);
+      } else if (role === "keys") {
+        at = [43, 4 + 3 * activity * wave(beat + k * 0.25), k * (11 + 8 * d.f)];
+        amount = 0.62 + 0.38 * activity;
+      } else {
+        const onsets = side === "R" ? score.right : score.left;
+        const windup = lift(onsets, t);
+        at = [44 - 8 * windup, -5 + (score.reduced ? 13 : 24) * windup, k * 12];
+        amount = presence(score, t);
+      }
+      hands[side].at = mix3(hands[side].at, at, amount);
+      hands[side].pole = [0.35, -0.55, 0.8 * k];
+      hands[side].turn = 25;
+      hands[side].wrist = -12;
+    }
+    return hands;
+  };
+}
+
+function choristerStance(t, d, score, g) {
+  const b = beatAt(score, t), sway = g * Math.sin(Math.PI * b / 4 + score.seed * 6);
+  return breathe(stance({
+    y: -1.5, Rz: 13, Lz: -13, Rs: 10, Ls: 10,
+    sf: 1 - 5 * d.slow, nf: 1 - 9 * d.l, sb: 1.8 * d.slow * sway,
+  }), score, t);
+}
+
 // --- the bath -----------------------------------------------------------------------
 /** sitting in the tub (tub.js), side on, knees up and arms along the rims; each note lifts the seat and a toe */
 function bathStance(t, d, score, g) {
@@ -561,6 +608,10 @@ export function performerPose(role, t, state, score) {
   if (role === "kick" || role === "snare" || role === "hat") return solve(drumStance(role, t, d, score, g), rockHands);
   if (role === "singer") return solve(singerStance(t, d, score, g), singerHands);
   if (role === "bath") return solve(bathStance(t, d, score, g), bathHands);
+  if (role === "chorister") return solve(choristerStance(t, d, score, g), singerHands);
+  if (role === "strings" || role === "winds" || role === "keys" || role === "orchestral-percussion") {
+    return solve(seatedStance(t, d, score, g), orchestraHands(role, t, d, score));
+  }
   if (role === "seated") return solve(seatedStance(t, d, score, g), seatedHands);
   return solve(breathe(stance({ Rz: 12, Lz: -12 }), score, t), singerHands);
 }

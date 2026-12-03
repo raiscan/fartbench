@@ -239,7 +239,7 @@ export function jetOf(pressure, aperture) {
   const open = clamp(Math.sqrt(Math.max(0, +aperture || 0) / 0.8), 0.35, 2.2);
   return { speed, open, cone: 0.08 + 0.15 * open };
 }
-export function createGas(THREE, { quality = "full", reduced: wantsReduced = false, duration = 0 } = {}) {
+export function createGas(THREE, { quality = "full", reduced: wantsReduced = false, duration = 0, tint = null } = {}) {
   let reduced = typeof wantsReduced === "function" ? !!wantsReduced() : !!wantsReduced, gain = 1;
   const Q = QUALITY[quality] ?? QUALITY.full, dt = Q.dt, emitters = [];
   const group = new THREE.Group();
@@ -306,7 +306,7 @@ export function createGas(THREE, { quality = "full", reduced: wantsReduced = fal
   }
   function put(e, x, y, z, r, ax, ay, az, st, alpha, q, seed, floor, lit, kind, age, rough, vapour) {
     if (count >= Q.max || alpha < 0.004) return;
-    const o = count * STRIDE, c = e.mix.color, pale = kind ? 0.5 : 0.35 * vapour;
+    const o = count * STRIDE, c = e.tint, pale = kind ? 0.5 : 0.35 * vapour;
     rows[o] = x; rows[o + 1] = y; rows[o + 2] = z; rows[o + 3] = r;
     rows[o + 4] = ax; rows[o + 5] = ay; rows[o + 6] = az; rows[o + 7] = st;
     rows[o + 8] = c[0] + (0.85 - c[0]) * pale; rows[o + 9] = c[1] + (0.9 - c[1]) * pale; rows[o + 10] = c[2] + (0.95 - c[2]) * pale; rows[o + 11] = alpha;
@@ -431,7 +431,7 @@ export function createGas(THREE, { quality = "full", reduced: wantsReduced = fal
       const pose = at ?? outlet?.at ?? ((t) => { const o = outlet(t); return o.at ? o.at(t) : o; });
       const mix = mixOf(member, song), life = mix.look.life * Q.life, seed = hash(`${song}/${id}`), span = 1.15 * life + (bath ? 1.6 : 0), n = Math.ceil(span / dt) + 4;
       const e = {
-        id, mix, look: mix.look, at: pose, flow, jet, level: level ?? (() => 0), waterY: bath ? bath.waterY : null, floorY, scale, life, span, n, seed, salt: (seed * 1e6) | 0,
+        id, mix, tint: tint ? mix.color.map((c, i) => 0.2 * c + 0.8 * tint[i]) : mix.color, look: mix.look, at: pose, flow, jet, level: level ?? (() => 0), waterY: bath ? bath.waterY : null, floorY, scale, life, span, n, seed, salt: (seed * 1e6) | 0,
         feet: feet ? [feet[0], feet[1]] : null, cum: new Float64Array(duration > 0 ? Math.ceil(duration / BUCKET) + 2 : 1024), rec: null, filled: 0, C: 0, R: 0,
         lift: buoyantSpeed(mix.density), keys: new Float64Array(n).fill(NaN), q: new Float32Array(n), lv: new Float32Array(n), sp: new Float32Array(n), op: new Float32Array(n), pos: new Float32Array(3 * n), dir: new Float32Array(3 * n),
       };

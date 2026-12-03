@@ -906,6 +906,7 @@ body.reduced-motion .edge-tile {
     <select id="songSelect" aria-label="Choose song"></select>
     <select id="sectionJump" aria-label="Jump to section"></select>
     <button id="motionBtn" type="button" aria-pressed="false" title="Toggle reduced camera motion">Motion: Full</button>
+    <button id="visualsBtn" type="button" aria-pressed="false" hidden>Visuals: Classic</button>
     <a href="audition.html">Auditions</a>
   </div>
 </header>
@@ -1048,7 +1049,23 @@ const query = new URLSearchParams(location.search);
 const requestedSong = query.get("song");
 const songId = Object.hasOwn(SONGS, requestedSong) ? requestedSong : DEFAULT_SONG;
 const song = getSong(songId);
-const layout = getLayout(song.layout);
+const visualsKey = "orchestra.visuals";
+let savedVisuals;
+try { savedVisuals = localStorage.getItem(visualsKey); } catch {}
+const v2 = !!song.v2 && (query.get("v2") === "1" || savedVisuals === "v2");
+const layout = getLayout(song.layout ?? songId, { v2 });
+if (RENDER && v2) window.ORCH_RENDER.fixedFrame = true;
+const visualsBtn = $("visualsBtn");
+visualsBtn.hidden = !song.v2;
+visualsBtn.setAttribute("aria-pressed", String(v2));
+visualsBtn.textContent = v2 ? "Visuals: 3D" : "Visuals: Classic";
+visualsBtn.addEventListener("click", () => {
+  const url = new URL(location.href);
+  try { localStorage.setItem(visualsKey, v2 ? "classic" : "v2"); } catch {}
+  if (v2) url.searchParams.delete("v2");
+  else url.searchParams.set("v2", "1");
+  location.href = url.href;
+});
 const bathMembers = new Set(layout.bath);
 
 const songSelect = $("songSelect");
