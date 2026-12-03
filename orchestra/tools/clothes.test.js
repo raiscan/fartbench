@@ -33,9 +33,9 @@ function figure() {
 const outfits = () => Object.entries(C.OUTFITS.thunderstruck);
 
 describe("the wardrobe", () => {
-  test("every player and guest of the song has an outfit, and nobody else's song does", () => {
+  test("every Thunderstruck player and guest has an outfit, with null for unknown outfits", () => {
     for (const id of [...meta.roster.map((m) => m.id), ...songs.SONGS.thunderstruck.guests]) expect([id, !!C.outfitOf("thunderstruck", id)]).toEqual([id, true]);
-    expect(C.outfitOf("cant-flush-this", "cb")).toBe(null);
+    expect(C.outfitOf("cant-flush-this", "riff")).toBe(null);
     expect(C.outfitOf("thunderstruck", "toString")).toBe(null);
     expect(C.dress(THREE, null, null, null)).toBe(null);
   });

@@ -131,6 +131,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
   // ---------- Stage Architecture ----------
   const stageGroup = new THREE.Group();
   scene.add(stageGroup);
+  stageGroup.visible = !layout.replaceArchitecture;
 
   // Main concert floor
   const floorGeo = new THREE.CircleGeometry(18, 64);
@@ -242,7 +243,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
   sephLightR.position.set(5.5, 4.6, -6.5);
   scene.add(sephLightL, sephLightR);
   const scenery = layout.scenery?.(THREE, scene, {
-    phone, hits: sephirothHits ?? [], floorMat, riserMats: [riserMat1, riserMat2, riserMat3],
+    phone, renderer, score: cameraScore, hits: sephirothHits ?? [], floorMat, riserMats: [riserMat1, riserMat2, riserMat3],
     trimMats, hemi, keyLight, rimLight, flareLights: [sephLightL, sephLightR],
   });
 
@@ -422,6 +423,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     band = await createBand(THREE, scene, {
       ...performance, seating, bath, colours: SECTION_COLORS, fixed: fixedRender, detail: phone ? "lite" : "full",
       cross: layout.cross, roam: layout.roam, instrument: layout.instrument, guests, guestSeats, wasmUrl: new URL("media/chimera.wasm", import.meta.url).href,
+      poseOf: layout.poseOf, dancerSeats: layout.dancerSeats, poseScore: cameraScore, gasTint: layout.gasTint, gasGain: layout.gasGain,
       dress: clothes.dress, outfitOf: clothes.outfitOf, createGas: gas.createGas, gasQuality: phone ? "lite" : "full",
     });
   })().catch((e) => {
@@ -461,7 +463,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     const u = sec ? clamp((t - sec.start) / secDur, 0, 1) : 0;
 
     if (bandCamera) {
-      const shot = layout.shot(t, sec ?? sections[0], cameraScore, camera.aspect < 1.7, reducedMotion);
+      const shot = layout.shot(t, sec ?? sections[0], cameraScore, camera.aspect < 1.7, reducedMotion, camera.aspect);
       targetPos.set(...shot.pos);
       targetLook.set(...shot.look);
       return { fov: shot.fov, damp: 3, shake: 0, flare: 0, label: shot.label, roll: shot.roll, up: shot.up };
@@ -806,6 +808,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     // Guests: rise into place for their entrance, glow and lift while singing, redraw at ~25 fps
     for (let j = 0; j < guestCards.length; j++) {
       const c = guestCards[j], st = guestStates[j];
+      if (layout.replaceArchitecture && layout.performers) { c.group.visible = false; continue; }
       const want = t >= guestEntry - 1.2 ? 1 : 0;
       c.shown += (want - c.shown) * (jumped || fixedRender || reducedMotion ? 1 : 1 - Math.exp(-3 * Math.min(dtSec, 0.1)));
       const lv = st && st.a ? st.level : 0;

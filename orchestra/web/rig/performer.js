@@ -29,7 +29,7 @@ export function roleOf(song, member, bath = []) {
     if (r) return r;
   }
   if (song === "cant-flush-this") {
-    const r = { bd: "kick", snare: "snare", cym: "hat", cb: "bass" }[id];
+    const r = { bd: "kick", snare: "snare", cym: "hat", cb: "bass", pno: "keys", sop: "winds" }[id];
     if (r) return r;
   }
   if (id === "snare" || id === "timp" || id === "bells") return "snare";

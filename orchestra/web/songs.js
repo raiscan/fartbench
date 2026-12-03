@@ -12,6 +12,7 @@ export const SONGS = {
     energyPeak: 412,
   },
   "cant-flush-this": {
+    v2: true,
     title: "Can't Flush This",
     score: "songs/cant-flush-this",
     layout: "cant-flush-this",

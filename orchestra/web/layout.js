@@ -1,3 +1,4 @@
+import { flushLayout } from "./layout-flush.js";
 import { angelLayout } from "./layout-angel.js";
 import { planRoam, roamAt } from "./rig/roam.js";
 // Seating for the Shrillfarttonic Orchasstra stage, generated on the riser arcs (shared by stage.js and the clipping check).
@@ -281,6 +282,7 @@ export const BATH = ["cl", "cym", "vc", "vla", "picc"];
 
 export function getLayout(id = "one-winged-angel", { v2 = false } = {}) {
   if (v2 && id === "one-winged-angel") return angelLayout(SEATING, GUEST_SEATS);
+  if (v2 && id === "cant-flush-this") return flushLayout();
   if (id === "cant-flush-this") return { seating: FLUSH_SEATING, bath: ["cb"], camera: "band", guestSeats: FLUSH_GUEST_SEATS, shot: flushCamera, cameraScore: flushCameraScore };
   if (id === "thunderstruck") return { scaffold: THUNDER_SCAFFOLD, cross: THUNDER_CROSS, roam: THUNDER_ROAM, seating: THUNDER_SEATING, bath: ["cym"], performers: true, camera: "band", guestSeats: THUNDER_GUEST_SEATS, shot: thunderCamera, cameraScore: thunderCameraScore };
   return { seating: SEATING, bath: BATH, camera: "orchestra" };

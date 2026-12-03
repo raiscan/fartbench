@@ -61,6 +61,9 @@ const CLOTH = {
   band: { fill: "#8f949a", line: "#f6f8fa", hem: "#ffffff", wire: 0.15 },
   bandanaRed: { fill: "#7a1a22", line: "#ff8f86", hem: "#ffe0d8", wire: 0.6, pat: 4, alt: "#b8676a" },
   bandanaBlue: { fill: "#1b3a78", line: "#93b8ff", hem: "#e0ebff", wire: 0.6, pat: 4, alt: "#5f86c9" },
+  flushGold: { fill: "#de9442", line: "#ffdd8b", hem: "#fff4b1", wire: 0.3 },
+  flushTeal: { fill: "#177c84", line: "#74f1e4", hem: "#f3ffbd", wire: 0.3 },
+  flushPink: { fill: "#a92368", line: "#fe86c7", hem: "#ffd2ec", wire: 0.3 },
   sole: { fill: "#8d9296", line: "#f0f3f5", hem: "#ffffff", wire: 0.5 },
 };
 
@@ -81,9 +84,29 @@ const drummer = (top, o = {}) => ({ cloth: [["shirt", top, { sleeve: 0.5, neck: 
 const backing = { cloth: [["shirt", "black", { sleeve: 0.5, neck: "crew" }], ["waistcoat", "denimPale", { open: 5 }], ["pockets", "denimPale"], ...jeans("denimBlack")], shoes: trainers("black") };
 const gang = (top, hat, o = {}) => ({ cloth: [["shirt", top, { sleeve: o.sleeve ?? 15, neck: "crew" }], ...(o.vest ? [["waistcoat", o.vest, { open: 5 }], ["pockets", o.vest]] : []), ...jeans(o.jeans ?? "denim"), ...(o.bands ? [["wristbands", o.bands]] : [])], hat, shoes: trainers(o.shoes ?? "white") });
 
+const dancewear = (top, pants) => ({
+  cloth: [["shirt", top, { sleeve: 12, neck: "crew" }], ["parachute", pants], ["belt", "black"], ["wristbands", pants]],
+  shoes: trainers("white"),
+});
+
+const workwear = (top) => ({
+  cloth: [["shirt", top, { sleeve: 19, neck: "crew" }], ...jeans("denimBlack")],
+  shoes: trainers("white"),
+});
+
 /** What each player and guest wears, by song and id */
 export const OUTFITS = {
   "one-winged-angel": ANGEL_OUTFITS,
+  "cant-flush-this": {
+    "flush-lead": dancewear("black", "flushGold"),
+    "flush-calls": dancewear("flushTeal", "flushPink"),
+    "flush-dancer-left": dancewear("flushPink", "flushTeal"),
+    "flush-dancer-right": dancewear("flushPink", "flushTeal"),
+    "flush-bridge": { cloth: [["shirt", "white", { sleeve: 50, neck: "scoop" }], ...jeans("white")], shoes: trainers("white") },
+    bd: workwear("flushTeal"), snare: workwear("flushPink"), cym: workwear("flushTeal"),
+    pno: workwear("flushPink"), rap: workwear("flushGold"), alto: workwear("white"), sop: workwear("flushTeal"),
+    cb: { cloth: [["shirt", "bathing", { sleeve: 0.5, neck: "scoop" }], ["shorts", "bathing"]], hat: { kind: "shower", mat: "flushPink" } },
+  },
   thunderstruck: {
     // the lead guitarist's school uniform, on the four valves that play the part
     riff: uniform("maroon", "capMaroon", "tieGold", { satchel: true, slack: true }),
@@ -169,6 +192,11 @@ const GARMENT = {
     return { d: [1.5 - e, 1.5 + e, v.y - 27, body(v) + 9], puff: 2.9 };
   },
   trousers: (v, o) => ({ d: [v.y - (o.hem ?? -76), 28.5 - v.y, body(v), FAR], puff: (0.7 + 0.8 * smooth((-50 - v.y) / 22)) * (1 - 0.5 * v.inner) }),
+  // Full at the thighs and knees, gathered at the ankle. Keep the inside of each leg clear of its neighbour.
+  parachute: (v) => ({
+    d: [v.y + 77, 28.5 - v.y, body(v), FAR],
+    puff: 0.85 + 11 * smooth((v.y + 76) / 24) * smooth((27 - v.y) / 36) * (1 - 0.83 * v.inner),
+  }),
   shorts: (v, o) => ({ d: [v.y - (o.hem ?? -23), 28.5 - v.y, body(v), FAR], puff: (0.8 + (o.snug ? 0 : 1.9) * smooth((2 - v.y) / 24)) * (1 - 0.55 * v.inner) }),
   belt: (v) => ({ d: [v.y - 25, 30 - v.y, body(v), FAR], puff: 1.6 }),
   socks: (v, o) => ({ d: [v.y + 78, (v.side > 0 ? o.top : (o.left ?? o.top)) - v.y, FAR, FAR], puff: 0.55 }),

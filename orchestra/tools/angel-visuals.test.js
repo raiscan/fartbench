@@ -8,17 +8,16 @@ import { performerPose, performerScore, roleOf } from "../web/rig/performer.js";
 
 const song = "one-winged-angel";
 
-test("only Angel opts into the new seating and theme path", () => {
+test("Angel v2 keeps its seating and theme, and Thunderstruck keeps its own layout", () => {
   const classic = getLayout(song);
   const angel = getLayout(song, { v2: true });
   expect(classic.camera).toBe("orchestra");
   expect(angel.performers).toBe(true);
   expect(Object.keys(angel.seating).sort()).toEqual(meta.roster.map(({ id }) => id).sort());
   expect(angel.guestSeats).toHaveLength(4);
-  expect(Object.keys(SONGS).filter((id) => SONGS[id].v2)).toEqual([song]);
-  for (const id of ["cant-flush-this", "thunderstruck"]) {
-    expect(getLayout(id, { v2: true })).toEqual(getLayout(id));
-  }
+  expect(SONGS[song].v2).toBe(true);
+  expect(SONGS.thunderstruck.v2).toBeUndefined();
+  expect(getLayout("thunderstruck", { v2: true })).toEqual(getLayout("thunderstruck"));
 });
 
 test("Angel camera holds and widens on the scored hits, including on a phone", () => {
