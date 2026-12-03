@@ -4,6 +4,7 @@ export const DEFAULT_SONG = "one-winged-angel";
 export const SONGS = {
   [DEFAULT_SONG]: {
     title: "One-Winged Angel",
+    v2: true,
     score: "",
     media: "media",
     guests: ["sop", "alto", "ten", "bass_ch"],
