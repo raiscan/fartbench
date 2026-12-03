@@ -1385,6 +1385,18 @@ async function init() {
     document.querySelector(".brand h1 em").textContent = song.title;
     document.querySelector(".brand .sub").textContent = `${roster.length} physically modelled valves · ${fmtTime(duration)} full performance`;
     document.querySelectorAll("[data-owa-credit]").forEach((el) => { el.hidden = true; });
+    // The same preview tags _worker.js rewrites for crawlers (a no-op when it already has; useful under serve.ts).
+    fetch("previews.json").then((r) => r.json()).then((previews) => {
+      const p = previews.songs?.[songId];
+      if (!p) return;
+      const image = new URL(p.image, previews.origin).href, set = (sel, v) => document.querySelector(sel)?.setAttribute("content", v);
+      for (const k of ["og", "twitter"]) {
+        const attr = k === "og" ? "property" : "name";
+        set(`meta[${attr}="${k}:title"]`, p.title); set(`meta[${attr}="${k}:description"]`, p.description); set(`meta[${attr}="${k}:image"]`, image);
+      }
+      set('meta[name="description"]', p.description); set('meta[property="og:image:alt"]', p.imageAlt);
+      set('meta[property="og:url"]', `${previews.origin}/?song=${encodeURIComponent(songId)}`);
+    }).catch(() => {});
   }
   const rosterById = new Map(roster.map((m) => [m.id, m]));
   const bySection = {};
