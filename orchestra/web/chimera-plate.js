@@ -124,7 +124,8 @@
   };
   // CHIMERA's midsagittal head (its own AnatomyRenderer and glow), with our caption on the right
   GuestPlate.prototype.drawChimera = function (nowMs, st) {
-    const a = st && st.a ? st.a : this.fixed ? this.rest : this.lastA, lvl = st ? clamp(st.level || 0, 0, 1) : 0;
+    const a = st?.a ?? (this.fixed ? this.rest : this.lastA ?? this.rest);
+    const lvl = st ? clamp(st.level || 0, 0, 1) : 0;
     const dt = this.lastMs ? Math.min(0.1, (nowMs - this.lastMs) / 1000) : 0.04; this.lastMs = nowMs; this.eyeT = nowMs / 1000;
     if (!a) { const g = this.g; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = "#000"; g.fillRect(0, 0, this.c.width, this.c.height); }
     else { this.lastA = a; this.head.draw(a, dt); }
