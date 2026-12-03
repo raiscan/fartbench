@@ -415,7 +415,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
     const phone = matchMedia("(max-width: 700px)").matches;
     band = await createBand(THREE, scene, {
       ...performance, seating, bath, colours: SECTION_COLORS, fixed: fixedRender, detail: phone ? "lite" : "full",
-      cross: layout.cross, guests, guestSeats, wasmUrl: new URL("media/chimera.wasm", import.meta.url).href,
+      cross: layout.cross, roam: layout.roam, guests, guestSeats, wasmUrl: new URL("media/chimera.wasm", import.meta.url).href,
       dress: clothes.dress, outfitOf: clothes.outfitOf, createGas: gas.createGas, gasQuality: phone ? "lite" : "full",
     });
   })().catch((e) => {

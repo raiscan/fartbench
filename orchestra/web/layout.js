@@ -1,3 +1,4 @@
+import { planRoam, roamAt } from "./rig/roam.js";
 // Seating for the Shrillfarttonic Orchasstra stage, generated on the riser arcs (shared by stage.js and the clipping check).
 // The risers are arcs about (0, 4.6) in x–z: floor r < 4.2; tier 1 r 4.2–7.2, 0.7 high; tier 2 r 7.2–10.6,
 // 1.6 high; tier 3 (choir loft) r 10.8–13.6, 2.82 high. Each row sits at its tier's height on one radius, cards
@@ -107,13 +108,21 @@ const THUNDER_SEATING = seatRows([
 // (the far end, and how far the middle bows out towards the audience). It passes in front of the riff guitarist and
 // stops short of him, behind the singers. The walk and the camera that follows it both read this.
 const THUNDER_CROSS = { solo: { to: [-3.3, 0.7], bow: [0, 0.6] } };
+// Who walks about the stage, and where to (rig/roam.js; world metres): the singer from mark to mark across the front
+// every four bars, the riff and lead guitars out and back every eight, walking or duckwalking, each in their own
+// patch, so no two meet. Their homes are their seats.
+const THUNDER_ROAM = {
+  "thunder-lead": { style: "wander", every: 4, sections: /Thunder!|Verse|Chorus|Bridge|It's Alright/, marks: [[-1.4, 4.0], [1.3, 4.1], [-0.5, 4.6], [0.6, 3.9], [1.9, 4.6], [-1.9, 4.5], [0, 4.3]] },
+  riff: { style: "excursion", every: 8, sections: /Thunder!|Verse|Chorus|It's Alright/, marks: [[-1.2, 3.0], [-1.0, 2.0], [-2.9, 1.6], [-1.6, 3.2]] },
+  solo: { style: "excursion", every: 8, sections: /Thunder!|Verse|Chorus|It's Alright/, gaits: ["duck", "walk"], marks: [[1.2, 3.0], [1.0, 2.0], [2.9, 1.6], [1.6, 3.2]] },
+};
 const onHigh = (deg) => { const a = (deg * Math.PI) / 180; return { x: HIGH.r * Math.sin(a), y: HIGH.y, z: ARC_Z - HIGH.r * Math.cos(a), face: -a * 0.6 }; };
 const THUNDER_GUEST_SEATS = [
   { x: 0, y: 0, z: 4.5, face: 0 },         // Lead (the rasp)
   onHigh(0),                               // Gang, at the top of the scaffold
   onHigh(-56),                             // Asides, up on the left
-  { x: -1.15, y: 0, z: 4.15, face: 0.1 },   // Body
-  { x: 1.15, y: 0, z: 4.15, face: -0.1 },   // Scream
+  onHigh(-42),                             // Body and Scream, up with the Gang: one singer on the stage
+  onHigh(42),
   ...[-14, 14, -28, 28].map(onHigh),       // the gang's other four, either side of it
 ];
 const at = (id, dy = 0.95) => { const s = THUNDER_SEATING[id]; return [s.x, s.y + dy, s.z]; };
@@ -121,6 +130,7 @@ const guestAt = (k, dy) => { const g = THUNDER_GUEST_SEATS[k]; return [g.x, g.y 
 const LEAD = [0, 0.78, 4.1], GANG = guestAt(1, 0.9), ASIDE = guestAt(2, 0.9);
 const THUNDER_SHOTS = {
   wide: { label: "FULL BAND", pos: [0, 4.9, 10.6], look: [0, 1.5, -0.9], fov: 45 },
+  stage: { label: "ON STAGE", pos: [0, 2.0, 8.6], look: [0, 1.05, 2.6], fov: 50 },  // the deck, low: the band, with the scaffold behind
   riff: { label: "RIFF GUITAR", pos: [-0.6, 2.5, 4.9], look: at("riff"), fov: 36 },
   lead: { label: "LEAD VOCALS · CHIMERA", pos: [0.2, 1.7, 9.5], look: LEAD, fov: 36 },
   rhythm: { label: "RHYTHM GUITAR", pos: [-4.6, 2.0, 6.6], look: at("rhythm"), fov: 34 },
@@ -152,6 +162,7 @@ function barStart(k, score) {
   return d?.length ? d[Math.max(0, Math.min(d.length - 1, k))] : score.barOrigin + k * 240 / score.bpm;
 }
 function thunderCameraScore(meta) {
+  const lead = planRoam(meta, { id: "thunder-lead", home: [THUNDER_GUEST_SEATS[0].x, THUNDER_GUEST_SEATS[0].z], ...THUNDER_ROAM["thunder-lead"] });
   // The asides come in clusters: one held shot for each cluster, at least two bars long, so the camera never flicks.
   const two = 480 / meta.bpm, asides = [];
   for (const w of meta.lyrics.filter((w) => w.voice === "thunder-aside")) {
@@ -159,7 +170,7 @@ function thunderCameraScore(meta) {
     if (last && start - last.end < two) last.end = Math.max(last.end, end);
     else asides.push({ start, end });
   }
-  return { bpm: meta.bpm, barOrigin: meta.barOrigin.time, downbeats: meta.downbeats, asides };
+  return { bpm: meta.bpm, barOrigin: meta.barOrigin.time, downbeats: meta.downbeats, asides, lead };
 }
 // Camera set-ups of the record's video (David Mallet, Brixton Academy, 1990): a camera on the guitar's headstock,
 // so heavy that the neck drooped, one on a drumstick, and a see-through floor with the duckwalk above it.
@@ -200,15 +211,15 @@ function thunderCamera(t, section, score, phone, reducedMotion) {
   const HOLD = 4, k = Math.floor(count / HOLD), held = reducedMotion ? 0.5 : ((count % HOLD) + into) / HOLD;
   const pick = (list) => list[k % list.length];
   let id = "wide", pos, look, fov, drift = reducedMotion ? 0 : held;
-  if (inside(score.asides)) id = "aside";
-  else if (name === "Intro") id = count < 4 ? "neck" : count < 8 ? "riff" : count < 12 ? "floor" : ["fly", "wide", "riff"][Math.floor((count - 12) / HOLD) % 3];
-  else if (name === "Thunder!") id = pick(["gang", "stick", "gang", "neck", "gang", "fly", "gang", "floor"]);
+  // the camera stays with the band on the deck; the scaffold is the background (the Gang gets two holds in "Thunder!")
+  if (name === "Intro") id = count < 4 ? "neck" : count < 8 ? "riff" : count < 12 ? "floor" : ["fly", "wide", "riff"][Math.floor((count - 12) / HOLD) % 3];
+  else if (name === "Thunder!") id = pick(["stick", "gang", "stage", "neck", "lead", "fly", "gang", "floor"]);
   else if (name.startsWith("Verse")) id = pick(["lead", "rhythm", "lead", "neck", "lead", "fly"]);
   else if (name === "Bridge") id = "lead";
   else if (name === "Guitar Solo") id = k === 0 ? "duck" : pick(["solo", "fly", "neck"]);  // the duckwalk takes its first four bars
-  else if (name === "It's Alright") id = pick(["stick", "pods", "bass", "rhythm"]);
+  else if (name === "It's Alright") id = pick(["stick", "stage", "bass", "rhythm"]);
   else if (name === "Outro") id = "outro";
-  else id = pick(["crane", "lead", "floor", "lead", "pods", "lead", "stick", "lead"]); // the choruses
+  else id = pick(["stage", "lead", "floor", "lead", "stage", "lead", "stick", "lead"]); // the choruses
   const shot = THUNDER_SHOTS[id];
   if (id === "neck" || id === "stick" || id === "floor" || id === "fly") {
     const mounted = mountedShot(id, name === "Guitar Solo" ? "solo" : "riff", into, count % HOLD, reducedMotion);
@@ -220,6 +231,10 @@ function thunderCamera(t, section, score, phone, reducedMotion) {
     const u = reducedMotion ? 1 : ease(Math.min(1, elapsed / length));
     pos = mix([-5.2, 3.6, 11.5], [-0.7, 1.9, 4.0], u); // ends in front of the lead singers
     fov = 40 - 6 * u;
+  } else if (id === "lead") {
+    // the singer walks the front of the stage: pan with him
+    const r = roamAt(score.lead, t);
+    look = [r.x, LEAD[1], r.z - 0.4]; pos = [pos[0] + 0.5 * r.x, pos[1], pos[2]];
   } else if (id === "duck") {
     // high over the singers at the lip of the stage, panning along with the duckwalk (performer.js crossAt: out in eight hops, back in eight)
     const u = reducedMotion ? 0 : Math.min(1, ((count % HOLD) + into) / HOLD), s = u < 0.5 ? 2 * u : 2 - 2 * u;
@@ -241,7 +256,7 @@ function thunderCamera(t, section, score, phone, reducedMotion) {
     drift = 0;
   }
   const push = id === "gang" || id === "lead" || id === "aside" ? 0.45 : 0.3;
-  const broad = id === "wide" || id === "pods" || id === "crane" || id === "outro" || id === "gang" || id === "drums" || id === "lead";
+  const broad = id === "wide" || id === "stage" || id === "pods" || id === "crane" || id === "outro" || id === "gang" || id === "drums" || id === "lead";
   return {
     pos: [pos[0], pos[1], pos[2] - push * drift],
     look,
@@ -265,6 +280,6 @@ export const BATH = ["cl", "cym", "vc", "vla", "picc"];
 
 export function getLayout(id) {
   if (id === "cant-flush-this") return { seating: FLUSH_SEATING, bath: ["cb"], camera: "band", guestSeats: FLUSH_GUEST_SEATS, shot: flushCamera, cameraScore: flushCameraScore };
-  if (id === "thunderstruck") return { scaffold: THUNDER_SCAFFOLD, cross: THUNDER_CROSS, seating: THUNDER_SEATING, bath: ["cym"], performers: true, camera: "band", guestSeats: THUNDER_GUEST_SEATS, shot: thunderCamera, cameraScore: thunderCameraScore };
+  if (id === "thunderstruck") return { scaffold: THUNDER_SCAFFOLD, cross: THUNDER_CROSS, roam: THUNDER_ROAM, seating: THUNDER_SEATING, bath: ["cym"], performers: true, camera: "band", guestSeats: THUNDER_GUEST_SEATS, shot: thunderCamera, cameraScore: thunderCameraScore };
   return { seating: SEATING, bath: BATH, camera: "orchestra" };
 }
