@@ -767,6 +767,11 @@ html, body {
   gap: 8px 20px;
 }
 .credits p { margin: 0; max-width: 115ch; }
+.credits .version { margin-top: 6px; }
+/* the build number (version.json), so a human can see an update has landed */
+.site-ver { font: 500 10px/1 var(--mono); color: var(--muted); text-decoration: none; white-space: nowrap; opacity: 0.8; }
+.site-ver:hover { color: var(--ink); opacity: 1; }
+.render-mode .site-ver { display: none; }
 .credits strong { color: var(--ink); font-weight: 600; }
 .credits a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--muted); }
 .credits a:hover { border-bottom-style: solid; }
@@ -909,6 +914,7 @@ body.reduced-motion .edge-tile {
     <button id="motionBtn" type="button" aria-pressed="false" title="Toggle reduced camera motion">Motion: Full</button>
     <button id="visualsBtn" type="button" aria-pressed="false" hidden>Visuals: Classic</button>
     <a href="audition.html">Auditions</a>
+    <a class="site-ver" id="topVersion" target="_blank" rel="noopener" hidden></a>
   </div>
 </header>
 
@@ -1011,7 +1017,21 @@ body.reduced-motion .edge-tile {
     Source: <a href="https://github.com/raiscan/fartbench/tree/shrillfarttonic" target="_blank" rel="noopener"><strong>raiscan/fartbench · shrillfarttonic</strong></a> (MIT).
     <span data-owa-credit>Special guests: four singers of <a href="https://www.chimera.audio/" target="_blank" rel="noopener"><strong>CHIMERA</strong></a>, Jameson Hodge's physically modelled voice synthesiser (MIT), singing the choir lines in Latin from IPA.</span>
   </p>
+  <p class="version" id="siteVersion" hidden></p>
 </footer>
+<script>
+// The build number: version.json is stamped by .github/workflows/stamp-version.yml on every push to the live branch.
+fetch("version.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((v) => {
+  if (!v || !Number.isFinite(v.version)) return;
+  const when = new Date(v.at), url = `https://github.com/raiscan/fartbench/commit/${v.commit}`;
+  const date = isNaN(when) ? "" : when.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " UTC";
+  const top = document.getElementById("topVersion");
+  top.textContent = `v${v.version}`; top.href = url; top.title = `Build ${v.version} · ${v.commit}${date ? " · " + date : ""}`; top.hidden = false;
+  const foot = document.getElementById("siteVersion");
+  foot.innerHTML = `Build <strong>v${v.version}</strong>${date ? " · " + date : ""} · <a target="_blank" rel="noopener"></a>`;
+  foot.querySelector("a").href = url; foot.querySelector("a").textContent = v.commit; foot.hidden = false;
+}).catch(() => {});
+</script>
 
 <script>
 // Offline render mode (?render&ts=2): a virtual clock stepped by the recorder, every tile and card redrawn every
