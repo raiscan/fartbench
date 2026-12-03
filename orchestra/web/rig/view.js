@@ -15,8 +15,8 @@
  */
 import { vertexNormals } from "./body.js";
 
-/** texels per row of the vertex texture */
-const ROW = 256;
+/** texels per row of the vertex texture (the clothes read it too) */
+export const ROW = 256;
 
 const VERT = /* glsl */ `
 attribute vec3 q;

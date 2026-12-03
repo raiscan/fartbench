@@ -1,0 +1,128 @@
+// The band on the concert stage: every roster member a figure at its seat, wearing its valve, playing from the recorded
+// traces (performer.js). A frame is a function of t. Optional parts, used when they're given: clothes (dress), gas
+// (createGas) and the CHIMERA guests (guests and guestSeats, as singer.js's bodies, facing the audience).
+//
+// A figure's frame is body cm, x forward; at its seat it is turned so that x is the seat's front (the audience), and the
+// rockers turn their backs to it themselves (performer.js, root.turn).
+import { Rig } from "./body.js";
+import { pose } from "./pose.js";
+import { RigView } from "./view.js";
+import { wearValve } from "./wear.js";
+import { createValve3D } from "./valve3d.js";
+import { FLOOR, createSampler, performerPose, performerScore, roleOf } from "./performer.js";
+import { TUB, createTub } from "./tub.js";
+
+/** stage units per body cm, at a seat's scale 1 */
+export const UNIT = 0.0112;
+const seedOf = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; };
+
+/** opts: { song, meta, traces (traces.json), bytes (traces.bin), seating, bath, colours, detail, fixed, dress, outfitOf, createGas } */
+export async function createBand(THREE, scene, opts) {
+  const { song, meta, seating, bath, colours, fixed } = opts;
+  const base = await Rig.load(new URL("./body.rig.bin", import.meta.url).href);
+  const sampler = createSampler(meta, opts.traces, opts.bytes);
+  const ghost = base.clone(), P = new THREE.Vector3(), Q = new THREE.Quaternion(), M = new THREE.Matrix4();
+  const placeAt = (group, seat) => { group.position.set(seat.x, seat.y - FLOOR * UNIT * (seat.scale ?? 1), seat.z); group.rotation.y = (seat.face ?? 0) - Math.PI / 2; group.scale.setScalar(UNIT * (seat.scale ?? 1)); };
+
+  const figures = meta.roster.map((member) => {
+    const accent = colours[member.section] ?? "#5fd0ff", seat = seating[member.id], role = roleOf(song, member, bath);
+    const rig = base.clone(), view = new RigView(THREE, rig, { accent }), group = new THREE.Group(), root = new THREE.Group();
+    placeAt(group, seat); group.add(root); root.add(view.group); scene.add(group);
+    const valve = createValve3D(THREE, { accent, surface: role === "bath" ? 4 : 0, bath: role === "bath", detail: opts.detail ?? "lite", seed: seedOf(member.id) });
+    valve.fixed = fixed;
+    const worn = wearValve(THREE, rig, view, valve);
+    valve.setLook({ shell: 0, gas: opts.createGas ? 0.5 : 1 });
+    const outfit = opts.outfitOf?.(song, member.id) ?? null, clothes = outfit && opts.dress ? opts.dress(THREE, rig, view, outfit, { head: "blank" }) : null;
+    const scores = [false, true].map((reduced) => performerScore(meta, member.id, { reduced }));
+    const tub = role === "bath" ? createTub(THREE, { accent }) : null;
+    if (tub) root.add(tub.group);
+    const k = UNIT * (seat.scale ?? 1), f = { member, seat, role, rig, view, group, root, valve, worn, clothes, scores, tub, k, sphere: new THREE.Sphere(new THREE.Vector3(seat.x, seat.y + 0.85 * (seat.scale ?? 1), seat.z), 1.7 * (seat.scale ?? 1)), last: NaN };
+    // where the gas leaves, in the hips bone's frame: constant, so a past outlet needs no skinning
+    rig.pose(pose({})); worn.mount.updateMatrix();
+    const hips = rig.bone("hips");
+    f.hips = hips;
+    f.local = valve.outlet.clone().applyMatrix4(worn.mount.matrix).sub(rig.P[hips]).applyQuaternion(rig.S[hips].clone().invert());
+    f.dir = valve.outDir.clone().applyQuaternion(worn.mount.quaternion).applyQuaternion(rig.S[hips].clone().invert()).normalize();
+    return f;
+  });
+  // the guests: lead, body and scream at full detail, the others lite
+  const singers = [];
+  if (opts.guests?.length) {
+    const { loadSingers, singerPose, singerScore } = await import("./singer.js");
+    const makeSinger = await loadSingers(opts.wasmUrl);
+    for (const [j, g] of opts.guests.entries()) {
+      const kind = /gang/.test(g.id) ? "gang" : g.id.split("-").pop(), seat = opts.guestSeats[j], front = kind === "lead" || kind === "body" || kind === "scream";
+      const s = await makeSinger(THREE, { body: g.body, accent: opts.guestColour ?? "#c77dff", detail: front && opts.detail === "full" ? "full" : "lite", hands: kind === "aside" ? "open" : "fist", seed: seedOf(g.id) % 997, fixed });
+      const k = UNIT * 1.08 * (seat.scale ?? 1) * s.scale, group = new THREE.Group(), root = new THREE.Group();
+      group.position.set(seat.x, seat.y - FLOOR * k, seat.z); group.rotation.y = (seat.face ?? 0) - Math.PI / 2; group.scale.setScalar(k);
+      group.add(root); root.add(s.group); scene.add(group);
+      const outfit = opts.outfitOf?.(song, g.id) ?? null, clothes = outfit && opts.dress ? opts.dress(THREE, s.rig, s.view, outfit, { head: "chimera", headBox: s.headBox }) : null;
+      singers.push({ guest: g, kind, s, group, root, clothes, pose: singerPose, scores: [false, true].map((reduced) => singerScore(meta, g.id, { reduced })), sphere: new THREE.Sphere(new THREE.Vector3(seat.x, seat.y + 1, seat.z), 1.8) });
+    }
+  }
+  const byId = new Map(figures.map((f) => [f.member.id, f]));
+
+  /** where f's gas leaves at time t, and which way, in the world */
+  function outletAt(f, t, reduced, pos, dir) {
+    const p = performerPose(f.role, t, sampler.state(f.member.id, t), f.scores[reduced ? 1 : 0]);
+    ghost.pose(pose(p));
+    P.copy(f.local).applyQuaternion(ghost.S[f.hips]).add(ghost.P[f.hips]);
+    const turn = Q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), p.root.turn * Math.PI / 180);
+    pos.copy(P).applyQuaternion(turn).add(P.set(p.root.x, p.root.y, p.root.z)).multiplyScalar(f.k).applyAxisAngle(UP, f.group.rotation.y).add(f.group.position);
+    dir.copy(f.dir).applyQuaternion(ghost.S[f.hips]).applyQuaternion(turn).applyAxisAngle(UP, f.group.rotation.y);
+  }
+  const UP = new THREE.Vector3(0, 1, 0);
+
+  let reduced = false, gas = null;
+  if (opts.createGas) {
+    gas = opts.createGas(THREE, { quality: opts.gasQuality ?? "full", reduced: () => reduced });
+    scene.add(gas.group);
+    const a = new THREE.Vector3(), b = new THREE.Vector3();
+    for (const f of figures) gas.addEmitter({
+      id: f.member.id, member: f.member, song, scale: f.seat.scale ?? 1, floorY: f.seat.y,
+      at: (t) => { outletAt(f, t, reduced, a, b); return { pos: a.toArray(), dir: b.toArray() }; },
+      flow: (t) => sampler.state(f.member.id, t).flow, level: (t) => sampler.state(f.member.id, t).level,
+      bath: f.tub ? { waterY: f.group.position.y + TUB.water * f.k } : null,
+    });
+  }
+
+  const v = new THREE.Vector3();
+  return {
+    figures, singers, byId, gas, sampler,
+    /** draw everyone in the frustum at t; `force` draws figures that are off screen too */
+    update({ camera, frustum, t, dt, reducedMotion, guestStates = [] }) {
+      reduced = !!reducedMotion;
+      for (const f of figures) {
+        const seen = !frustum || frustum.intersectsSphere(f.sphere);
+        f.group.visible = seen;
+        if (!seen) continue;
+        const state = sampler.state(f.member.id, t), score = f.scores[reduced ? 1 : 0], q = performerPose(f.role, t, state, score);
+        f.root.position.set(q.root.x, q.root.y, q.root.z); f.root.rotation.y = q.root.turn * Math.PI / 180;
+        f.rig.pose(pose(q)); f.rig.skin(f.view.posed);
+        f.group.updateMatrixWorld(true);
+        if (f.tub) {
+          f.worn.outletWorld(v); const y = (f.group.position.y + TUB.water * f.k - v.y) / (f.k * f.worn.scale.y);
+          const u = f.valve.material.uniforms.uWater; if (u) u.value = Math.max(2, y);
+          f.root.worldToLocal(v); f.tub.update(t, state.level, score, [v.x, v.z]);
+        }
+        f.worn.update(camera, state, dt, t);
+        f.clothes?.update();
+        f.view.update();
+      }
+      singers.forEach((g, j) => {
+        const seen = !frustum || frustum.intersectsSphere(g.sphere);
+        g.group.visible = seen;
+        if (!seen) return;
+        const st = guestStates[j] ?? null, p = g.pose(g.kind, t, g.scores[reduced ? 1 : 0], st);
+        g.root.position.set(p.root.x, p.root.y, p.root.z); g.root.rotation.y = p.root.turn * Math.PI / 180;
+        g.group.updateMatrixWorld(true);
+        g.s.update(camera, st, g.guest.rest, p, t, dt);
+        g.clothes?.update();
+      });
+      gas?.update(camera, t);
+    },
+    /** the members' hips in the world (the camera audit) */
+    resize(w, h, dpr) { for (const f of figures) f.valve.resize(w, h); for (const g of singers) g.s.resize(w, h); gas?.resize?.(w, h, dpr); },
+    dispose() { for (const f of figures) { f.clothes?.dispose(); f.worn.dispose(); f.valve.dispose(); f.view.dispose(); f.tub?.dispose(); f.group.removeFromParent(); } for (const g of singers) { g.clothes?.dispose(); g.s.dispose(); g.group.removeFromParent(); } gas?.dispose(); },
+  };
+}

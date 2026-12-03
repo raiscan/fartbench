@@ -1,0 +1,115 @@
+// The stage's gas (orchestra/web/rig/gas.js): real mixtures, and plumes that are a function of t alone.
+//   bun test orchestra/tools/gas.test.js
+import { expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { createSampler } from "../web/rig/performer.js";
+import { RANGES, SPECIES, buoyantSpeed, createGas, mixOf } from "../web/rig/gas.js";
+
+const WEB = join(import.meta.dir, "../web");
+const json = (f) => JSON.parse(readFileSync(join(WEB, f), "utf8"));
+const ROSTERS = { thunderstruck: "media/thunderstruck", "cant-flush-this": "media/cant-flush-this", "one-winged-angel": "media" };
+const all = Object.entries(ROSTERS).flatMap(([song, dir]) => json(`${dir}/score-meta.json`).roster.map((m) => [song, m]));
+
+// the little of three that createGas touches
+class Attr { constructor(array) { this.array = array; } setUsage() {} }
+class Geo { setAttribute(n, a) { this[n] = a; } setIndex() {} dispose() {} }
+class Vec { constructor(x = 0, y = 0, z = 0) { Object.assign(this, { x, y, z }); } normalize() { return this; } }
+const THREE = {
+  Group: class { add(m) { this.child = m; } removeFromParent() {} }, Mesh: class { constructor(g, m) { this.geometry = g; this.material = m; } }, Vector3: Vec,
+  InstancedInterleavedBuffer: Attr, InterleavedBufferAttribute: Attr, Float32BufferAttribute: Attr, InstancedBufferGeometry: Geo,
+  Data3DTexture: class { dispose() {} }, ShaderMaterial: class { constructor(o) { Object.assign(this, o); } dispose() {} },
+};
+const camera = { matrixWorldInverse: { elements: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -1, -10, 1] } };
+const meta = json("media/thunderstruck/score-meta.json");
+const sampler = createSampler(meta, json("media/thunderstruck/traces.json"), new Uint8Array(readFileSync(join(WEB, "media/thunderstruck/traces.bin"))));
+const member = (id) => meta.roster.find((m) => m.id === id);
+const pose = (t) => ({ pos: [0.2 * Math.sin(t), 0.8, 0.1 * Math.cos(2 * t)], dir: [0, -0.4, 0.9] });
+const stage = (opts = {}, ids = meta.roster.map((m) => m.id)) => {
+  const gas = createGas(THREE, opts);
+  ids.forEach((id) => gas.addEmitter({ id, member: member(id), song: "thunderstruck", at: pose, flow: (t) => sampler.state(id, t).flow, level: (t) => sampler.state(id, t).level, floorY: 0, scale: 1.08, bath: id === "cym" ? { waterY: 1.05 } : null }));
+  return gas;
+};
+const draw = (gas, t) => { gas.update(camera, t); return [...gas.puffs()]; };
+const TIMES = [0, 3.3, 50, 130.41, 200, 281];
+
+test("every mixture is inside the published ranges, sums to one and is the same each time", () => {
+  for (const [song, m] of all) {
+    const x = mixOf(m, song);
+    expect(Object.values(x.fractions).reduce((a, b) => a + b, 0)).toBeCloseTo(1, 9);
+    for (const k in RANGES) { if (!(x.dry[k] >= RANGES[k][0] - 1e-12 && x.dry[k] <= RANGES[k][1] + 1e-12)) throw new Error(`${song} ${m.id} ${k} = ${x.dry[k]}`); }
+    expect(Object.keys(x.fractions).sort()).toEqual(Object.keys(SPECIES).sort());
+    for (const c of x.color) expect(c >= 0 && c <= 1).toBe(true);
+    expect(mixOf({ ...m }, song)).toEqual(x);
+  }
+});
+
+test("methane is made by some and not others", () => {
+  const n = all.filter(([s, m]) => mixOf(m, s).methane).length / all.length;
+  expect(n).toBeGreaterThan(0.1);
+  expect(n).toBeLessThan(0.5);
+});
+
+test("carbon dioxide sinks, hydrogen and methane rise", () => {
+  const kinds = {};
+  for (const [song, m] of all) { const x = mixOf(m, song); (kinds[x.character] ??= []).push(x); }
+  for (const x of kinds.fog) { expect(x.density).toBeGreaterThan(1); expect(buoyantSpeed(x.density)).toBeLessThan(0); }
+  for (const x of [...kinds.wisp, ...kinds.amber]) { expect(x.density).toBeLessThan(0.9); expect(buoyantSpeed(x.density)).toBeGreaterThan(0); }
+  // and on the stage: the same breath from the same place, two seconds on
+  const height = (id) => {
+    const gas = createGas(THREE);
+    gas.addEmitter({ id, member: member(id), song: "thunderstruck", at: () => ({ pos: [0, 1.5, 0], dir: [0, 0, 1] }), flow: (t) => (t < 0.3 ? 2 : 0), level: () => 0.5 });
+    const p = draw(gas, 1.6);
+    let s = 0; for (let i = 0; i < p.length; i += gas.stride) s += p[i + 1];
+    return s / (p.length / gas.stride);
+  };
+  expect(height("bd")).toBeLessThan(1.4);
+  expect(height("riff2")).toBeGreaterThan(1.6);
+});
+
+test("a frame depends on t only: again, after seeking, and cold", () => {
+  for (const quality of ["full", "lite"]) {
+    const gas = stage({ quality }), first = TIMES.map((t) => draw(gas, t));
+    expect(first.some((p) => p.length > 50 * gas.stride)).toBe(true);
+    TIMES.forEach((t, i) => expect(draw(gas, t)).toEqual(first[i]));
+    [...TIMES].reverse().forEach((t, i) => expect(draw(gas, t)).toEqual(first[TIMES.length - 1 - i]));
+    expect(draw(stage({ quality }), 200)).toEqual(first[4]);
+    // and after playing into it frame by frame
+    const played = stage({ quality }); for (let t = 197; t < 200; t += 1 / 60) played.update(camera, t);
+    expect(draw(played, 200)).toEqual(first[4]);
+  }
+});
+
+test("no NaN, and back to front", () => {
+  const gas = stage();
+  for (const t of [...TIMES, -1, 1e4]) {
+    const p = draw(gas, t);
+    expect(p.every(Number.isFinite)).toBe(true);
+    for (let i = gas.stride; i < p.length; i += gas.stride) expect(p[i + 2]).toBeGreaterThanOrEqual(p[i + 2 - gas.stride]);
+  }
+});
+
+test("nothing before any flow, and all of it fades", () => {
+  const gas = createGas(THREE);
+  gas.addEmitter({ id: "cb", member: member("cb"), song: "thunderstruck", at: pose, flow: (t) => (t >= 2 && t < 2.5 ? 2 : 0), level: () => 0 });
+  for (const t of [0, 1, 1.9]) expect(draw(gas, t).length).toBe(0);
+  expect(draw(gas, 2.6).length).toBeGreaterThan(0);
+  expect(draw(gas, 9).length).toBe(0);
+});
+
+test("in a bath: bubbles under the waterline, gas only over it", () => {
+  const gas = createGas(THREE);
+  gas.addEmitter({ id: "cym", member: member("cym"), song: "thunderstruck", at: () => ({ pos: [0, 0.5, 0], dir: [0, 0, 1] }), flow: () => 2, level: () => 0.5, bath: { waterY: 1 } });
+  const p = draw(gas, 5);
+  let bubbles = 0, puffs = 0;
+  for (let i = 0; i < p.length; i += gas.stride) { if (p[i + 16]) { bubbles++; expect(p[i + 1]).toBeLessThan(1); } else { puffs++; expect(p[i + 1]).toBeGreaterThan(0.95); } }
+  expect(bubbles).toBeGreaterThan(0);
+  expect(puffs).toBeGreaterThan(0);
+});
+
+test("reduced motion is read each frame", () => {
+  let reduced = false;
+  const gas = stage({ reduced: () => reduced }), full = draw(gas, 200);
+  reduced = true; expect(draw(gas, 200)).not.toEqual(full);
+  reduced = false; expect(draw(gas, 200)).toEqual(full);
+});
