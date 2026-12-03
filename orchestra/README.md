@@ -54,7 +54,7 @@ Use `ORCH_W` to point the renderer at a scratch directory. The default for this 
 
 - Musical director and vocal coach: raiscan ([GitHub](https://github.com/raiscan), [X](https://x.com/raiscan)), who directed the sync, balance, arrangement and camera by ear and sang the guide vocal behind *Thunderstruck*'s gang.
 - Recital groundwork: dom ([StrafingDog](https://github.com/StrafingDog)).
-- Special guests: [CHIMERA](https://www.chimera.audio/) by Jameson Hodge (MIT). Its renderer and engine are bundled in `web/chimera-heads.js` and `web/media/chimera.wasm`; see `tools/chimera-heads/CHIMERA-LICENSE`. The 3D performers in `web/rig/` follow its rig and use its body (CC0, MakeHuman).
+- Special guests: [CHIMERA](https://www.chimera.audio/) by Jameson Hodge (MIT). Its renderer and engine are bundled in `web/chimera-heads.js` and the fingerprinted engine under `web/media/chimera/`; see `tools/chimera-heads/CHIMERA-LICENSE`. The 3D performers in `web/rig/` follow its rig and use its body (CC0, MakeHuman).
 - The Fig. 2 plate started from the FartBench reference site.
 - Three.js r160 (MIT), loaded from cdnjs.
 - Orchestrated in [T3 Code](https://t3.codes) ([source](https://github.com/pingdotgg/t3code)), written by [Julius](https://github.com/juliusmarminge), [Maria](https://github.com/maria-rcks) and [the other guy](https://github.com/t3dotgg).

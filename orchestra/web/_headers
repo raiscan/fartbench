@@ -1,0 +1,4 @@
+# The CDN caches .bin by default. The path contains a hash of the engine bytes.
+/media/chimera/:build/chimera.wasm.bin
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=31536000, immutable
