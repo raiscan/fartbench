@@ -139,14 +139,14 @@ function barStart(k, score) {
   return d?.length ? d[Math.max(0, Math.min(d.length - 1, k))] : score.barOrigin + k * 240 / score.bpm;
 }
 function thunderCameraScore(meta) {
-  const gang = meta.lyrics.filter((w) => w.voice === "thunder-gang" && /thunder/i.test(w.text));
-  const aside = meta.lyrics.filter((w) => w.voice === "thunder-aside");
-  const span = (w, tail) => ({ start: w.t - 0.05, end: w.t + Math.max(w.dur, 0.5) + tail });
-  return {
-    bpm: meta.bpm, barOrigin: meta.barOrigin.time, downbeats: meta.downbeats,
-    gang: gang.map((w) => span(w, 0.35)),
-    asides: aside.map((w) => span(w, 0.25)),
-  };
+  // The asides come in clusters: one held shot for each cluster, at least two bars long, so the camera never flicks.
+  const two = 480 / meta.bpm, asides = [];
+  for (const w of meta.lyrics.filter((w) => w.voice === "thunder-aside")) {
+    const start = w.t - 0.05, end = Math.max(w.t + Math.max(w.dur, 0.5) + 0.25, start + two), last = asides.at(-1);
+    if (last && start - last.end < two) last.end = Math.max(last.end, end);
+    else asides.push({ start, end });
+  }
+  return { bpm: meta.bpm, barOrigin: meta.barOrigin.time, downbeats: meta.downbeats, asides };
 }
 // Camera set-ups of the record's video (David Mallet, Brixton Academy, 1990): a camera on the guitar's headstock,
 // so heavy that the neck drooped, one on a drumstick, and a see-through floor with the duckwalk above it.
@@ -183,20 +183,22 @@ function thunderCamera(t, section, score, phone, reducedMotion) {
   const elapsed = Math.max(0, t - section.start), length = Math.max(1, section.end - section.start);
   const inside = (list) => list.some(({ start, end }) => t >= start && t < end);
   const name = section.name;
-  let id = "wide", pos, look, fov, drift = reducedMotion ? 0 : into;
-  if (inside(score.gang)) id = "gang";
-  else if (inside(score.asides)) id = "aside";
-  else if (name === "Intro") id = count < 4 ? "neck" : count < 8 ? "riff" : count < 11 ? "floor" : count % 4 === 3 ? "wide" : count % 4 === 1 ? "fly" : "riff";
-  else if (name === "Thunder!") id = ["stick", "neck", "fly", "floor"][count % 4];
-  else if (name.startsWith("Verse")) id = ["lead", "lead", "rhythm", "neck", "lead", "fly", "lead", "stick"][count % 8];
+  // Each shot holds four bars (about seven seconds) and its move runs across the whole hold.
+  const HOLD = 4, k = Math.floor(count / HOLD), held = reducedMotion ? 0.5 : ((count % HOLD) + into) / HOLD;
+  const pick = (list) => list[k % list.length];
+  let id = "wide", pos, look, fov, drift = reducedMotion ? 0 : held;
+  if (inside(score.asides)) id = "aside";
+  else if (name === "Intro") id = count < 4 ? "neck" : count < 8 ? "riff" : count < 12 ? "floor" : ["fly", "wide", "riff"][Math.floor((count - 12) / HOLD) % 3];
+  else if (name === "Thunder!") id = pick(["gang", "stick", "gang", "neck", "gang", "fly", "gang", "floor"]);
+  else if (name.startsWith("Verse")) id = pick(["lead", "rhythm", "lead", "neck", "lead", "fly"]);
   else if (name === "Bridge") id = "lead";
-  else if (name === "Guitar Solo") id = ["solo", "fly", "neck", "floor", "fly", "solo", "neck", "crane"][count % 8];
-  else if (name === "It's Alright") id = ["stick", "pods", "bass", "rhythm"][count % 4];
+  else if (name === "Guitar Solo") id = pick(["solo", "fly", "neck"]);
+  else if (name === "It's Alright") id = pick(["stick", "pods", "bass", "rhythm"]);
   else if (name === "Outro") id = "outro";
-  else id = ["crane", "lead", "floor", "lead", "pods", "lead", "stick", "lead"][count % 8]; // the choruses
+  else id = pick(["crane", "lead", "floor", "lead", "pods", "lead", "stick", "lead"]); // the choruses
   const shot = THUNDER_SHOTS[id];
   if (id === "neck" || id === "stick" || id === "floor" || id === "fly") {
-    const mounted = mountedShot(id, name === "Guitar Solo" ? "solo" : "riff", into, count, reducedMotion);
+    const mounted = mountedShot(id, name === "Guitar Solo" ? "solo" : "riff", into, count % HOLD, reducedMotion);
     return { ...mounted, fov: mounted.fov + (phone ? 8 : 0), label: shot.label };
   }
   [pos, look, fov] = [shot.pos, shot.look, shot.fov];
@@ -211,7 +213,7 @@ function thunderCamera(t, section, score, phone, reducedMotion) {
     const u = reducedMotion ? 0.5 : elapsed / length, a = -0.5 + 1.3 * u, [cx, , cz] = at("solo");
     pos = [cx + 3.4 * Math.sin(a), 2.1 + 0.6 * Math.sin(Math.PI * u), cz + 3.4 * Math.cos(a)];
   } else if (id === "crane") {
-    const u = reducedMotion ? 0.5 : into;
+    const u = ease(held);
     pos = [-4 + 8 * u, 7.6 - 0.8 * u, 9.6];
     drift = 0;
   } else if (id === "outro") {

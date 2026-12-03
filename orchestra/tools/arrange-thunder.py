@@ -499,8 +499,9 @@ def arrange_rhythm_guitar(data, beats, downbeats, duration):
 
 
 # The end of verse 1 ("Sound of the drums" to "tore me apart", bars 53-60): both guitars strike ringing power chords, a
-# two-bar figure read off the stem's chord-band level and chroma. (bar of the two, sixteenth, length in sixteenths, chord)
-STROKES = [(0, 0, 8, "B5"), (0, 8, 4, "E5"), (0, 14, 4, "B5"), (1, 2, 3, "B5"), (1, 5, 3, "A5"), (1, 8, 4, "E5"), (1, 12, 4, "E5")]
+# two-bar figure, "baaah, bum. baah baah bum": a held B5 and a short low E5, then B5, A5 and a short E5.
+# (bar of the two, sixteenth, length in sixteenths, chord)
+STROKES = [(0, 0, 10, "B5"), (0, 12, 2, "E5"), (1, 2, 3, "B5"), (1, 5, 3, "A5"), (1, 8, 2, "E5")]
 STROKE_BARS = (52, 60)
 
 
@@ -869,7 +870,7 @@ def main():
         "riff": (riff_part, "Published B-string hammer-on/pull-off tab templates aligned to tracked beat grid and stem-verified on stereo-unmixed right guitar channel to bar 52, then continued on the grid to bar 156, with the slowing outro."),
         "riff2": (with_strokes(arrange_riff_double(riff_part, downbeats, -1), downbeats, -1), "Power chords in bars 53-60 with the rhythm guitar; the riff from bar 66, a rougher double for the left channel."),
         "riff3": (with_strokes(arrange_riff_double(riff_part, downbeats, 1), downbeats, 1), "Power chords in bars 53-60 with the rhythm guitar; the riff from bar 66, a rougher double for the right channel."),
-        "rhythm": (with_strokes(rhythm_part, downbeats, 0), "Power-chord template Viterbi tracker with strum-flux onset segmentation on left/mid guitar channels; bars 53-60 from a figure read off the stem (STROKES)."),
+        "rhythm": (with_strokes(rhythm_part, downbeats, 0), "Power-chord template Viterbi tracker with strum-flux onset segmentation on left/mid guitar channels; bars 53-60 a two-bar figure of ringing power chords (STROKES)."),
         "solo": (solo_part, "Published tab pitches and bends for the main solo (Bars 107-114) aligned to the guitars stem; the fills to Bar 123 on the beat grid, with the \"ah\" calls; the bent lead of 252-279 s off the stem's ridge."),
         "ten": (vox_parts["ten"], "Gang chant on the rhythm guitar's root, low octave: beat grid to bar 35, then the verse 1 answers and final 'ah's from the stem's onsets."),
         "alto": (vox_parts["alto"], "Gang chant an octave above ten."),
