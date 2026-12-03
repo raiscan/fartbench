@@ -501,7 +501,7 @@ def arrange_rhythm_guitar(data, beats, downbeats, duration):
 # The end of verse 1 ("Sound of the drums" to "tore me apart", bars 53-60): both guitars strike ringing power chords, a
 # two-bar figure, "baaah, bum. baah baah bum", as tapped in by the user on web/local/stroke-tap.html.
 # (bar of the two, sixteenth, length in sixteenths, chord)
-STROKES = [(0, 0, 4, "B5"), (0, 7, 2, "E5"), (1, 1, 2, "B5"), (1, 5, 1, "A5"), (1, 8, 2, "E5")]
+STROKES = [(0, 0, 6, "B5"), (0, 7, 3, "E5"), (1, 1, 2, "B5"), (1, 4, 1, "A5"), (1, 8, 3, "E5")]
 STROKE_BARS = (52, 60)
 
 
