@@ -1,5 +1,4 @@
 import { batch, glow, group } from "./geometry.js";
-import { plume } from "./effects.js";
 import { dragonAt } from "../layout-flames.js";
 
 const FIRE = {
@@ -232,6 +231,8 @@ function wing(T, root, sign, p) {
 export function dragon(T, parent, side, map) {
   const p = side < 0 ? FIRE : ICE;
   const root = group(T, parent, side < 0 ? "Ember" : "Frost");
+  root.visible = false;
+  root.scale.setScalar(0.84);
   const body = batch(T, root, "Breastplate", { facets: true, roughness: 0.39 });
   body.oval([0, 0, -0.38], [0.88, 0.85, 1.51], p.mail);
   body.oval([0, -0.29, -1.45], [0.74, 0.65, 1.08], p.dark);
@@ -375,15 +376,16 @@ export function dragon(T, parent, side, map) {
   const { head, jaw } = skull(T, neck, p, map);
   const wings = [-1, 1].map((s) => wing(T, root, s, p));
   const light = glow(T, head, map, p.light, [0, -0.29, 1.58], 2.32, 0.76);
-  const breath = plume(T, parent, side > 0);
-  const from = new T.Vector3(),
-    to = new T.Vector3();
+  const mouth = new T.Vector3();
   return (show) => {
-    const { pos, yaw, roll, phase, flap, fire, dive } = dragonAt(side, show);
-    const { reduced, t, flight } = show;
+    root.visible = show.arrival > 0;
+    if (!root.visible) return null;
+    const { pos, yaw, roll, phase, flap, fire } = dragonAt(side, show);
+    const { flight } = show;
     const whistle = show.whistles[side < 0 ? 0 : 1];
     root.position.set(...pos);
     root.rotation.set(-0.094 * flight, yaw, roll, "YXZ");
+    tail.rotation.x = 0.16 + 0.04 * Math.cos(phase);
     tail.rotation.y = 0.31 * Math.sin(phase - 0.8);
     neck.rotation.set(
       0.112 * Math.sin(phase * 0.84) - 0.09 * fire,
@@ -391,7 +393,7 @@ export function dragon(T, parent, side, map) {
       0.113 * Math.sin(phase + 0.12),
     );
     head.rotation.set(
-      0.165 + 0.14 * Math.cos(phase * 1.4) - 0.21 * fire + 0.12 * dive - 0.18 * whistle.l * whistle.f * (1 - fire),
+      0.165 + 0.14 * Math.cos(phase * 1.4) - 0.21 * fire - 0.18 * whistle.l * whistle.f * (1 - fire),
       side * 0.29 * (1 - fire),
       -0.118 * Math.cos(phase * 0.82),
     );
@@ -407,9 +409,6 @@ export function dragon(T, parent, side, map) {
       1,
       0.09 + 0.64 * fire + 0.22 * show.pressure[side < 0 ? 0 : 1] + 0.65 * whistle.l,
     );
-    head.localToWorld(from.set(0, -0.32, 1.21));
-    const opposed = show.breath[side < 0 ? 1 : 0];
-    to.set(-side * (0.74 + 1.85 * (1 - opposed)), 5.24 + 0.23 * Math.sin(phase), -3.61);
-    breath(from, to, 1.84 + show.impact, fire, reduced ? 0 : t);
+    return head.localToWorld(mouth.set(0, -0.32, 1.21));
   };
 }

@@ -170,7 +170,7 @@ function sparks(T, world, phone) {
     params,
     `
     float age=fract(params.x+time*(1.+params.y));
-    world=vec3(0.,5.23,-3.54)+position*age;
+    world=position*age;
     world.y-=age*age*2.9;
     tint=mix(vec3(1.,.57,.12),vec3(.23,.77,1.),step(.5,params.z));
     radius=.045+params.y*.112;
@@ -178,7 +178,10 @@ function sparks(T, world, phone) {
   `,
     uniforms(),
   );
-  return (show, px) => update(collision, show, Math.min(...show.breath), px);
+  return (show, px) => {
+    collision.position.fromArray(show.crossing);
+    update(collision, show, Math.min(...show.jets), px);
+  };
 }
 
 // The short reverse salute uses the live valve's position, even mid-turn.

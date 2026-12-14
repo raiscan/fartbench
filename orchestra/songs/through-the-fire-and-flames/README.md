@@ -8,20 +8,21 @@ Run `bun orchestra/web/serve.ts` from the repository root and open [the performa
 
 | Time | Section | On stage |
 | --- | --- | --- |
-| 0:00 | The Awakening | Two bars of count-in. The dragons light the eclipse. |
+| 0:00 | The Awakening | Two bars of count-in. The outer organ pipes light the eclipse. |
 | 0:02 | They're hammer ons | Ember taps over a repeated G. Frost comes in above it. |
-| 1:37 | Flying Free | Two rising squeals take us into the first chorus and the dragons cross streams. |
+| 1:37 | Flying Free | Two rising squeals lead into the first chorus. The organ pipes cross streams. |
 | 3:42 | Synth Death | The two trails of notes switch to the keyboard. |
 | 4:04 | Grinding Scales I | The tempo drops to about 170 BPM. The fret camera follows the leads in turn. |
 | 4:42 | Solo Fill II | A high squeal hangs in the gap between the runs. |
 | 5:10 | Herman's Solo | Frost picks out a second line under Ember. |
 | 5:19 | Herman's Solo | The two top valves break into different registers just before the handover. |
 | 5:44 | What the..!? | Five guitarists and the bassist turn round. The jets come from the valves. |
-| 6:27 | So Far Away III | All seven singers carry the refrain. Watch the seven crystals in the eclipse. |
-| 6:43 | Rampaging Dragons | The dragons fly past the camera. |
+| 6:22 | Here We Stand | The camera pulls back as Ember’s and Frost’s dragons fly in above the pipes. |
+| 6:27 | So Far Away III | The dragons breathe fire and ice on the downbeat. The seven crystals follow the seven singers. |
+| 6:44 | Rampaging Dragons | Frost banks towards the camera, then Ember takes a turn. |
 | 7:10 | You Rock!!! | One more run down the neck, a dive on the last note and a salute. |
 
-The [camera score](../../web/layout-flames.js) has 91 shots, cut on downbeats using the chart’s tempo map. The [set](../../web/stage-flames.js) loads only for this song. The flight paths, wing beats, breath, drum rebounds, fretting hands and particle trails all use the playback clock. The two high valves drive the jets and the dragons’ jaws. Each singer’s recorded level opens one crystal in the eclipse. A seek can land in the middle of a solo or a burst of fireworks.
+The [camera score](../../web/layout-flames.js) has 91 shots, cut on downbeats using the chart’s tempo map. The [set](../../web/stage-flames.js) loads only for this song. The flight paths, wing beats, breath, drum rebounds, fretting hands and particle trails all use the playback clock. The two high valves drive the horn jets and, once the dragons arrive, their jaws. With reduced motion the dragons appear on the final chorus without the fly-in. Each singer’s recorded level opens one crystal in the eclipse. A seek can land in the middle of a solo or a burst of fireworks.
 
 The [fingering](../../web/flames/fingering.js) looks ahead through the phrase to choose a string and a four-fret position. High harmonics fold down to a reachable stop. The [gauntlets](../../web/flames/gauntlets.js) fit the posed wrists, bend four fingers over the neck and alternate the pick direction on each stroke. The guitarist can hold a chord while the next note moves to a different string.
 

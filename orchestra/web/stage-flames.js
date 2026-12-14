@@ -1,8 +1,8 @@
 import { showAt } from "./layout-flames.js";
 import { group, disposeTree, glowMap } from "./flames/geometry.js";
-import { atmosphere, cinders, footlights } from "./flames/effects.js";
+import { atmosphere, cinders, footlights, plume } from "./flames/effects.js";
 import { dragon } from "./flames/dragon.js";
-import { keep } from "./flames/keep.js";
+import { keep, pipeMouth } from "./flames/keep.js";
 import { pyro } from "./flames/pyro.js";
 export { instrument, outfitOf, memberPose } from "./flames/band.js";
 import { conduct } from "./flames/band.js";
@@ -27,7 +27,20 @@ export function scenery(T, scene, { phone, renderer, score, hemi, keyLight, rimL
   const stage = keep(T, world, map);
   const display = pyro(T, world, score, phone);
   const spots = footlights(T, world);
-  const twins = [-1, 1].map((side) => dragon(T, world, side, map));
+  // Reuse the same two jets for the organ and the dragons. The source
+  // comes from this frame's pose, so seeking back also clears the mouths.
+  const twins = [-1, 1].map((side, i) => {
+    const animate = dragon(T, world, side, map);
+    const pipe = new T.Vector3(...pipeMouth(side));
+    const jet = plume(T, world, side > 0);
+    const target = new T.Vector3();
+    return (show) => {
+      const from = animate(show) ?? pipe;
+      target.fromArray(show.crossing);
+      target.x = -side * (0.82 + 1.85 * (1 - show.jets[1 - i]));
+      jet(from, target, 1.84 + show.impact, show.jets[i], show.reduced ? 0 : show.t);
+    };
+  });
   const warm = new T.Color(0x6e2844),
     cold = new T.Color(0x204477);
   const copper = new T.Color(0xff7729),
@@ -61,7 +74,7 @@ export function scenery(T, scene, { phone, renderer, score, hemi, keyLight, rimL
       for (let j = 0; j < 2; j++) {
         const light = flareLights[j];
         light.position.set(j ? 3.7 : -3.7, 3.4, 1.7);
-        light.intensity = 16 + show.breath[j] * 28 + show.chorus * 8 + show.kick * 5;
+        light.intensity = 16 + show.jets[j] * 28 + show.chorus * 8 + show.kick * 5;
       }
     },
     dispose() {

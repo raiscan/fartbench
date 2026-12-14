@@ -65,9 +65,9 @@ const CUTS = [
   "ember flame twin",
   "reverse",
   "twin clash orbit corona",
-  "aria choir trio ascent",
+  "aria choir trio arrival",
   "corona aria choir clash",
-  "chase sky pursuit throne",
+  "frostFlyby flyover emberFlyby throne",
   "snare twin",
   "strings finale",
 ];
@@ -104,6 +104,11 @@ export function flamesScore(meta) {
     duration: meta.duration,
     beats: meta.beats,
     blasts,
+    flyIn: cuts.find((cut) => cut.id === "arrival").at,
+    flybys: ["emberFlyby", "frostFlyby"].map((name) => {
+      const i = cuts.findIndex((cut) => cut.id === name);
+      return [cuts[i].at, cuts[i + 1].at];
+    }),
     kick: onsets("bd"),
     snare: onsets("snare"),
     ember: onsets("ember"),
@@ -131,20 +136,21 @@ export function showAt(t, score, reduced = false) {
   const finale = ramp(s[31], s[32], t),
     lastHit = score.ember.at(-1);
   const impact = ramp(lastHit - 0.12, lastHit + 0.16, t) * (1 - ramp(lastHit + 0.65, lastHit + 2.75, t));
-  const breath = [0, 0];
+  const jets = [0, 0];
   for (const b of score.blasts) {
     if (t < b.at - 0.32 || t > b.end + 0.32) continue;
     const amount = windowAt(t, b.at, b.end, 0.32);
-    if (b.side <= 0) breath[0] = amount;
-    if (b.side >= 0) breath[1] = amount;
+    if (b.side <= 0) jets[0] = amount;
+    if (b.side >= 0) jets[1] = amount;
   }
-  if (t < 1) breath.fill(1);
-  if (impact) breath.fill(impact);
-  const flight = reduced
-    ? 0
-    : Math.max(span(3, 4, 1.5), span(6, 7, 1.8), span(9, 10, 2.2), span(16, 17, 2), span(30, 31, 2));
-  const duel = [Math.max(span(23, 24), span(25, 26)), span(24, 25)];
-  const rush = reduced ? 0 : windowAt(t, s[30] + 8.6, s[30] + 13, 1.4);
+  if (t < 1) jets.fill(1);
+  if (impact) jets.fill(impact);
+  // The organ pipes carry the early fire cues. Four bars before the final
+  // chorus the camera pulls out for the dragons' first descent. A reduced
+  // motion performance cuts directly to their hovering pose on the chorus.
+  const arrival = reduced ? Number(t >= s[29]) : ramp(score.flyIn, s[29], t);
+  const flight = reduced ? 0 : Math.max(1 - arrival, span(30, 31, 1.7));
+  const rush = score.flybys.map(([a, b]) => (reduced ? 0 : windowAt(t, a + 0.4, b - 0.64, 1.02)));
   const pressure = [pulse(score.ember), pulse(score.frost)];
   const flourish = reduced ? 0 : Math.max(span(1, 3), span(9, 10), span(16, 28), span(30, 33));
   const afterburner = reduced ? 0 : span(26, 27, 0.17);
@@ -161,9 +167,10 @@ export function showAt(t, score, reduced = false) {
     snare,
     flight,
     impact,
-    breath,
+    jets,
+    crossing: [0, lerp(5.72, 8.73, arrival), -3.58],
+    arrival,
     reduced,
-    duel,
     rush,
     pressure,
     flourish,
@@ -174,21 +181,22 @@ export function showAt(t, score, reduced = false) {
 // Local +Z is the direction of the dragon's muzzle. Its shoulder is the pivot
 // of the wing stroke. In flight the dragons bank in opposite phases.
 export function dragonAt(side, show) {
-  const { t, beat, reduced, breath, flight, rush, duel } = show;
-  const index = side < 0 ? 0 : 1,
-    fire = breath[index];
+  const { t, beat, reduced, jets, flight, arrival } = show;
+  const index = side < 0 ? 0 : 1;
+  const fire = jets[index],
+    rush = show.rush[index];
   const phase = reduced ? 0.6 : t * 0.92 + side * 0.84;
-  const dive = reduced ? 0 : duel[index] * (1 - Math.cos(t * 1.28)) * 0.5;
-  // Fold in for the duel, then break formation and skim past the camera.
-  // Both muzzles must be able to reach the same point during a clash.
-  const fly = flight * (1 - fire);
-  const x = side * (5.55 + 1.85 * fly * Math.cos(phase * 0.56) - 0.92 * dive - 1.34 * rush);
-  const y = 3.74 + 0.23 * Math.cos(phase) + fly * (1.43 + 1.1 * Math.sin(phase)) - 0.44 * dive;
-  const z = -4.15 + 0.32 * Math.sin(phase) + fly * (1 + 3.8 * Math.cos(phase * 0.74)) + 1.7 * dive + rush * 7.2;
-  const yaw = -side * (1.02 + 0.46 * fire + 0.11 * Math.cos(phase) - 0.53 * fly - 0.44 * rush);
-  const roll = side * (0.09 * Math.sin(phase) + flight * 0.34 * Math.sin(phase * 0.8));
+  // Enter from high on the wings. Keep the toes and the low point of the
+  // tail above the tallest organ pipe, even when banking on a downstroke.
+  const entry = 1 - arrival;
+  const bank = flight * (1 - fire);
+  const x = side * (5.52 + 5.8 * entry + bank * (0.48 + 0.64 * Math.cos(phase)) - 1.32 * rush);
+  const y = 7.42 + 0.18 * Math.cos(phase) + 9.1 * entry + 0.83 * bank + 0.92 * rush;
+  const z = -3.06 + 0.2 * Math.sin(phase) + bank * (0.94 + 0.65 * Math.cos(phase)) + 3.1 * rush;
+  const yaw = -side * (1.18 + 0.28 * fire + 0.09 * Math.cos(phase) - 0.38 * bank - 0.22 * rush);
+  const roll = side * (0.055 * Math.sin(phase) + bank * 0.19 * Math.sin(phase * 0.8));
   const flap = reduced ? 0.26 : Math.sin((beat * Math.PI) / 4 + side * 0.42);
-  return { pos: [x, y, z], yaw, roll, phase, flap, fire, dive };
+  return { pos: [x, y, z], yaw, roll, phase, flap, fire };
 }
 
 const mix = (a, b, u) => a.map((v, i) => lerp(v, b[i], u));
@@ -292,6 +300,11 @@ function shot(t, _section, score, _phone, reduced, aspect = 16 / 9) {
     case "choir":
       pos = [3.65 - 7.3 * u, 3.7 - 0.7 * u, 10.44];
       look = [0, 1.77, 0.28];
+      if (show.arrival) {
+        pos = mix([2.1, 3.34, 12.9], [0, 3.57, 15.26], u);
+        look = [0, 4.41, -1.21];
+        fov = 49 - 2 * u;
+      }
       label = "CHIMERA · SEVEN VOICES";
       break;
     case "keys":
@@ -313,13 +326,13 @@ function shot(t, _section, score, _phone, reduced, aspect = 16 / 9) {
       break;
     case "flame":
     case "ice": {
-      const {
-        pos: [x, y, z],
-      } = dragonAt(side, show);
-      pos = [side * (2.05 + arc), 4.48 + u, 3.81];
-      look = [x - side * 2.12, y + 1.25, z + 1.0];
-      fov = 35;
-      label = side < 0 ? "FIREBREATH" : "FROSTBITE";
+      // Looking along the neck from below keeps the picking hand, the
+      // player and the matching bank of lit pipes in the same shot.
+      pos = [side * (4.72 - 3.92 * u), 0.73 + 0.56 * u, 4.51 + 0.44 * u];
+      look = [side * 2.22, 1.18, 1.67];
+      fov = 34;
+      roll = side * 0.095 * arc;
+      label = side < 0 ? "EMBER · SOLO" : "FROST · SOLO";
       break;
     }
     case "chase":
@@ -328,19 +341,26 @@ function shot(t, _section, score, _phone, reduced, aspect = 16 / 9) {
       look = [0, 2.9, -0.62];
       fov = 47;
       roll = 0.08 * arc;
-      label = "ON THE WING";
+      label = "THE GALLERIES";
       break;
-    case "pursuit": {
-      const {
-        pos: [x, y, z],
-      } = dragonAt(-1, show);
-      pos = [x + 1.84 + 2.71 * u, y + 0.5 + 2.05 * u, z + 8.45];
-      look = [x * 0.58, y + 0.87, z + 1.45];
-      fov = 47;
-      roll = 0.16 * arc;
-      label = "RAMPAGING DRAGONS";
+    case "emberFlyby":
+    case "frostFlyby": {
+      const s = id === "emberFlyby" ? -1 : 1;
+      const [x, y, z] = dragonAt(s, show).pos;
+      pos = [x - s * (1.84 + 2.71 * u), y + 0.5 + 2.05 * u, z + 7.91];
+      look = [x * 0.64, y + 0.87, z + 1.45];
+      fov = 46;
+      roll = -s * 0.14 * arc;
+      label = s < 0 ? "EMBER · ON THE WING" : "FROST · ON THE WING";
       break;
     }
+    case "flyover":
+      pos = [3.78 * arc, 14.6 - 1.9 * u, 13.12];
+      look = [0, 3.64, -1.7];
+      fov = 53;
+      roll = 0.12 * arc;
+      label = "RAMPAGING DRAGONS";
+      break;
     case "orbit":
       pos = [10.8 * Math.sin(arc * 0.91), 3.89 + u, 10.8 * Math.cos(arc * 0.91)];
       look = [0, 1.92, 0.4];
@@ -362,7 +382,7 @@ function shot(t, _section, score, _phone, reduced, aspect = 16 / 9) {
       break;
     case "twin":
     case "stage":
-      pos = [1.82 * arc, 1.25 + 0.77 * u, 9.37 - 0.77 * u];
+      pos = [1.82 * arc, show.arrival ? 3.66 - 0.9 * u : 1.25 + 0.77 * u, 9.37 - 0.77 * u];
       look = [0, 1.95, 0.72];
       fov = 43;
       label = "TWIN LEADS";
@@ -372,6 +392,12 @@ function shot(t, _section, score, _phone, reduced, aspect = 16 / 9) {
       look = [0, 3.28, -2];
       fov = 46;
       label = "ECLIPSE";
+      break;
+    case "arrival":
+      pos = mix([0, 1.52, 9.93], [0, 4.26, 16.7], u);
+      look = [0, 2.04 + 2.31 * u, -1.26];
+      fov = 44 + 3 * u;
+      label = "HERE WE STAND";
       break;
     case "ascent":
       pos = mix([-1.37, 1.52, 9.93], [1.45, 6.77, 16.15], u);
@@ -385,9 +411,19 @@ function shot(t, _section, score, _phone, reduced, aspect = 16 / 9) {
     case "finale": {
       const final = id === "finale",
         push = id === "clash" ? 1 - u : u;
-      pos = final ? mix([0, 2.48, 10.68], [0, 5.9, 18.84], u) : [1.82 * arc, 3.86 - 0.88 * push, 14.02 - 1.65 * push];
-      look = [0, 2.85, -1.26];
-      fov = 44;
+      if (show.arrival && id === "clash") {
+        pos = [2.18 * arc, 7.38 + 1.22 * u, 6.63 + 1.86 * u];
+        look = [0, 8.13, -2.75];
+        fov = 41;
+      } else if (show.arrival) {
+        pos = final ? mix([0, 2.48, 12.34], [0, 5.9, 19.1], u) : [1.82 * arc, 4.14 - 0.88 * push, 16.2 - 1.82 * push];
+        look = [0, 4.37, -1.26];
+        fov = 47;
+      } else {
+        pos = [1.82 * arc, 3.86 - 0.88 * push, 13.34 - 1.65 * push];
+        look = [0, 2.54, -1.26];
+        fov = 43;
+      }
       label = { clash: "CROSSFIRE", corona: "THROUGH THE FIRE", throne: "DRAGONFORCE", finale: "YOU ROCK!" }[id];
       break;
     }
