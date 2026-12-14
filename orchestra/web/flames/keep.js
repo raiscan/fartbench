@@ -1,5 +1,6 @@
 import { batch, glow, group, random } from "./geometry.js";
 import { plume } from "./effects.js";
+import { marks } from "../layout-flames.js";
 
 const PI = Math.PI,
   TAU = PI * 2;
@@ -84,10 +85,57 @@ function horizon(T, parent) {
   lights.build();
 }
 
+// Seven crystal stops around the eclipse in choir order. The envelope
+// uses the recorded CHIMERA levels on both sides of t, so a jump straight
+// into a word opens the same amount of the rose window as continuous play.
+function rose(T, parent) {
+  const colours = [0xffda54, 0xff472b, 0x38edff, 0xff5eab, 0x637bff, 0xff8840, 0x55cfff];
+  const rosette = group(T, parent, "Seven voices");
+  const crystals = colours.map((colour, j) => {
+    const pin = group(T, rosette, "Pivot");
+    pin.rotation.z = ((j % 2 ? 1 : -1) * Math.ceil(j / 2) * TAU) / 7;
+    const ray = group(T, pin, "Crystal", [0, 3.12, 0.06]);
+    const gem = batch(T, ray, "Glass", { lit: false });
+    const long = [0, -2.47, 0.02];
+    gem.add(new T.OctahedronGeometry(), colour, [0, -0.91, 0.04], [0.47, 1.1, 0.23]);
+    for (const s of [-1, 1]) {
+      const edge = [s * 0.54, -0.82, 0];
+      gem.rod([0, 0, 0], edge, 0.048, 0.035, gold, 5);
+      gem.rod(edge, long, 0.035, 0.012, gold, 5);
+      gem.rod([0, -0.26, 0.1], [s * 0.72, -1.68, 0.11], 0.14, 0.008, colour, 5);
+    }
+    gem.rod([0, -0.57, 0.22], long, 0.129, 0.014, 0xfff0c0, 5);
+    gem.oval([0, -0.87, 0.29], [0.13, 0.29, 0.14], 0xfffefe, undefined, 0);
+    return { ray, glass: gem.build() };
+  });
+  return (show, band) => {
+    rosette.visible = !show.reduced;
+    if (!rosette.visible) return;
+    rosette.rotation.z = 0.026 * show.t;
+    crystals.forEach(({ ray, glass }, j) => {
+      const track = band?.singers[j]?.guest;
+      let energy = 0;
+      if (track) {
+        const i = Math.round(show.t * track.fps);
+        for (let k = -20; k <= 20; k += 2) {
+          const sample = (track.level[i + k] ?? 0) / 255;
+          energy += sample * sample * (1 - Math.abs(k) / 22);
+        }
+      }
+      const level = Math.min(1, Math.sqrt(energy / 7));
+      const power = Math.max(level, show.impact);
+      ray.visible = power > 0.01;
+      ray.scale.set(0.68 + 0.32 * power, 0.08 + power * (0.91 + 0.24 * show.impact), 1);
+      glass.material.color.setScalar(0.28 + 0.72 * power);
+    });
+  };
+}
+
 // A wheel of pierced brass and two counter-rotating celestial dials. Placed
 // just in front of the sky shader's eclipse, behind the moving dragons.
 function astrolabe(T, parent) {
   const pivot = group(T, parent, "Solar engine", [0, 5.94, -11.5]);
+  const voices = rose(T, pivot);
   const rings = [0, 1].map((i) => {
     const wheel = group(T, pivot, "Orrery");
     const metal = batch(T, wheel, "Brass tracery", { metalness: 0.55, roughness: 0.35 });
@@ -117,7 +165,8 @@ function astrolabe(T, parent) {
     fire.build();
     return wheel;
   });
-  return (s) => {
+  return (s, band) => {
+    voices(s, band);
     const angle = s.reduced ? 0 : s.t * 0.044;
     rings[0].rotation.z = angle;
     rings[1].rotation.z = -angle * 0.72;
@@ -141,6 +190,33 @@ function deck(T, parent, map) {
   stone.rod([0, -4.5, -0.76], [0, -1.36, -0.76], 1.1, 4.55, obsidian, 48);
   plinth(0, 0.59, -2.94, 3.46, 0.61, steel, 1.15);
   plinth(0, 1.18, -3.95, 2.58, 0.61, steel, 1.15);
+  // The galleries climb towards a pair of great horns. Leave the apron of
+  // the centre disc clear for the guitarists and the front row of jets.
+  for (const s of [-1, 1]) {
+    const x = s * 6.81,
+      z = -1.78,
+      colour = s < 0 ? 0xff6a2b : 0x42cdff;
+    plinth(x, 0.24, z, 2.47, 1.14, obsidian, 1.08);
+    plinth(s * 6.68, 1.02, -2.93, 1.47, 0.8, steel, 1.48);
+    plinth(s * 8.94, 1.54, -3.3, 1.14, 1.92, obsidian);
+    stone.rod([x, -4.35, z], [x, -0.89, z], 0.36, 2.42, steel, 20);
+    stone.rod([x, -3.52, z], [s * 8.94, -0.38, -3.3], 0.21, 1.08, obsidian, 12);
+    for (let i = 0; i < 22; i++) {
+      const a = (i * TAU) / 22;
+      const base = (r, y) => [x + Math.sin(a) * r * 1.08, y, z + Math.cos(a) * r];
+      stone.rod(base(2.37, -0.85), base(2.46, 0.21), 0.106, 0.072, brass, 5);
+      inlay.rod(base(2.2, -1.33), base(1.02, -3.13), 0.092, 0.01, colour, 5);
+      inlay.oval(base(2.47, -0.38), [0.091, 0.16, 0.091], colour, undefined, 0);
+    }
+    for (let j = 0; j < 10; j++) {
+      const px = s * (5.78 + j * 0.28),
+        pz = -4.69 + 0.025 * j,
+        top = 1.8 + 0.135 * j;
+      stone.rod([px, -0.87, pz], [px, top, pz], 0.14, 0.13, brass);
+      inlay.rod([px, top - 0.24, pz], [px, top - 0.16, pz], 0.145, 0.145, colour);
+      stone.rod([px, top, pz], [px, top + 0.6, pz], 0.125, 0, obsidian, 6);
+    }
+  }
   for (const r of [1.64, 2.9, 3.04, 4.3, 5.11, 5.41]) {
     stone.ring([0, 0.008, -0.76], r, 0.034, brass, flat, 96);
     inlay.ring([0, 0.018, -0.76], r - 0.055, 0.011, 0xff9947, flat, 96);
@@ -157,20 +233,7 @@ function deck(T, parent, map) {
     if (j % 2 === 0) stone.rod(p(4.41, -1.2), p(3.6, -1.74 - d), 0.43, 0, 0x26223e, 5);
   }
   // Choir stalls, contact shadows, and the two illuminated solo marks.
-  for (const [x, y, z] of [
-    [-2.2, 0, 1.62],
-    [2.2, 0, 1.62],
-    [0, 0, 2.08],
-    [-4.16, 0, -0.18],
-    [4.16, 0, -0.18],
-    [-1.07, 0.59, -0.85],
-    [1.07, 0.59, -0.85],
-    [-2.85, 0.59, -1.62],
-    [2.85, 0.59, -1.62],
-    [0, 1.18, -3.6],
-    [-1.68, 1.18, -3.6],
-    [1.68, 1.18, -3.6],
-  ]) {
+  for (const { x, y, z } of marks) {
     const colour = x < 0 ? 0xff5836 : x > 0 ? 0x50ebff : 0xffdb73;
     stone.rod([x, y + 0.019, z], [x, y + 0.037, z], 0.703, 0.686, 0x161125, 36);
     stone.ring([x, y + 0.04, z], 0.693, 0.027, brass, flat, 36);
@@ -197,7 +260,7 @@ function deck(T, parent, map) {
   for (const side of [-1, 1])
     for (let i = 0; i < 4; i++) {
       const x = side * [3.41, 4.83, 5.08, 4.12][i],
-        z = [2.72, 1.1, -1.95, -3.59][i];
+        z = [2.72, 1.1, -1.19, -3.59][i];
       const origin = new T.Vector3(x, 0.16, z);
       const target = new T.Vector3();
       const lens = glow(T, parent, map, side < 0 ? 0xff5d12 : 0x0f9dff, origin.toArray(), 1.36, 0.78);
@@ -232,9 +295,9 @@ export function keep(T, parent, map) {
   );
   shock.position.set(0, 5.26, -3.53);
   parent.add(shock);
-  return (s) => {
+  return (s, band) => {
     floor(s);
-    wheel(s);
+    wheel(s, band);
     const power = Math.min(...s.breath);
     flare.material.opacity = 0.06 + power * 0.74;
     flare.renderOrder = 5;

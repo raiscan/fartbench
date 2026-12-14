@@ -6,7 +6,7 @@ The song menu also offers *Can't Flush This*, an eight-valve arrangement for kic
 
 *Thunderstruck* is a thirteen-valve rock band (riff with two doubles, rhythm and lead guitars, bass, kick, snare, cymbals and four vocal valves), with nine CHIMERA singers performing the lyrics on forced-aligned word times.
 
-[*Through the Fire and Flames*](songs/through-the-fire-and-flames/README.md) gives each lead guitarist a dragon. Nine valves and three CHIMERA singers play the full 7:22 on a stage over a lake of lava. Press **Stage** to expand it or **Stats** for the valve telemetry.
+[*Through the Fire and Flames*](songs/through-the-fire-and-flames/README.md) gives each lead guitarist a dragon. Seventeen valves and seven CHIMERA singers play the full 7:22 over a lake of lava. Two valves just do the guitar screeches. Press **Stage** to expand the view or **Stats** for the valve telemetry.
 
 **Watch:** https://shrillfarttonic.com
 

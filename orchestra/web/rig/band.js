@@ -138,7 +138,7 @@ export async function createBand(THREE, scene, opts) {
         }
         f.worn.update(camera, state, dt, t);
         f.clothes?.update();
-        f.instrument?.update(q, state, t);
+        f.instrument?.update(q, state, t, f.view.posed);
         f.view.update();
       }
       singers.forEach((g, j) => {

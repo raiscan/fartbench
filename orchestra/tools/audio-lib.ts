@@ -42,9 +42,9 @@ export const STRUCK = new Set(["timp", "bells", "pno"]);
 export const kind = (id: string) => (UNPITCHED.has(id) ? "unpitched" : STRUCK.has(id) ? "struck" : "sustained");
 
 /* ------------------------------------------------------------------ note -> engine spec */
-// Orchestra extension keys in a voice spec (not engine params): swell (s), a pressure ramp from 25 % at
-// note-on to full at `swell` s, written into the engine's own pressure automation per note.
-const EXT = new Set(["swell", "gain"]);
+// Orchestra extension keys. Swell ramps pressure from 25% to full in seconds.
+// Individual players can scale the global squeak and clarity settings.
+const EXT = new Set(["swell", "gain", "squeak", "clarity"]);
 export function noteSpec(m: Member, voice: any, n: Note, i: number, ioi = Infinity) {
   const pitched = !!m.range;
   const sp: any = {};
@@ -64,7 +64,11 @@ export function noteSpec(m: Member, voice: any, n: Note, i: number, ioi = Infini
   const vel = E.clamp(n.vel ?? 0.8, 0, 1);
   S.pmul = 0.55 + 0.45 * vel;
   S.tail = 0.12;
-  if (pitched && !PERC_FIXED.has(m.id)) { S.squeak = SQUEAK; S.clarity = CLARITY; } // clarity: a firmer seal on sustained tones // the stiff-valve regime on high notes (engine.js, "squeak regime")
+  if (pitched && !PERC_FIXED.has(m.id)) {
+    // A fast solo can finish before the engine's high-note scoop reaches pitch.
+    S.squeak = SQUEAK * (voice.squeak ?? 1);
+    S.clarity = CLARITY * (voice.clarity ?? 1);
+  }
   const sw = +voice.swell || 0;
   if (sw > 0.004 && !S.auto.pressure) { const P = S.v.pressure; S.auto.pressure = [[0, P * 0.25], [Math.min(sw, S.v.duration * 0.6), P]]; }
   return { S, gain: vel * (n.gain ?? 1) };

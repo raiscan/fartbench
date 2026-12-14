@@ -25,7 +25,8 @@ export function roleOf(song, member, bath = []) {
   if (bath.includes(id)) return "bath";
   if (song === "one-winged-angel") return angelRole(member.section);
   if (song === "through-the-fire-and-flames") {
-    return { ember: "lead", frost: "lead", rhythm: "rhythm", cb: "bass", pno: "keys", cantus: "chorister" }[id]
+    return { ember: "lead", frost: "lead", brand: "lead", rhythm: "rhythm", rime: "rhythm", cb: "bass",
+      pno: "keys", glass: "keys", organ: "keys", horn: "winds", clarion: "winds", shriek: "winds", howl: "winds", cantus: "chorister" }[id]
       ?? "orchestral-percussion";
   }
   if (song === "thunderstruck") {

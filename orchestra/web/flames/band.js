@@ -1,9 +1,23 @@
-import { keyboard, percussion, drumPose } from "./backline.js";
+import { brass, keyboard, percussion, drumPose, keyPose } from "./backline.js";
 import { add, beatAt, lastAt, lerp, qrot, ramp, solve, stance } from "../rig/performer.js";
 import { batch, disposeTree, group } from "./geometry.js";
+import { fretZ, guitars, playingAt, stringX, stringY } from "./fingering.js";
+import { gauntlets } from "./gauntlets.js";
 
-const guitars = new Set(["ember", "frost", "rhythm", "cb"]);
-const cold = (id) => ["frost", "cb", "cym", "cantus", "flame-scream"].includes(id);
+const cold = (id) =>
+  [
+    "frost",
+    "cb",
+    "rime",
+    "cym",
+    "cantus",
+    "clarion",
+    "organ",
+    "howl",
+    "flame-scream",
+    "flame-root",
+    "flame-east",
+  ].includes(id);
 const accent = (id) => (cold(id) ? 0x38edff : id === "flame-lead" ? 0xffde71 : 0xff542a);
 const gold = 0xeab555;
 
@@ -115,7 +129,14 @@ function armour(T, rig, id, box) {
 }
 
 export function outfitOf(_song, id) {
-  const colour = cold(id) ? "flushTeal" : id === "flame-lead" ? "flushGold" : "red";
+  const colour =
+    {
+      "flame-lead": "flushGold",
+      "flame-crown": "flushPink",
+      "flame-root": "navy",
+      "flame-west": "bandanaRed",
+      "flame-east": "bandanaBlue",
+    }[id] ?? (cold(id) ? "flushTeal" : "red");
   return {
     cloth: [
       ["shirt", "black", { sleeve: 48, neck: "crew" }],
@@ -137,7 +158,7 @@ export function conduct(kind, t, show, score, singing) {
   const weight = ramp(0.52, 1.7, t - (before?.t1 ?? -10)) * ramp(0.4, 1.7, (after?.t0 ?? Infinity) - t);
   if (weight === 0) return singing;
   const b = beatAt(score, t),
-    side = kind === "body" ? -1 : kind === "scream" ? 1 : 0;
+    side = kind === "lead" ? 0 : ["body", "crown", "west"].includes(kind) ? -1 : 1;
   const pump = 0.5 + 0.5 * Math.cos(Math.PI * (b - side * 0.24)),
     sway = Math.sin((b * Math.PI) / 4);
   const salute = ramp(show.ember.at(-1) - 0.42, show.ember.at(-1) + 0.24, t);
@@ -188,7 +209,8 @@ export function conduct(kind, t, show, score, singing) {
 // hand back towards the bridge. The pick alternates on chart attacks.
 export function memberPose(id, t, state, score, show) {
   if (["bd", "snare", "cym"].includes(id)) return drumPose(id, t, state, score);
-  if (!guitars.has(id)) return;
+  if (["pno", "glass", "organ"].includes(id)) return keyPose(t, state, score);
+  if (!guitars[id]) return;
   const d = state.drive;
   const b = beatAt(score, t),
     right = cold(id) ? 1 : -1;
@@ -231,46 +253,37 @@ export function memberPose(id, t, state, score, show) {
   });
   const angle = 0.29 + lift * 0.39 + sway * 0.072;
   const pivot = [23 + arm * 2 + flip * 9, 12 - crouch + 1.8 * sway, 9 + S.z];
-  // Slide into a new hand position over a fraction of a sixteenth note.
-  // The long pressure average makes a good body sway but loses the hammer-ons.
-  let pitch = d.f;
-  if (lead && !score.reduced) {
-    const i = lastAt(show[id], t + 0.027);
-    if (i >= 0) {
-      const change = show[id][i],
-        keys = show.pitches[id];
-      const a = keys[Math.max(0, i - 1)],
-        b = keys[i];
-      pitch = ramp(44, 87, a + (b - a) * ramp(change - 0.027, change + 0.016, t));
-    }
-  }
-  const fret = 54 - 22 * pitch;
-  const k = lastAt(score.onsets, t);
-  const pick = (k % 2 ? 1 : -1) * Math.exp(-18 * Math.max(0, t - (score.onsets[k] ?? -5))) * movement;
+  const grip = playingAt(id, t, show.fretting[id], score.reduced);
   const at = (n, h, x) => [
     pivot[0] + x,
     pivot[1] + n * Math.sin(angle) + h * Math.cos(angle),
     pivot[2] - n * Math.cos(angle) + h * Math.sin(angle),
   ];
   const q = solve(S, () => ({
-    L: { at: at(fret + 2, -1, -3.5), pole: [-0.15, -0.9, -0.6], turn: 44, wrist: -19 },
-    R: { at: at(-5, 3.5 + pick * 4, 0.38), pole: [-0.44, -0.2, 1], turn: 55, wrist: -22 },
+    L: { at: at(grip.fret, -8.45, -6.6), pole: [-0.5, -1, -1.35], turn: 44, wrist: -19 },
+    R: {
+      at: at(-1.12, 14.1 + grip.pick * 0.73 + flip * 2.65, 9.6),
+      pole: [0.33, -0.13 + 0.23 * flip, 1],
+      turn: 24,
+      wrist: -12,
+    },
   }));
-  q.guitar = { pivot, angle };
+  q.guitar = { pivot, angle, ...grip };
   return q;
 }
 
 export function instrument(T, id, role, rig) {
   if (role === "orchestral-percussion") return percussion(T, id, rig);
-  if (role === "keys") return keyboard(T);
-  if (!guitars.has(id)) return null;
+  if (role === "keys") return keyboard(T, rig);
+  if (role === "winds") return brass(T, id, accent(id));
+  if (!guitars[id]) return null;
   const base = new T.Group(),
     guitar = group(T, base, "Flying V");
   const metal = batch(T, guitar, "Lacquer", { roughness: 0.3, metalness: 0.42 });
   const light = batch(T, guitar, "Fret lights", { lit: false });
   const finish = cold(id) ? 0x176cbc : 0xc01a28,
     hi = accent(id);
-  const length = id === "cb" ? 71 : 64;
+  const { length, tuning } = guitars[id];
   // Double bevel, gold binding, two pickups and a swept headstock.
   const v = new T.Shape();
   v.moveTo(-17, 0);
@@ -279,33 +292,52 @@ export function instrument(T, id, role, rig) {
   v.lineTo(27, 21);
   v.closePath();
   const body = new T.ExtrudeGeometry(v, { depth: 4.6, bevelSize: 1.18, bevelThickness: 0.66, bevelSegments: 2 });
-  metal.add(body, finish, [-2.3, 0, 0], [1, 1, 1], [0, -Math.PI / 2, 0]);
+  metal.add(body, finish, [2.3, 0, 0], [1, 1, 1], [0, -Math.PI / 2, 0]);
   metal.box([0, 0, -length * 0.56], [4.3, 6.4, length * 0.92], 0x1e1923);
+  const mid = (-length - 10) / 2;
+  metal.box([stringX(length, mid) - 1.21, 0, mid], [1.44, 6.27, length - 10], 0x261422, [
+    0,
+    Math.atan(0.87 / (9 + length)),
+    0,
+  ]);
   for (const s of [-1, 1]) {
     metal.rod([2.76, 0, -17], [2.76, 21 * s, 27], 0.76, 0.29, gold, 5);
     light.rod([3.3, 0.8 * s, -11], [3.3, 18 * s, 23], 0.55, 0.12, hi, 5);
     metal.box([1.62, s * 3.2, -length * 0.56], [0.9, 0.52, length * 0.9], gold);
   }
   for (let i = 0; i < 20; i++) {
-    const z = -length * 2 ** (-i / 12);
-    metal.box([2.28, 0, z], [0.32, 5.6, 0.26], gold);
-    if ([3, 5, 7, 9, 12, 15, 17].includes(i)) light.oval([2.59, 0, z - 0.86], [0.25, 0.78, 0.51], hi, undefined, 0);
+    const z = fretZ(length, i);
+    const x = stringX(length, z) - 0.42;
+    metal.box([x, 0, z], [0.32, 6.18, 0.21], gold);
+    if ([3, 5, 7, 9, 12, 15, 17].includes(i)) {
+      for (const y of i === 12 ? [-1.42, 1.42] : [0])
+        light.oval([x, y, 0.5 * (z + fretZ(length, i - 1))], [0.2, 0.89, 0.61], hi, undefined, 0);
+    }
   }
   metal.oval([0.17, 1.4, -length - 6.26], [2.12, 5.56, 11], finish, [0.29, 0, 0]);
-  for (let k = 0; k < 6; k++) {
-    const s = k % 2 ? 1 : -1;
-    metal.oval([0.3, 1 + s * 5.18, -length - 2 - 1.72 * k], [1.63, 1.45, 1.42], gold, undefined, 0);
-    if (id !== "cb" || k < 4)
-      metal.rod([4.17, k * 0.77 - 1.88, 9], [3.3, k * 0.77 - 1.88, -length], 0.105, 0.087, 0xf6eee4, 4);
+  for (let k = 0; k < tuning.length; k++) {
+    const s = k < tuning.length / 2 ? 1 : -1;
+    const tuner = s > 0 ? 2 * k : 2 * (tuning.length - 1 - k) + 1;
+    const post = -length - 2 - 1.72 * tuner;
+    metal.oval([0.3, 1 + s * 5.18, post], [1.63, 1.45, 1.42], gold, undefined, 0);
+    const y = stringY(tuning.length, k);
+    metal.rod([4.17, y, 9], [3.3, y, -length], 0.105, 0.087, 0xf6eee4, 4);
+    metal.rod([3.3, y, -length], [1.48, s * 4 + 1, post], 0.087, 0.065, 0xd2b490, 4);
+  }
+  for (const z of [9, 15.4]) {
+    metal.rod([2.84, -0.47 * z - 2, z], [4.25, -0.47 * z - 2, z], 1.16, 0.91, gold, 10);
+    metal.rod([4.25, -0.47 * z - 2, z], [4.62, -0.47 * z - 2, z], 0.91, 0.77, 0x2e2133, 10);
   }
   for (const z of [-8, 3, 9]) metal.box([3, 0, z], [1.63, 7.87, 2.62], z === 9 ? gold : 0x221a22);
   metal.build();
   const leds = light.build();
+  const play = gauntlets(T, guitar, rig, length, hi);
   return {
     group: base,
-    update(q, state) {
+    update(q, state, _t, posed) {
       guitar.position.set(...q.guitar.pivot);
       guitar.rotation.x = q.guitar.angle;
+      play(q.guitar, posed);
       leds.material.color.setScalar(0.47 + 0.99 * state.drive.l);
     },
     dispose() {

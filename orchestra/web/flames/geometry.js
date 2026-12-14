@@ -140,6 +140,7 @@ export function glow(T, parent, map, colour, at, radius, alpha = 0.7) {
 export function disposeTree(root) {
   const seen = new Set();
   root.traverse((o) => {
+    if (o.isInstancedMesh) o.dispose();
     for (const item of [o.geometry, o.material]) {
       if (item && !seen.has(item)) {
         item.dispose();

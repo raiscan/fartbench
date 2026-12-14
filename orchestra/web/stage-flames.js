@@ -14,7 +14,8 @@ export const poseOf =
   () =>
   (id, t, show, state, { score }) => {
     const kind = id.split("-").at(-1);
-    return conduct(kind, t, show, score, singerPose(kind, t, score, state));
+    const role = { crown: "scream", root: "body", west: "gang", east: "gang" }[kind] ?? kind;
+    return conduct(kind, t, show, score, singerPose(role, t, score, state));
   };
 
 // Only loaded for this song. Use the shared rig, renderer, lights and trace sampler.
@@ -45,9 +46,12 @@ export function scenery(T, scene, { phone, renderer, score, hemi, keyLight, rimL
   return {
     update(t, reduced, _haze, band) {
       const show = showAt(t, score, reduced);
+      show.whistles = ["shriek", "howl"].map((id) =>
+        !reduced && band ? band.sampler.state(id, t).drive : { l: 0, f: 0 },
+      );
       sky(show);
       spots(show);
-      stage(show);
+      stage(show, band);
       twins.forEach((animate) => animate(show));
       sparks(show, renderer.domElement.height);
       display(show, renderer.domElement.height, band);

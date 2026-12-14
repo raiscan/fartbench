@@ -10,7 +10,15 @@
   "bd",
   "snare",
   "cym",
-  "cantus"
+  "cantus",
+  "brand",
+  "rime",
+  "horn",
+  "clarion",
+  "organ",
+  "glass",
+  "shriek",
+  "howl"
  ],
  "fields": [
   "ap",
@@ -20,10 +28,10 @@
   "level"
  ],
  "scale": {
-  "ap": 5.5592,
-  "P": 4.6641,
+  "ap": 6.5202,
+  "P": 4.985,
   "flow": 3.26,
-  "level": 0.54522,
+  "level": 0.85193,
   "f0": 4000
  },
  "layout": "frame-major",

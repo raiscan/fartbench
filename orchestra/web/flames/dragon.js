@@ -381,6 +381,7 @@ export function dragon(T, parent, side, map) {
   return (show) => {
     const { pos, yaw, roll, phase, flap, fire, dive } = dragonAt(side, show);
     const { reduced, t, flight } = show;
+    const whistle = show.whistles[side < 0 ? 0 : 1];
     root.position.set(...pos);
     root.rotation.set(-0.094 * flight, yaw, roll, "YXZ");
     tail.rotation.y = 0.31 * Math.sin(phase - 0.8);
@@ -390,11 +391,11 @@ export function dragon(T, parent, side, map) {
       0.113 * Math.sin(phase + 0.12),
     );
     head.rotation.set(
-      0.165 + 0.14 * Math.cos(phase * 1.4) - 0.21 * fire + 0.12 * dive,
+      0.165 + 0.14 * Math.cos(phase * 1.4) - 0.21 * fire + 0.12 * dive - 0.18 * whistle.l * whistle.f * (1 - fire),
       side * 0.29 * (1 - fire),
       -0.118 * Math.cos(phase * 0.82),
     );
-    jaw.rotation.x = 0.103 + 0.08 * Math.cos(phase * 2) + 0.44 * fire + 0.08 * show.snare;
+    jaw.rotation.x = 0.103 + 0.08 * Math.cos(phase * 2) + 0.44 * fire + 0.08 * show.snare + 0.36 * whistle.l;
     for (let i = 0; i < 2; i++) {
       const s = i * 2 - 1;
       wings[i].rotation.z = s * (0.012 + flap * (0.225 + flight * 0.31));
@@ -402,7 +403,10 @@ export function dragon(T, parent, side, map) {
       feet[i].rotation.x = 0.16 + 0.22 * flight + 0.134 * Math.sin(phase + i);
       haunches[i].rotation.x = 0.37 + 0.62 * flight + 0.15 * Math.sin(phase - 0.54 + i);
     }
-    light.material.opacity = 0.09 + 0.64 * fire + 0.22 * show.pressure[side < 0 ? 0 : 1];
+    light.material.opacity = Math.min(
+      1,
+      0.09 + 0.64 * fire + 0.22 * show.pressure[side < 0 ? 0 : 1] + 0.65 * whistle.l,
+    );
     head.localToWorld(from.set(0, -0.32, 1.21));
     const opposed = show.breath[side < 0 ? 1 : 0];
     to.set(-side * (0.74 + 1.85 * (1 - opposed)), 5.24 + 0.23 * Math.sin(phase), -3.61);

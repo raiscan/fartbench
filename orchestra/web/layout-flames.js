@@ -1,6 +1,7 @@
 // The two lead valves have a dragon each. All movement, including flight, is on
 // the audio clock. No timers or simulation history are needed for a cold seek.
 import { lastAt, lerp, ramp } from "./rig/performer.js";
+import { fingering, guitars } from "./flames/fingering.js";
 
 const seat = (x, y, z, face = 0, scale = 1) => ({ x, y, z, face, scale });
 const SEATS = {
@@ -8,13 +9,30 @@ const SEATS = {
   frost: seat(2.2, 0, 1.62, -0.18, 1.06),
   rhythm: seat(-4.16, 0, -0.18, 0.44),
   cb: seat(4.16, 0, -0.18, -0.44),
-  pno: seat(-2.85, 0.59, -1.62, 0.24),
-  cantus: seat(2.85, 0.59, -1.62, -0.24),
+  pno: seat(-3.08, 0.59, -2.48, 0.24),
+  cantus: seat(3.08, 0.59, -2.48, -0.24),
   snare: seat(-1.68, 1.18, -3.6, 0.16),
   bd: seat(0, 1.18, -3.6),
   cym: seat(1.68, 1.18, -3.6, -0.16),
+  brand: seat(-6.12, 0.24, -0.21, 0.56),
+  rime: seat(6.12, 0.24, -0.21, -0.56),
+  horn: seat(-7.88, 0.24, -0.74, 0.52),
+  clarion: seat(7.88, 0.24, -0.74, -0.52),
+  glass: seat(-7.22, 1.02, -2.51, 0.41),
+  organ: seat(7.22, 1.02, -2.51, -0.41),
+  shriek: seat(-8.94, 1.54, -3.3, 0.52),
+  howl: seat(8.94, 1.54, -3.3, -0.52),
 };
-const SINGERS = [seat(0, 0, 2.08, 0, 1.04), seat(-1.07, 0.59, -0.85, 0.12), seat(1.07, 0.59, -0.85, -0.12)];
+const SINGERS = [
+  seat(0, 0, 2.08, 0, 1.04),
+  seat(-0.74, 0.59, -0.78, 0.11),
+  seat(0.74, 0.59, -0.78, -0.11),
+  seat(-2.21, 0.59, -0.95, 0.21),
+  seat(2.21, 0.59, -0.95, -0.21),
+  seat(-5.54, 1.02, -2.31, 0.36),
+  seat(5.54, 1.02, -2.31, -0.36),
+];
+export const marks = [...Object.values(SEATS), ...SINGERS];
 
 // Shot changes on bar lines. The first section is the two-bar count in. The
 // two Grinding Scales passages are at 170 BPM, so a seconds-based edit drifts.
@@ -23,32 +41,32 @@ const CUTS = [
   "ember forge twin ascent",
   "chase vent",
   "frost throne",
-  "voice rhythm trio voice",
+  "voice rhythm trio aria",
   "bass voice",
   "trio flight",
   "ascent voice twin choir",
-  "corona voice stage clash",
+  "corona aria gallery clash",
   "twin ember sky frost",
-  "voice forge",
-  "rhythm voice",
+  "aria forge",
+  "rime voice",
   "trio sky",
   "voice drums",
-  "ascent trio",
+  "ascent howl",
   "throne choir voice clash",
   "frost twin chase vent",
   "choir moon keys ascent",
   "ember strings",
   "drums ember",
   "frost strings",
-  "bass frost",
+  "brand frost",
   "moon ascent",
-  "ember flame strings forge",
+  "ember flame strings shriek",
   "frost ice",
   "ember flame twin",
   "reverse",
   "twin clash orbit corona",
-  "voice choir trio ascent",
-  "corona voice choir clash",
+  "aria choir trio ascent",
+  "corona aria choir clash",
   "chase sky pursuit throne",
   "snare twin",
   "strings finale",
@@ -92,6 +110,7 @@ export function flamesScore(meta) {
     frost: onsets("frost"),
     pno: onsets("pno"),
     pitches: meta.pitches,
+    fretting: Object.fromEntries(Object.keys(guitars).map((id) => [id, fingering(meta, id)])),
   };
 }
 
@@ -190,19 +209,49 @@ function shot(t, _section, score, _phone, reduced, aspect = 16 / 9) {
     case "ember":
     case "frost":
     case "rhythm":
+    case "brand":
+    case "rime":
     case "bass": {
       const s = SEATS[id === "bass" ? "cb" : id];
-      pos = [s.x + side * (1.65 - 2.5 * u), 1.38 + 0.8 * u, s.z + 4.55 - 0.48 * u];
-      look = [s.x, 1.14, s.z];
+      const wing = Math.abs(s.x) > 5;
+      pos = [
+        s.x + (wing ? Math.sign(s.x) * (0.34 - 2.74 * u) : side * (1.65 - 2.5 * u)),
+        s.y + 1.38 + 0.8 * u,
+        s.z + 4.55 - 0.48 * u,
+      ];
+      look = [s.x, s.y + 1.14, s.z];
       fov = 38;
-      label = { ember: "EMBER · LEAD", frost: "FROST · LEAD", rhythm: "RHYTHM", bass: "BASS" }[id];
+      label = {
+        ember: "EMBER · LEAD",
+        frost: "FROST · LEAD",
+        rhythm: "RHYTHM",
+        bass: "BASS",
+        brand: "BRAND · COUNTERLEAD",
+        rime: "RIME · RHYTHM",
+      }[id];
       break;
     }
+    case "shriek":
+    case "howl": {
+      const s = id === "shriek" ? -1 : 1;
+      pos = [s * (6.64 + 1.31 * u), 2.85 + 1.27 * u, 5.24 - 3.19 * u];
+      look = [s * (7.09 + 1.91 * u), 1.96 + 1.31 * u, -1.74 - 1.47 * u];
+      fov = 43;
+      roll = 0.08 * s * arc;
+      label = id === "shriek" ? "SHRIEK · PINCH HARMONICS" : "HOWL · WHAMMY BAR";
+      break;
+    }
+    case "gallery":
+      pos = [10.15 - 3.65 * u, 2.07 + 1.96 * u, 6.8];
+      look = [5.67 + 0.95 * u, 1.79, -1.36];
+      fov = 40;
+      label = "FROST GALLERY";
+      break;
     case "strings": {
       const sign = show.section === 20 ? 1 : -1;
       pos = [sign * (3.13 - 1.46 * u), 1.12 + 0.62 * u, 4.18 + 0.46 * u];
       look = [sign * 2.18, 1.09, 1.65];
-      fov = 35;
+      fov = 26;
       label = "FRET CAM";
       roll = -0.11 * arc * sign;
       break;
@@ -221,6 +270,14 @@ function shot(t, _section, score, _phone, reduced, aspect = 16 / 9) {
       fov = 37;
       label = "AFTERBURNER";
       break;
+    case "aria": {
+      const sign = show.section % 2 ? 1 : -1;
+      pos = [sign * (1.64 - 2.35 * u), 1.79 + 0.26 * u, 5.68 - 0.44 * u];
+      look = [0, 1.31, 2.09];
+      fov = 25;
+      label = "CHIMERA · LEAD";
+      break;
+    }
     case "voice":
       pos = [1.8 * arc, 1.7 + 0.52 * u, 6.92 - 0.85 * u];
       look = [0, 1.38, 2.07];
@@ -230,12 +287,12 @@ function shot(t, _section, score, _phone, reduced, aspect = 16 / 9) {
     case "trio":
       pos = [2.3 * arc, 1.9 + 0.6 * u, 8.2 - 0.66 * u];
       look = [0, 1.67, 0.22];
-      label = "THE THREE VOICES";
+      label = "THE HARMONY";
       break;
     case "choir":
-      pos = [3.65 - 7.3 * u, 3.7 - 0.7 * u, 8.84];
-      look = [0, 1.67, 0.28];
-      label = "THE CHORUS";
+      pos = [3.65 - 7.3 * u, 3.7 - 0.7 * u, 10.44];
+      look = [0, 1.77, 0.28];
+      label = "CHIMERA · SEVEN VOICES";
       break;
     case "keys":
       pos = [-5.37 + 1.74 * u, 3.13 + 0.36 * u, 1.54];

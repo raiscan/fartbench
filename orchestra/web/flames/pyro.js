@@ -183,7 +183,7 @@ function sparks(T, world, phone) {
 
 // The short reverse salute uses the live valve's position, even mid-turn.
 function backfire(T, world, id) {
-  const jet = plume(T, world, id === "frost" || id === "cb");
+  const jet = plume(T, world, ["frost", "rime", "cb"].includes(id));
   const from = new T.Vector3(),
     to = new T.Vector3(),
     dir = new T.Vector3();
@@ -199,9 +199,56 @@ function backfire(T, world, id) {
   };
 }
 
+// A rising squeal drives a longer tongue of fire. The waves follow the
+// moving brass bell, including when a seek lands in the middle of a dive.
+function whistle(T, world, id) {
+  const cold = id === "howl",
+    jet = plume(T, world, cold);
+  const normal = new T.Vector3(0, 0, 1);
+  const from = new T.Vector3(),
+    to = new T.Vector3(),
+    axis = new T.Vector3();
+  const geo = new T.TorusGeometry(1, 0.034, 5, 36);
+  const rings = Array.from({ length: 4 }, () => {
+    const mesh = new T.Mesh(
+      geo,
+      new T.MeshBasicMaterial({
+        color: cold ? 0x7cfaff : 0xffc54d,
+        transparent: true,
+        blending: T.AdditiveBlending,
+        depthWrite: false,
+        toneMapped: false,
+      }),
+    );
+    world.add(mesh);
+    return mesh;
+  });
+  return (show, band) => {
+    const f = band?.byId.get(id);
+    const power = !show.reduced && f?.group.visible ? Math.min(1, show.whistles[cold ? 1 : 0].l * 1.45) : 0;
+    if (power > 0.01) {
+      const mouth = f.instrument.mouth;
+      mouth.getWorldPosition(from);
+      axis.set(0, 1, 0).transformDirection(mouth.matrixWorld);
+      const pitch = show.whistles[cold ? 1 : 0].f;
+      to.copy(from).addScaledVector(axis, (0.56 + 2.03 * pitch) * power);
+      for (const [k, ring] of rings.entries()) {
+        const phase = (show.t * 1.7 + k / rings.length) % 1;
+        ring.position.lerpVectors(from, to, phase);
+        ring.quaternion.setFromUnitVectors(normal, axis);
+        ring.scale.setScalar(0.28 + phase * (0.54 + 0.25 * pitch));
+        ring.material.opacity = power * (1 - phase) * 0.77;
+      }
+    }
+    for (const ring of rings) ring.visible = power > 0.01;
+    jet(from, to, 1.05, power, show.t);
+  };
+}
+
 export function pyro(T, parent, score, phone) {
   const showers = [...runs(T, parent, score, phone), salvos(T, parent, phone), sparks(T, parent, phone)];
-  const valves = ["ember", "rhythm", "frost", "cb"].map((id) => backfire(T, parent, id));
+  const valves = ["ember", "rhythm", "frost", "cb", "brand", "rime"].map((id) => backfire(T, parent, id));
+  for (const id of ["shriek", "howl"]) valves.push(whistle(T, parent, id));
   return (show, px, band) => {
     for (const draw of showers) draw(show, px);
     for (const draw of valves) draw(show, band);

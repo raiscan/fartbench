@@ -9,6 +9,8 @@ from pathlib import Path
 from zipfile import ZipFile
 
 import numpy as np
+from flames_ensemble import Harmony, cast, choir
+from flames_solos import BENDS, PARTNERS, PICKS, SCREECHES, read_lead
 
 ROOT = Path(__file__).resolve().parents[1]
 SONG = ROOT / 'songs/through-the-fire-and-flames'
@@ -26,7 +28,7 @@ class Chart:
         self.slope = 60000 / (self.ppq * rates)
         self.seconds = np.r_[0, np.cumsum(np.diff(ticks) * self.slope[:-1])]
         self.tracks = {}
-        for name in ('Single', 'DoubleBass', 'Drums'):
+        for name in ('Single', 'DoubleGuitar', 'DoubleRhythm', 'DoubleBass', 'Drums'):
             hits = defaultdict(dict)
             for tick, lane, sustain in re.findall(r'(\d+) = N (\d+) (\d+)', blocks['Expert' + name]):
                 if int(lane) < 5 or name == 'Drums':
@@ -184,7 +186,6 @@ def form(c):
     beats = [sec(t) for t in c.time(np.arange(0, c.end + c.ppq, c.ppq))]
     words = []
     for i, (syllables, end) in enumerate(c.phrases):
-        chorus = 20 <= i <= 23 or 41 <= i <= 50 or i >= 55
         phrase = []
         text, starts = '', []
         for j, (tick, token) in enumerate(syllables):
@@ -195,7 +196,7 @@ def form(c):
             stop = c.time(syllables[j+1][0] if j+1 < len(syllables) else end)
             phrase.append(dict(t=starts[0], dur=sec(stop-starts[0]), text=text, starts=starts, phrase=i+1,
                                voice='flame-lead', label='DRAGONFORCE · CHIMERA',
-                               **{'with': ['flame-body'] + (['flame-scream'] if chorus else [])}))
+                               **{'with': cast(i)}))
             text, starts = '', []
         line = ' '.join(w['text'] for w in phrase)
         words.extend(dict(w, line=line) for w in phrase)
@@ -235,7 +236,7 @@ HOLDS = {
 }
 
 
-def vocals(c):
+def vocals(c, harmony):
     result = []
     for i, ((syllables, end), tune) in enumerate(zip(c.phrases, TUNE, strict=True)):
         for j, ((tick, _), p) in enumerate(zip(syllables, tune, strict=True)):
@@ -245,7 +246,8 @@ def vocals(c):
             run = HOLDS.get(i) if last else None
             run = run or [(0, 60+int(p, 16))]
             for (start, midi), (stop, _) in zip(run, run[1:] + [(1, None)]):
-                result.append(note(t+start*length, (stop-start)*length, midi, .8 if last else .7))
+                parts = choir(i, j, midi, harmony.at(tick)) if len(cast(i)) > 1 else {}
+                result.append(note(t+start*length, (stop-start)*length, midi, .8 if last else .7, **parts))
     return result
 
 
@@ -324,7 +326,7 @@ def guitars(c, tracks, low):
             power_chord(out['rhythm'], t, n['dur'] * (.97 if long else .86), root, .71 if long else .61)
         else:
             out['rhythm'].append(note(t, n['dur']*.89, root, .67))
-        if long:
+        if long and not 232.8 < t < 243.6:
             out['pno'].append(note(t, n['dur'], root+19, .56))
 
     # The hammered figure has a G3 pedal on the intervening sixteenths. Eight
@@ -356,23 +358,34 @@ def guitars(c, tracks, low):
         if k in (24,25,26,30,31):
             reg = (57, 92, 76)
         pitches = follow_line(hits, main, *reg)
+        read_lead(c, k, hits, pitches)
         for i, ((tick, t, gap, lanes), p) in enumerate(zip(hits, pitches)):
             hold = max(lanes.values())
             length = min(gap+.009, c.time(tick+hold)-t+.045 if hold else .23)
             vel = .95 if tick % c.ppq == 0 else .83 if tick % (c.ppq // 2) == 0 else .75
+            bar = (tick-start)//(4*c.ppq)
+            written = k in (5, 11) or k == 28 and bar >= 6
+            featured = k in (8, 15, 18, 20, 21, 22, 23, 24, 25, 26, 30, 31)
+            if featured:
+                # Keep the 32nds audible next to held notes. The engine also
+                # scales pressure by velocity, exaggerating the written accents.
+                vel = .99 if tick % c.ppq == 0 else .91 if gap < .065 else .86
+                length = min(gap+.005, max(length, .32))
             centre = sample(mid, t+.018, t+.068)[..., -1].mean()
             wide = sample(side, t+.018, t+.068)[..., -1].mean()
             if k == 16:
                 # Synth Death's fast figure moves to the keyboard, including
                 # the last run where the guitarist picks it up in unison.
-                if len(lanes) == 1:
+                if len(lanes) > 1:
+                    power_chord(out['ember'], t, length, 46 if min(lanes) == 1 else 48, .74)
+                else:
                     out['pno'].append(note(t, length, p, vel))
                     if t > 237.6:
                         out['frost'].append(note(t+.005, length, p-12, vel*.69))
                 continue
-            if centre+wide < .012:
+            if centre+wide < .012 and not (written or featured):
                 continue
-            blocked = backing and centre < 1.8 * wide
+            blocked = backing and not written and centre < 1.8 * wide
             if blocked:
                 # The rhythm part has the roots already. One player chops
                 # the chart accents and the other answers with the fifth.
@@ -384,45 +397,278 @@ def guitars(c, tracks, low):
             # Trade fours on the bridges. Give each soloist their own chair.
             left = k not in (2,15,19,20,23) and not (k in (8,29) and (tick-start)//(16*c.ppq) % 2)
             lead, other = ('ember', 'frost') if left else ('frost', 'ember')
-            if k == 31 and i < 64:
-                p = [82, 74, 79, 74][i%4]
+            if written:
+                vel *= .87
+            bend = {}
+            if length > .23 and (k, i) not in PICKS:
+                bend = dict(bend=[[0,-.34],[.09,0],[.6,.15],[.82,0],[1,-.19]])
+            if (k, i) in BENDS:
+                p, curve = BENDS[k, i]
+                bend = dict(bend=curve)
             if tick == 691260:
                 p, length = 84, 1.43
-            bend = {}
-            if length > .23:
-                bend = dict(bend=[[0,-.85],[.12,0],[.6,.15],[.82,0],[1,-.28]])
-            if tick == 691260:
                 bend = dict(bend=[[0,-5],[.1,0],[.47,0],[.75,-12],[1,-24]])
-            out[lead].append(note(t, length, p, vel, **bend))
-            if k in (2,8,15,21,26,29,30,31) or len(lanes) > 1:
+            run = [(t, p)] + [(c.time(tick+dt), pitch) for dt, pitch in PICKS.get((k, i), [])]
+            for (at, pitch), (until, _) in zip(run, run[1:] + [(t+length, None)]):
+                assert until > at, (k, i)
+                out[lead].append(note(at, until-at, pitch, vel, **bend))
+            if i in PARTNERS.get(k, {}):
+                out[other].append(note(t+.003, length, PARTNERS[k][i], vel*.95))
+            elif k in (2,8,15,19,21,26,29,30,31) or written or len(lanes) > 1:
                 degree = scale.index(int(p)) if p in scale else np.searchsorted(scale, p)
-                interval = -2 if p >= 72 or k in (26,31) else 2
-                out[other].append(note(t+.004, length, scale[degree+interval], vel*(.94 if k == 26 else .74), **bend))
+                # Keep one player above the other through the entire run.
+                # Swapping them whenever the melody crosses C5 folds the scale.
+                interval = 2 if k in (2, 19, 29) or k == 26 and bar == 8 else -2
+                gain = .93 if k in (8, 15, 26) else .83
+                out[other].append(note(t+.004, length, scale[degree+interval], vel*gain, **bend))
     return out
+
+
+def extra_guitars(c, harmony, parts):
+    """The co-op tracks split in the fills, solos and final refrain."""
+    out = dict(brand=[], rime=[])
+    single = c.tracks['Single']
+    starts = [s[0] for s in c.sections]
+    # Give a player the complete bar around each divergent rhythm. Isolating
+    # just the extra attacks would turn straight tremolo picking into hiccups.
+    busy = set()
+    for track, member in (('DoubleGuitar', 'brand'), ('DoubleRhythm', 'rime')):
+        sequence = list(notes_in(c, track))
+        bars = {tick//(4*c.ppq) for tick, *_ in sequence if tick not in single}
+        busy.update(bars)
+        for tick, t, gap, lanes in sequence:
+            if tick//(4*c.ppq) not in bars:
+                continue
+            k = int(np.searchsorted(starts, tick, side='right')-1)
+            root, third, fifth = harmony.at(tick)
+            if k in (15, 20, 31) or member == 'brand' and k in (22, 24):
+                # Broken chord responses on the string above the chug.
+                pitch = (root, third, fifth, root+12, third+12)[min(lanes)]
+                pitch += 12 if member == 'brand' or k == 31 else 0
+            else:
+                pitch = root if member == 'rime' else fifth
+            vel = .77 if tick % c.ppq == 0 else .65
+            out[member].append(note(t, min(gap*.88, .24), pitch, vel))
+
+    # Wide right guitar. A different register, pick pattern and amp from the
+    # left rhythm part, with the muted sixteenths left to the bass and kick.
+    beats = c.time(np.arange(0, c.end, 4*c.ppq))
+    for n in parts['cb'][1:]:
+        t = n['t']
+        bar = int(np.searchsorted(beats, t+.001, side='right')-1)
+        if bar in busy or t < c.time(24*c.ppq) or n['dur'] < .1:
+            continue
+        p = 41+(n['midi']-41)%12
+        out['rime'].append(note(t+.009, n['dur']*.93, p+7, .71))
+        if n['dur'] > .25:
+            out['rime'].append(note(t+.012, n['dur']*.91, p+12, .59))
+
+    # The third guitar takes the middle of the opening figure on its return,
+    # then answers the first two at the octave in the instrumental breaks.
+    section_times = c.time(np.array(starts))
+    for n in parts['ember'] + parts['frost']:
+        t = n['t']
+        k = int(np.searchsorted(section_times, t+.001, side='right')-1)
+        bar = int(np.searchsorted(beats, t+.001, side='right')-1)
+        if bar in busy or k not in (0, 1, 17, 22, 23, 24, 25, 26, 31):
+            continue
+        if k == 0:
+            if bar < 10 or n['midi'] != 55:
+                continue
+            pitch = 67
+        elif k in (1, 17):
+            if bar % 2 == 0:
+                continue
+            pitch = n['midi']+12
+        elif n['midi'] >= 77 and t < 438:
+            pitch = n['midi']-12
+        else:
+            continue
+        out['brand'].append(note(t+.007, n['dur']*.93, pitch, .62))
+    return out
+
+
+def gallery(c, harmony):
+    """Two organ manuals and two brass parts. All durations are in chart beats."""
+    parts = dict(organ=[], glass=[], horn=[], clarion=[])
+    # A dotted answer in the rests of each chorus. The final phrase climbs
+    # an extra octave above the home chord instead of returning to G.
+    answers = [
+        (12, 67), (12.75, 70), (13, 72), (13.5, 75),
+        (28, 74), (28.75, 70), (29, 67), (30, 62),
+        (44, 67), (44.75, 70), (45, 72), (45.5, 75),
+        (52, 77), (53, 75), (54, 74), (55, 70),
+    ]
+    choruses = (7, 14, 28)
+    bridges = (1, 2, 8, 15, 29, 30)
+    build = (6, 12, 13, 21, 27)
+    for k, (start, _) in enumerate(c.sections):
+        stop = c.sections[k+1][0] if k+1 < len(c.sections) else c.end
+        count = (stop-start)/c.ppq
+
+        def play(member, beat, beats, midi, vel):
+            tick = start+round(beat*c.ppq)
+            if tick >= stop:
+                return
+            at = c.time(tick)
+            length = c.time(min(stop, tick+round(c.ppq*beats)))-at
+            parts[member].append(note(at, length, midi, vel))
+
+        if k in choruses:
+            for j, (beat, pitch) in enumerate(answers):
+                length = min(.78, (answers[j+1][0]-beat)*.9) if j+1 < len(answers) else .89
+                play('clarion', beat, length, pitch, .78+.07*choruses.index(k))
+        for beat in range(0, int(count), 4):
+            bar = beat//4
+            root, third, fifth = harmony.at(start+beat*c.ppq)
+            if k in choruses:
+                rise = choruses.index(k)
+                # Bloom over the chorus in two-bar breaths. The horn moves
+                # from fifth to third while the upper manual rises.
+                if bar % 2 == 0:
+                    play('organ', beat, 7.86, root, .77+.04*rise)
+                    play('organ', beat+.04, 7.7, fifth, .63+.04*rise)
+                    play('glass', beat, 5.7, third+24, .65+.03*rise)
+                    play('glass', beat+6, 1.92, fifth+24, .63+.06*rise)
+                    play('horn', beat, 2.8, fifth+12, .8)
+                    play('horn', beat+3, .86, fifth+12, .69)
+                    play('horn', beat+4, 3.7, third+12, .81)
+                if rise and bar % 4 in (0, 2):
+                    play('clarion', beat, 2.9, root+24, .68+.07*rise)
+                    play('clarion', beat+3, .76, fifth+12, .67)
+                if rise == 2 and bar % 2:
+                    for j, pitch in enumerate((root, third, fifth, root+12)):
+                        play('glass', beat+2+.5*j, .41, pitch+24, .72)
+            elif k in build:
+                # Under the quiet return of the singers the lower manual
+                # starts alone. Fanfares enter on the way into the refrain.
+                play('organ', beat, 3.94, root, .68)
+                play('glass', beat, 3.91, third+12, .64)
+                if beat >= count/2 or k in (12, 13):
+                    play('horn', beat, 2.87, fifth+12, .77)
+                    play('horn', beat+3, .81, root+12, .72)
+                if beat >= count-8 and k != 12:
+                    for j, pitch in enumerate((root, third, fifth, root+12)):
+                        play('clarion', beat+j, .86, pitch+12, .69+.06*j)
+            elif k in bridges:
+                play('organ', beat, 3.84, third+12, .7)
+                if bar % 2 == 0:
+                    play('horn', beat, 2.9, root+12, .79)
+                    play('horn', beat+3, .61, fifth+12, .78)
+                if k in (2, 15, 29, 30):
+                    play('clarion', beat, 1.45, fifth+12, .77)
+                    play('clarion', beat+1.5, .37, fifth+12, .65)
+                    play('clarion', beat+2, 1.84, root+24, .76)
+                if k == 29:
+                    for j, pitch in enumerate((root, fifth, third+12, fifth, root+12, fifth, third+12, fifth)):
+                        play('glass', beat+.5*j, .42, pitch+12, .74)
+            elif k in (16, 18, 20, 22, 23, 24, 25, 26):
+                if k == 16 or bar % 2 == 0:
+                    play('organ', beat, 3.91, root, .73)
+                    play('glass', beat, 3.84, fifth+12, .6)
+                if k in (22, 24, 26) and bar % 2 == 0:
+                    play('horn', beat, 1.37, root+12, .76)
+                    play('horn', beat+1.5, .38, fifth+12, .66)
+                if k == 26 and bar >= 8:
+                    play('clarion', beat, 2.85, third+12, .84)
+            elif k == 0 and bar >= 8:
+                play('glass', beat, 3.8, fifth+12, .56+.024*(bar-8))
+                if bar >= 12:
+                    play('horn', beat, 2.87, root+12, .74)
+            elif k in (4, 5, 9, 10, 11) and bar % 2 == 0:
+                play('organ', beat, 6.87, third+12, .61)
+            elif k == 31 and bar < 6:
+                for j in range(4):
+                    play('horn', beat+j, .67, root+12, .7+.04*j)
+                    if bar >= 2:
+                        play('clarion', beat+j, .46, fifth+12, .71+.045*j)
+    # One chord across the entire gallery, ringing through the whammy dive.
+    hit = c.time(691260)
+    for member, pitch, length in [('organ', 48, 2.46), ('glass', 75, 2.25), ('horn', 55, 1.51), ('clarion', 72, 1.84)]:
+        parts[member].append(note(hit, length, pitch, .99))
+    return parts
 
 
 # The timbres start from the fitted rock voices. Shorter valves on the kit leave
 # gaps between the kicks. Give the two soloists different reed and cheek settings.
 PLAYERS = {
-    'ember': ('Ember · Lead', 'strings', 'guitar', 'riff', .79,
-              dict(pressure=.945, tension=.73, cheeks=.17, flutter=.115, decay=.055, bend=0)),
-    'frost': ('Frost · Lead', 'strings', 'guitar', 'solo', .82,
-              dict(pressure=.892, tension=.685, cheeks=.41, flutter=.12, potency=.66, bend=0)),
-    'rhythm': ('Rhythm guitar', 'strings', 'guitar', 'rhythm', .758,
+    'ember': ('Ember · Lead', 'strings', 'guitar', 'riff', 1.12,
+              dict(pressure=.945, tension=.73, cheeks=.17, flutter=.115, decay=.055, bend=0, squeak=0)),
+    'frost': ('Frost · Lead', 'strings', 'guitar', 'solo', 1.13,
+              dict(pressure=.912, tension=.685, cheeks=.41, flutter=.12, potency=.72, bend=0, squeak=0)),
+    'rhythm': ('Rhythm guitar', 'strings', 'guitar', 'rhythm', .69,
                dict(breath=.115, flutter=.19, wetness=.16, decay=.16, surface=0)),
     'pno': ('Crystal keys', 'keys', 'song', 'sop', 1.18,
-            dict(pressure=.86, breath=.11, cheeks=.32, swell=.009, decay=.3, surface=0)),
-    'cb': ('Bass', 'strings', 'bass', 'cb', 1.07, dict(pressure=.69, decay=.19)),
-    'bd': ('Double kick', 'percussion', 'drums', 'bd', 1.64, dict(duration=.099, decay=.64)),
-    'snare': ('Snare & toms', 'percussion', 'drums', 'snare', 1.74, dict(duration=.085, wetness=.31)),
-    'cym': ('Hats & crashes', 'percussion', 'drums', 'cym', .693, dict(duration=.065)),
+            dict(pressure=.86, breath=.11, cheeks=.32, swell=.009, decay=.3, surface=0, squeak=0)),
+    'cb': ('Bass', 'strings', 'bass', 'cb', 1.21, dict(pressure=.69, decay=.19)),
+    'bd': ('Double kick', 'percussion', 'drums', 'bd', 1.94, dict(duration=.099, decay=.64)),
+    'snare': ('Snare & toms', 'percussion', 'drums', 'snare', 2.08, dict(duration=.085, wetness=.31)),
+    'cym': ('Hats & crashes', 'percussion', 'drums', 'cym', .82, dict(duration=.065)),
     'cantus': ('Vocal valve', 'choir', 'song', 'alto', .34, dict(breath=.16, flutter=.13, swell=.018)),
+    'brand': ('Brand · Counterlead', 'strings', 'guitar', 'riff2', .68,
+              dict(tension=.65, pressure=.86, cheeks=.28, flutter=.15, wetness=.09, bend=0, squeak=0)),
+    'rime': ('Rime · Rhythm', 'strings', 'guitar', 'rhythm', .665,
+             dict(tension=.58, pressure=.92, cheeks=.6, decay=.08, flutter=.11, surface=2, bend=0,
+                  wetness=.14, breath=.17)),
+    'horn': ('Low brass', 'brass', 'song', 'ten', .54,
+             dict(preset='chesterfield', tension=.51, cheeks=.61, pressure=.84, breath=.12,
+                  swell=.048, wetness=.045, flutter=.095, decay=.12, bend=0, surface=0)),
+    'clarion': ('High brass', 'brass', 'song', 'riff', .675,
+                dict(tension=.8, pressure=.91, cheeks=.24, flutter=.09, breath=.052, wetness=.042,
+                     swell=.019, decay=.14, bend=0, squeak=0)),
+    'organ': ('Cathedral organ', 'keys', 'song', 'alto', .56,
+              dict(preset='reveille', pressure=.79, tension=.53, cheeks=.55, flutter=.066, swell=.16,
+                   breath=.13, wetness=.045, decay=.04, bend=0, surface=1, squeak=0)),
+    'glass': ('High manual', 'keys', 'song', 'sop', .69,
+              dict(pressure=.83, tension=.81, cheeks=.17, flutter=.085, swell=.084, breath=.074,
+                   wetness=.024, decay=.083, bend=0, surface=0, squeak=0)),
+    'shriek': ('Shriek · Pinch harmonics', 'brass', 'guitar', 'sop', .81,
+               dict(preset='squeaker', pressure=.98, tension=.96, cheeks=.11, wetness=.34, flutter=.38,
+                    potency=.91, breath=.053, surface=0, decay=.05, swell=0, clarity=.22,
+                    automation=dict(pressure=[[0, .58], [.024, 1], [.08, .93], [.18, 1], [.29, .87], [.4, .99]],
+                                    wetness=[[0, .72], [.065, .25], [.34, .41]]))),
+    'howl': ('Howl · Whammy bar', 'brass', 'guitar', 'sop', .86,
+             dict(pressure=1, tension=.82, cheeks=.53, wetness=.68, flutter=.49, potency=.84, breath=.085,
+                  surface=2, decay=.035, swell=.007, burst=16, duty=.92, clarity=0,
+                  automation=dict(tension=[[0, .45], [.07, .84], [.33, .76], [.6, .9]]))),
 }
+
+
+def screeches():
+    out = {'shriek': [], 'howl': []}
+    for start, end, vel, top, bottom in SCREECHES:
+        for member, path in [('shriek', top), ('howl', bottom)]:
+            if not path:
+                continue
+            pitches = 69 + 12*np.log2(np.array(path)/440)
+            centre = round(float(np.median(pitches)))
+            bend = [[sec(i/(len(path)-1)), round(float(p-centre), 2)] for i, p in enumerate(pitches)]
+            out[member].append(note(start, end-start, centre, vel, bend=bend))
+    return out
+
+
+def check_attacks(c, parts):
+    # Solo and co-op charts trade the lead between instruments. Count each
+    # shared onset once, including the passages played on keys in Synth Death.
+    ticks = sorted(set(c.tracks['Single']) | set(c.tracks['DoubleGuitar']) | set(c.tracks['DoubleRhythm']))
+    times = c.time(np.array(ticks))
+    players = ('ember', 'frost', 'rhythm', 'brand', 'rime', 'pno')
+    played = np.array(sorted(n['t'] for name in players for n in parts[name]))
+    indices = np.searchsorted(played, times - .001)
+    missing = np.flatnonzero(np.append(played, np.inf)[indices] > times + .001)
+    if len(missing):
+        raise ValueError(f'Missing guitar attack at tick {ticks[missing[0]]} ({len(missing)} missing in total)')
+    print(f'{len(ticks)} distinct guitar attacks, {len(ticks)-len(c.tracks["Single"])} unique to co-op')
 
 
 def arrange(c, stems):
     low = bass(c, stems['bass'][0])
-    parts = {**drums(c), **guitars(c, stems, low), 'cb': low, 'cantus': vocals(c)}
+    harmony = Harmony(c)
+    parts = {**drums(c), **guitars(c, stems, low), 'cb': low, 'cantus': vocals(c, harmony)}
+    parts.update(extra_guitars(c, harmony, parts))
+    check_attacks(c, parts)
+    parts.update(gallery(c, harmony))
+    parts.update(screeches())
     rock = json.loads((ROOT / 'songs/thunderstruck/data/voices.json').read_text())
     members, voices = [], {}
     for member, (name, section, stem, source, gain, changes) in PLAYERS.items():
