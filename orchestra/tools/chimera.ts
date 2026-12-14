@@ -10,14 +10,17 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { MEDIA, song } from "./song-paths.ts";
-import { ROOT, SCRATCH, W, form, wavInfo, readWavMono } from "./audio-lib.ts";
+import { ROOT, SCRATCH, W, form, wavInfo, readWavMono, writeWav } from "./audio-lib.ts";
 import { FLUSH_GUESTS, flushMelodies } from "./chimera-flush.ts";
 import { ROCK_GUESTS, rockMelodies } from "./chimera-rock.ts";
+import { FLAME_GUESTS, flameMelodies } from "./chimera-flames.ts";
+import { speechActs, type SpeechPhrase } from "./chimera-speech.ts";
 
 // The English songs' front ends: their guests and timed melodies from the aligned form.
 const ENGLISH: Record<string, { guests: readonly { id: string; body: string; name: string }[]; melodies: typeof flushMelodies }> = {
   "cant-flush-this": { guests: FLUSH_GUESTS, melodies: flushMelodies },
   thunderstruck: { guests: ROCK_GUESTS, melodies: rockMelodies },
+  "through-the-fire-and-flames": { guests: FLAME_GUESTS, melodies: flameMelodies },
 };
 
 export const GUESTS = [
@@ -78,14 +81,21 @@ if (import.meta.main) {
   mkdirSync(out, { recursive: true });
   mkdirSync(media, { recursive: true });
   const renderGuest = async (g: typeof cast[number]) => {
-    const m = english ? english[cast.findIndex(({ id }) => id === g.id)] : melody(g.id), inp = join(out, g.id + ".melody.json");
-    writeFileSync(inp, JSON.stringify(m.json)); writeFileSync(join(out, g.id + ".vel.json"), JSON.stringify(m.vel));
+    const track = english?.[cast.findIndex(({ id }) => id === g.id)];
+    const m = track ?? melody(g.id), path = join(out, g.id);
+    writeFileSync(path + ".melody.json", JSON.stringify(m.json));
+    writeFileSync(path + ".vel.json", JSON.stringify(m.vel));
     const t = performance.now();
     if (english || args.includes("--force") || !existsSync(join(out, g.id + ".wav")) || !existsSync(join(out, g.id + ".artic.json"))) {
-      const p = Bun.spawn({ cwd, cmd: [cli, "render", "notes", inp, join(out, g.id), g.body, "--artic", join(out, g.id + ".artic.json"), "--float"], stdout: "pipe", stderr: "pipe" });
-      const [so, se, code] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text(), p.exited]);
-      if (code !== 0) { console.error(g.id, "FAILED", se || so); process.exitCode = 1; return; }
-      console.log(so.trim());
+      const render = async (path: string) => {
+        const p = Bun.spawn({ cwd, cmd: [cli, "render", "notes", path + ".melody.json", path, g.body, "--artic", path + ".artic.json", "--float"], stdout: "pipe", stderr: "pipe" });
+        const [so, se, code] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text(), p.exited]);
+        if (code !== 0) throw new Error(g.id + " FAILED " + (se || so));
+        console.log(so.trim());
+      };
+      if (song.splitSpeech && track?.json.speech) {
+        await renderActs(path, track.json.speech, track.json, render);
+      } else await render(path);
     }
     // Retain the timed speech render's 100 Hz articulators for fast consonants.
     // Quantise each key to 0..255 over its own range.
@@ -107,4 +117,30 @@ if (import.meta.main) {
   } else {
     await Promise.all(selected.map(renderGuest));
   }
+}
+
+type Articulators = { rate: number; frames: number[][] };
+async function renderActs(path: string, phrases: SpeechPhrase[], score: object, render: (file: string) => Promise<void>) {
+  const { acts, end } = speechActs(phrases);
+  let voice: Float32Array | undefined, sr = 0, written = 0;
+  let artic: Articulators | undefined;
+  for (const [i, { start, speech }] of acts.entries()) {
+    const file = path + "-act" + i;
+    writeFileSync(file + ".melody.json", JSON.stringify({ ...score, speech }));
+    await render(file);
+    const wav = file + ".wav", info = wavInfo(wav);
+    sr ||= info.sr;
+    voice ??= new Float32Array(Math.ceil((end + 1) * sr));
+    if (info.sr !== sr || written > start * sr) throw new Error("Misaligned CHIMERA audio");
+    voice.set(readWavMono(wav, 0, info.frames / sr), start * sr);
+    written = start * sr + info.frames;
+    const a: Articulators = JSON.parse(readFileSync(file + ".artic.json", "utf8"));
+    artic ??= { ...a, frames: [] };
+    if (artic.rate !== a.rate || artic.frames.length > start * a.rate) throw new Error("Misaligned CHIMERA articulators");
+    while (artic.frames.length < start * a.rate) artic.frames.push(a.frames[0]);
+    for (const frame of a.frames) artic.frames.push(frame);
+  }
+  if (!voice || !artic) throw new Error("Empty CHIMERA score");
+  writeWav(path + ".wav", [voice], sr);
+  writeFileSync(path + ".artic.json", JSON.stringify(artic));
 }

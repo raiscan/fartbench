@@ -1,0 +1,68 @@
+import { showAt } from "./layout-flames.js";
+import { group, disposeTree, glowMap } from "./flames/geometry.js";
+import { atmosphere, cinders, footlights } from "./flames/effects.js";
+import { dragon } from "./flames/dragon.js";
+import { keep } from "./flames/keep.js";
+import { pyro } from "./flames/pyro.js";
+export { instrument, outfitOf, memberPose } from "./flames/band.js";
+import { conduct } from "./flames/band.js";
+import { singerPose } from "./rig/singer.js";
+
+// The singers keep their own articulation, posture and timing while singing.
+// In the instrumental breaks they turn to the soloists and lead the crowd.
+export const poseOf =
+  () =>
+  (id, t, show, state, { score }) => {
+    const kind = id.split("-").at(-1);
+    return conduct(kind, t, show, score, singerPose(kind, t, score, state));
+  };
+
+// Only loaded for this song. Use the shared rig, renderer, lights and trace sampler.
+export function scenery(T, scene, { phone, renderer, score, hemi, keyLight, rimLight, flareLights }) {
+  const world = group(T, scene, "Through the Fire and Flames");
+  const map = glowMap(T);
+  const sky = atmosphere(T, world),
+    sparks = cinders(T, world, phone);
+  const stage = keep(T, world, map);
+  const display = pyro(T, world, score, phone);
+  const spots = footlights(T, world);
+  const twins = [-1, 1].map((side) => dragon(T, world, side, map));
+  const warm = new T.Color(0x6e2844),
+    cold = new T.Color(0x204477);
+  const copper = new T.Color(0xff7729),
+    ice = new T.Color(0x3ad6ff);
+  scene.fog.density = 0.028;
+  hemi.color.set(0xffe6ff);
+  hemi.groundColor.set(0xd05350);
+  hemi.intensity = 1.27;
+  keyLight.position.set(3, 9, 6);
+  keyLight.color.set(0xffecd1);
+  keyLight.intensity = 2.21;
+  rimLight.position.set(-3, 7, -9);
+  rimLight.intensity = 3.05;
+  flareLights[0].color.copy(copper);
+  flareLights[1].color.copy(ice);
+  return {
+    update(t, reduced, _haze, band) {
+      const show = showAt(t, score, reduced);
+      sky(show);
+      spots(show);
+      stage(show);
+      twins.forEach((animate) => animate(show));
+      sparks(show, renderer.domElement.height);
+      display(show, renderer.domElement.height, band);
+      scene.fog.color.copy(warm).lerp(cold, show.cold);
+      rimLight.color.copy(copper).lerp(ice, show.cold);
+      hemi.groundColor.copy(warm).lerp(cold, show.cold);
+      for (let j = 0; j < 2; j++) {
+        const light = flareLights[j];
+        light.position.set(j ? 3.7 : -3.7, 3.4, 1.7);
+        light.intensity = 16 + show.breath[j] * 28 + show.chorus * 8 + show.kick * 5;
+      }
+    },
+    dispose() {
+      disposeTree(world);
+      map.dispose();
+    },
+  };
+}

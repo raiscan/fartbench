@@ -1,6 +1,12 @@
 {
   "origin": "https://shrillfarttonic.com",
   "songs": {
+    "through-the-fire-and-flames": {
+      "title": "Shrillfarttonic Orchasstra · Through the Fire and Flames",
+      "description": "Nine physically modelled fart synthesisers, three CHIMERA singers and two dragons play all 7:22 of DragonForce’s Through the Fire and Flames. Watch the twin guitar solos from the fretboard or follow the live valve plates.",
+      "image": "/og/through-the-fire-and-flames.jpg",
+      "imageAlt": "A red dragon and a blue dragon breathe fire across a blazing eclipse above the band. Live valve and singer plates frame the 3D stage."
+    },
     "thunderstruck": {
       "title": "Shrillfarttonic Orchasstra · Thunderstruck",
       "description": "Thirteen physically modelled fart synthesisers play the full 4:52 Thunderstruck as a rock band on a scaffolded stage: three riff guitars, rhythm and lead, bass, drums and nine CHIMERA singers on the gang vocals. Each player is a live anatomical plate.",

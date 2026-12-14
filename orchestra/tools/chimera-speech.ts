@@ -1,6 +1,6 @@
 // English CHIMERA front end for the lyric songs, generalised from tools/chimera-flush.ts
 // (which Can't Flush This still uses unchanged): pronunciation through the CLI's
-// dictionary, word timing from the forced-aligned form, and pitch from a private vocal-stem
+// dictionary, word timing from the form, and pitch from the score or a private vocal-stem
 // control file (tools/vocal-control.py). A per-song style casts each word to a guest and a
 // delivery, and sets that delivery's register, range and accents. Spoken and shouted words
 // use the patched CLI's timed speech planner; "sung" deliveries become notes with bends.
@@ -11,7 +11,7 @@ export type Word = { t: number; dur: number; text: string; line: string; phrase:
 export type Segment = { ipa: string; stress?: number };
 export type Syllable = { text: string; onset: Segment[]; nucleus: Segment; coda: Segment[]; wordEnd?: boolean; phraseEnd?: boolean; melisma?: boolean; pitch?: { at: string; len: number; max: number; st: number }[] };
 type SpeechSyllable = { start: number; end: number; accent: number; ipa: Syllable };
-type SpeechPhrase = { start: number; syllables: SpeechSyllable[]; pitch: number[]; hop: number };
+export type SpeechPhrase = { start: number; syllables: SpeechSyllable[]; pitch: number[]; hop: number };
 type VocalFrame = [midi: number, confidence: number, rms: number, envelope: number];
 
 export type Guest = {
@@ -24,6 +24,7 @@ export type Guest = {
 export type Cast = { guest: number; delivery: string };
 export type Delivery = {
   sung?: boolean;
+  pitchAt?: (time: number) => number; // explicit MIDI score for timed syllables, no stem required
   register: number | "measured"; // MIDI centre of the output, or the stem's own median for this delivery
   offset?: number;               // semitones added to a measured register
   range: number; scale: number;  // soft-limited excursion (st) and how much of the stem's excursion is kept
@@ -119,6 +120,8 @@ function speechPitch(phrase: SpeechPhrase, d: Delivery, register: number, frames
     const wander = cents ? cents / 100 * Math.sin((phrase.start + i * hop) * 2 * Math.PI * 0.7 + seed * 2.1) : 0;
     return 440 * 2 ** ((midi + wander - 69) / 12);
   };
+  const { pitchAt } = d;
+  if (pitchAt) return Array.from({ length: count }, (_, i) => tune(pitchAt(phrase.start + i * hop) + shift, i));
   if (d.notes) return noteTrack(phrase, d.notes, d, frames, hop).map((midi, i) => tune(midi + (d.offset ?? 0), i));
   const samples = Array.from({ length: count }, (_, i) => {
     const k = Math.round((phrase.start + i * hop) / hop);
@@ -158,8 +161,31 @@ function speechPitch(phrase: SpeechPhrase, d: Delivery, register: number, frames
   });
 }
 
-export function speechMelodies(cli: string, cwd: string, controlFile: string, words: Word[], style: SpeechStyle) {
-  const { hop, frames } = JSON.parse(readFileSync(controlFile, "utf8")) as { hop: number; frames: VocalFrame[] };
+// A long vocal exceeds CHIMERA's 16,384 gestures. Split at instrumental
+// breaks, with a second of pre-roll and the CLI's full release. Whole-second
+// offsets put the PCM samples and the 100 Hz articulators on the same grid.
+export function speechActs(phrases: SpeechPhrase[]) {
+  const acts: { start: number; speech: SpeechPhrase[] }[] = [];
+  let end = -Infinity;
+  for (const p of phrases) {
+    const last = p.syllables.at(-1);
+    if (!last) throw new Error("Empty CHIMERA phrase");
+    let act = acts.at(-1);
+    if (!act || p.start - end >= 4) {
+      act = { start: Math.max(0, Math.floor(p.start) - 1), speech: [] };
+      acts.push(act);
+    }
+    const { start } = act;
+    const syllables = p.syllables.map((s) => ({ ...s, start: s.start - start, end: s.end - start }));
+    act.speech.push({ ...p, start: p.start - start, syllables });
+    end = last.end;
+  }
+  return { acts, end };
+}
+
+export function speechMelodies(cli: string, cwd: string, controlFile: string | null, words: Word[], style: SpeechStyle) {
+  const { hop, frames }: { hop: number; frames: VocalFrame[] } = controlFile
+    ? JSON.parse(readFileSync(controlFile, "utf8")) : { hop: 0.01, frames: [] };
   const bpm = 120, beat = 60 / bpm; // Serialization timebase for sung notes.
   const median = (list: Word[]) => {
     const pitches = list.flatMap((word) =>

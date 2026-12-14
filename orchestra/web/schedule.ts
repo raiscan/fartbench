@@ -53,7 +53,7 @@ interface Assignment {
 mkdirSync(MEDIA_DIR, { recursive: true });
 
 const roster: Member[] = JSON.parse(readFileSync(join(SCORE, "data/roster.json"), "utf8")).members;
-const form: { bpm: number; barOrigin?: { bar: number; time: number }; sections: Section[]; lyrics: Lyric[] } = JSON.parse(
+const form: { bpm: number; barOrigin?: { bar: number; time: number }; downbeats?: number[]; beats?: number[]; sections: Section[]; lyrics: Lyric[] } = JSON.parse(
   readFileSync(join(SCORE, "data/form.json"), "utf8"),
 );
 
@@ -495,7 +495,11 @@ const scoreMeta = {
   duration: DURATION,
   bpm: form.bpm,
   ...(form.barOrigin ? { barOrigin: form.barOrigin } : { bar39Time: 69.21 }),
-  ...((form as any).downbeats ? { downbeats: (form as any).downbeats } : {}),
+  downbeats: form.downbeats,
+  beats: form.beats,
+  // The lead players' fret positions and the keyboard's light trails follow
+  // the score. One pitch for each (start, duration) pair in noteSpans.
+  pitches: song.pitchTracks && Object.fromEntries(song.pitchTracks.map((id: string) => [id, parts[id].map((n) => n.midi)])),
   roster: compactRoster,
   sections: form.sections,
   lyrics: form.lyrics,

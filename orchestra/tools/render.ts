@@ -217,8 +217,9 @@ if (stages.includes("mix")) {
     const VL = new Float32Array(N), VR = new Float32Array(N);
     guests.forEach((id, j) => {
       const trim = Math.pow(10, (song.guestTrimDb?.[id] ?? 0) / 20); // per-voice offset from the shared guest level
-      const b = bufs[j].map((v) => v * trim), th = (GUEST_PAN[id] + 1) * Math.PI / 4, gl = kG * Math.cos(th) * Math.SQRT2, gr = kG * Math.sin(th) * Math.SQRT2;
-      const ths = (GUEST_PAN[id] * 0.5 + 1) * Math.PI / 4, send = kG * SEND.choir * 0.85, sl = send * Math.cos(ths) * Math.SQRT2, sr = send * Math.sin(ths) * Math.SQRT2;
+      const pan = song.pan?.[id] ?? GUEST_PAN[id] ?? 0;
+      const b = bufs[j].map((v) => v * trim), th = (pan + 1) * Math.PI / 4, gl = kG * Math.cos(th) * Math.SQRT2, gr = kG * Math.sin(th) * Math.SQRT2;
+      const ths = (pan * 0.5 + 1) * Math.PI / 4, send = kG * SEND.choir * 0.85, sl = send * Math.cos(ths) * Math.SQRT2, sr = send * Math.sin(ths) * Math.SQRT2;
       for (let i = 0; i < N; i++) { L[i] += b[i] * gl; Rr[i] += b[i] * gr; SL[i] += b[i] * sl; SR_[i] += b[i] * sr; VL[i] += b[i] * gl; VR[i] += b[i] * gr; }
     });
     writeWav(join(SCRATCH, "bus-vocals.wav"), [VL, VR]);

@@ -86,10 +86,13 @@ export async function createBand(THREE, scene, opts) {
       sphere: new THREE.Sphere(new THREE.Vector3(seat.x, seat.y + 1, seat.z), 1.65) };
   });
   const byId = new Map(figures.map((f) => [f.member.id, f]));
+  // The visible body and the gas simulation must follow the same choreography, even after a seek.
+  const poseAt = (f, t, state, score) => opts.memberPose?.(f.member.id, t, state, score, opts.poseScore)
+    ?? performerPose(f.role, t, state, score);
 
   /** where f's gas leaves at time t, and which way, in the world */
   function outletAt(f, t, reduced, pos, dir) {
-    const p = performerPose(f.role, t, sampler.state(f.member.id, t), f.scores[reduced ? 1 : 0]);
+    const p = poseAt(f, t, sampler.state(f.member.id, t), f.scores[reduced ? 1 : 0]);
     ghost.pose(pose(p));
     P.copy(f.local).applyQuaternion(ghost.S[f.hips]).add(ghost.P[f.hips]);
     const turn = Q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), p.root.turn * Math.PI / 180);
@@ -124,7 +127,7 @@ export async function createBand(THREE, scene, opts) {
         const seen = !frustum || frustum.intersectsSphere(f.sphere);
         f.group.visible = seen;
         if (!seen) continue;
-        const state = sampler.state(f.member.id, t), score = f.scores[reduced ? 1 : 0], q = performerPose(f.role, t, state, score);
+        const state = sampler.state(f.member.id, t), score = f.scores[reduced ? 1 : 0], q = poseAt(f, t, state, score);
         f.root.position.set(q.root.x, q.root.y, q.root.z); f.root.rotation.y = q.root.turn * Math.PI / 180;
         f.rig.pose(pose(q)); f.rig.skin(f.view.posed);
         f.group.updateMatrixWorld(true);
@@ -135,7 +138,7 @@ export async function createBand(THREE, scene, opts) {
         }
         f.worn.update(camera, state, dt, t);
         f.clothes?.update();
-        f.instrument?.update();
+        f.instrument?.update(q, state, t);
         f.view.update();
       }
       singers.forEach((g, j) => {
@@ -144,7 +147,10 @@ export async function createBand(THREE, scene, opts) {
         g.group.visible = seen;
         if (!seen) return;
         const st = guestStates[j] ?? null;
-        const p = g.featuredPose ? g.featuredPose(g.guest.id, t, opts.poseScore, st, { k: g.k, reduced }) : g.pose(g.kind, t, g.scores[reduced ? 1 : 0], st);
+        const score = g.scores[reduced ? 1 : 0];
+        const p = g.featuredPose
+          ? g.featuredPose(g.guest.id, t, opts.poseScore, st, { k: g.k, reduced, score })
+          : g.pose(g.kind, t, score, st);
         g.root.position.set(p.root.x, p.root.y, p.root.z); g.root.rotation.y = p.root.turn * Math.PI / 180;
         g.group.updateMatrixWorld(true);
         g.s.update(camera, st, g.guest.rest, p, t, dt);

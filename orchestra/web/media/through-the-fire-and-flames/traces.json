@@ -1,0 +1,32 @@
+{
+ "fps": 30,
+ "frames": 13271,
+ "members": [
+  "ember",
+  "frost",
+  "rhythm",
+  "pno",
+  "cb",
+  "bd",
+  "snare",
+  "cym",
+  "cantus"
+ ],
+ "fields": [
+  "ap",
+  "P",
+  "flow",
+  "f0",
+  "level"
+ ],
+ "scale": {
+  "ap": 5.5592,
+  "P": 4.6641,
+  "flow": 3.26,
+  "level": 0.54522,
+  "f0": 4000
+ },
+ "layout": "frame-major",
+ "f0": "log: byte = round(255*log2(f0/20)/log2(4000/20)), 0 = unvoiced",
+ "source": "orchestra/tools/render.ts: per member, the loudest 256-sample engine block in each frame (level = engine RMS × velocity, not including the mix gain)"
+}

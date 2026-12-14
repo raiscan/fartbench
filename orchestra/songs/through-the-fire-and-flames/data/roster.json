@@ -1,0 +1,112 @@
+{
+  "members": [
+    {
+      "id": "ember",
+      "name": "Ember · Lead",
+      "section": "strings",
+      "range": [
+        43,
+        87
+      ],
+      "voice": {
+        "preset": "reveille"
+      },
+      "stem": "guitar"
+    },
+    {
+      "id": "frost",
+      "name": "Frost · Lead",
+      "section": "strings",
+      "range": [
+        51,
+        85
+      ],
+      "voice": {
+        "preset": "reveille"
+      },
+      "stem": "guitar"
+    },
+    {
+      "id": "rhythm",
+      "name": "Rhythm guitar",
+      "section": "strings",
+      "range": [
+        41,
+        58
+      ],
+      "voice": {
+        "preset": "chesterfield"
+      },
+      "stem": "guitar"
+    },
+    {
+      "id": "pno",
+      "name": "Crystal keys",
+      "section": "keys",
+      "range": [
+        60,
+        79
+      ],
+      "voice": {
+        "preset": "balloon"
+      },
+      "stem": "song"
+    },
+    {
+      "id": "cb",
+      "name": "Bass",
+      "section": "strings",
+      "range": [
+        29,
+        50
+      ],
+      "voice": {
+        "preset": "outboard"
+      },
+      "stem": "bass"
+    },
+    {
+      "id": "bd",
+      "name": "Double kick",
+      "section": "percussion",
+      "range": null,
+      "voice": {
+        "preset": "basso"
+      },
+      "stem": "drums"
+    },
+    {
+      "id": "snare",
+      "name": "Snare & toms",
+      "section": "percussion",
+      "range": null,
+      "voice": {
+        "preset": "morse"
+      },
+      "stem": "drums"
+    },
+    {
+      "id": "cym",
+      "name": "Hats & crashes",
+      "section": "percussion",
+      "range": null,
+      "voice": {
+        "preset": "gamble"
+      },
+      "stem": "drums"
+    },
+    {
+      "id": "cantus",
+      "name": "Vocal valve",
+      "section": "choir",
+      "range": [
+        60,
+        77
+      ],
+      "voice": {
+        "preset": "reveille"
+      },
+      "stem": "song"
+    }
+  ]
+}
