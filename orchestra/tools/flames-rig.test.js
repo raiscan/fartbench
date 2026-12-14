@@ -5,7 +5,10 @@ import { plugin } from "bun";
 import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { flamesScore } from "../web/layout-flames.js";
+import { dragon } from "../web/flames/dragon.js";
+import { keep } from "../web/flames/keep.js";
+import { disposeTree } from "../web/flames/geometry.js";
+import { flamesLayout, flamesScore, showAt } from "../web/layout-flames.js";
 import { instrument, memberPose } from "../web/flames/band.js";
 import { guitars, stringX } from "../web/flames/fingering.js";
 import { createSampler, performerScore, roleOf } from "../web/rig/performer.js";
@@ -151,3 +154,47 @@ test("the keyboard players' hands stay above the keybed on every strike", () => 
     prop.dispose();
   }
 });
+
+test(
+  "the dragon meshes clear the pipes, eclipse, camera and each other, even after a seek",
+  () => {
+    const world = new T.Group();
+    keep(T, world, null);
+    const bounds = new T.Box3();
+    const top = Math.max(
+      ...["Floating citadel", "Sun inlay"].map((name) => bounds.setFromObject(world.getObjectByName(name), true).max.y),
+    );
+    const layout = flamesLayout(),
+      camera = new T.Vector3();
+    for (const side of [-1, 1]) {
+      const animate = dragon(T, world, side, null);
+      const model = world.getObjectByName(side < 0 ? "Ember" : "Frost");
+      function check(t, reduced = false) {
+        const frame = showAt(t, show, reduced);
+        frame.whistles = ["shriek", "howl"].map((id) => (reduced ? { l: 0, f: 0 } : sampler.state(id, t).drive));
+        const mouth = animate(frame);
+        if (frame.arrival === 0) {
+          expect(model.visible).toBe(false);
+          expect(mouth).toBeNull();
+          return;
+        }
+        expect(model.visible).toBe(true);
+        // Measure the transformed vertices, including tail barbs, claws
+        // and the wing membranes at the bottom of the downstroke.
+        model.updateMatrixWorld(true);
+        bounds.setFromObject(model, true);
+        const inner = side < 0 ? -bounds.max.x : bounds.min.x;
+        camera.fromArray(layout.shot(t, null, show, false, reduced).pos);
+        if (bounds.min.y < top + 0.1 || bounds.min.z < -10.5 || inner < 0.4 || bounds.distanceToPoint(camera) < 0.5)
+          throw new Error(model.name + " lost clearance at " + t);
+      }
+      for (let i = Math.floor(show.flyIn * 60); i < Math.ceil(meta.duration * 60); i += full ? 1 : 23) check(i / 60);
+      for (const t of [418.85, 387.6, 0, 415, 319.6, show.flyIn, show.flyIn + 1, 439, 2]) {
+        check(t);
+        check(t, true);
+      }
+    }
+    disposeTree(world);
+  },
+  full ? 60000 : 10000,
+);

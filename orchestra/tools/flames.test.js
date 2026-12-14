@@ -222,13 +222,21 @@ test("the camera and transport stay on the chart through the tempo changes", () 
   }
 });
 
-test("dragons trade solos, meet on the last chord and calm down in reduced motion", () => {
-  expect(showAt(307, score).breath).toEqual([1, 0]);
-  expect(showAt(326, score).breath).toEqual([0, 1]);
-  expect(showAt(score.ember.at(-1) + 0.25, score).breath).toEqual([1, 1]);
-  expect(showAt(meta.duration, score).breath).toEqual([0, 0]);
-  expect(showAt(415, score).rush).toBe(1);
-  expect(showAt(415, score, true).rush).toBe(0);
+test("the pipes trade solo cues before the dragons arrive for the last chorus", () => {
+  const chorus = meta.sections.find((s) => s.name === "So Far Away III").start;
+  expect(meta.downbeats.indexOf(chorus) - meta.downbeats.indexOf(score.flyIn)).toBe(4);
+  for (const cut of score.cuts.filter((c) => c.at <= score.flyIn)) expect(showAt(cut.at, score).arrival).toBe(0);
+  expect(showAt(307, score).jets).toEqual([1, 0]);
+  expect(showAt(326, score).jets).toEqual([0, 1]);
+  const middle = (score.flyIn + chorus) / 2;
+  expect(showAt(middle, score).arrival).toBeCloseTo(0.5);
+  expect(showAt(middle, score, true).arrival).toBe(0);
+  for (const reduced of [false, true]) expect(showAt(chorus, score, reduced).arrival).toBe(1);
+  expect(showAt(score.ember.at(-1) + 0.25, score).jets).toEqual([1, 1]);
+  expect(showAt(meta.duration, score).jets).toEqual([0, 0]);
+  expect(showAt(406, score).rush).toEqual([0, 1]);
+  expect(showAt(416, score).rush).toEqual([1, 0]);
+  expect(showAt(415, score, true).rush).toEqual([0, 0]);
   for (const side of [-1, 1]) {
     const pose = (t) => dragonAt(side, showAt(t, score, true));
     expect(pose(414)).toEqual(pose(415));

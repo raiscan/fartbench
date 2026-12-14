@@ -174,6 +174,15 @@ function astrolabe(T, parent) {
   };
 }
 
+function pipe(side, i) {
+  return [side * (2.43 + i * 0.32), 2.66 + 0.118 * i + Math.sin(i * 0.78) * 0.45, -5.74 + 0.16 * i];
+}
+
+export function pipeMouth(side) {
+  const [x, y, z] = pipe(side, 10);
+  return [x - side * 0.21, y + 0.27, z];
+}
+
 function deck(T, parent, map) {
   const stone = batch(T, parent, "Floating citadel", { metalness: 0.4, roughness: 0.54 });
   const inlay = batch(T, parent, "Sun inlay", { lit: false });
@@ -246,12 +255,14 @@ function deck(T, parent, map) {
   // A pair of banks of organ pipes echo the two lead voices.
   for (const s of [-1, 1])
     for (let i = 0; i < 11; i++) {
-      const x = s * (2.43 + i * 0.32),
-        z = -5.74 + 0.16 * i,
-        y = 2.66 + 0.118 * i + Math.sin(i * 0.78) * 0.45;
+      const [x, y, z] = pipe(s, i);
       stone.rod([x, -2, z], [x, y, z], 0.162, 0.148, i % 2 ? obsidian : steel, 9);
       stone.rod([x, y - 0.13, z], [x, y, z], 0.151, 0.184, brass, 9);
-      stone.rod([x, y, z], [x, y + 0.59, z], 0.139, 0, steel, 7);
+      if (i === 10) {
+        const mouth = pipeMouth(s);
+        stone.rod([x, y, z], mouth, 0.14, 0.29, brass);
+        inlay.ring(mouth, 0.29, 0.035, s < 0 ? 0xff703a : 0x7edfff, [-PI / 2, -s * 0.66, 0], 24);
+      } else stone.rod([x, y, z], [x, y + 0.59, z], 0.139, 0, steel, 7);
       inlay.box([x, y - 0.68, z + 0.16], [0.052, 0.77, 0.019], s < 0 ? 0xff703a : 0x55cdff);
     }
   stone.build();
@@ -282,7 +293,7 @@ export function keep(T, parent, map) {
   horizon(T, parent);
   const floor = deck(T, parent, map),
     wheel = astrolabe(T, parent);
-  const flare = glow(T, parent, map, 0xffcd81, [0, 5.26, -3.45], 3.4);
+  const flare = glow(T, parent, map, 0xffcd81, [0, 0, 0], 3.4);
   const shock = new T.Mesh(
     new T.TorusGeometry(1, 0.009, 5, 80),
     new T.MeshBasicMaterial({
@@ -293,12 +304,13 @@ export function keep(T, parent, map) {
       toneMapped: false,
     }),
   );
-  shock.position.set(0, 5.26, -3.53);
   parent.add(shock);
   return (s, band) => {
     floor(s);
     wheel(s, band);
-    const power = Math.min(...s.breath);
+    const power = Math.min(...s.jets);
+    flare.position.fromArray(s.crossing);
+    shock.position.fromArray(s.crossing);
     flare.material.opacity = 0.06 + power * 0.74;
     flare.renderOrder = 5;
     flare.scale.setScalar(2.1 + power * 2.2 + s.impact * 4);
