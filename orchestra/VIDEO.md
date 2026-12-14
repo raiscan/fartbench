@@ -20,6 +20,8 @@ bun orchestra/tools/record.ts --out ph.mkv --w 432 --h 768 --dpr 2.5 --ts 2 [--f
 
 Add `--song cant-flush-this` to record the second song. Use its mix from `web/media/cant-flush-this/` when muxing. The equivalent page query is `?render&song=cant-flush-this`.
 
+Add `--stage-only` to fill the frame with the 3D stage and leave out the header, plates, lyrics and controls. For the DragonForce show, use `--song through-the-fire-and-flames --stage-only` or open `?render&song=through-the-fire-and-flames&stage=1` and step the clock. Set `--pre 0 --tail 0` to match the master directly.
+
 - Video frame `k` is at t = k/60 − 1.5 s; the lead-in is 1.5 s and the tail 3 s.
 - Mux the master mix delayed by 1.5 s: `-af "adelay=1500:all=1,apad" -shortest`.
 - Headless Chromium runs on the GPU through ANGLE/Vulkan. It manages about 4 fps per process at 4K, bound by the browser rather than the CPU, so chunks run in parallel.

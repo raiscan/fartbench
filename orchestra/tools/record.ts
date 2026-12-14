@@ -3,7 +3,7 @@
 // the same clock), each frame is captured and piped to ffmpeg. Nothing is real-time, so every frame is complete.
 //
 //   bun orchestra/tools/record.ts --out <file.mkv> [--w 1920 --h 1080 --dpr 2 --ts 2] [--from F --to F]
-//        [--fps 60] [--pre 1.5] [--tail 3] [--warm 12] [--crf 12]
+//        [--song <id>] [--stage-only] [--fps 60] [--pre 1.5] [--tail 3] [--warm 12] [--crf 12]
 //
 // --from/--to are video frame numbers (for chunked parallel renders; the clock is pre-run --warm seconds before
 // --from so the camera, heat and ripple state match a straight run). Without them the whole video is rendered.
@@ -41,6 +41,7 @@ const page = await browser.newPage({ viewport: { width: W, height: H }, deviceSc
 const errors: string[] = []; page.on("pageerror", (e) => errors.push(e.message));
 const query = new URLSearchParams({ render: "", ts: String(TS) });
 if (songOption[1]) query.set("song", songOption[1]);
+if (args.includes("--stage-only")) query.set("stage", "1");
 await page.goto(`http://127.0.0.1:${server.port}/?${query}`, { waitUntil: "load" });
 await page.waitForFunction(() => (window as any).__orchestra?.renderStep, null, { timeout: 60000 });
 await page.waitForTimeout(1500); // fonts, CHIMERA wasm heads

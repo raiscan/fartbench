@@ -43,6 +43,37 @@ export const SONGS = {
     fixedSlots: true,
     lyricLabel: "THUNDERSTRUCK",
   },
+  "through-the-fire-and-flames": {
+    title: "Through the Fire and Flames",
+    score: "songs/through-the-fire-and-flames",
+    layout: "through-the-fire-and-flames",
+    media: "media/through-the-fire-and-flames",
+    scratch: "flames-render",
+    splitSpeech: true,
+    pitchTracks: ["ember", "frost", "rhythm", "cb", "brand", "rime", "pno"],
+    guests: ["flame-lead", "flame-body", "flame-scream", "flame-crown", "flame-root", "flame-west", "flame-east"],
+    tiles: ["ember", "frost", "rhythm", "pno", "cb", "bd", "snare", "cym", "flame-body", "flame-lead", "flame-scream"],
+    fixedSlots: true,
+    lyricLabel: "DRAGONFORCE · CHIMERA",
+    guestDb: 0.5,
+    guestTrimDb: { "flame-lead": 1.25, "flame-body": -2, "flame-scream": -3.1, "flame-crown": -4,
+      "flame-root": -4.2, "flame-west": -6.2, "flame-east": -5.5 },
+    pan: { ember: -0.42, frost: 0.42, cb: 0, rhythm: -0.84, rime: 0.84, brand: -0.61, pno: 0.13,
+      bd: 0, snare: -0.06, cym: 0.31, horn: -0.48, clarion: 0.51, organ: 0.38, glass: -0.38,
+      shriek: -0.28, howl: 0.43,
+      "flame-lead": 0, "flame-body": -0.16, "flame-scream": 0.43, "flame-crown": -0.48,
+      "flame-root": 0.13, "flame-west": -0.85, "flame-east": 0.85 },
+    hallSend: { ember: 0.23, frost: 0.23, bd: 0.14, snare: 0.24, cym: 0.22, rhythm: 0.15, rime: 0.15,
+      brand: 0.3, horn: 0.42, clarion: 0.38, glass: 0.48, organ: 0.43, shriek: 0.19, howl: 0.235 },
+    // A lift for the exposed guitar solos, with space either side of the choir entrances.
+    rides: {
+      band: [[2.4, 12, -2], [21.6, 30.9, 1.8], [69.5, 78.5, -1.6], [156, 165, -1.6],
+        [243.65, 254.6, 3.2], [255.15, 288.45, 1.75], [300.9, 319.6, 1.45],
+        [320.2, 348.45, 2.35], [348.97, 366.8, 1.05], [367.6, 381.4, -3]],
+      guests: [[69.7, 97, -1.2], [155.8, 183.6, -1.2], [222.7, 242.6, -1.75], [367, 381.4, -2.6]],
+    },
+    ceilingDb: -4.15,
+  },
 };
 
 export function getSong(id) {

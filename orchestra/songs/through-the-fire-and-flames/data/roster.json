@@ -1,0 +1,216 @@
+{
+  "members": [
+    {
+      "id": "ember",
+      "name": "Ember · Lead",
+      "section": "strings",
+      "range": [
+        43,
+        94
+      ],
+      "voice": {
+        "preset": "reveille"
+      },
+      "stem": "guitar"
+    },
+    {
+      "id": "frost",
+      "name": "Frost · Lead",
+      "section": "strings",
+      "range": [
+        51,
+        91
+      ],
+      "voice": {
+        "preset": "reveille"
+      },
+      "stem": "guitar"
+    },
+    {
+      "id": "rhythm",
+      "name": "Rhythm guitar",
+      "section": "strings",
+      "range": [
+        41,
+        58
+      ],
+      "voice": {
+        "preset": "chesterfield"
+      },
+      "stem": "guitar"
+    },
+    {
+      "id": "pno",
+      "name": "Crystal keys",
+      "section": "keys",
+      "range": [
+        60,
+        84
+      ],
+      "voice": {
+        "preset": "balloon"
+      },
+      "stem": "song"
+    },
+    {
+      "id": "cb",
+      "name": "Bass",
+      "section": "strings",
+      "range": [
+        29,
+        50
+      ],
+      "voice": {
+        "preset": "outboard"
+      },
+      "stem": "bass"
+    },
+    {
+      "id": "bd",
+      "name": "Double kick",
+      "section": "percussion",
+      "range": null,
+      "voice": {
+        "preset": "basso"
+      },
+      "stem": "drums"
+    },
+    {
+      "id": "snare",
+      "name": "Snare & toms",
+      "section": "percussion",
+      "range": null,
+      "voice": {
+        "preset": "morse"
+      },
+      "stem": "drums"
+    },
+    {
+      "id": "cym",
+      "name": "Hats & crashes",
+      "section": "percussion",
+      "range": null,
+      "voice": {
+        "preset": "gamble"
+      },
+      "stem": "drums"
+    },
+    {
+      "id": "cantus",
+      "name": "Vocal valve",
+      "section": "choir",
+      "range": [
+        60,
+        77
+      ],
+      "voice": {
+        "preset": "reveille"
+      },
+      "stem": "song"
+    },
+    {
+      "id": "brand",
+      "name": "Brand · Counterlead",
+      "section": "strings",
+      "range": [
+        48,
+        82
+      ],
+      "voice": {
+        "preset": "reveille"
+      },
+      "stem": "guitar"
+    },
+    {
+      "id": "rime",
+      "name": "Rime · Rhythm",
+      "section": "strings",
+      "range": [
+        43,
+        75
+      ],
+      "voice": {
+        "preset": "chesterfield"
+      },
+      "stem": "guitar"
+    },
+    {
+      "id": "horn",
+      "name": "Low brass",
+      "section": "brass",
+      "range": [
+        53,
+        70
+      ],
+      "voice": {
+        "preset": "chesterfield"
+      },
+      "stem": "song"
+    },
+    {
+      "id": "clarion",
+      "name": "High brass",
+      "section": "brass",
+      "range": [
+        55,
+        77
+      ],
+      "voice": {
+        "preset": "reveille"
+      },
+      "stem": "song"
+    },
+    {
+      "id": "organ",
+      "name": "Cathedral organ",
+      "section": "keys",
+      "range": [
+        41,
+        67
+      ],
+      "voice": {
+        "preset": "reveille"
+      },
+      "stem": "song"
+    },
+    {
+      "id": "glass",
+      "name": "High manual",
+      "section": "keys",
+      "range": [
+        53,
+        84
+      ],
+      "voice": {
+        "preset": "balloon"
+      },
+      "stem": "song"
+    },
+    {
+      "id": "shriek",
+      "name": "Shriek · Pinch harmonics",
+      "section": "brass",
+      "range": [
+        84,
+        104
+      ],
+      "voice": {
+        "preset": "squeaker"
+      },
+      "stem": "guitar"
+    },
+    {
+      "id": "howl",
+      "name": "Howl · Whammy bar",
+      "section": "brass",
+      "range": [
+        69,
+        96
+      ],
+      "voice": {
+        "preset": "balloon"
+      },
+      "stem": "guitar"
+    }
+  ]
+}

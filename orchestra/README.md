@@ -6,6 +6,8 @@ The song menu also offers *Can't Flush This*, an eight-valve arrangement for kic
 
 *Thunderstruck* is a thirteen-valve rock band (riff with two doubles, rhythm and lead guitars, bass, kick, snare, cymbals and four vocal valves), with nine CHIMERA singers performing the lyrics on forced-aligned word times.
 
+[*Through the Fire and Flames*](songs/through-the-fire-and-flames/README.md) gives each lead guitarist a dragon. Seventeen valves and seven CHIMERA singers play the full 7:22 over a lake of lava. Two valves just do the guitar screeches. Press **Stage** to expand the view or **Stats** for the valve telemetry.
+
 **Watch:** https://shrillfarttonic.com
 
 The site is Cloudflare Pages serving `orchestra/web` from this branch; every push redeploys it.
@@ -21,7 +23,8 @@ A parody homage, non-commercial. It uses no original audio recordings. *One-Wing
 - `parts/`, `data/form.json`: the 24-part score, transcribed and agreed by a three-model team (Claude Opus 5.5, GPT-6.2 Sol, Gemini 4 Neon). The process and sign-off are in `team/`.
 - `songs/cant-flush-this/`: the second score, form, roster and voices. Its rendered media lives in `web/media/cant-flush-this/`.
 - `songs/thunderstruck/`: the third score, with word-timed lyrics; media in `web/media/thunderstruck/`. Its README covers the CHIMERA voices, sync, levels and camera.
-- `web/rig.html`, `web/rig/`: the 3D performers, not yet on the stage. The body is CHIMERA's (rig code MIT, `body.rig.bin` CC0 from MakeHuman), wearing a 3D Fig. 2 valve and playing from the recorded traces.
+- `songs/through-the-fire-and-flames/` holds the score and tempo map for the DragonForce show. Its 3D set lives in `web/flames/` and the rendered media in `web/media/through-the-fire-and-flames/`.
+- `web/rig.html` and `web/rig/` cover the 3D performers on stage. The body is CHIMERA's (rig code MIT, `body.rig.bin` CC0 from MakeHuman), wearing a 3D Fig. 2 valve and playing from the recorded traces.
 - `data/voices.json`: each player's voice, fitted to the real instrument it imitates.
 - `web/engine.js`: the synthesis engine, from Claude Opus 5.5's FartBench entry, with the orchestra's squeak and clarity extensions.
 - `tools/`: rendering (`render.ts`), voice fitting (`fit_voices.ts`), the CHIMERA guests (`chimera.ts`, `chimera-heads/`) and the shared score check (`check_part.py`).
@@ -36,7 +39,7 @@ A parody homage, non-commercial. It uses no original audio recordings. *One-Wing
 
     bun orchestra/web/serve.ts      # then open http://127.0.0.1:8740/
 
-Open [One-Winged Angel](http://127.0.0.1:8740/), [Can't Flush This](http://127.0.0.1:8740/?song=cant-flush-this) or [Thunderstruck](http://127.0.0.1:8740/?song=thunderstruck). The song menu also switches between them.
+Open [One-Winged Angel](http://127.0.0.1:8740/), [Can't Flush This](http://127.0.0.1:8740/?song=cant-flush-this), [Thunderstruck](http://127.0.0.1:8740/?song=thunderstruck) or [Through the Fire and Flames](http://127.0.0.1:8740/?song=through-the-fire-and-flames). The song menu also switches between them.
 
 Rebuild the second performance from its committed score using Bun and FFmpeg:
 
@@ -50,6 +53,7 @@ Use `ORCH_W` to point the renderer at a scratch directory. The default for this 
 
 ## Credits
 
+- *Through the Fire and Flames* by DragonForce. Chart by Neversoft & JohnieCanine. Only the synthesised performance ships with the site.
 - *Thunderstruck* is a parody homage, non-commercial, to AC/DC's recording (1990), written by Angus Young and Malcolm Young. No original audio is used or shipped.
 
 - Musical director and vocal coach: raiscan ([GitHub](https://github.com/raiscan), [X](https://x.com/raiscan)), who directed the sync, balance, arrangement and camera by ear and sang the guide vocal behind *Thunderstruck*'s gang.

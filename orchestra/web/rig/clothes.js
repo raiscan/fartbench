@@ -578,7 +578,7 @@ export function dress(THREE, rig, view, outfit, opts = {}) {
   };
   const group = new THREE.Group();
   group.name = "clothes";
-  const outer = outfit.outer?.(THREE, rig);
+  const outer = outfit.outer?.(THREE, rig, box);
   if (outer) group.add(outer.mesh);
   const parts = [];
   const add = (g, vertexShader) => {

@@ -1,0 +1,71 @@
+{
+ "slots": 11,
+ "assignments": [
+  {
+   "slot": 0,
+   "member": "ember",
+   "t0": 0,
+   "t1": 442.363
+  },
+  {
+   "slot": 1,
+   "member": "frost",
+   "t0": 0,
+   "t1": 442.363
+  },
+  {
+   "slot": 2,
+   "member": "rhythm",
+   "t0": 0,
+   "t1": 442.363
+  },
+  {
+   "slot": 3,
+   "member": "pno",
+   "t0": 0,
+   "t1": 442.363
+  },
+  {
+   "slot": 4,
+   "member": "cb",
+   "t0": 0,
+   "t1": 442.363
+  },
+  {
+   "slot": 5,
+   "member": "bd",
+   "t0": 0,
+   "t1": 442.363
+  },
+  {
+   "slot": 6,
+   "member": "snare",
+   "t0": 0,
+   "t1": 442.363
+  },
+  {
+   "slot": 7,
+   "member": "cym",
+   "t0": 0,
+   "t1": 442.363
+  },
+  {
+   "slot": 8,
+   "member": "flame-body",
+   "t0": 0,
+   "t1": 442.363
+  },
+  {
+   "slot": 9,
+   "member": "flame-lead",
+   "t0": 0,
+   "t1": 442.363
+  },
+  {
+   "slot": 10,
+   "member": "flame-scream",
+   "t0": 0,
+   "t1": 442.363
+  }
+ ]
+}

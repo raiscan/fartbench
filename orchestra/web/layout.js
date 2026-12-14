@@ -1,5 +1,6 @@
 import { flushLayout } from "./layout-flush.js";
 import { angelLayout } from "./layout-angel.js";
+import { flamesLayout } from "./layout-flames.js";
 import { planRoam, roamAt } from "./rig/roam.js";
 // Seating for the Shrillfarttonic Orchasstra stage, generated on the riser arcs (shared by stage.js and the clipping check).
 // The risers are arcs about (0, 4.6) in x–z: floor r < 4.2; tier 1 r 4.2–7.2, 0.7 high; tier 2 r 7.2–10.6,
@@ -281,6 +282,7 @@ export const BATH = ["cl", "cym", "vc", "vla", "picc"];
 
 
 export function getLayout(id = "one-winged-angel", { v2 = false } = {}) {
+  if (id === "through-the-fire-and-flames") return flamesLayout();
   if (v2 && id === "one-winged-angel") return angelLayout(SEATING, GUEST_SEATS);
   if (v2 && id === "cant-flush-this") return flushLayout();
   if (id === "cant-flush-this") return { seating: FLUSH_SEATING, bath: ["cb"], camera: "band", guestSeats: FLUSH_GUEST_SEATS, shot: flushCamera, cameraScore: flushCameraScore };

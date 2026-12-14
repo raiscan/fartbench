@@ -425,7 +425,8 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
       ...performance, seating, bath, colours: SECTION_COLORS, fixed: fixedRender, detail: phone ? "lite" : "full",
       cross: layout.cross, roam: layout.roam, instrument: layout.instrument, guests, guestSeats, wasmUrl: CHIMERA_WASM_URL,
       poseOf: layout.poseOf, dancerSeats: layout.dancerSeats, poseScore: cameraScore, gasTint: layout.gasTint, gasGain: layout.gasGain,
-      dress: clothes.dress, outfitOf: clothes.outfitOf, createGas: gas.createGas, gasQuality: phone ? "lite" : "full",
+      dress: clothes.dress, outfitOf: layout.outfitOf ?? clothes.outfitOf, memberPose: layout.memberPose,
+      createGas: gas.createGas, gasQuality: phone ? "lite" : "full",
     });
   })().catch((e) => {
     console.error("The 3D band did not load; showing the plates.", e);
@@ -833,7 +834,7 @@ export function createStage({ container, roster, sections, sephirothHits, getRed
       hz = band.gas?.haze?.(t);
       if (hz && !scenery) { scene.fog.color.setRGB(hz.color[0], hz.color[1], hz.color[2]); scene.fog.density = hz.density; scene.background.copy(scene.fog.color); }
     }
-    scenery?.update(t, reducedMotion, hz);
+    scenery?.update(t, reducedMotion, hz, band);
     renderer.render(scene, camera);
     return { camCueLabel, updatedCards: updated };
   }

@@ -886,12 +886,115 @@ body.reduced-motion .edge-tile {
   .btn-play { min-width: 68px; padding: 6px 8px; font-size: 11px; }
   .time-readout { font-size: 10px; min-width: 74px; }
 }
+/* The longer title in the shared song list can push the controls over the logo. */
+@media (min-width: 561px) and (max-width: 1440px) {
+  body:not(.render-mode) .topbar {
+    min-height: 44px;
+    height: auto;
+    padding-block: 6px;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+  }
+  body:not(.render-mode) .brand .sub { display: none; }
+  body:not(.render-mode) .top-controls { flex-wrap: wrap; flex: 1 1 552px; justify-content: flex-end; }
+  body:not(.render-mode) .top-controls select { min-width: 120px; max-width: 250px; flex: 1 1 120px; }
+}
+.flames .brand h1 em { white-space: normal; text-wrap: balance; line-height: 1.22; }
+.flames .hud-bottom { display: flex; position: static; padding: 0; background: #070d12; }
+.flames .karaoke-dock { width: 100%; min-height: 0; }
+.flames .karaoke-box {
+  min-height: 50px;
+  max-width: none;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 0;
+  border-top: 1px solid #294150;
+}
+.flames .karaoke-box.instrumental .lyric-line { color: var(--brass); }
+.flames .lyric-line { text-wrap: balance; }
+.flames .syl.now { color: #ffcb69; text-shadow: 0 0 12px #ff5d24; }
+.flames .rpg-box { display: none; }
+.flames.show-stats .rpg-box { display: block; }
+.flames .scrubber { touch-action: pan-y; }
+.flames .btn-icon[aria-pressed=true], .flames .btn-icon[aria-expanded=true] {
+  color: var(--brass);
+  border-color: var(--brass);
+}
+@media (min-width: 1081px) {
+  .flames .lyric-line { font-size: min(18px, 1.45vw); }
+  .flames .rpg-box { position: absolute; left: 12px; bottom: 107px; width: 236px; }
+  /* Let the recorder fit the whole U-frame, including the singers on the bottom row. */
+  .flames.render-mode .perf-grid {
+    height: calc(100vh - 62px);
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+  }
+  .flames.render-mode .stage-panel, .flames.render-mode .stage-viewport { min-height: 0; }
+  .flames.render-mode .tile-stage { flex: 1; aspect-ratio: auto; }
+}
+@media (min-width: 1081px) and (max-height: 730px) {
+  .flames.render-mode .tile-foot { display: none; }
+}
+@media (max-width: 1080px) {
+  .flames .stage-viewport { height: clamp(214px, 54vw, 560px); }
+}
+@media (max-width: 640px) {
+  /* Reserve two lines so the longer phrases don't move the stage or the play button. */
+  .flames .karaoke-box { min-height: 66px; }
+  .flames .lyric-line { font-size: clamp(13px, 4vw, 15px); }
+}
+@media (max-width: 560px) {
+  .flames .brand h1 .marquee { font-size: 13px; }
+  .flames .top-controls select { flex-basis: 40%; font-size: 10px; padding-inline: 4px; text-overflow: ellipsis; }
+  .flames #songSelect { flex-basis: 50%; }
+  .flames #mediaModePill { order: 1; }
+  .flames .hud-top { inset: 6px 6px auto; }
+  .flames .hud-chip { font-size: 8px; }
+  .flames .btn-icon { padding-inline: 6px; font-size: 11px; }
+  .flames .btn-play { min-width: 60px; padding-inline: 4px; font-size: 11px; }
+  .flames .transport { padding-inline: 5px; gap: 5px; }
+  .flames .time-readout { font-size: 10px; min-width: auto; }
+}
+@media (max-width: 480px) {
+  .flames:not(.render-mode) .transport { flex-wrap: wrap; justify-content: space-between; padding: 2px 9px 8px; }
+  .flames:not(.render-mode) .scrubber-wrap { flex-basis: 100%; order: -1; }
+  .flames .scrubber { height: 23px; }
+  .flames .btn-icon, .flames .btn-play { padding-block: 8px; }
+}
+@media (max-width: 370px) {
+  .flames .hud-sec-meta { font-size: 8px; letter-spacing: 0; }
+  .flames #camChip { display: none; }
+}
+/* Stage view uses the existing canvas, controls, audio and clock. */
+.stage-focus { display: flex; flex-direction: column; height: 100dvh; }
+.stage-focus .perf-shell { flex: 1; min-height: 0; width: 100%; max-width: none; padding: 0; }
+.stage-focus .perf-grid { display: block; height: 100%; }
+.stage-focus .perf-grid > :not(.stage-panel), .stage-focus .hud-top,
+.stage-focus .guest-banner, .stage-focus .credits { display: none; }
+.stage-focus .stage-panel { min-height: 0; height: 100%; border: none; border-radius: 0; }
+.stage-focus .stage-viewport { min-height: 0; flex: 1 1 0; }
+.stage-focus.render-mode .topbar, .stage-focus.render-mode .hud-bottom,
+.stage-focus.render-mode .transport { display: none; }
+.stage-focus.render-mode .perf-grid { height: 100%; }
+@media (max-height: 630px) {
+  .stage-focus .rpg-box { position: absolute; left: 8px; bottom: 140px; width: min(286px, 100% - 16px); }
+}
+@media (max-height: 500px) {
+  .stage-focus .topbar, .stage-focus .lyric-sub { display: none; }
+  .stage-focus .karaoke-box { min-height: 30px; padding: 3px 8px; }
+  .stage-focus .rpg-box { bottom: 91px; }
+}
+
 /* phone video (render mode, portrait): title, stage, lyrics and transport, then every slot in a 3-column grid */
 @media (max-width: 560px) {
   .render-mode .top-controls, .render-mode .rpg-box, .render-mode .mobile-strip-head, .render-mode .btn-play { display: none; }
   .render-mode .topbar { padding: 10px 10px 4px; }
   .render-mode .brand h1 { font-size: 15px; }
   .render-mode .stage-viewport { height: 282px; }
+  .flames.render-mode { display: flex; flex-direction: column; height: 100vh; }
+  .flames.render-mode .perf-shell { flex: 1; width: 100%; min-height: 0; }
+  .flames.render-mode .perf-grid { height: 100%; }
+  .flames.render-mode .stage-panel, .flames.render-mode .stage-viewport { flex: 1; min-height: 0; }
+  .flames.render-mode .mobile-tiles-wrap { flex: none; }
   .render-mode .mobile-tiles-wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; overflow: visible; padding-bottom: 0; }
   .render-mode .mobile-tiles-wrap .edge-tile, .render-mode .mobile-tiles-wrap .edge-tile.idle { display: flex; flex: none; min-width: 0; grid-column: auto; grid-row: auto; }
   .render-mode .tile-foot { display: none; }
@@ -940,7 +1043,7 @@ body.reduced-motion .edge-tile {
 
       <div class="hud-bottom" id="hudBottom">
         <!-- Original RPG-Style Acoustic Telemetry Box -->
-        <aside class="rpg-box" aria-label="Ensemble status">
+        <aside class="rpg-box" id="ensembleStats" aria-label="Ensemble status">
           <div class="rpg-head">
             <span>VALVE TELEMETRY</span>
             <span id="rpgRank">NOMINAL</span>
@@ -991,6 +1094,8 @@ body.reduced-motion .edge-tile {
         </div>
         <div class="time-readout" id="timeReadout">0:00 <span>/ 7:11</span></div>
         <button class="btn-icon" id="muteBtn" type="button" title="Toggle audio mute" hidden>🔊</button>
+        <button class="btn-icon" id="statsBtn" type="button" aria-controls="ensembleStats" aria-expanded="false" hidden>Stats</button>
+        <button class="btn-icon" id="stageBtn" type="button" aria-pressed="false" title="Expand the stage (Esc to return)" hidden>⛶ Stage</button>
       </div>
     </section>
 
@@ -1005,6 +1110,7 @@ body.reduced-motion .edge-tile {
 <footer class="credits">
   <p>
     <strong>Parody notice:</strong> Non-commercial satirical homage; no original audio recordings are used.
+    <span id="flamesCredit" hidden><em>Through the Fire and Flames</em> by <strong>DragonForce</strong>. Chart by <strong>Neversoft &amp; JohnieCanine</strong>. Vocals by seven singers from Jameson Hodge’s <a href="https://www.chimera.audio/" target="_blank" rel="noopener">CHIMERA</a> (MIT).</span>
     <span data-owa-credit><em>One-Winged Angel</em> composed by <strong>Nobuo Uematsu</strong> (<em>Final Fantasy VII</em>, <strong>Square</strong> (Squaresoft), 1997);
     orchestration after <strong>Andrés Soto</strong>.</span>
     Musical director and vocal coach: <strong>raiscan</strong> (<a href="https://github.com/raiscan" target="_blank" rel="noopener">GitHub</a>, <a href="https://x.com/raiscan" target="_blank" rel="noopener">X</a>).
@@ -1036,7 +1142,7 @@ fetch("version.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null
 <script>
 // Offline render mode (?render&ts=2): a virtual clock stepped by the recorder, every tile and card redrawn every
 // frame, canvases at ts× resolution, no audio. Used by orchestra/tools/record.ts for the video.
-(() => { const q = new URLSearchParams(location.search); window.ORCH_RENDER = { on: q.has("render"), ts: q.has("render") ? Math.max(1, +(q.get("ts") || 2)) : 1, fixedFrame: q.has("render") && ["cant-flush-this", "thunderstruck"].includes(q.get("song")) }; })();
+(() => { const q = new URLSearchParams(location.search); window.ORCH_RENDER = { on: q.has("render"), ts: q.has("render") ? Math.max(1, +(q.get("ts") || 2)) : 1, fixedFrame: false }; })();
 </script>
 <script src="fig2.js"></script>
 
@@ -1075,7 +1181,35 @@ let savedVisuals;
 try { savedVisuals = localStorage.getItem(visualsKey); } catch {}
 const v2 = !!song.v2 && (query.get("v2") === "1" || savedVisuals === "v2");
 const layout = getLayout(song.layout ?? songId, { v2 });
-if (RENDER && v2) window.ORCH_RENDER.fixedFrame = true;
+if (RENDER) window.ORCH_RENDER.fixedFrame = v2 || !!song.fixedSlots;
+const flames = songId === "through-the-fire-and-flames";
+document.body.classList.toggle("flames", flames);
+$("flamesCredit").hidden = !flames;
+const stageOnly = query.get("stage") === "1";
+if (RENDER && stageOnly) document.body.classList.add("stage-focus");
+if (flames && !RENDER) {
+  const stats = $("statsBtn"), expand = $("stageBtn");
+  stats.hidden = expand.hidden = false;
+  function showStats(on) {
+    document.body.classList.toggle("show-stats", on);
+    stats.setAttribute("aria-expanded", String(on));
+  }
+  function stageView(on) {
+    showStats(false);
+    document.body.classList.toggle("stage-focus", on);
+    expand.setAttribute("aria-pressed", String(on));
+    expand.textContent = on ? "▦ Plates" : "⛶ Stage";
+    expand.title = on ? "Return to the valve plates (Esc)" : "Expand the stage";
+  }
+  if (stageOnly) stageView(true);
+  stats.addEventListener("click", () => showStats(!document.body.classList.contains("show-stats")));
+  expand.addEventListener("click", () => stageView(!document.body.classList.contains("stage-focus")));
+  window.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (document.body.classList.contains("show-stats")) showStats(false);
+    else stageView(false);
+  });
+}
 const visualsBtn = $("visualsBtn");
 visualsBtn.hidden = !song.v2;
 visualsBtn.setAttribute("aria-pressed", String(v2));
@@ -1423,6 +1557,7 @@ async function init() {
     loadTraces(),
     loadGuests(),
     import("./stage.js"),
+    layout.loadAssets?.().then((assets) => Object.assign(layout, assets)),
   ]);
   if (RENDER && guests.length) await loadGuestHeads();
   const duration = meta.duration || 431.1;
@@ -1438,7 +1573,9 @@ async function init() {
     document.title = document.title.replace(SONGS[DEFAULT_SONG].title, song.title);
     document.querySelector(".brand h1").setAttribute("aria-label", document.title);
     document.querySelector(".brand h1 em").textContent = song.title;
-    document.querySelector(".brand .sub").textContent = `${roster.length} physically modelled valves · ${fmtTime(duration)} full performance`;
+    document.querySelector(".brand .sub").textContent = flames
+      ? `${roster.length} valves · ${guests.length} voices · ${fmtTime(duration)}`
+      : `${roster.length} physically modelled valves · ${fmtTime(duration)} full performance`;
     document.querySelectorAll("[data-owa-credit]").forEach((el) => { el.hidden = true; });
     // The same preview tags _worker.js rewrites for crawlers (a no-op when it already has; useful under serve.ts).
     fetch("previews.json").then((r) => r.json()).then((previews) => {
@@ -1988,7 +2125,9 @@ async function init() {
       $("secName").textContent = sec.name;
       secSelect.value = String(sec.start);
     }
-    const barFloat = barOrigin.bar + (t - barOrigin.time) / (240 / meta.bpm);
+    const transport = layout.transport?.(meta, t);
+    if (transport) $("bpmReadout").textContent = String(transport.bpm);
+    const barFloat = transport?.bar ?? barOrigin.bar + (t - barOrigin.time) / (240 / meta.bpm);
     const barNum = Math.max(1, Math.floor(barFloat));
     const beatNum = Math.floor((((barFloat % 1) + 1) % 1) * 4) + 1;
     $("barNum").textContent = String(barNum);
@@ -2064,7 +2203,7 @@ async function init() {
         if (tiles[i].statEl.textContent !== word) tiles[i].update(nowMs, stateById, true);
       }
     }
-    const tileBudget = forceAll || RENDER ? tiles.length : 4;
+    const tileBudget = document.body.classList.contains("stage-focus") ? 0 : forceAll || RENDER ? tiles.length : 4;
     let redrawn = 0;
     for (let step = 0; step < tiles.length && redrawn < tileBudget; step++) {
       const i = (tileCursor + step) % tiles.length;

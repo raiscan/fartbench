@@ -24,6 +24,11 @@ export function roleOf(song, member, bath = []) {
   const id = member.id;
   if (bath.includes(id)) return "bath";
   if (song === "one-winged-angel") return angelRole(member.section);
+  if (song === "through-the-fire-and-flames") {
+    return { ember: "lead", frost: "lead", brand: "lead", rhythm: "rhythm", rime: "rhythm", cb: "bass",
+      pno: "keys", glass: "keys", organ: "keys", horn: "winds", clarion: "winds", shriek: "winds", howl: "winds", cantus: "chorister" }[id]
+      ?? "orchestral-percussion";
+  }
   if (song === "thunderstruck") {
     const r = { riff: "lead", riff2: "lead", riff3: "lead", solo: "lead", rhythm: "rhythm", cb: "bass", bd: "kick", snare: "snare", cym: "hat" }[id];
     if (r) return r;
