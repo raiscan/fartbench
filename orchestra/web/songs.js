@@ -45,6 +45,7 @@ export const SONGS = {
   },
   "through-the-fire-and-flames": {
     title: "Through the Fire and Flames",
+    stageView: true,
     score: "songs/through-the-fire-and-flames",
     layout: "through-the-fire-and-flames",
     media: "media/through-the-fire-and-flames",
@@ -73,6 +74,36 @@ export const SONGS = {
       guests: [[69.7, 97, -1.2], [155.8, 183.6, -1.2], [222.7, 242.6, -1.75], [367, 381.4, -2.6]],
     },
     ceilingDb: -4.15,
+  },
+  "yodelay-ram-ee-oo": {
+    title: "Yo-de-lay-ee-RAM-ee-oo!",
+    stageView: true,
+    score: "songs/yodelay-ram-ee-oo",
+    layout: "yodelay-ram-ee-oo",
+    media: "media/yodelay-ram-ee-oo",
+    scratch: "yodel-render",
+    pitchTracks: ["yodel"],
+    guests: ["yodel-lead", "yodel-santa", "yodel-grandma", "yodel-choir1", "yodel-choir2", "yodel-choir3"],
+    tiles: ["yodel", "reese", "sub", "bd", "snare", "cym", "sop", "yodel-lead", "yodel-santa", "yodel-grandma", "yodel-choir1"],
+    fixedSlots: true,
+    lyricLabel: "YO-DE-LAY-EE-RAM-EE-OO!",
+    overlapLabel: "CALL & RESPONSE",
+    guestDb: 1,
+    guestTrimDb: { "yodel-lead": 1.3, "yodel-santa": 1.4, "yodel-grandma": 1.8,
+      "yodel-choir1": -1.8, "yodel-choir2": -1.6, "yodel-choir3": -1.5 },
+    hallSend: { bd: 0.12, snare: 0.15, cym: 0.14, sub: 0.12, reese: 0.16, yodel: 0.24, sop: 0.34, alto: 0.34, ten: 0.34 },
+    pan: { yodel: 0, reese: -0.2, sub: 0, bd: 0, snare: 0.18, cym: -0.28, sop: -0.48, alto: 0.48, ten: 0.25,
+      "yodel-lead": 0, "yodel-santa": 0.18, "yodel-grandma": -0.2, "yodel-choir1": -0.46, "yodel-choir2": 0.45, "yodel-choir3": -0.12 },
+    // Leave room for the whispered opening and Santa's deadpan reply.
+    // Bring the vocal break and the last two bass drops back up.
+    rides: {
+      guests: [[0, 9.74, -3.4], [14.62, 17.84, -1], [40.99, 51.19, -1.4],
+        [76.17, 79.9, 1.8], [83.49, 88.24, 2.6], [91.66, 93.95, 2.4], [119.6, 132.99, -1.9],
+        [155.82, 161.92, -3.7], [204.56, 210.2, -2.6]],
+      band: [[40.96, 51.21, -2.7], [119.6, 133, -2.7], [133.61, 155.24, 1.7],
+        [177.17, 200.74, 2], [201.27, 202.79, 4], [210.97, 212.8, 3.7]],
+    },
+    ceilingDb: -3.6,
   },
 };
 

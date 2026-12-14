@@ -615,8 +615,8 @@ export function dress(THREE, rig, view, outfit, opts = {}) {
       half.fromArray(b.size).multiplyScalar(0.5);
     },
     /** after rig.pose and rig.skin: the hat, shoes and satchel to their bones (the cloth is the skin's) */
-    update() {
-      outer?.update();
+    update(voice, expression, t) {
+      outer?.update(voice, expression, t);
       group.visible = view.front.visible && view.uniforms.uGain.value > 0;
       bones.forEach((b, k) => {
         const m = uniforms.uSlots.value[k];

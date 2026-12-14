@@ -13,6 +13,7 @@ import { MEDIA, song } from "./song-paths.ts";
 import { ROOT, SCRATCH, W, form, wavInfo, readWavMono, writeWav } from "./audio-lib.ts";
 import { FLUSH_GUESTS, flushMelodies } from "./chimera-flush.ts";
 import { ROCK_GUESTS, rockMelodies } from "./chimera-rock.ts";
+import { YODEL_GUESTS, yodelMelodies } from "./chimera-yodel.ts";
 import { FLAME_GUESTS, flameMelodies } from "./chimera-flames.ts";
 import { speechActs, type SpeechPhrase } from "./chimera-speech.ts";
 
@@ -20,6 +21,7 @@ import { speechActs, type SpeechPhrase } from "./chimera-speech.ts";
 const ENGLISH: Record<string, { guests: readonly { id: string; body: string; name: string }[]; melodies: typeof flushMelodies }> = {
   "cant-flush-this": { guests: FLUSH_GUESTS, melodies: flushMelodies },
   thunderstruck: { guests: ROCK_GUESTS, melodies: rockMelodies },
+  "yodelay-ram-ee-oo": { guests: YODEL_GUESTS, melodies: yodelMelodies },
   "through-the-fire-and-flames": { guests: FLAME_GUESTS, melodies: flameMelodies },
 };
 

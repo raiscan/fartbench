@@ -8,6 +8,8 @@ The song menu also offers *Can't Flush This*, an eight-valve arrangement for kic
 
 [*Through the Fire and Flames*](songs/through-the-fire-and-flames/README.md) brings in a dragon for each lead guitarist just before the last chorus. Seventeen valves and seven CHIMERA singers play the full 7:22 over a lake of lava. Two valves just do the guitar screeches. Press **Stage** to expand the view or **Stats** for the valve telemetry.
 
+[*Yo-de-lay-ee-RAM-ee-oo!*](songs/yodelay-ram-ee-oo/README.md) gives six singers and nine valves a Christmas music box. A clockwork Santa nicks the RAM, the carollers do the beatboxing and Grandma has a word. The winged ram comes out of the clock on the first yodel.
+
 **Watch:** https://shrillfarttonic.com
 
 The site is Cloudflare Pages serving `orchestra/web` from this branch; every push redeploys it.
@@ -24,6 +26,7 @@ A parody homage, non-commercial. It uses no original audio recordings. *One-Wing
 - `songs/cant-flush-this/`: the second score, form, roster and voices. Its rendered media lives in `web/media/cant-flush-this/`.
 - `songs/thunderstruck/`: the third score, with word-timed lyrics; media in `web/media/thunderstruck/`. Its README covers the CHIMERA voices, sync, levels and camera.
 - `songs/through-the-fire-and-flames/` holds the score and tempo map for the DragonForce show. Its 3D set lives in `web/flames/` and the rendered media in `web/media/through-the-fire-and-flames/`.
+- `songs/yodelay-ram-ee-oo/` has the vocal cues, harmony and nine valve parts. The music box and cast live in `web/yodel/`, with the mix and mouth tracks in `web/media/yodelay-ram-ee-oo/`.
 - `web/rig.html` and `web/rig/` cover the 3D performers on stage. The body is CHIMERA's (rig code MIT, `body.rig.bin` CC0 from MakeHuman), wearing a 3D Fig. 2 valve and playing from the recorded traces.
 - `data/voices.json`: each player's voice, fitted to the real instrument it imitates.
 - `web/engine.js`: the synthesis engine, from Claude Opus 5.5's FartBench entry, with the orchestra's squeak and clarity extensions.
@@ -39,7 +42,7 @@ A parody homage, non-commercial. It uses no original audio recordings. *One-Wing
 
     bun orchestra/web/serve.ts      # then open http://127.0.0.1:8740/
 
-Open [One-Winged Angel](http://127.0.0.1:8740/), [Can't Flush This](http://127.0.0.1:8740/?song=cant-flush-this), [Thunderstruck](http://127.0.0.1:8740/?song=thunderstruck) or [Through the Fire and Flames](http://127.0.0.1:8740/?song=through-the-fire-and-flames). The song menu also switches between them.
+Open [One-Winged Angel](http://127.0.0.1:8740/), [Can't Flush This](http://127.0.0.1:8740/?song=cant-flush-this), [Thunderstruck](http://127.0.0.1:8740/?song=thunderstruck), [Through the Fire and Flames](http://127.0.0.1:8740/?song=through-the-fire-and-flames) or [Yo-de-lay-ee-RAM-ee-oo!](http://127.0.0.1:8740/?song=yodelay-ram-ee-oo&stage=1). The song menu also switches between them.
 
 Rebuild the second performance from its committed score using Bun and FFmpeg:
 
@@ -53,6 +56,7 @@ Use `ORCH_W` to point the renderer at a scratch directory. The default for this 
 
 ## Credits
 
+- [*Yo-de-lay-ee-RAM-ee-oo!*](https://suno.com/song/bcedbaf7-db35-4515-b513-14415aa3294b) by uncleherbert on Suno.
 - *Through the Fire and Flames* by DragonForce. Chart by Neversoft & JohnieCanine. Only the synthesised performance ships with the site.
 - *Thunderstruck* is a parody homage, non-commercial, to AC/DC's recording (1990), written by Angus Young and Malcolm Young. No original audio is used or shipped.
 

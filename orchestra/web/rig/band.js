@@ -142,19 +142,23 @@ export async function createBand(THREE, scene, opts) {
         f.view.update();
       }
       singers.forEach((g, j) => {
-        follow(g, t);
+        const st = guestStates[j] ?? null;
+        const score = g.scores[reduced ? 1 : 0];
+        const featured = g.featuredPose?.(g.guest.id, t, opts.poseScore, st, { k: g.k, reduced, score });
+        // A featured singer can travel independently of the roaming plan.
+        // Cull at this frame's pelvis, including on the first frame after a seek.
+        if (featured) {
+          const { x, y, z } = featured.root;
+          g.sphere.center.set(x, y, z).multiplyScalar(g.k).applyAxisAngle(UP, g.group.rotation.y).add(g.group.position);
+        } else follow(g, t);
         const seen = !frustum || frustum.intersectsSphere(g.sphere);
         g.group.visible = seen;
         if (!seen) return;
-        const st = guestStates[j] ?? null;
-        const score = g.scores[reduced ? 1 : 0];
-        const p = g.featuredPose
-          ? g.featuredPose(g.guest.id, t, opts.poseScore, st, { k: g.k, reduced, score })
-          : g.pose(g.kind, t, score, st);
+        const p = featured ?? g.pose(g.kind, t, score, st);
         g.root.position.set(p.root.x, p.root.y, p.root.z); g.root.rotation.y = p.root.turn * Math.PI / 180;
         g.group.updateMatrixWorld(true);
         g.s.update(camera, st, g.guest.rest, p, t, dt);
-        g.clothes?.update();
+        g.clothes?.update(st, g.s.expr, t);
       });
       for (const d of dancers) {
         d.group.visible = !frustum || frustum.intersectsSphere(d.sphere);
