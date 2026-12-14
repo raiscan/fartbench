@@ -1,5 +1,6 @@
 import { flushLayout } from "./layout-flush.js";
 import { angelLayout } from "./layout-angel.js";
+import { yodelLayout } from "./layout-yodel.js";
 import { flamesLayout } from "./layout-flames.js";
 import { planRoam, roamAt } from "./rig/roam.js";
 // Seating for the Shrillfarttonic Orchasstra stage, generated on the riser arcs (shared by stage.js and the clipping check).
@@ -282,6 +283,7 @@ export const BATH = ["cl", "cym", "vc", "vla", "picc"];
 
 
 export function getLayout(id = "one-winged-angel", { v2 = false } = {}) {
+  if (id === "yodelay-ram-ee-oo") return yodelLayout();
   if (id === "through-the-fire-and-flames") return flamesLayout();
   if (v2 && id === "one-winged-angel") return angelLayout(SEATING, GUEST_SEATS);
   if (v2 && id === "cant-flush-this") return flushLayout();

@@ -1,0 +1,71 @@
+{
+ "slots": 11,
+ "assignments": [
+  {
+   "slot": 0,
+   "member": "yodel",
+   "t0": 0,
+   "t1": 212.8
+  },
+  {
+   "slot": 1,
+   "member": "reese",
+   "t0": 0,
+   "t1": 212.8
+  },
+  {
+   "slot": 2,
+   "member": "sub",
+   "t0": 0,
+   "t1": 212.8
+  },
+  {
+   "slot": 3,
+   "member": "bd",
+   "t0": 0,
+   "t1": 212.8
+  },
+  {
+   "slot": 4,
+   "member": "snare",
+   "t0": 0,
+   "t1": 212.8
+  },
+  {
+   "slot": 5,
+   "member": "cym",
+   "t0": 0,
+   "t1": 212.8
+  },
+  {
+   "slot": 6,
+   "member": "sop",
+   "t0": 0,
+   "t1": 212.8
+  },
+  {
+   "slot": 7,
+   "member": "yodel-lead",
+   "t0": 0,
+   "t1": 212.8
+  },
+  {
+   "slot": 8,
+   "member": "yodel-santa",
+   "t0": 0,
+   "t1": 212.8
+  },
+  {
+   "slot": 9,
+   "member": "yodel-grandma",
+   "t0": 0,
+   "t1": 212.8
+  },
+  {
+   "slot": 10,
+   "member": "yodel-choir1",
+   "t0": 0,
+   "t1": 212.8
+  }
+ ]
+}

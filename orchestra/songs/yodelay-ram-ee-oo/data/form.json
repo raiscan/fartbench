@@ -1,0 +1,6422 @@
+{
+  "title": "Yo-de-lay-ee-RAM-ee-oo!",
+  "composer": "uncleherbert",
+  "arrangement": "Shrillfarttonic Orchasstra · 9 valves and 6 CHIMERA singers",
+  "bpm": 171.95,
+  "key": "Eb major",
+  "duration": 212.8,
+  "barOrigin": {
+    "bar": 1,
+    "time": 0.1992
+  },
+  "downbeats": [
+    0.1992,
+    1.5718,
+    2.9447,
+    4.3165,
+    5.6895,
+    7.0601,
+    8.4251,
+    9.7849,
+    11.1426,
+    12.5003,
+    13.8585,
+    15.2294,
+    16.6147,
+    18.0002,
+    19.3858,
+    20.7742,
+    22.1631,
+    23.5519,
+    24.9438,
+    26.3255,
+    27.6876,
+    29.0557,
+    30.4375,
+    31.824,
+    33.2109,
+    34.5981,
+    35.9846,
+    37.3716,
+    38.758,
+    40.1445,
+    41.5302,
+    42.9152,
+    44.3003,
+    45.6853,
+    47.0712,
+    48.4574,
+    49.8449,
+    51.2388,
+    52.6354,
+    54.0304,
+    55.425,
+    56.8199,
+    58.2142,
+    59.6092,
+    61.0031,
+    62.3972,
+    63.7899,
+    65.1816,
+    66.5742,
+    67.969,
+    69.365,
+    70.7602,
+    72.1553,
+    73.5501,
+    74.9447,
+    76.34,
+    77.7366,
+    79.1318,
+    80.5277,
+    81.9242,
+    83.3205,
+    84.7151,
+    86.1106,
+    87.506,
+    88.9016,
+    90.2973,
+    91.6933,
+    93.0892,
+    94.4851,
+    95.8819,
+    97.2781,
+    98.6701,
+    100.0591,
+    101.4486,
+    102.84,
+    104.2323,
+    105.6258,
+    107.0195,
+    108.4132,
+    109.8075,
+    111.2021,
+    112.5955,
+    113.9889,
+    115.3821,
+    116.7725,
+    118.1568,
+    119.5515,
+    120.96,
+    122.3823,
+    123.8182,
+    125.2574,
+    126.6939,
+    128.1157,
+    129.5219,
+    130.9247,
+    132.3277,
+    133.731,
+    135.133,
+    136.5367,
+    137.9409,
+    139.3461,
+    140.7518,
+    142.1578,
+    143.5642,
+    144.9703,
+    146.3729,
+    147.7759,
+    149.1809,
+    150.586,
+    151.99,
+    153.3933,
+    154.7983,
+    156.23,
+    157.6824,
+    159.1343,
+    160.5788,
+    162.007,
+    163.4189,
+    164.8241,
+    166.2292,
+    167.6349,
+    169.0401,
+    170.4415,
+    171.8431,
+    173.2512,
+    174.6672,
+    176.0858,
+    177.5014,
+    178.9141,
+    180.323,
+    181.733,
+    183.1443,
+    184.5566,
+    185.9686,
+    187.3801,
+    188.7918,
+    190.203,
+    191.6145,
+    193.0268,
+    194.439,
+    195.8523,
+    197.2655,
+    198.6653,
+    200.0422,
+    201.4198,
+    202.8246,
+    204.2503,
+    205.6782,
+    207.1058,
+    208.5336,
+    209.9614,
+    211.3891
+  ],
+  "sections": [
+    {
+      "name": "Intro",
+      "start": 0,
+      "end": 10.1
+    },
+    {
+      "name": "Santa Enters",
+      "start": 10.1,
+      "end": 19.25
+    },
+    {
+      "name": "Verse 1",
+      "start": 19.25,
+      "end": 41
+    },
+    {
+      "name": "Pre-Chorus 1",
+      "start": 41,
+      "end": 51.65
+    },
+    {
+      "name": "Chorus 1",
+      "start": 51.65,
+      "end": 73.72
+    },
+    {
+      "name": "Drop 1",
+      "start": 73.72,
+      "end": 97.1
+    },
+    {
+      "name": "Verse 2",
+      "start": 97.1,
+      "end": 119.5
+    },
+    {
+      "name": "Pre-Chorus 2",
+      "start": 119.5,
+      "end": 133.5
+    },
+    {
+      "name": "Chorus 2",
+      "start": 133.5,
+      "end": 155.5
+    },
+    {
+      "name": "Bridge",
+      "start": 155.5,
+      "end": 170
+    },
+    {
+      "name": "Final Drop",
+      "start": 170,
+      "end": 177
+    },
+    {
+      "name": "Final Chorus",
+      "start": 177,
+      "end": 201
+    },
+    {
+      "name": "Outro",
+      "start": 201,
+      "end": 212.8
+    }
+  ],
+  "lyrics": [
+    {
+      "t": 0.219,
+      "dur": 0.421,
+      "text": "'Twas",
+      "line": "'Twas a manic Christmas, a dream gone wrong—",
+      "phrase": 0,
+      "label": "INTRO · CHIMNEY DROP",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 67
+    },
+    {
+      "t": 0.702,
+      "dur": 0.112,
+      "text": "a",
+      "line": "'Twas a manic Christmas, a dream gone wrong—",
+      "phrase": 0,
+      "label": "INTRO · CHIMNEY DROP",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 67
+    },
+    {
+      "t": 0.891,
+      "dur": 0.519,
+      "text": "manic",
+      "line": "'Twas a manic Christmas, a dream gone wrong—",
+      "phrase": 0,
+      "label": "INTRO · CHIMNEY DROP",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        68,
+        72
+      ]
+    },
+    {
+      "t": 1.5,
+      "dur": 0.942,
+      "text": "Christmas,",
+      "line": "'Twas a manic Christmas, a dream gone wrong—",
+      "phrase": 0,
+      "label": "INTRO · CHIMNEY DROP",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        72,
+        70
+      ]
+    },
+    {
+      "t": 2.457,
+      "dur": 0.08,
+      "text": "a",
+      "line": "'Twas a manic Christmas, a dream gone wrong—",
+      "phrase": 0,
+      "label": "INTRO · CHIMNEY DROP",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 67
+    },
+    {
+      "t": 2.684,
+      "dur": 0.556,
+      "text": "dream",
+      "line": "'Twas a manic Christmas, a dream gone wrong—",
+      "phrase": 0,
+      "label": "INTRO · CHIMNEY DROP",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 68
+    },
+    {
+      "t": 3.268,
+      "dur": 0.426,
+      "text": "gone",
+      "line": "'Twas a manic Christmas, a dream gone wrong—",
+      "phrase": 0,
+      "label": "INTRO · CHIMNEY DROP",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 3.822,
+      "dur": 0.885,
+      "text": "wrong—",
+      "line": "'Twas a manic Christmas, a dream gone wrong—",
+      "phrase": 0,
+      "label": "INTRO · CHIMNEY DROP",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 4.722,
+      "dur": 0.942,
+      "text": "Somebody's",
+      "line": "Somebody's scaling down our chimney!",
+      "phrase": 1,
+      "label": "INTRO · CHIMNEY DROP",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": [
+        58,
+        58,
+        58
+      ]
+    },
+    {
+      "t": 5.679,
+      "dur": 0.682,
+      "text": "scaling",
+      "line": "Somebody's scaling down our chimney!",
+      "phrase": 1,
+      "label": "INTRO · CHIMNEY DROP",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": [
+        60,
+        63
+      ]
+    },
+    {
+      "t": 6.376,
+      "dur": 0.309,
+      "text": "down",
+      "line": "Somebody's scaling down our chimney!",
+      "phrase": 1,
+      "label": "INTRO · CHIMNEY DROP",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 6.7,
+      "dur": 0.24,
+      "text": "our",
+      "line": "Somebody's scaling down our chimney!",
+      "phrase": 1,
+      "label": "INTRO · CHIMNEY DROP",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 7.021,
+      "dur": 1.607,
+      "text": "chimney!",
+      "line": "Somebody's scaling down our chimney!",
+      "phrase": 1,
+      "label": "INTRO · CHIMNEY DROP",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": [
+        72,
+        74
+      ]
+    },
+    {
+      "t": 8.548,
+      "dur": 0.458,
+      "text": "Btk-ka",
+      "line": "Btk-ka ts-ka, pff-ka ts!",
+      "phrase": 2,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir3",
+      "starts": [
+        8.548,
+        8.783
+      ],
+      "with": [],
+      "syllables": [
+        "Btk-",
+        "ka"
+      ]
+    },
+    {
+      "t": 9.018,
+      "dur": 0.535,
+      "text": "ts-ka,",
+      "line": "Btk-ka ts-ka, pff-ka ts!",
+      "phrase": 2,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "starts": [
+        9.018,
+        9.291
+      ],
+      "with": [],
+      "syllables": [
+        "ts-",
+        "ka,"
+      ]
+    },
+    {
+      "t": 9.565,
+      "dur": 0.397,
+      "text": "pff-ka",
+      "line": "Btk-ka ts-ka, pff-ka ts!",
+      "phrase": 2,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "starts": [
+        9.565,
+        9.77
+      ],
+      "with": [],
+      "syllables": [
+        "pff-",
+        "ka"
+      ]
+    },
+    {
+      "t": 9.974,
+      "dur": 0.104,
+      "text": "ts!",
+      "line": "Btk-ka ts-ka, pff-ka ts!",
+      "phrase": 2,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "with": []
+    },
+    {
+      "t": 10.12,
+      "dur": 0.523,
+      "text": "Ho-ho-hold",
+      "line": "Ho-ho-hold on… where's my memory?",
+      "phrase": 3,
+      "label": "SANTA ENTERS",
+      "voice": "yodel-santa",
+      "starts": [
+        10.12,
+        10.282,
+        10.463
+      ],
+      "with": [],
+      "pitch": [
+        46,
+        46,
+        43
+      ],
+      "syllables": [
+        "Ho-",
+        "ho-",
+        "hold"
+      ]
+    },
+    {
+      "t": 10.658,
+      "dur": 1.737,
+      "text": "on…",
+      "line": "Ho-ho-hold on… where's my memory?",
+      "phrase": 3,
+      "label": "SANTA ENTERS",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": [
+        46,
+        43,
+        41
+      ]
+    },
+    {
+      "t": 12.41,
+      "dur": 0.59,
+      "text": "where's",
+      "line": "Ho-ho-hold on… where's my memory?",
+      "phrase": 3,
+      "label": "SANTA ENTERS",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 48
+    },
+    {
+      "t": 13.015,
+      "dur": 0.232,
+      "text": "my",
+      "line": "Ho-ho-hold on… where's my memory?",
+      "phrase": 3,
+      "label": "SANTA ENTERS",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 50
+    },
+    {
+      "t": 13.443,
+      "dur": 1.05,
+      "text": "memory?",
+      "line": "Ho-ho-hold on… where's my memory?",
+      "phrase": 3,
+      "label": "SANTA ENTERS",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": [
+        51,
+        53,
+        51
+      ]
+    },
+    {
+      "t": 14.48,
+      "dur": 0.74,
+      "text": "Ah…",
+      "line": "Ah… ah… ah! Brrr…",
+      "phrase": 4,
+      "label": "CAROLLERS · CRESCENDO",
+      "voice": "yodel-choir1",
+      "pitch": [
+        67,
+        70
+      ],
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ]
+    },
+    {
+      "t": 15.23,
+      "dur": 1.37,
+      "text": "ah…",
+      "line": "Ah… ah… ah! Brrr…",
+      "phrase": 4,
+      "label": "CAROLLERS · CRESCENDO",
+      "voice": "yodel-choir1",
+      "pitch": [
+        72,
+        75,
+        72
+      ],
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ]
+    },
+    {
+      "t": 16.62,
+      "dur": 1.35,
+      "text": "ah!",
+      "line": "Ah… ah… ah! Brrr…",
+      "phrase": 4,
+      "label": "CAROLLERS · CRESCENDO",
+      "voice": "yodel-choir1",
+      "pitch": [
+        74,
+        77,
+        74
+      ],
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ]
+    },
+    {
+      "t": 18.0,
+      "dur": 1.22,
+      "text": "Brrr…",
+      "line": "Ah… ah… ah! Brrr…",
+      "phrase": 4,
+      "label": "CAROLLERS · CRESCENDO",
+      "voice": "yodel-choir3",
+      "pitch": [
+        46,
+        47,
+        48,
+        46,
+        43,
+        41
+      ],
+      "with": []
+    },
+    {
+      "t": 19.326,
+      "dur": 0.366,
+      "text": "Sam",
+      "line": "Sam Altman in a Santa suit,",
+      "phrase": 5,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 19.707,
+      "dur": 0.706,
+      "text": "Altman",
+      "line": "Sam Altman in a Santa suit,",
+      "phrase": 5,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 20.445,
+      "dur": 0.146,
+      "text": "in",
+      "line": "Sam Altman in a Santa suit,",
+      "phrase": 5,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 20.606,
+      "dur": 0.067,
+      "text": "a",
+      "line": "Sam Altman in a Santa suit,",
+      "phrase": 5,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 20.683,
+      "dur": 0.542,
+      "text": "Santa",
+      "line": "Sam Altman in a Santa suit,",
+      "phrase": 5,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 60
+    },
+    {
+      "t": 21.24,
+      "dur": 0.679,
+      "text": "suit,",
+      "line": "Sam Altman in a Santa suit,",
+      "phrase": 5,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 21.934,
+      "dur": 0.228,
+      "text": "Came",
+      "line": "Came down the flue with a sack marked COMPUTE.",
+      "phrase": 6,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 22.177,
+      "dur": 0.32,
+      "text": "down",
+      "line": "Came down the flue with a sack marked COMPUTE.",
+      "phrase": 6,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 22.516,
+      "dur": 0.082,
+      "text": "the",
+      "line": "Came down the flue with a sack marked COMPUTE.",
+      "phrase": 6,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 22.613,
+      "dur": 0.36,
+      "text": "flue",
+      "line": "Came down the flue with a sack marked COMPUTE.",
+      "phrase": 6,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 23.012,
+      "dur": 0.219,
+      "text": "with",
+      "line": "Came down the flue with a sack marked COMPUTE.",
+      "phrase": 6,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 23.246,
+      "dur": 0.059,
+      "text": "a",
+      "line": "Came down the flue with a sack marked COMPUTE.",
+      "phrase": 6,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 23.315,
+      "dur": 0.33,
+      "text": "sack",
+      "line": "Came down the flue with a sack marked COMPUTE.",
+      "phrase": 6,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 60
+    },
+    {
+      "t": 23.665,
+      "dur": 0.349,
+      "text": "marked",
+      "line": "Came down the flue with a sack marked COMPUTE.",
+      "phrase": 6,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 60
+    },
+    {
+      "t": 24.029,
+      "dur": 0.691,
+      "text": "COMPUTE.",
+      "line": "Came down the flue with a sack marked COMPUTE.",
+      "phrase": 6,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": [
+        62,
+        65
+      ]
+    },
+    {
+      "t": 24.855,
+      "dur": 0.236,
+      "text": "Left",
+      "line": "Left all the presents, ignored the ham,",
+      "phrase": 7,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 25.113,
+      "dur": 0.26,
+      "text": "all",
+      "line": "Left all the presents, ignored the ham,",
+      "phrase": 7,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 25.443,
+      "dur": 0.184,
+      "text": "the",
+      "line": "Left all the presents, ignored the ham,",
+      "phrase": 7,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 25.642,
+      "dur": 0.324,
+      "text": "presents,",
+      "line": "Left all the presents, ignored the ham,",
+      "phrase": 7,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 25.981,
+      "dur": 0.673,
+      "text": "ignored",
+      "line": "Left all the presents, ignored the ham,",
+      "phrase": 7,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": [
+        58,
+        60
+      ]
+    },
+    {
+      "t": 26.692,
+      "dur": 0.112,
+      "text": "the",
+      "line": "Left all the presents, ignored the ham,",
+      "phrase": 7,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 26.819,
+      "dur": 0.86,
+      "text": "ham,",
+      "line": "Left all the presents, ignored the ham,",
+      "phrase": 7,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 67
+    },
+    {
+      "t": 27.694,
+      "dur": 0.283,
+      "text": "Popped",
+      "line": "Popped my desktop, pinched the RAM!",
+      "phrase": 8,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 67
+    },
+    {
+      "t": 27.992,
+      "dur": 0.289,
+      "text": "my",
+      "line": "Popped my desktop, pinched the RAM!",
+      "phrase": 8,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 67
+    },
+    {
+      "t": 28.356,
+      "dur": 0.683,
+      "text": "desktop,",
+      "line": "Popped my desktop, pinched the RAM!",
+      "phrase": 8,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": [
+        67,
+        68
+      ]
+    },
+    {
+      "t": 29.054,
+      "dur": 0.339,
+      "text": "pinched",
+      "line": "Popped my desktop, pinched the RAM!",
+      "phrase": 8,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 65
+    },
+    {
+      "t": 29.408,
+      "dur": 0.105,
+      "text": "the",
+      "line": "Popped my desktop, pinched the RAM!",
+      "phrase": 8,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 62
+    },
+    {
+      "t": 29.528,
+      "dur": 0.921,
+      "text": "RAM!",
+      "line": "Popped my desktop, pinched the RAM!",
+      "phrase": 8,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 30.464,
+      "dur": 0.307,
+      "text": "DIMM",
+      "line": "DIMM by DIMM in his big red sack,",
+      "phrase": 9,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 30.786,
+      "dur": 0.24,
+      "text": "by",
+      "line": "DIMM by DIMM in his big red sack,",
+      "phrase": 9,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 31.164,
+      "dur": 0.296,
+      "text": "DIMM",
+      "line": "DIMM by DIMM in his big red sack,",
+      "phrase": 9,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 31.475,
+      "dur": 0.135,
+      "text": "in",
+      "line": "DIMM by DIMM in his big red sack,",
+      "phrase": 9,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 31.625,
+      "dur": 0.177,
+      "text": "his",
+      "line": "DIMM by DIMM in his big red sack,",
+      "phrase": 9,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 31.817,
+      "dur": 0.134,
+      "text": "big",
+      "line": "DIMM by DIMM in his big red sack,",
+      "phrase": 9,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 60
+    },
+    {
+      "t": 31.966,
+      "dur": 0.216,
+      "text": "red",
+      "line": "DIMM by DIMM in his big red sack,",
+      "phrase": 9,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 62
+    },
+    {
+      "t": 32.197,
+      "dur": 0.94,
+      "text": "sack,",
+      "line": "DIMM by DIMM in his big red sack,",
+      "phrase": 9,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 32.817,
+      "dur": 0.32,
+      "text": "\"Just",
+      "line": "\"Just one more rack, then I'll put it back!\"",
+      "phrase": 10,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 50
+    },
+    {
+      "t": 33.173,
+      "dur": 0.34,
+      "text": "one",
+      "line": "\"Just one more rack, then I'll put it back!\"",
+      "phrase": 10,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 55
+    },
+    {
+      "t": 33.528,
+      "dur": 0.285,
+      "text": "more",
+      "line": "\"Just one more rack, then I'll put it back!\"",
+      "phrase": 10,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 55
+    },
+    {
+      "t": 33.828,
+      "dur": 0.365,
+      "text": "rack,",
+      "line": "\"Just one more rack, then I'll put it back!\"",
+      "phrase": 10,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 55
+    },
+    {
+      "t": 34.208,
+      "dur": 0.184,
+      "text": "then",
+      "line": "\"Just one more rack, then I'll put it back!\"",
+      "phrase": 10,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 46
+    },
+    {
+      "t": 34.407,
+      "dur": 0.203,
+      "text": "I'll",
+      "line": "\"Just one more rack, then I'll put it back!\"",
+      "phrase": 10,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 46
+    },
+    {
+      "t": 34.625,
+      "dur": 0.179,
+      "text": "put",
+      "line": "\"Just one more rack, then I'll put it back!\"",
+      "phrase": 10,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 48
+    },
+    {
+      "t": 34.819,
+      "dur": 0.177,
+      "text": "it",
+      "line": "\"Just one more rack, then I'll put it back!\"",
+      "phrase": 10,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 51
+    },
+    {
+      "t": 35.064,
+      "dur": 0.545,
+      "text": "back!\"",
+      "line": "\"Just one more rack, then I'll put it back!\"",
+      "phrase": 10,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 53
+    },
+    {
+      "t": 35.474,
+      "dur": 0.12,
+      "text": "I",
+      "line": "I left milk and cookies beside his seat—",
+      "phrase": 11,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 35.609,
+      "dur": 0.305,
+      "text": "left",
+      "line": "I left milk and cookies beside his seat—",
+      "phrase": 11,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 35.929,
+      "dur": 0.325,
+      "text": "milk",
+      "line": "I left milk and cookies beside his seat—",
+      "phrase": 11,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 36.289,
+      "dur": 0.182,
+      "text": "and",
+      "line": "I left milk and cookies beside his seat—",
+      "phrase": 11,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 67
+    },
+    {
+      "t": 36.486,
+      "dur": 0.651,
+      "text": "cookies",
+      "line": "I left milk and cookies beside his seat—",
+      "phrase": 11,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 70
+    },
+    {
+      "t": 37.273,
+      "dur": 0.43,
+      "text": "beside",
+      "line": "I left milk and cookies beside his seat—",
+      "phrase": 11,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": [
+        68,
+        70
+      ]
+    },
+    {
+      "t": 37.718,
+      "dur": 0.205,
+      "text": "his",
+      "line": "I left milk and cookies beside his seat—",
+      "phrase": 11,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 72
+    },
+    {
+      "t": 37.938,
+      "dur": 0.349,
+      "text": "seat—",
+      "line": "I left milk and cookies beside his seat—",
+      "phrase": 11,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 70
+    },
+    {
+      "t": 38.302,
+      "dur": 0.085,
+      "text": "He",
+      "line": "He left \"Please upgrade\" on a tiny receipt.",
+      "phrase": 12,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 67
+    },
+    {
+      "t": 38.402,
+      "dur": 0.32,
+      "text": "left",
+      "line": "He left \"Please upgrade\" on a tiny receipt.",
+      "phrase": 12,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 38.776,
+      "dur": 0.383,
+      "text": "\"Please",
+      "line": "He left \"Please upgrade\" on a tiny receipt.",
+      "phrase": 12,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 67
+    },
+    {
+      "t": 39.174,
+      "dur": 0.593,
+      "text": "upgrade\"",
+      "line": "He left \"Please upgrade\" on a tiny receipt.",
+      "phrase": 12,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": [
+        63,
+        60
+      ]
+    },
+    {
+      "t": 39.782,
+      "dur": 0.16,
+      "text": "on",
+      "line": "He left \"Please upgrade\" on a tiny receipt.",
+      "phrase": 12,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 39.962,
+      "dur": 0.083,
+      "text": "a",
+      "line": "He left \"Please upgrade\" on a tiny receipt.",
+      "phrase": 12,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 40.06,
+      "dur": 0.509,
+      "text": "tiny",
+      "line": "He left \"Please upgrade\" on a tiny receipt.",
+      "phrase": 12,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 60
+    },
+    {
+      "t": 40.584,
+      "dur": 0.445,
+      "text": "receipt.",
+      "line": "He left \"Please upgrade\" on a tiny receipt.",
+      "phrase": 12,
+      "label": "VERSE 1 · THE HEIST",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 62
+    },
+    {
+      "t": 41.044,
+      "dur": 0.104,
+      "text": "He",
+      "line": "He said, \"Ho-ho-ho, gotta scale, scale, scale!\"",
+      "phrase": 13,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 41.163,
+      "dur": 0.385,
+      "text": "said,",
+      "line": "He said, \"Ho-ho-ho, gotta scale, scale, scale!\"",
+      "phrase": 13,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 41.56,
+      "dur": 0.94,
+      "text": "\"Ho-ho-ho,",
+      "line": "He said, \"Ho-ho-ho, gotta scale, scale, scale!\"",
+      "phrase": 13,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-santa",
+      "with": [
+        "yodel-choir3"
+      ],
+      "starts": [
+        41.56,
+        41.855,
+        42.163
+      ],
+      "pitch": [
+        60,
+        60,
+        58
+      ],
+      "syllables": [
+        "\"Ho-",
+        "ho-",
+        "ho,"
+      ]
+    },
+    {
+      "t": 42.53,
+      "dur": 0.251,
+      "text": "gotta",
+      "line": "He said, \"Ho-ho-ho, gotta scale, scale, scale!\"",
+      "phrase": 13,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-santa",
+      "with": [
+        "yodel-choir3"
+      ],
+      "pitch": 53
+    },
+    {
+      "t": 42.796,
+      "dur": 0.317,
+      "text": "scale,",
+      "line": "He said, \"Ho-ho-ho, gotta scale, scale, scale!\"",
+      "phrase": 13,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-santa",
+      "with": [
+        "yodel-choir3"
+      ],
+      "pitch": 55
+    },
+    {
+      "t": 43.128,
+      "dur": 0.372,
+      "text": "scale,",
+      "line": "He said, \"Ho-ho-ho, gotta scale, scale, scale!\"",
+      "phrase": 13,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-santa",
+      "with": [
+        "yodel-choir3"
+      ],
+      "pitch": 55
+    },
+    {
+      "t": 43.515,
+      "dur": 0.898,
+      "text": "scale!\"",
+      "line": "He said, \"Ho-ho-ho, gotta scale, scale, scale!\"",
+      "phrase": 13,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-santa",
+      "with": [
+        "yodel-choir3"
+      ],
+      "pitch": [
+        55,
+        53
+      ]
+    },
+    {
+      "t": 44.055,
+      "dur": 0.358,
+      "text": "Now",
+      "line": "Now the family group chat's sent by mail.",
+      "phrase": 14,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 65
+    },
+    {
+      "t": 44.445,
+      "dur": 0.133,
+      "text": "the",
+      "line": "Now the family group chat's sent by mail.",
+      "phrase": 14,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 65
+    },
+    {
+      "t": 44.593,
+      "dur": 0.363,
+      "text": "family",
+      "line": "Now the family group chat's sent by mail.",
+      "phrase": 14,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 65
+    },
+    {
+      "t": 44.971,
+      "dur": 0.292,
+      "text": "group",
+      "line": "Now the family group chat's sent by mail.",
+      "phrase": 14,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 65
+    },
+    {
+      "t": 45.278,
+      "dur": 0.325,
+      "text": "chat's",
+      "line": "Now the family group chat's sent by mail.",
+      "phrase": 14,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 62
+    },
+    {
+      "t": 45.618,
+      "dur": 0.326,
+      "text": "sent",
+      "line": "Now the family group chat's sent by mail.",
+      "phrase": 14,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 46.029,
+      "dur": 0.21,
+      "text": "by",
+      "line": "Now the family group chat's sent by mail.",
+      "phrase": 14,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 60
+    },
+    {
+      "t": 46.295,
+      "dur": 0.56,
+      "text": "mail.",
+      "line": "Now the family group chat's sent by mail.",
+      "phrase": 14,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 62
+    },
+    {
+      "t": 46.87,
+      "dur": 0.1,
+      "text": "The",
+      "line": "The GPU's glowing, the screen is black—",
+      "phrase": 15,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 46.985,
+      "dur": 0.647,
+      "text": "GPU's",
+      "line": "The GPU's glowing, the screen is black—",
+      "phrase": 15,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": [
+        65,
+        67,
+        68
+      ]
+    },
+    {
+      "t": 47.647,
+      "dur": 0.55,
+      "text": "glowing,",
+      "line": "The GPU's glowing, the screen is black—",
+      "phrase": 15,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 48.207,
+      "dur": 0.119,
+      "text": "the",
+      "line": "The GPU's glowing, the screen is black—",
+      "phrase": 15,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": 68
+    },
+    {
+      "t": 48.337,
+      "dur": 0.471,
+      "text": "screen",
+      "line": "The GPU's glowing, the screen is black—",
+      "phrase": 15,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 48.823,
+      "dur": 0.192,
+      "text": "is",
+      "line": "The GPU's glowing, the screen is black—",
+      "phrase": 15,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": 67
+    },
+    {
+      "t": 49.03,
+      "dur": 0.625,
+      "text": "black—",
+      "line": "The GPU's glowing, the screen is black—",
+      "phrase": 15,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 49.67,
+      "dur": 0.164,
+      "text": "We",
+      "line": "We want our little gaming rig back!",
+      "phrase": 16,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 49.849,
+      "dur": 0.176,
+      "text": "want",
+      "line": "We want our little gaming rig back!",
+      "phrase": 16,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": 65
+    },
+    {
+      "t": 50.04,
+      "dur": 0.122,
+      "text": "our",
+      "line": "We want our little gaming rig back!",
+      "phrase": 16,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 50.177,
+      "dur": 0.336,
+      "text": "little",
+      "line": "We want our little gaming rig back!",
+      "phrase": 16,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": 65
+    },
+    {
+      "t": 50.528,
+      "dur": 0.342,
+      "text": "gaming",
+      "line": "We want our little gaming rig back!",
+      "phrase": 16,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": 65
+    },
+    {
+      "t": 50.885,
+      "dur": 0.276,
+      "text": "rig",
+      "line": "We want our little gaming rig back!",
+      "phrase": 16,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": 67
+    },
+    {
+      "t": 51.195,
+      "dur": 0.508,
+      "text": "back!",
+      "line": "We want our little gaming rig back!",
+      "phrase": 16,
+      "label": "PRE-CHORUS 1 · SCALE",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2"
+      ],
+      "pitch": 65
+    },
+    {
+      "t": 51.765,
+      "dur": 2.515,
+      "text": "Yo-de-lay-ee, yo-de-lay-ee-lay-ee-RAM-ee-oo!",
+      "line": "Yo-de-lay-ee, yo-de-lay-ee-lay-ee-RAM-ee-oo! (Sammy-sammy-oo)",
+      "phrase": 17,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        51.765,
+        52.099,
+        52.276,
+        52.448,
+        52.625,
+        52.802,
+        52.974,
+        53.151,
+        53.323,
+        53.5,
+        53.672,
+        53.849,
+        54.02
+      ],
+      "syllables": [
+        "Yo-",
+        "de-",
+        "lay-",
+        "ee, ",
+        "yo-",
+        "de-",
+        "lay-",
+        "ee-",
+        "lay-",
+        "ee-",
+        "RAM-",
+        "ee-",
+        "oo!"
+      ]
+    },
+    {
+      "t": 54.35,
+      "dur": 0.96,
+      "text": "(Sammy-sammy-oo)",
+      "line": "Yo-de-lay-ee, yo-de-lay-ee-lay-ee-RAM-ee-oo! (Sammy-sammy-oo)",
+      "phrase": 17,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        54.35,
+        54.566,
+        54.682,
+        54.877,
+        55.053
+      ],
+      "syllables": [
+        "(Sam",
+        "my-",
+        "sam",
+        "my-",
+        "oo)"
+      ]
+    },
+    {
+      "t": 55.396,
+      "dur": 0.55,
+      "text": "Santa,",
+      "line": "Santa, what's got into you? (Sammy-sammy-shoo!)",
+      "phrase": 18,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        62,
+        70
+      ]
+    },
+    {
+      "t": 55.958,
+      "dur": 0.25,
+      "text": "what's",
+      "line": "Santa, what's got into you? (Sammy-sammy-shoo!)",
+      "phrase": 18,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 74
+    },
+    {
+      "t": 56.223,
+      "dur": 0.358,
+      "text": "got",
+      "line": "Santa, what's got into you? (Sammy-sammy-shoo!)",
+      "phrase": 18,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 56.596,
+      "dur": 0.157,
+      "text": "into",
+      "line": "Santa, what's got into you? (Sammy-sammy-shoo!)",
+      "phrase": 18,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        70,
+        68
+      ]
+    },
+    {
+      "t": 56.768,
+      "dur": 0.335,
+      "text": "you?",
+      "line": "Santa, what's got into you? (Sammy-sammy-shoo!)",
+      "phrase": 18,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 57.14,
+      "dur": 1.09,
+      "text": "(Sammy-sammy-shoo!)",
+      "line": "Santa, what's got into you? (Sammy-sammy-shoo!)",
+      "phrase": 18,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        57.14,
+        57.297,
+        57.422,
+        57.686,
+        57.791
+      ],
+      "syllables": [
+        "(Sam",
+        "my-",
+        "sam",
+        "my-",
+        "shoo!)"
+      ]
+    },
+    {
+      "t": 58.248,
+      "dur": 1.672,
+      "text": "Yo-de-lay-ee-lay-ee-RAM-ee-ay!",
+      "line": "Yo-de-lay-ee-lay-ee-RAM-ee-ay! (Sammy Alty-ay!)",
+      "phrase": 19,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        58.248,
+        58.38,
+        58.55,
+        58.73,
+        58.9,
+        59.07,
+        59.25,
+        59.42,
+        59.6
+      ],
+      "syllables": [
+        "Yo-",
+        "de-",
+        "lay-",
+        "ee-",
+        "lay-",
+        "ee-",
+        "RAM-",
+        "ee-",
+        "ay!"
+      ]
+    },
+    {
+      "t": 59.94,
+      "dur": 0.295,
+      "text": "(Sammy",
+      "line": "Yo-de-lay-ee-lay-ee-RAM-ee-ay! (Sammy Alty-ay!)",
+      "phrase": 19,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        59.94,
+        60.06
+      ],
+      "syllables": [
+        "(Sam",
+        "my"
+      ]
+    },
+    {
+      "t": 60.25,
+      "dur": 0.587,
+      "text": "Alty-ay!)",
+      "line": "Yo-de-lay-ee-lay-ee-RAM-ee-ay! (Sammy Alty-ay!)",
+      "phrase": 19,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        60.25,
+        60.496,
+        60.672
+      ],
+      "syllables": [
+        "Al",
+        "ty-",
+        "ay!)"
+      ]
+    },
+    {
+      "t": 60.852,
+      "dur": 0.103,
+      "text": "You",
+      "line": "You took our working memory away!",
+      "phrase": 20,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 60.97,
+      "dur": 0.231,
+      "text": "took",
+      "line": "You took our working memory away!",
+      "phrase": 20,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 61.216,
+      "dur": 0.167,
+      "text": "our",
+      "line": "You took our working memory away!",
+      "phrase": 20,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 61.398,
+      "dur": 0.26,
+      "text": "working",
+      "line": "You took our working memory away!",
+      "phrase": 20,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 61.673,
+      "dur": 0.615,
+      "text": "memory",
+      "line": "You took our working memory away!",
+      "phrase": 20,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        70,
+        72,
+        74
+      ]
+    },
+    {
+      "t": 62.303,
+      "dur": 1.446,
+      "text": "away!",
+      "line": "You took our working memory away!",
+      "phrase": 20,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        75,
+        75,
+        75,
+        77,
+        79
+      ]
+    },
+    {
+      "t": 63.764,
+      "dur": 0.301,
+      "text": "RAM!",
+      "line": "RAM! RAM! Put it back!",
+      "phrase": 21,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 67
+    },
+    {
+      "t": 64.08,
+      "dur": 0.757,
+      "text": "RAM!",
+      "line": "RAM! RAM! Put it back!",
+      "phrase": 21,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 64.852,
+      "dur": 0.147,
+      "text": "Put",
+      "line": "RAM! RAM! Put it back!",
+      "phrase": 21,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 67
+    },
+    {
+      "t": 65.014,
+      "dur": 0.174,
+      "text": "it",
+      "line": "RAM! RAM! Put it back!",
+      "phrase": 21,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 67
+    },
+    {
+      "t": 65.203,
+      "dur": 0.488,
+      "text": "back!",
+      "line": "RAM! RAM! Put it back!",
+      "phrase": 21,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 68
+    },
+    {
+      "t": 65.706,
+      "dur": 0.433,
+      "text": "Not",
+      "line": "Not another stick in your Christmas sack!",
+      "phrase": 22,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 60
+    },
+    {
+      "t": 66.154,
+      "dur": 0.345,
+      "text": "another",
+      "line": "Not another stick in your Christmas sack!",
+      "phrase": 22,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        60,
+        63,
+        65
+      ]
+    },
+    {
+      "t": 66.514,
+      "dur": 0.393,
+      "text": "stick",
+      "line": "Not another stick in your Christmas sack!",
+      "phrase": 22,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 66.922,
+      "dur": 0.129,
+      "text": "in",
+      "line": "Not another stick in your Christmas sack!",
+      "phrase": 22,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 67.066,
+      "dur": 0.218,
+      "text": "your",
+      "line": "Not another stick in your Christmas sack!",
+      "phrase": 22,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 67.299,
+      "dur": 0.551,
+      "text": "Christmas",
+      "line": "Not another stick in your Christmas sack!",
+      "phrase": 22,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        72,
+        70
+      ]
+    },
+    {
+      "t": 67.865,
+      "dur": 0.451,
+      "text": "sack!",
+      "line": "Not another stick in your Christmas sack!",
+      "phrase": 22,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        68,
+        67
+      ]
+    },
+    {
+      "t": 68.331,
+      "dur": 2.889,
+      "text": "Yo-de-lay-ee-lay-ee, yo-de-lay-ee-lay-ee-RAM-ee-oo!",
+      "line": "Yo-de-lay-ee-lay-ee, yo-de-lay-ee-lay-ee-RAM-ee-oo!",
+      "phrase": 23,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        68.331,
+        68.484,
+        68.66,
+        68.833,
+        69.01,
+        69.182,
+        69.35,
+        69.53,
+        69.7,
+        69.88,
+        70.05,
+        70.23,
+        70.4,
+        70.58,
+        70.75
+      ],
+      "syllables": [
+        "Yo-",
+        "de-",
+        "lay-",
+        "ee-",
+        "lay-",
+        "ee, ",
+        "yo-",
+        "de-",
+        "lay-",
+        "ee-",
+        "lay-",
+        "ee-",
+        "RAM-",
+        "ee-",
+        "oo!"
+      ]
+    },
+    {
+      "t": 71.474,
+      "dur": 0.166,
+      "text": "All",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 24,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 60
+    },
+    {
+      "t": 71.655,
+      "dur": 0.118,
+      "text": "I",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 24,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 71.805,
+      "dur": 0.16,
+      "text": "want",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 24,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 65
+    },
+    {
+      "t": 71.98,
+      "dur": 0.177,
+      "text": "for",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 24,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 72.172,
+      "dur": 0.336,
+      "text": "Christmas",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 24,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 72.523,
+      "dur": 0.151,
+      "text": "is",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 24,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 72.689,
+      "dur": 0.063,
+      "text": "a",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 24,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 72.767,
+      "dur": 0.397,
+      "text": "stick",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 24,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 73.179,
+      "dur": 0.274,
+      "text": "or",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 24,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 74
+    },
+    {
+      "t": 73.468,
+      "dur": 0.282,
+      "text": "two!",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 24,
+      "label": "CHORUS 1 · YODEL",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 73.76,
+      "dur": 1.528,
+      "text": "Brrr-dmm-bmm-bmm-bmm-bmm-brrr-dmm-bmm,",
+      "line": "Brrr-dmm-bmm-bmm-bmm-bmm-brrr-dmm-bmm, brrr-waa, brrr-woo!",
+      "phrase": 25,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "starts": [
+        73.76,
+        73.884,
+        74.068,
+        74.24,
+        74.417,
+        74.589,
+        74.766,
+        74.938,
+        75.115
+      ],
+      "with": [],
+      "syllables": [
+        "Brrr-",
+        "dmm-",
+        "bmm-",
+        "bmm-",
+        "bmm-",
+        "bmm-",
+        "brrr-",
+        "dmm-",
+        "bmm,"
+      ],
+      "pitch": [
+        67,
+        67,
+        67,
+        63,
+        67,
+        63,
+        67,
+        63,
+        63
+      ]
+    },
+    {
+      "t": 75.3,
+      "dur": 0.518,
+      "text": "brrr-waa,",
+      "line": "Brrr-dmm-bmm-bmm-bmm-bmm-brrr-dmm-bmm, brrr-waa, brrr-woo!",
+      "phrase": 25,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "starts": [
+        75.3,
+        75.613
+      ],
+      "with": [],
+      "syllables": [
+        "brrr-",
+        "waa,"
+      ],
+      "pitch": [
+        70,
+        63
+      ]
+    },
+    {
+      "t": 75.83,
+      "dur": 0.458,
+      "text": "brrr-woo!",
+      "line": "Brrr-dmm-bmm-bmm-bmm-bmm-brrr-dmm-bmm, brrr-waa, brrr-woo!",
+      "phrase": 25,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "starts": [
+        75.83,
+        75.993
+      ],
+      "with": [],
+      "syllables": [
+        "brrr-",
+        "woo!"
+      ],
+      "pitch": [
+        70,
+        75
+      ]
+    },
+    {
+      "t": 76.334,
+      "dur": 0.344,
+      "text": "Btk-ka",
+      "line": "Btk-ka psh-ka, tk-tk psh-koo!",
+      "phrase": 26,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir3",
+      "starts": [
+        76.334,
+        76.512
+      ],
+      "with": [],
+      "syllables": [
+        "Btk-",
+        "ka"
+      ]
+    },
+    {
+      "t": 76.69,
+      "dur": 0.228,
+      "text": "psh-ka,",
+      "line": "Btk-ka psh-ka, tk-tk psh-koo!",
+      "phrase": 26,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "starts": [
+        76.69,
+        76.81
+      ],
+      "with": [],
+      "syllables": [
+        "psh-",
+        "ka,"
+      ]
+    },
+    {
+      "t": 76.93,
+      "dur": 0.315,
+      "text": "tk-tk",
+      "line": "Btk-ka psh-ka, tk-tk psh-koo!",
+      "phrase": 26,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "starts": [
+        76.93,
+        77.094
+      ],
+      "with": [],
+      "syllables": [
+        "tk-",
+        "tk"
+      ]
+    },
+    {
+      "t": 77.257,
+      "dur": 0.452,
+      "text": "psh-koo!",
+      "line": "Btk-ka psh-ka, tk-tk psh-koo!",
+      "phrase": 26,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "starts": [
+        77.257,
+        77.489
+      ],
+      "with": [],
+      "syllables": [
+        "psh-",
+        "koo!"
+      ]
+    },
+    {
+      "t": 77.755,
+      "dur": 0.312,
+      "text": "Pff-ka",
+      "line": "Pff-ka tk-ka, btk-btk TSS!",
+      "phrase": 27,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "starts": [
+        77.755,
+        77.917
+      ],
+      "with": [],
+      "syllables": [
+        "Pff-",
+        "ka"
+      ]
+    },
+    {
+      "t": 78.079,
+      "dur": 0.311,
+      "text": "tk-ka,",
+      "line": "Pff-ka tk-ka, btk-btk TSS!",
+      "phrase": 27,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "starts": [
+        78.079,
+        78.24
+      ],
+      "with": [],
+      "syllables": [
+        "tk-",
+        "ka,"
+      ]
+    },
+    {
+      "t": 78.402,
+      "dur": 0.45,
+      "text": "btk-btk",
+      "line": "Pff-ka tk-ka, btk-btk TSS!",
+      "phrase": 27,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir3",
+      "starts": [
+        78.402,
+        78.633
+      ],
+      "with": [],
+      "syllables": [
+        "btk-",
+        "btk"
+      ]
+    },
+    {
+      "t": 78.864,
+      "dur": 0.184,
+      "text": "TSS!",
+      "line": "Pff-ka tk-ka, btk-btk TSS!",
+      "phrase": 27,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "with": []
+    },
+    {
+      "t": 79.08,
+      "dur": 0.365,
+      "text": "Brrr-ya",
+      "line": "Brrr-ya brrr-yo, dmm-dmm BMM!",
+      "phrase": 28,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "starts": [
+        79.08,
+        79.214
+      ],
+      "with": [],
+      "syllables": [
+        "Brrr-",
+        "ya"
+      ],
+      "pitch": [
+        63,
+        63
+      ]
+    },
+    {
+      "t": 79.457,
+      "dur": 0.366,
+      "text": "brrr-yo,",
+      "line": "Brrr-ya brrr-yo, dmm-dmm BMM!",
+      "phrase": 28,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "starts": [
+        79.457,
+        79.591
+      ],
+      "with": [],
+      "syllables": [
+        "brrr-",
+        "yo,"
+      ],
+      "pitch": [
+        70,
+        70
+      ]
+    },
+    {
+      "t": 79.835,
+      "dur": 0.429,
+      "text": "dmm-dmm",
+      "line": "Brrr-ya brrr-yo, dmm-dmm BMM!",
+      "phrase": 28,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "starts": [
+        79.835,
+        80.055
+      ],
+      "with": [],
+      "syllables": [
+        "dmm-",
+        "dmm"
+      ],
+      "pitch": [
+        63,
+        70,
+        63
+      ]
+    },
+    {
+      "t": 80.276,
+      "dur": 0.172,
+      "text": "BMM!",
+      "line": "Brrr-ya brrr-yo, dmm-dmm BMM!",
+      "phrase": 28,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 80.475,
+      "dur": 0.224,
+      "text": "Who's",
+      "line": "Who's got RAM? (He's got RAM!)",
+      "phrase": 29,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 80.714,
+      "dur": 0.144,
+      "text": "got",
+      "line": "Who's got RAM? (He's got RAM!)",
+      "phrase": 29,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 80.873,
+      "dur": 0.319,
+      "text": "RAM?",
+      "line": "Who's got RAM? (He's got RAM!)",
+      "phrase": 29,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 70
+    },
+    {
+      "t": 81.192,
+      "dur": 0.221,
+      "text": "(He's",
+      "line": "Who's got RAM? (He's got RAM!)",
+      "phrase": 29,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ]
+    },
+    {
+      "t": 81.428,
+      "dur": 0.133,
+      "text": "got",
+      "line": "Who's got RAM? (He's got RAM!)",
+      "phrase": 29,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ]
+    },
+    {
+      "t": 81.576,
+      "dur": 0.325,
+      "text": "RAM!)",
+      "line": "Who's got RAM? (He's got RAM!)",
+      "phrase": 29,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ]
+    },
+    {
+      "t": 81.857,
+      "dur": 0.207,
+      "text": "Who's",
+      "line": "Who's got RAM? (He's got RAM!)",
+      "phrase": 30,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 82.079,
+      "dur": 0.142,
+      "text": "got",
+      "line": "Who's got RAM? (He's got RAM!)",
+      "phrase": 30,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 82.236,
+      "dur": 0.362,
+      "text": "RAM?",
+      "line": "Who's got RAM? (He's got RAM!)",
+      "phrase": 30,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 72
+    },
+    {
+      "t": 82.598,
+      "dur": 0.175,
+      "text": "(He's",
+      "line": "Who's got RAM? (He's got RAM!)",
+      "phrase": 30,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ]
+    },
+    {
+      "t": 82.788,
+      "dur": 0.226,
+      "text": "got",
+      "line": "Who's got RAM? (He's got RAM!)",
+      "phrase": 30,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ]
+    },
+    {
+      "t": 83.029,
+      "dur": 0.38,
+      "text": "RAM!)",
+      "line": "Who's got RAM? (He's got RAM!)",
+      "phrase": 30,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ]
+    },
+    {
+      "t": 83.43,
+      "dur": 0.328,
+      "text": "Btk-ka",
+      "line": "Btk-ka tk-ka pff, ka-ka TSS!",
+      "phrase": 31,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir3",
+      "starts": [
+        83.43,
+        83.6
+      ],
+      "with": [],
+      "syllables": [
+        "Btk-",
+        "ka"
+      ]
+    },
+    {
+      "t": 83.77,
+      "dur": 0.33,
+      "text": "tk-ka",
+      "line": "Btk-ka tk-ka pff, ka-ka TSS!",
+      "phrase": 31,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "starts": [
+        83.77,
+        83.941
+      ],
+      "with": [],
+      "syllables": [
+        "tk-",
+        "ka"
+      ]
+    },
+    {
+      "t": 84.112,
+      "dur": 0.252,
+      "text": "pff,",
+      "line": "Btk-ka tk-ka pff, ka-ka TSS!",
+      "phrase": 31,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "with": []
+    },
+    {
+      "t": 84.376,
+      "dur": 0.336,
+      "text": "ka-ka",
+      "line": "Btk-ka tk-ka pff, ka-ka TSS!",
+      "phrase": 31,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "starts": [
+        84.376,
+        84.55
+      ],
+      "with": [],
+      "syllables": [
+        "ka-",
+        "ka"
+      ]
+    },
+    {
+      "t": 84.724,
+      "dur": 0.254,
+      "text": "TSS!",
+      "line": "Btk-ka tk-ka pff, ka-ka TSS!",
+      "phrase": 31,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "with": []
+    },
+    {
+      "t": 86.105,
+      "dur": 0.687,
+      "text": "Vrrr-ow,",
+      "line": "Vrrr-ow, vrrr-ee, dmm-ba DOOM!",
+      "phrase": 32,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "starts": [
+        86.105,
+        86.353
+      ],
+      "with": [],
+      "syllables": [
+        "Vrrr-",
+        "ow,"
+      ],
+      "pitch": [
+        67,
+        67
+      ]
+    },
+    {
+      "t": 86.804,
+      "dur": 0.687,
+      "text": "vrrr-ee,",
+      "line": "Vrrr-ow, vrrr-ee, dmm-ba DOOM!",
+      "phrase": 32,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "starts": [
+        86.804,
+        87.052
+      ],
+      "with": [],
+      "syllables": [
+        "vrrr-",
+        "ee,"
+      ],
+      "pitch": [
+        75,
+        75
+      ]
+    },
+    {
+      "t": 87.503,
+      "dur": 0.512,
+      "text": "dmm-ba",
+      "line": "Vrrr-ow, vrrr-ee, dmm-ba DOOM!",
+      "phrase": 32,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "starts": [
+        87.503,
+        87.765
+      ],
+      "with": [],
+      "syllables": [
+        "dmm-",
+        "ba"
+      ],
+      "pitch": [
+        72,
+        75,
+        72
+      ]
+    },
+    {
+      "t": 88.027,
+      "dur": 0.691,
+      "text": "DOOM!",
+      "line": "Vrrr-ow, vrrr-ee, dmm-ba DOOM!",
+      "phrase": 32,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "with": [],
+      "pitch": 75
+    },
+    {
+      "t": 88.78,
+      "dur": 1.04,
+      "text": "Yo-de-lay-ee-RAM—",
+      "line": "Yo-de-lay-ee-RAM—make room!",
+      "phrase": 33,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1"
+      ],
+      "starts": [
+        88.78,
+        88.96,
+        89.12,
+        89.32,
+        89.52
+      ],
+      "syllables": [
+        "Yo-",
+        "de-",
+        "lay-",
+        "ee-",
+        "RAM—"
+      ]
+    },
+    {
+      "t": 89.86,
+      "dur": 0.3,
+      "text": "make",
+      "line": "Yo-de-lay-ee-RAM—make room!",
+      "phrase": 33,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 62
+    },
+    {
+      "t": 90.18,
+      "dur": 0.57,
+      "text": "room!",
+      "line": "Yo-de-lay-ee-RAM—make room!",
+      "phrase": 33,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 91.685,
+      "dur": 0.694,
+      "text": "Vrrr-ow,",
+      "line": "Vrrr-ow, vrrr-ee, dmm-ba DOOB!",
+      "phrase": 34,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "starts": [
+        91.685,
+        91.936
+      ],
+      "with": [],
+      "syllables": [
+        "Vrrr-",
+        "ow,"
+      ],
+      "pitch": [
+        67,
+        67
+      ]
+    },
+    {
+      "t": 92.391,
+      "dur": 0.682,
+      "text": "vrrr-ee,",
+      "line": "Vrrr-ow, vrrr-ee, dmm-ba DOOB!",
+      "phrase": 34,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "starts": [
+        92.391,
+        92.637
+      ],
+      "with": [],
+      "syllables": [
+        "vrrr-",
+        "ee,"
+      ],
+      "pitch": [
+        75,
+        75
+      ]
+    },
+    {
+      "t": 93.085,
+      "dur": 0.513,
+      "text": "dmm-ba",
+      "line": "Vrrr-ow, vrrr-ee, dmm-ba DOOB!",
+      "phrase": 34,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "starts": [
+        93.085,
+        93.347
+      ],
+      "with": [],
+      "syllables": [
+        "dmm-",
+        "ba"
+      ],
+      "pitch": [
+        72,
+        75,
+        72
+      ]
+    },
+    {
+      "t": 93.61,
+      "dur": 0.688,
+      "text": "DOOB!",
+      "line": "Vrrr-ow, vrrr-ee, dmm-ba DOOB!",
+      "phrase": 34,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "with": [],
+      "pitch": 75
+    },
+    {
+      "t": 94.35,
+      "dur": 1.01,
+      "text": "Yo-de-lay-ee-RAM—",
+      "line": "Yo-de-lay-ee-RAM—make room!",
+      "phrase": 35,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1"
+      ],
+      "starts": [
+        94.35,
+        94.53,
+        94.7,
+        94.9,
+        95.1
+      ],
+      "syllables": [
+        "Yo-",
+        "de-",
+        "lay-",
+        "ee-",
+        "RAM—"
+      ]
+    },
+    {
+      "t": 95.4,
+      "dur": 0.3,
+      "text": "make",
+      "line": "Yo-de-lay-ee-RAM—make room!",
+      "phrase": 35,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 62
+    },
+    {
+      "t": 95.73,
+      "dur": 0.52,
+      "text": "room!",
+      "line": "Yo-de-lay-ee-RAM—make room!",
+      "phrase": 35,
+      "label": "DROP 1 · AMEN BREAK",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 97.232,
+      "dur": 0.225,
+      "text": "Took",
+      "line": "Took the laptop, took the kid's console,",
+      "phrase": 36,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 97.472,
+      "dur": 0.145,
+      "text": "the",
+      "line": "Took the laptop, took the kid's console,",
+      "phrase": 36,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 97.632,
+      "dur": 0.619,
+      "text": "laptop,",
+      "line": "Took the laptop, took the kid's console,",
+      "phrase": 36,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 98.266,
+      "dur": 0.234,
+      "text": "took",
+      "line": "Took the laptop, took the kid's console,",
+      "phrase": 36,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 98.515,
+      "dur": 0.106,
+      "text": "the",
+      "line": "Took the laptop, took the kid's console,",
+      "phrase": 36,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 98.636,
+      "dur": 0.386,
+      "text": "kid's",
+      "line": "Took the laptop, took the kid's console,",
+      "phrase": 36,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 99.037,
+      "dur": 0.579,
+      "text": "console,",
+      "line": "Took the laptop, took the kid's console,",
+      "phrase": 36,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 60
+    },
+    {
+      "t": 99.631,
+      "dur": 0.314,
+      "text": "Said,",
+      "line": "Said, \"Every little byte helps reach the goal!\"",
+      "phrase": 37,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 99.945,
+      "dur": 0.43,
+      "text": "\"Every",
+      "line": "Said, \"Every little byte helps reach the goal!\"",
+      "phrase": 37,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 55
+    },
+    {
+      "t": 100.39,
+      "dur": 0.377,
+      "text": "little",
+      "line": "Said, \"Every little byte helps reach the goal!\"",
+      "phrase": 37,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 55
+    },
+    {
+      "t": 100.782,
+      "dur": 0.271,
+      "text": "byte",
+      "line": "Said, \"Every little byte helps reach the goal!\"",
+      "phrase": 37,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 55
+    },
+    {
+      "t": 101.08,
+      "dur": 0.355,
+      "text": "helps",
+      "line": "Said, \"Every little byte helps reach the goal!\"",
+      "phrase": 37,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 51
+    },
+    {
+      "t": 101.45,
+      "dur": 0.326,
+      "text": "reach",
+      "line": "Said, \"Every little byte helps reach the goal!\"",
+      "phrase": 37,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 51
+    },
+    {
+      "t": 101.791,
+      "dur": 0.18,
+      "text": "the",
+      "line": "Said, \"Every little byte helps reach the goal!\"",
+      "phrase": 37,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 48
+    },
+    {
+      "t": 101.986,
+      "dur": 0.794,
+      "text": "goal!\"",
+      "line": "Said, \"Every little byte helps reach the goal!\"",
+      "phrase": 37,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 53
+    },
+    {
+      "t": 102.653,
+      "dur": 0.112,
+      "text": "The",
+      "line": "The thermostat's missing, the TV's seized",
+      "phrase": 38,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 102.78,
+      "dur": 0.706,
+      "text": "thermostat's",
+      "line": "The thermostat's missing, the TV's seized",
+      "phrase": 38,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 103.501,
+      "dur": 0.526,
+      "text": "missing,",
+      "line": "The thermostat's missing, the TV's seized",
+      "phrase": 38,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 104.042,
+      "dur": 0.178,
+      "text": "the",
+      "line": "The thermostat's missing, the TV's seized",
+      "phrase": 38,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 104.235,
+      "dur": 0.526,
+      "text": "TV's",
+      "line": "The thermostat's missing, the TV's seized",
+      "phrase": 38,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 60
+    },
+    {
+      "t": 104.776,
+      "dur": 0.49,
+      "text": "seized",
+      "line": "The thermostat's missing, the TV's seized",
+      "phrase": 38,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 105.431,
+      "dur": 0.124,
+      "text": "Then",
+      "line": "Then Grandma yells, \"My hearing aid? Oh, please!\"",
+      "phrase": 39,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 105.57,
+      "dur": 0.385,
+      "text": "Grandma",
+      "line": "Then Grandma yells, \"My hearing aid? Oh, please!\"",
+      "phrase": 39,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 62
+    },
+    {
+      "t": 105.97,
+      "dur": 0.471,
+      "text": "yells,",
+      "line": "Then Grandma yells, \"My hearing aid? Oh, please!\"",
+      "phrase": 39,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 106.441,
+      "dur": 0.212,
+      "text": "\"My",
+      "line": "Then Grandma yells, \"My hearing aid? Oh, please!\"",
+      "phrase": 39,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 72
+    },
+    {
+      "t": 106.694,
+      "dur": 0.344,
+      "text": "hearing",
+      "line": "Then Grandma yells, \"My hearing aid? Oh, please!\"",
+      "phrase": 39,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": [
+        67,
+        68
+      ]
+    },
+    {
+      "t": 107.053,
+      "dur": 0.329,
+      "text": "aid?",
+      "line": "Then Grandma yells, \"My hearing aid? Oh, please!\"",
+      "phrase": 39,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 70
+    },
+    {
+      "t": 107.397,
+      "dur": 0.341,
+      "text": "Oh,",
+      "line": "Then Grandma yells, \"My hearing aid? Oh, please!\"",
+      "phrase": 39,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 72
+    },
+    {
+      "t": 107.753,
+      "dur": 0.611,
+      "text": "please!\"",
+      "line": "Then Grandma yells, \"My hearing aid? Oh, please!\"",
+      "phrase": 39,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 72
+    },
+    {
+      "t": 108.22,
+      "dur": 0.129,
+      "text": "She",
+      "line": "She caught him halfway up the flue:",
+      "phrase": 40,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 108.364,
+      "dur": 0.256,
+      "text": "caught",
+      "line": "She caught him halfway up the flue:",
+      "phrase": 40,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 108.635,
+      "dur": 0.421,
+      "text": "him",
+      "line": "She caught him halfway up the flue:",
+      "phrase": 40,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 109.071,
+      "dur": 0.56,
+      "text": "halfway",
+      "line": "She caught him halfway up the flue:",
+      "phrase": 40,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 67
+    },
+    {
+      "t": 109.652,
+      "dur": 0.281,
+      "text": "up",
+      "line": "She caught him halfway up the flue:",
+      "phrase": 40,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 68
+    },
+    {
+      "t": 109.989,
+      "dur": 0.211,
+      "text": "the",
+      "line": "She caught him halfway up the flue:",
+      "phrase": 40,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 72
+    },
+    {
+      "t": 110.215,
+      "dur": 1.007,
+      "text": "flue:",
+      "line": "She caught him halfway up the flue:",
+      "phrase": 40,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 70
+    },
+    {
+      "t": 111.007,
+      "dur": 0.2,
+      "text": "\"YOU",
+      "line": "\"YOU WANT MY RAM? I'LL CUT YOU!\"",
+      "phrase": 41,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 67
+    },
+    {
+      "t": 111.222,
+      "dur": 0.258,
+      "text": "WANT",
+      "line": "\"YOU WANT MY RAM? I'LL CUT YOU!\"",
+      "phrase": 41,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 111.495,
+      "dur": 0.319,
+      "text": "MY",
+      "line": "\"YOU WANT MY RAM? I'LL CUT YOU!\"",
+      "phrase": 41,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 67
+    },
+    {
+      "t": 111.829,
+      "dur": 0.591,
+      "text": "RAM?",
+      "line": "\"YOU WANT MY RAM? I'LL CUT YOU!\"",
+      "phrase": 41,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 67
+    },
+    {
+      "t": 112.435,
+      "dur": 0.402,
+      "text": "I'LL",
+      "line": "\"YOU WANT MY RAM? I'LL CUT YOU!\"",
+      "phrase": 41,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 72
+    },
+    {
+      "t": 112.904,
+      "dur": 0.278,
+      "text": "CUT",
+      "line": "\"YOU WANT MY RAM? I'LL CUT YOU!\"",
+      "phrase": 41,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 70
+    },
+    {
+      "t": 113.197,
+      "dur": 0.705,
+      "text": "YOU!\"",
+      "line": "\"YOU WANT MY RAM? I'LL CUT YOU!\"",
+      "phrase": 41,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 70
+    },
+    {
+      "t": 113.814,
+      "dur": 0.073,
+      "text": "He",
+      "line": "He offered cloud credits, she offered a glare—",
+      "phrase": 42,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 113.902,
+      "dur": 0.41,
+      "text": "offered",
+      "line": "He offered cloud credits, she offered a glare—",
+      "phrase": 42,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 114.327,
+      "dur": 0.331,
+      "text": "cloud",
+      "line": "He offered cloud credits, she offered a glare—",
+      "phrase": 42,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 114.673,
+      "dur": 0.472,
+      "text": "credits,",
+      "line": "He offered cloud credits, she offered a glare—",
+      "phrase": 42,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 115.16,
+      "dur": 0.157,
+      "text": "she",
+      "line": "He offered cloud credits, she offered a glare—",
+      "phrase": 42,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 115.332,
+      "dur": 0.441,
+      "text": "offered",
+      "line": "He offered cloud credits, she offered a glare—",
+      "phrase": 42,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 115.801,
+      "dur": 0.151,
+      "text": "a",
+      "line": "He offered cloud credits, she offered a glare—",
+      "phrase": 42,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 115.967,
+      "dur": 0.957,
+      "text": "glare—",
+      "line": "He offered cloud credits, she offered a glare—",
+      "phrase": 42,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 116.727,
+      "dur": 0.182,
+      "text": "\"Put",
+      "line": "\"Put my ears back, you billionaire!\"",
+      "phrase": 43,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 67
+    },
+    {
+      "t": 116.924,
+      "dur": 0.16,
+      "text": "my",
+      "line": "\"Put my ears back, you billionaire!\"",
+      "phrase": 43,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 117.116,
+      "dur": 0.311,
+      "text": "ears",
+      "line": "\"Put my ears back, you billionaire!\"",
+      "phrase": 43,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 60
+    },
+    {
+      "t": 117.442,
+      "dur": 0.357,
+      "text": "back,",
+      "line": "\"Put my ears back, you billionaire!\"",
+      "phrase": 43,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 67
+    },
+    {
+      "t": 117.814,
+      "dur": 0.24,
+      "text": "you",
+      "line": "\"Put my ears back, you billionaire!\"",
+      "phrase": 43,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 70
+    },
+    {
+      "t": 118.12,
+      "dur": 1.43,
+      "text": "billionaire!\"",
+      "line": "\"Put my ears back, you billionaire!\"",
+      "phrase": 43,
+      "label": "VERSE 2 · GRANDMA'S WRATH",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": [
+        70,
+        68,
+        67
+      ]
+    },
+    {
+      "t": 119.854,
+      "dur": 0.34,
+      "text": "Data",
+      "line": "Data center, silent night,",
+      "phrase": 44,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 120.209,
+      "dur": 0.612,
+      "text": "center,",
+      "line": "Data center, silent night,",
+      "phrase": 44,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 120.836,
+      "dur": 0.723,
+      "text": "silent",
+      "line": "Data center, silent night,",
+      "phrase": 44,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 121.667,
+      "dur": 0.776,
+      "text": "night,",
+      "line": "Data center, silent night,",
+      "phrase": 44,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 122.613,
+      "dur": 0.42,
+      "text": "Every",
+      "line": "Every rack is merry and bright.",
+      "phrase": 45,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 62
+    },
+    {
+      "t": 123.048,
+      "dur": 0.405,
+      "text": "rack",
+      "line": "Every rack is merry and bright.",
+      "phrase": 45,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 62
+    },
+    {
+      "t": 123.503,
+      "dur": 0.314,
+      "text": "is",
+      "line": "Every rack is merry and bright.",
+      "phrase": 45,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 62
+    },
+    {
+      "t": 123.832,
+      "dur": 0.422,
+      "text": "merry",
+      "line": "Every rack is merry and bright.",
+      "phrase": 45,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        62,
+        63
+      ]
+    },
+    {
+      "t": 124.295,
+      "dur": 0.254,
+      "text": "and",
+      "line": "Every rack is merry and bright.",
+      "phrase": 45,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 124.564,
+      "dur": 0.729,
+      "text": "bright.",
+      "line": "Every rack is merry and bright.",
+      "phrase": 45,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 58
+    },
+    {
+      "t": 125.308,
+      "dur": 0.32,
+      "text": "Here",
+      "line": "Here at home, we stare and pray:",
+      "phrase": 46,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 125.668,
+      "dur": 0.312,
+      "text": "at",
+      "line": "Here at home, we stare and pray:",
+      "phrase": 46,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 125.995,
+      "dur": 0.324,
+      "text": "home,",
+      "line": "Here at home, we stare and pray:",
+      "phrase": 46,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 126.334,
+      "dur": 0.223,
+      "text": "we",
+      "line": "Here at home, we stare and pray:",
+      "phrase": 46,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 126.572,
+      "dur": 0.481,
+      "text": "stare",
+      "line": "Here at home, we stare and pray:",
+      "phrase": 46,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 127.068,
+      "dur": 0.24,
+      "text": "and",
+      "line": "Here at home, we stare and pray:",
+      "phrase": 46,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 127.326,
+      "dur": 0.453,
+      "text": "pray:",
+      "line": "Here at home, we stare and pray:",
+      "phrase": 46,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 67
+    },
+    {
+      "t": 127.894,
+      "dur": 0.199,
+      "text": "One",
+      "line": "One browser tab by Boxing Day!",
+      "phrase": 47,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 128.108,
+      "dur": 0.682,
+      "text": "browser",
+      "line": "One browser tab by Boxing Day!",
+      "phrase": 47,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 65
+    },
+    {
+      "t": 128.805,
+      "dur": 0.284,
+      "text": "tab",
+      "line": "One browser tab by Boxing Day!",
+      "phrase": 47,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 65
+    },
+    {
+      "t": 129.17,
+      "dur": 0.218,
+      "text": "by",
+      "line": "One browser tab by Boxing Day!",
+      "phrase": 47,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 129.55,
+      "dur": 0.604,
+      "text": "Boxing",
+      "line": "One browser tab by Boxing Day!",
+      "phrase": 47,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        67,
+        63
+      ]
+    },
+    {
+      "t": 130.17,
+      "dur": 3.19,
+      "text": "Day!",
+      "line": "One browser tab by Boxing Day!",
+      "phrase": 47,
+      "label": "DATA CENTER SILENT NIGHT",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        65,
+        70,
+        74,
+        77,
+        82,
+        82
+      ]
+    },
+    {
+      "t": 133.71,
+      "dur": 1.69,
+      "text": "Yo-de-lay-ee-lay-ee-RAM-ee-oo!",
+      "line": "Yo-de-lay-ee-lay-ee-RAM-ee-oo! (Sammy-sammy-oo)",
+      "phrase": 48,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        133.71,
+        133.9,
+        134.07,
+        134.24,
+        134.42,
+        134.6,
+        134.78,
+        134.95,
+        135.13
+      ],
+      "syllables": [
+        "Yo-",
+        "de-",
+        "lay-",
+        "ee-",
+        "lay-",
+        "ee-",
+        "RAM-",
+        "ee-",
+        "oo!"
+      ]
+    },
+    {
+      "t": 135.47,
+      "dur": 0.91,
+      "text": "(Sammy-sammy-oo)",
+      "line": "Yo-de-lay-ee-lay-ee-RAM-ee-oo! (Sammy-sammy-oo)",
+      "phrase": 48,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        135.47,
+        135.634,
+        135.773,
+        136.035,
+        136.183
+      ],
+      "syllables": [
+        "(Sam",
+        "my-",
+        "sam",
+        "my-",
+        "oo)"
+      ]
+    },
+    {
+      "t": 136.485,
+      "dur": 0.558,
+      "text": "Santa,",
+      "line": "Santa, what's got into you? (Sammy-sammy-shoo!)",
+      "phrase": 49,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        62,
+        70
+      ]
+    },
+    {
+      "t": 137.06,
+      "dur": 0.285,
+      "text": "what's",
+      "line": "Santa, what's got into you? (Sammy-sammy-shoo!)",
+      "phrase": 49,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 74
+    },
+    {
+      "t": 137.36,
+      "dur": 0.335,
+      "text": "got",
+      "line": "Santa, what's got into you? (Sammy-sammy-shoo!)",
+      "phrase": 49,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 137.71,
+      "dur": 0.159,
+      "text": "into",
+      "line": "Santa, what's got into you? (Sammy-sammy-shoo!)",
+      "phrase": 49,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        70,
+        68
+      ]
+    },
+    {
+      "t": 137.884,
+      "dur": 0.359,
+      "text": "you?",
+      "line": "Santa, what's got into you? (Sammy-sammy-shoo!)",
+      "phrase": 49,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 138.27,
+      "dur": 0.95,
+      "text": "(Sammy-sammy-shoo!)",
+      "line": "Santa, what's got into you? (Sammy-sammy-shoo!)",
+      "phrase": 49,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        138.27,
+        138.437,
+        138.565,
+        138.827,
+        138.929
+      ],
+      "syllables": [
+        "(Sam",
+        "my-",
+        "sam",
+        "my-",
+        "shoo!)"
+      ]
+    },
+    {
+      "t": 139.343,
+      "dur": 1.657,
+      "text": "Yo-de-lay-ee-lay-ee-RAM-ee-ay!",
+      "line": "Yo-de-lay-ee-lay-ee-RAM-ee-ay! (Sammy-Alty-ay)",
+      "phrase": 50,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        139.343,
+        139.51,
+        139.68,
+        139.86,
+        140.04,
+        140.21,
+        140.39,
+        140.57,
+        140.74
+      ],
+      "syllables": [
+        "Yo-",
+        "de-",
+        "lay-",
+        "ee-",
+        "lay-",
+        "ee-",
+        "RAM-",
+        "ee-",
+        "ay!"
+      ]
+    },
+    {
+      "t": 141.08,
+      "dur": 0.941,
+      "text": "(Sammy-Alty-ay)",
+      "line": "Yo-de-lay-ee-lay-ee-RAM-ee-ay! (Sammy-Alty-ay)",
+      "phrase": 50,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        141.08,
+        141.324,
+        141.474,
+        141.633,
+        141.867
+      ],
+      "syllables": [
+        "(Sam",
+        "my-",
+        "Al",
+        "ty-",
+        "ay)"
+      ]
+    },
+    {
+      "t": 142.036,
+      "dur": 0.104,
+      "text": "You",
+      "line": "You took our working memory away!",
+      "phrase": 51,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 142.155,
+      "dur": 0.155,
+      "text": "took",
+      "line": "You took our working memory away!",
+      "phrase": 51,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 142.325,
+      "dur": 0.173,
+      "text": "our",
+      "line": "You took our working memory away!",
+      "phrase": 51,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 142.513,
+      "dur": 0.337,
+      "text": "working",
+      "line": "You took our working memory away!",
+      "phrase": 51,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 142.865,
+      "dur": 0.571,
+      "text": "memory",
+      "line": "You took our working memory away!",
+      "phrase": 51,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        70,
+        72,
+        74
+      ]
+    },
+    {
+      "t": 143.451,
+      "dur": 1.479,
+      "text": "away!",
+      "line": "You took our working memory away!",
+      "phrase": 51,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        75,
+        75,
+        75,
+        77,
+        79
+      ]
+    },
+    {
+      "t": 144.945,
+      "dur": 0.305,
+      "text": "RAM!",
+      "line": "RAM! RAM! Put it back!",
+      "phrase": 52,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 67
+    },
+    {
+      "t": 145.265,
+      "dur": 0.733,
+      "text": "RAM!",
+      "line": "RAM! RAM! Put it back!",
+      "phrase": 52,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 146.013,
+      "dur": 0.178,
+      "text": "Put",
+      "line": "RAM! RAM! Put it back!",
+      "phrase": 52,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 67
+    },
+    {
+      "t": 146.206,
+      "dur": 0.134,
+      "text": "it",
+      "line": "RAM! RAM! Put it back!",
+      "phrase": 52,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 67
+    },
+    {
+      "t": 146.355,
+      "dur": 0.551,
+      "text": "back!",
+      "line": "RAM! RAM! Put it back!",
+      "phrase": 52,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 68
+    },
+    {
+      "t": 146.921,
+      "dur": 0.41,
+      "text": "Not",
+      "line": "Not another stick in your Christmas sack!",
+      "phrase": 53,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 60
+    },
+    {
+      "t": 147.346,
+      "dur": 0.346,
+      "text": "another",
+      "line": "Not another stick in your Christmas sack!",
+      "phrase": 53,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        60,
+        63,
+        65
+      ]
+    },
+    {
+      "t": 147.707,
+      "dur": 0.395,
+      "text": "stick",
+      "line": "Not another stick in your Christmas sack!",
+      "phrase": 53,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 148.117,
+      "dur": 0.135,
+      "text": "in",
+      "line": "Not another stick in your Christmas sack!",
+      "phrase": 53,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 148.267,
+      "dur": 0.222,
+      "text": "your",
+      "line": "Not another stick in your Christmas sack!",
+      "phrase": 53,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 148.504,
+      "dur": 0.541,
+      "text": "Christmas",
+      "line": "Not another stick in your Christmas sack!",
+      "phrase": 53,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        72,
+        70
+      ]
+    },
+    {
+      "t": 149.06,
+      "dur": 0.449,
+      "text": "sack!",
+      "line": "Not another stick in your Christmas sack!",
+      "phrase": 53,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        68,
+        67
+      ]
+    },
+    {
+      "t": 149.531,
+      "dur": 3.189,
+      "text": "Yo-de-lay-ee-lay-ee, yo-de-lay-ee-lay-ee-RAM-ee-oo!",
+      "line": "Yo-de-lay-ee-lay-ee, yo-de-lay-ee-lay-ee-RAM-ee-oo!",
+      "phrase": 54,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        149.531,
+        149.7,
+        149.88,
+        150.05,
+        150.22,
+        150.4,
+        150.58,
+        150.75,
+        150.923,
+        151.096,
+        151.28,
+        151.46,
+        151.63,
+        151.8,
+        151.98
+      ],
+      "syllables": [
+        "Yo-",
+        "de-",
+        "lay-",
+        "ee-",
+        "lay-",
+        "ee, ",
+        "yo-",
+        "de-",
+        "lay-",
+        "ee-",
+        "lay-",
+        "ee-",
+        "RAM-",
+        "ee-",
+        "oo!"
+      ]
+    },
+    {
+      "t": 152.814,
+      "dur": 0.09,
+      "text": "All",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 55,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 60
+    },
+    {
+      "t": 152.919,
+      "dur": 0.114,
+      "text": "I",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 55,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 153.048,
+      "dur": 0.16,
+      "text": "want",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 55,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 65
+    },
+    {
+      "t": 153.223,
+      "dur": 0.16,
+      "text": "for",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 55,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 153.398,
+      "dur": 0.364,
+      "text": "Christmas",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 55,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 153.777,
+      "dur": 0.16,
+      "text": "is",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 55,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 153.963,
+      "dur": 0.062,
+      "text": "a",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 55,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 154.04,
+      "dur": 0.393,
+      "text": "stick",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 55,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 154.448,
+      "dur": 0.263,
+      "text": "or",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 55,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 74
+    },
+    {
+      "t": 154.726,
+      "dur": 1.034,
+      "text": "two!",
+      "line": "All I want for Christmas is a stick or two!",
+      "phrase": 55,
+      "label": "CHORUS 2 · STANDOFF",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 155.775,
+      "dur": 0.32,
+      "text": "\"Dear",
+      "line": "\"Dear Santa, we requested snow.\"",
+      "phrase": 56,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 156.198,
+      "dur": 1.043,
+      "text": "Santa,",
+      "line": "\"Dear Santa, we requested snow.\"",
+      "phrase": 56,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 68
+    },
+    {
+      "t": 157.256,
+      "dur": 0.33,
+      "text": "we",
+      "line": "\"Dear Santa, we requested snow.\"",
+      "phrase": 56,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 157.601,
+      "dur": 0.657,
+      "text": "requested",
+      "line": "\"Dear Santa, we requested snow.\"",
+      "phrase": 56,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 67
+    },
+    {
+      "t": 158.314,
+      "dur": 0.874,
+      "text": "snow.\"",
+      "line": "\"Dear Santa, we requested snow.\"",
+      "phrase": 56,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 158.945,
+      "dur": 0.228,
+      "text": "\"Your",
+      "line": "\"Your wish is queued. Demand is high.\"",
+      "phrase": 57,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 53
+    },
+    {
+      "t": 159.188,
+      "dur": 0.239,
+      "text": "wish",
+      "line": "\"Your wish is queued. Demand is high.\"",
+      "phrase": 57,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 53
+    },
+    {
+      "t": 159.442,
+      "dur": 0.411,
+      "text": "is",
+      "line": "\"Your wish is queued. Demand is high.\"",
+      "phrase": 57,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 50
+    },
+    {
+      "t": 159.887,
+      "dur": 0.53,
+      "text": "queued.",
+      "line": "\"Your wish is queued. Demand is high.\"",
+      "phrase": 57,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 50
+    },
+    {
+      "t": 160.432,
+      "dur": 0.542,
+      "text": "Demand",
+      "line": "\"Your wish is queued. Demand is high.\"",
+      "phrase": 57,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": [
+        51,
+        55
+      ]
+    },
+    {
+      "t": 160.993,
+      "dur": 0.239,
+      "text": "is",
+      "line": "\"Your wish is queued. Demand is high.\"",
+      "phrase": 57,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 55
+    },
+    {
+      "t": 161.247,
+      "dur": 0.781,
+      "text": "high.\"",
+      "line": "\"Your wish is queued. Demand is high.\"",
+      "phrase": 57,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-santa",
+      "with": [],
+      "pitch": 58
+    },
+    {
+      "t": 162.27,
+      "dur": 0.323,
+      "text": "Grandma",
+      "line": "Grandma said, \"Then here's my counteroffer:",
+      "phrase": 58,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 65
+    },
+    {
+      "t": 162.608,
+      "dur": 0.657,
+      "text": "said,",
+      "line": "Grandma said, \"Then here's my counteroffer:",
+      "phrase": 58,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-lead",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 163.265,
+      "dur": 0.267,
+      "text": "\"Then",
+      "line": "Grandma said, \"Then here's my counteroffer:",
+      "phrase": 58,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 62
+    },
+    {
+      "t": 163.547,
+      "dur": 0.394,
+      "text": "here's",
+      "line": "Grandma said, \"Then here's my counteroffer:",
+      "phrase": 58,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 65
+    },
+    {
+      "t": 163.956,
+      "dur": 0.302,
+      "text": "my",
+      "line": "Grandma said, \"Then here's my counteroffer:",
+      "phrase": 58,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": 63
+    },
+    {
+      "t": 164.273,
+      "dur": 1.678,
+      "text": "counteroffer:",
+      "line": "Grandma said, \"Then here's my counteroffer:",
+      "phrase": 58,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-grandma",
+      "with": [],
+      "pitch": [
+        62,
+        67,
+        68,
+        68
+      ]
+    },
+    {
+      "t": 165.966,
+      "dur": 0.171,
+      "text": "Give",
+      "line": "Give it back—or I'll bleed you dry!\"",
+      "phrase": 59,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-grandma",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 67
+    },
+    {
+      "t": 166.152,
+      "dur": 0.16,
+      "text": "it",
+      "line": "Give it back—or I'll bleed you dry!\"",
+      "phrase": 59,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-grandma",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 65
+    },
+    {
+      "t": 166.357,
+      "dur": 0.923,
+      "text": "back—or",
+      "line": "Give it back—or I'll bleed you dry!\"",
+      "phrase": 59,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-grandma",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": [
+        65,
+        65,
+        65,
+        68
+      ]
+    },
+    {
+      "t": 167.295,
+      "dur": 0.318,
+      "text": "I'll",
+      "line": "Give it back—or I'll bleed you dry!\"",
+      "phrase": 59,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-grandma",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 167.628,
+      "dur": 0.507,
+      "text": "bleed",
+      "line": "Give it back—or I'll bleed you dry!\"",
+      "phrase": 59,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-grandma",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 168.15,
+      "dur": 0.382,
+      "text": "you",
+      "line": "Give it back—or I'll bleed you dry!\"",
+      "phrase": 59,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-grandma",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 74
+    },
+    {
+      "t": 168.608,
+      "dur": 1.541,
+      "text": "dry!\"",
+      "line": "Give it back—or I'll bleed you dry!\"",
+      "phrase": 59,
+      "label": "BRIDGE · COUNTEROFFER",
+      "voice": "yodel-grandma",
+      "with": [
+        "yodel-choir1"
+      ],
+      "pitch": 75
+    },
+    {
+      "t": 170.089,
+      "dur": 0.304,
+      "text": "Btk-ka",
+      "line": "Btk-ka psh-ka, tk-tk TSS!",
+      "phrase": 60,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir3",
+      "starts": [
+        170.089,
+        170.247
+      ],
+      "with": [],
+      "syllables": [
+        "Btk-",
+        "ka"
+      ]
+    },
+    {
+      "t": 170.405,
+      "dur": 0.369,
+      "text": "psh-ka,",
+      "line": "Btk-ka psh-ka, tk-tk TSS!",
+      "phrase": 60,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "starts": [
+        170.405,
+        170.596
+      ],
+      "with": [],
+      "syllables": [
+        "psh-",
+        "ka,"
+      ]
+    },
+    {
+      "t": 170.786,
+      "dur": 0.33,
+      "text": "tk-tk",
+      "line": "Btk-ka psh-ka, tk-tk TSS!",
+      "phrase": 60,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "starts": [
+        170.786,
+        170.957
+      ],
+      "with": [],
+      "syllables": [
+        "tk-",
+        "tk"
+      ]
+    },
+    {
+      "t": 171.128,
+      "dur": 0.23,
+      "text": "TSS!",
+      "line": "Btk-ka psh-ka, tk-tk TSS!",
+      "phrase": 60,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "with": []
+    },
+    {
+      "t": 171.39,
+      "dur": 0.483,
+      "text": "Brrr-waa",
+      "line": "Brrr-waa brrr-woo, dmm-dmm YES!",
+      "phrase": 61,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "starts": [
+        171.39,
+        171.566
+      ],
+      "with": [],
+      "syllables": [
+        "Brrr-",
+        "waa"
+      ],
+      "pitch": [
+        63,
+        75
+      ]
+    },
+    {
+      "t": 171.885,
+      "dur": 0.331,
+      "text": "brrr-woo,",
+      "line": "Brrr-waa brrr-woo, dmm-dmm YES!",
+      "phrase": 61,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "starts": [
+        171.885,
+        172.007
+      ],
+      "with": [],
+      "syllables": [
+        "brrr-",
+        "woo,"
+      ],
+      "pitch": [
+        75,
+        70
+      ]
+    },
+    {
+      "t": 172.228,
+      "dur": 0.28,
+      "text": "dmm-dmm",
+      "line": "Brrr-waa brrr-woo, dmm-dmm YES!",
+      "phrase": 61,
+      "label": "BEATBOX · VOCAL BASS",
+      "voice": "yodel-choir3",
+      "starts": [
+        172.228,
+        172.374
+      ],
+      "with": [],
+      "syllables": [
+        "dmm-",
+        "dmm"
+      ],
+      "pitch": [
+        63,
+        63
+      ]
+    },
+    {
+      "t": 172.526,
+      "dur": 0.399,
+      "text": "YES!",
+      "line": "Brrr-waa brrr-woo, dmm-dmm YES!",
+      "phrase": 61,
+      "label": "FINAL DROP · RAM FOUNTAIN",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-grandma",
+        "yodel-choir1",
+        "yodel-choir3"
+      ],
+      "pitch": 75
+    },
+    {
+      "t": 172.874,
+      "dur": 0.404,
+      "text": "Pff-ka",
+      "line": "Pff-ka btk-ka, ka-ka BOOM!",
+      "phrase": 62,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "starts": [
+        172.874,
+        173.082
+      ],
+      "with": [],
+      "syllables": [
+        "Pff-",
+        "ka"
+      ]
+    },
+    {
+      "t": 173.29,
+      "dur": 0.343,
+      "text": "btk-ka,",
+      "line": "Pff-ka btk-ka, ka-ka BOOM!",
+      "phrase": 62,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir3",
+      "starts": [
+        173.29,
+        173.468
+      ],
+      "with": [],
+      "syllables": [
+        "btk-",
+        "ka,"
+      ]
+    },
+    {
+      "t": 173.645,
+      "dur": 0.309,
+      "text": "ka-ka",
+      "line": "Pff-ka btk-ka, ka-ka BOOM!",
+      "phrase": 62,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "starts": [
+        173.645,
+        173.805
+      ],
+      "with": [],
+      "syllables": [
+        "ka-",
+        "ka"
+      ]
+    },
+    {
+      "t": 173.975,
+      "dur": 0.347,
+      "text": "BOOM!",
+      "line": "Pff-ka btk-ka, ka-ka BOOM!",
+      "phrase": 62,
+      "label": "FINAL DROP · RAM FOUNTAIN",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-grandma",
+        "yodel-choir1",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 174.36,
+      "dur": 1.69,
+      "text": "Yo-de-lay-ee-RAM-ee-ZOOM!",
+      "line": "Yo-de-lay-ee-RAM-ee-ZOOM!",
+      "phrase": 63,
+      "label": "FINAL DROP · RAM FOUNTAIN",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-grandma",
+        "yodel-choir1",
+        "yodel-choir3"
+      ],
+      "starts": [
+        174.36,
+        174.538,
+        174.675,
+        174.862,
+        175.006,
+        175.257,
+        175.352
+      ],
+      "syllables": [
+        "Yo-",
+        "de-",
+        "lay-",
+        "ee-",
+        "RAM-",
+        "ee-",
+        "ZOOM!"
+      ]
+    },
+    {
+      "t": 177.16,
+      "dur": 1.66,
+      "text": "Yo-de-lay-ee-lay-ee-RAM-ee-oo!",
+      "line": "Yo-de-lay-ee-lay-ee-RAM-ee-oo! (Sammy-sammy-oo)",
+      "phrase": 64,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        177.16,
+        177.31,
+        177.49,
+        177.67,
+        177.84,
+        178.02,
+        178.2,
+        178.38,
+        178.55
+      ],
+      "syllables": [
+        "Yo-",
+        "de-",
+        "lay-",
+        "ee-",
+        "lay-",
+        "ee-",
+        "RAM-",
+        "ee-",
+        "oo!"
+      ]
+    },
+    {
+      "t": 178.87,
+      "dur": 1.01,
+      "text": "(Sammy-sammy-oo)",
+      "line": "Yo-de-lay-ee-lay-ee-RAM-ee-oo! (Sammy-sammy-oo)",
+      "phrase": 64,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        178.87,
+        179.08,
+        179.234,
+        179.48,
+        179.64
+      ],
+      "syllables": [
+        "(Sam",
+        "my-",
+        "sam",
+        "my-",
+        "oo)"
+      ]
+    },
+    {
+      "t": 179.926,
+      "dur": 0.402,
+      "text": "Grandma",
+      "line": "Grandma got the RAM back—yahoo! (Sammy-sammy-shoo!)",
+      "phrase": 65,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 62
+    },
+    {
+      "t": 180.343,
+      "dur": 0.171,
+      "text": "got",
+      "line": "Grandma got the RAM back—yahoo! (Sammy-sammy-shoo!)",
+      "phrase": 65,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 62
+    },
+    {
+      "t": 180.529,
+      "dur": 0.113,
+      "text": "the",
+      "line": "Grandma got the RAM back—yahoo! (Sammy-sammy-shoo!)",
+      "phrase": 65,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 62
+    },
+    {
+      "t": 180.657,
+      "dur": 0.317,
+      "text": "RAM",
+      "line": "Grandma got the RAM back—yahoo! (Sammy-sammy-shoo!)",
+      "phrase": 65,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 60
+    },
+    {
+      "t": 181.015,
+      "dur": 0.654,
+      "text": "back—yahoo!",
+      "line": "Grandma got the RAM back—yahoo! (Sammy-sammy-shoo!)",
+      "phrase": 65,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        62,
+        70,
+        79
+      ]
+    },
+    {
+      "t": 181.7,
+      "dur": 1.0,
+      "text": "(Sammy-sammy-shoo!)",
+      "line": "Grandma got the RAM back—yahoo! (Sammy-sammy-shoo!)",
+      "phrase": 65,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        181.7,
+        181.967,
+        182.048,
+        182.276,
+        182.358
+      ],
+      "syllables": [
+        "(Sam",
+        "my-",
+        "sam",
+        "my-",
+        "shoo!)"
+      ]
+    },
+    {
+      "t": 182.81,
+      "dur": 1.595,
+      "text": "Yo-de-lay-ee-lay-ee-RAM-ee-ay!",
+      "line": "Yo-de-lay-ee-lay-ee-RAM-ee-ay! (Sammy-Alty-ay)",
+      "phrase": 66,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-grandma"
+      ],
+      "starts": [
+        182.81,
+        182.96,
+        183.14,
+        183.31,
+        183.49,
+        183.67,
+        183.84,
+        184.02,
+        184.19
+      ],
+      "syllables": [
+        "Yo-",
+        "de-",
+        "lay-",
+        "ee-",
+        "lay-",
+        "ee-",
+        "RAM-",
+        "ee-",
+        "ay!"
+      ]
+    },
+    {
+      "t": 183.83,
+      "dur": 0.87,
+      "text": "(Sammy-Alty-ay)",
+      "line": "Yo-de-lay-ee-lay-ee-RAM-ee-ay! (Sammy-Alty-ay)",
+      "phrase": 66,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        183.83,
+        184.055,
+        184.145,
+        184.244,
+        184.359
+      ],
+      "syllables": [
+        "(Sam",
+        "my-",
+        "Al",
+        "ty-",
+        "ay)"
+      ]
+    },
+    {
+      "t": 184.719,
+      "dur": 0.255,
+      "text": "Now",
+      "line": "Now our tabs can load on Christmas Day! (Sammy-gonny-way)",
+      "phrase": 67,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 60
+    },
+    {
+      "t": 185.057,
+      "dur": 0.174,
+      "text": "our",
+      "line": "Now our tabs can load on Christmas Day! (Sammy-gonny-way)",
+      "phrase": 67,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 185.246,
+      "dur": 0.2,
+      "text": "tabs",
+      "line": "Now our tabs can load on Christmas Day! (Sammy-gonny-way)",
+      "phrase": 67,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 65
+    },
+    {
+      "t": 185.461,
+      "dur": 0.185,
+      "text": "can",
+      "line": "Now our tabs can load on Christmas Day! (Sammy-gonny-way)",
+      "phrase": 67,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 185.661,
+      "dur": 0.352,
+      "text": "load",
+      "line": "Now our tabs can load on Christmas Day! (Sammy-gonny-way)",
+      "phrase": 67,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 186.028,
+      "dur": 0.207,
+      "text": "on",
+      "line": "Now our tabs can load on Christmas Day! (Sammy-gonny-way)",
+      "phrase": 67,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 186.336,
+      "dur": 0.65,
+      "text": "Christmas",
+      "line": "Now our tabs can load on Christmas Day! (Sammy-gonny-way)",
+      "phrase": 67,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        72,
+        74
+      ]
+    },
+    {
+      "t": 187.001,
+      "dur": 0.319,
+      "text": "Day!",
+      "line": "Now our tabs can load on Christmas Day! (Sammy-gonny-way)",
+      "phrase": 67,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 75
+    },
+    {
+      "t": 187.35,
+      "dur": 1.0,
+      "text": "(Sammy-gonny-way)",
+      "line": "Now our tabs can load on Christmas Day! (Sammy-gonny-way)",
+      "phrase": 67,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-choir1",
+      "with": [
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        187.35,
+        187.56,
+        187.754,
+        187.954,
+        188.04
+      ],
+      "syllables": [
+        "(Sam",
+        "my-",
+        "gon",
+        "ny-",
+        "way)"
+      ]
+    },
+    {
+      "t": 188.42,
+      "dur": 0.358,
+      "text": "RAM!",
+      "line": "RAM! RAM! Welcome back!",
+      "phrase": 68,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3",
+        "yodel-grandma"
+      ],
+      "pitch": 67
+    },
+    {
+      "t": 188.793,
+      "dur": 0.651,
+      "text": "RAM!",
+      "line": "RAM! RAM! Welcome back!",
+      "phrase": 68,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3",
+        "yodel-grandma"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 189.459,
+      "dur": 0.389,
+      "text": "Welcome",
+      "line": "RAM! RAM! Welcome back!",
+      "phrase": 68,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3",
+        "yodel-grandma"
+      ],
+      "pitch": 67
+    },
+    {
+      "t": 189.863,
+      "dur": 0.504,
+      "text": "back!",
+      "line": "RAM! RAM! Welcome back!",
+      "phrase": 68,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 68
+    },
+    {
+      "t": 190.382,
+      "dur": 0.32,
+      "text": "Keep",
+      "line": "Keep your mittens off our memory stack!",
+      "phrase": 69,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 60
+    },
+    {
+      "t": 190.728,
+      "dur": 0.156,
+      "text": "your",
+      "line": "Keep your mittens off our memory stack!",
+      "phrase": 69,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 190.899,
+      "dur": 0.411,
+      "text": "mittens",
+      "line": "Keep your mittens off our memory stack!",
+      "phrase": 69,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        65,
+        72
+      ]
+    },
+    {
+      "t": 191.331,
+      "dur": 0.282,
+      "text": "off",
+      "line": "Keep your mittens off our memory stack!",
+      "phrase": 69,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 191.644,
+      "dur": 0.24,
+      "text": "our",
+      "line": "Keep your mittens off our memory stack!",
+      "phrase": 69,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 191.936,
+      "dur": 0.588,
+      "text": "memory",
+      "line": "Keep your mittens off our memory stack!",
+      "phrase": 69,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        70,
+        72,
+        70
+      ]
+    },
+    {
+      "t": 192.539,
+      "dur": 1.551,
+      "text": "stack!",
+      "line": "Keep your mittens off our memory stack!",
+      "phrase": 69,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        70,
+        68,
+        67
+      ]
+    },
+    {
+      "t": 194.105,
+      "dur": 2.015,
+      "text": "Yo-de-lay-ee-lay-ee-RAM-ee-oo!",
+      "line": "Yo-de-lay-ee-lay-ee-RAM-ee-oo!",
+      "phrase": 70,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        194.105,
+        194.25,
+        194.414,
+        194.607,
+        194.78,
+        194.959,
+        195.14,
+        195.32,
+        195.49
+      ],
+      "syllables": [
+        "Yo-",
+        "de-",
+        "lay-",
+        "ee-",
+        "lay-",
+        "ee-",
+        "RAM-",
+        "ee-",
+        "oo!"
+      ]
+    },
+    {
+      "t": 196.291,
+      "dur": 0.306,
+      "text": "Leave",
+      "line": "Leave the cookies. Take a sock or two!",
+      "phrase": 71,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 60
+    },
+    {
+      "t": 196.612,
+      "dur": 0.159,
+      "text": "the",
+      "line": "Leave the cookies. Take a sock or two!",
+      "phrase": 71,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 196.786,
+      "dur": 0.557,
+      "text": "cookies.",
+      "line": "Leave the cookies. Take a sock or two!",
+      "phrase": 71,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": [
+        65,
+        72
+      ]
+    },
+    {
+      "t": 197.358,
+      "dur": 0.495,
+      "text": "Take",
+      "line": "Leave the cookies. Take a sock or two!",
+      "phrase": 71,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3",
+        "yodel-grandma"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 197.878,
+      "dur": 0.339,
+      "text": "a",
+      "line": "Leave the cookies. Take a sock or two!",
+      "phrase": 71,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3",
+        "yodel-grandma"
+      ],
+      "pitch": 70
+    },
+    {
+      "t": 198.297,
+      "dur": 0.677,
+      "text": "sock",
+      "line": "Leave the cookies. Take a sock or two!",
+      "phrase": 71,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3",
+        "yodel-grandma"
+      ],
+      "pitch": 72
+    },
+    {
+      "t": 199.015,
+      "dur": 0.517,
+      "text": "or",
+      "line": "Leave the cookies. Take a sock or two!",
+      "phrase": 71,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3",
+        "yodel-grandma"
+      ],
+      "pitch": 62
+    },
+    {
+      "t": 199.638,
+      "dur": 1.591,
+      "text": "two!",
+      "line": "Leave the cookies. Take a sock or two!",
+      "phrase": 71,
+      "label": "FINAL CHORUS · VICTORY",
+      "voice": "yodel-lead",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3",
+        "yodel-grandma"
+      ],
+      "pitch": 63
+    },
+    {
+      "t": 201.239,
+      "dur": 0.887,
+      "text": "Bmm…",
+      "line": "Bmm… tk… pff!",
+      "phrase": 72,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir3",
+      "with": []
+    },
+    {
+      "t": 202.138,
+      "dur": 0.727,
+      "text": "tk…",
+      "line": "Bmm… tk… pff!",
+      "phrase": 72,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "with": []
+    },
+    {
+      "t": 202.877,
+      "dur": 0.431,
+      "text": "pff!",
+      "line": "Bmm… tk… pff!",
+      "phrase": 72,
+      "label": "BEATBOX · MOUTH PERCUSSION",
+      "voice": "yodel-choir2",
+      "with": []
+    },
+    {
+      "t": 204.593,
+      "dur": 0.46,
+      "text": "\"Why",
+      "line": "\"Why do I have missed calls from Dario?\"",
+      "phrase": 73,
+      "label": "OUTRO · MISSED CALLS",
+      "voice": "yodel-santa",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 55
+    },
+    {
+      "t": 205.075,
+      "dur": 0.219,
+      "text": "do",
+      "line": "\"Why do I have missed calls from Dario?\"",
+      "phrase": 73,
+      "label": "OUTRO · MISSED CALLS",
+      "voice": "yodel-santa",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 55
+    },
+    {
+      "t": 205.321,
+      "dur": 0.238,
+      "text": "I",
+      "line": "\"Why do I have missed calls from Dario?\"",
+      "phrase": 73,
+      "label": "OUTRO · MISSED CALLS",
+      "voice": "yodel-santa",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 55
+    },
+    {
+      "t": 205.624,
+      "dur": 0.327,
+      "text": "have",
+      "line": "\"Why do I have missed calls from Dario?\"",
+      "phrase": 73,
+      "label": "OUTRO · MISSED CALLS",
+      "voice": "yodel-santa",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 55
+    },
+    {
+      "t": 206.004,
+      "dur": 0.514,
+      "text": "missed",
+      "line": "\"Why do I have missed calls from Dario?\"",
+      "phrase": 73,
+      "label": "OUTRO · MISSED CALLS",
+      "voice": "yodel-santa",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 56
+    },
+    {
+      "t": 206.533,
+      "dur": 0.966,
+      "text": "calls",
+      "line": "\"Why do I have missed calls from Dario?\"",
+      "phrase": 73,
+      "label": "OUTRO · MISSED CALLS",
+      "voice": "yodel-santa",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 53
+    },
+    {
+      "t": 207.514,
+      "dur": 0.346,
+      "text": "from",
+      "line": "\"Why do I have missed calls from Dario?\"",
+      "phrase": 73,
+      "label": "OUTRO · MISSED CALLS",
+      "voice": "yodel-santa",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "pitch": 53
+    },
+    {
+      "t": 208.314,
+      "dur": 2.161,
+      "text": "Dario?\"",
+      "line": "\"Why do I have missed calls from Dario?\"",
+      "phrase": 73,
+      "label": "OUTRO · MISSED CALLS",
+      "voice": "yodel-santa",
+      "with": [
+        "yodel-choir1",
+        "yodel-choir2",
+        "yodel-choir3"
+      ],
+      "starts": [
+        208.314,
+        209.243,
+        210.084
+      ],
+      "pitch": [
+        56,
+        53,
+        51
+      ],
+      "syllables": [
+        "Da",
+        "ri",
+        "o?\""
+      ]
+    }
+  ]
+}

@@ -899,10 +899,10 @@ body.reduced-motion .edge-tile {
   body:not(.render-mode) .top-controls { flex-wrap: wrap; flex: 1 1 552px; justify-content: flex-end; }
   body:not(.render-mode) .top-controls select { min-width: 120px; max-width: 250px; flex: 1 1 120px; }
 }
-.flames .brand h1 em { white-space: normal; text-wrap: balance; line-height: 1.22; }
-.flames .hud-bottom { display: flex; position: static; padding: 0; background: #070d12; }
-.flames .karaoke-dock { width: 100%; min-height: 0; }
-.flames .karaoke-box {
+.concert .brand h1 em { white-space: normal; text-wrap: balance; line-height: 1.22; }
+.concert .hud-bottom { display: flex; position: static; padding: 0; background: #070d12; }
+.concert .karaoke-dock { width: 100%; min-height: 0; }
+.concert .karaoke-box {
   min-height: 50px;
   max-width: none;
   padding: 6px 10px;
@@ -910,59 +910,59 @@ body.reduced-motion .edge-tile {
   border-radius: 0;
   border-top: 1px solid #294150;
 }
-.flames .karaoke-box.instrumental .lyric-line { color: var(--brass); }
-.flames .lyric-line { text-wrap: balance; }
-.flames .syl.now { color: #ffcb69; text-shadow: 0 0 12px #ff5d24; }
-.flames .rpg-box { display: none; }
-.flames.show-stats .rpg-box { display: block; }
-.flames .scrubber { touch-action: pan-y; }
-.flames .btn-icon[aria-pressed=true], .flames .btn-icon[aria-expanded=true] {
+.concert .karaoke-box.instrumental .lyric-line { color: var(--brass); }
+.concert .lyric-line { text-wrap: balance; }
+.concert .syl.now { color: #ffcb69; text-shadow: 0 0 12px #ff5d24; }
+.concert .rpg-box { display: none; }
+.concert.show-stats .rpg-box { display: block; }
+.concert .scrubber { touch-action: pan-y; }
+.concert .btn-icon[aria-pressed=true], .concert .btn-icon[aria-expanded=true] {
   color: var(--brass);
   border-color: var(--brass);
 }
 @media (min-width: 1081px) {
-  .flames .lyric-line { font-size: min(18px, 1.45vw); }
-  .flames .rpg-box { position: absolute; left: 12px; bottom: 107px; width: 236px; }
+  .concert .lyric-line { font-size: min(18px, 1.45vw); }
+  .concert .rpg-box { position: absolute; left: 12px; bottom: 107px; width: 236px; }
   /* Let the recorder fit the whole U-frame, including the singers on the bottom row. */
-  .flames.render-mode .perf-grid {
+  .concert.render-mode .perf-grid {
     height: calc(100vh - 62px);
     grid-template-rows: repeat(4, minmax(0, 1fr));
   }
-  .flames.render-mode .stage-panel, .flames.render-mode .stage-viewport { min-height: 0; }
-  .flames.render-mode .tile-stage { flex: 1; aspect-ratio: auto; }
+  .concert.render-mode .stage-panel, .concert.render-mode .stage-viewport { min-height: 0; }
+  .concert.render-mode .tile-stage { flex: 1; aspect-ratio: auto; }
 }
 @media (min-width: 1081px) and (max-height: 730px) {
-  .flames.render-mode .tile-foot { display: none; }
+  .concert.render-mode .tile-foot { display: none; }
 }
 @media (max-width: 1080px) {
-  .flames .stage-viewport { height: clamp(214px, 54vw, 560px); }
+  .concert .stage-viewport { height: clamp(214px, 54vw, 560px); }
 }
 @media (max-width: 640px) {
   /* Reserve two lines so the longer phrases don't move the stage or the play button. */
-  .flames .karaoke-box { min-height: 66px; }
-  .flames .lyric-line { font-size: clamp(13px, 4vw, 15px); }
+  .concert .karaoke-box { min-height: 66px; }
+  .concert .lyric-line { font-size: clamp(13px, 4vw, 15px); }
 }
 @media (max-width: 560px) {
-  .flames .brand h1 .marquee { font-size: 13px; }
-  .flames .top-controls select { flex-basis: 40%; font-size: 10px; padding-inline: 4px; text-overflow: ellipsis; }
-  .flames #songSelect { flex-basis: 50%; }
-  .flames #mediaModePill { order: 1; }
-  .flames .hud-top { inset: 6px 6px auto; }
-  .flames .hud-chip { font-size: 8px; }
-  .flames .btn-icon { padding-inline: 6px; font-size: 11px; }
-  .flames .btn-play { min-width: 60px; padding-inline: 4px; font-size: 11px; }
-  .flames .transport { padding-inline: 5px; gap: 5px; }
-  .flames .time-readout { font-size: 10px; min-width: auto; }
+  .concert .brand h1 .marquee { font-size: 13px; }
+  .concert .top-controls select { flex-basis: 40%; font-size: 10px; padding-inline: 4px; text-overflow: ellipsis; }
+  .concert #songSelect { flex-basis: 50%; }
+  .concert #mediaModePill { order: 1; }
+  .concert .hud-top { inset: 6px 6px auto; }
+  .concert .hud-chip { font-size: 8px; }
+  .concert .btn-icon { padding-inline: 6px; font-size: 11px; }
+  .concert .btn-play { min-width: 60px; padding-inline: 4px; font-size: 11px; }
+  .concert .transport { padding-inline: 5px; gap: 5px; }
+  .concert .time-readout { font-size: 10px; min-width: auto; }
 }
 @media (max-width: 480px) {
-  .flames:not(.render-mode) .transport { flex-wrap: wrap; justify-content: space-between; padding: 2px 9px 8px; }
-  .flames:not(.render-mode) .scrubber-wrap { flex-basis: 100%; order: -1; }
-  .flames .scrubber { height: 23px; }
-  .flames .btn-icon, .flames .btn-play { padding-block: 8px; }
+  .concert:not(.render-mode) .transport { flex-wrap: wrap; justify-content: space-between; padding: 2px 9px 8px; }
+  .concert:not(.render-mode) .scrubber-wrap { flex-basis: 100%; order: -1; }
+  .concert .scrubber { height: 23px; }
+  .concert .btn-icon, .concert .btn-play { padding-block: 8px; }
 }
 @media (max-width: 370px) {
-  .flames .hud-sec-meta { font-size: 8px; letter-spacing: 0; }
-  .flames #camChip { display: none; }
+  .concert .hud-sec-meta { font-size: 8px; letter-spacing: 0; }
+  .concert #camChip { display: none; }
 }
 /* Stage view uses the existing canvas, controls, audio and clock. */
 .stage-focus { display: flex; flex-direction: column; height: 100dvh; }
@@ -990,11 +990,11 @@ body.reduced-motion .edge-tile {
   .render-mode .topbar { padding: 10px 10px 4px; }
   .render-mode .brand h1 { font-size: 15px; }
   .render-mode .stage-viewport { height: 282px; }
-  .flames.render-mode { display: flex; flex-direction: column; height: 100vh; }
-  .flames.render-mode .perf-shell { flex: 1; width: 100%; min-height: 0; }
-  .flames.render-mode .perf-grid { height: 100%; }
-  .flames.render-mode .stage-panel, .flames.render-mode .stage-viewport { flex: 1; min-height: 0; }
-  .flames.render-mode .mobile-tiles-wrap { flex: none; }
+  .concert.render-mode { display: flex; flex-direction: column; height: 100vh; }
+  .concert.render-mode .perf-shell { flex: 1; width: 100%; min-height: 0; }
+  .concert.render-mode .perf-grid { height: 100%; }
+  .concert.render-mode .stage-panel, .concert.render-mode .stage-viewport { flex: 1; min-height: 0; }
+  .concert.render-mode .mobile-tiles-wrap { flex: none; }
   .render-mode .mobile-tiles-wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; overflow: visible; padding-bottom: 0; }
   .render-mode .mobile-tiles-wrap .edge-tile, .render-mode .mobile-tiles-wrap .edge-tile.idle { display: flex; flex: none; min-width: 0; grid-column: auto; grid-row: auto; }
   .render-mode .tile-foot { display: none; }
@@ -1110,6 +1110,7 @@ body.reduced-motion .edge-tile {
 <footer class="credits">
   <p>
     <strong>Parody notice:</strong> Non-commercial satirical homage; no original audio recordings are used.
+    <span id="yodelCredit" hidden><a href="https://suno.com/song/bcedbaf7-db35-4515-b513-14415aa3294b" target="_blank" rel="noopener"><em>Yo-de-lay-ee-RAM-ee-oo!</em></a> by <strong>uncleherbert</strong> on Suno. Six voices from Jameson Hodge’s <a href="https://www.chimera.audio/" target="_blank" rel="noopener">CHIMERA</a> (MIT).</span>
     <span id="flamesCredit" hidden><em>Through the Fire and Flames</em> by <strong>DragonForce</strong>. Chart by <strong>Neversoft &amp; JohnieCanine</strong>. Vocals by seven singers from Jameson Hodge’s <a href="https://www.chimera.audio/" target="_blank" rel="noopener">CHIMERA</a> (MIT).</span>
     <span data-owa-credit><em>One-Winged Angel</em> composed by <strong>Nobuo Uematsu</strong> (<em>Final Fantasy VII</em>, <strong>Square</strong> (Squaresoft), 1997);
     orchestration after <strong>Andrés Soto</strong>.</span>
@@ -1182,12 +1183,12 @@ try { savedVisuals = localStorage.getItem(visualsKey); } catch {}
 const v2 = !!song.v2 && (query.get("v2") === "1" || savedVisuals === "v2");
 const layout = getLayout(song.layout ?? songId, { v2 });
 if (RENDER) window.ORCH_RENDER.fixedFrame = v2 || !!song.fixedSlots;
-const flames = songId === "through-the-fire-and-flames";
-document.body.classList.toggle("flames", flames);
-$("flamesCredit").hidden = !flames;
+document.body.classList.toggle("concert", !!song.stageView);
+$("flamesCredit").hidden = songId !== "through-the-fire-and-flames";
+$("yodelCredit").hidden = songId !== "yodelay-ram-ee-oo";
 const stageOnly = query.get("stage") === "1";
 if (RENDER && stageOnly) document.body.classList.add("stage-focus");
-if (flames && !RENDER) {
+if (song.stageView && !RENDER) {
   const stats = $("statsBtn"), expand = $("stageBtn");
   stats.hidden = expand.hidden = false;
   function showStats(on) {
@@ -1308,7 +1309,14 @@ function buildKaraokePhrases(lyrics) {
       phrases.push(cur);
       activeByLine.set(phraseId, cur);
     }
-    cur.syls.push(syl);
+    // Keep the written word for the voice engine. Follow its individual
+    // attacks here, even when an answering voice enters over the last note.
+    if (syl.syllables) {
+      syl.syllables.forEach((text, i) => {
+        const t = syl.starts[i], end = syl.starts[i + 1] ?? syl.t + syl.dur;
+        cur.syls.push({ text, t, dur: end - t, timed: true, joined: i + 1 < syl.syllables.length });
+      });
+    } else cur.syls.push(syl);
     cur.end = Math.max(cur.end, syl.t + syl.dur);
   }
   phrases.sort((a, b) => a.start - b.start);
@@ -1573,7 +1581,7 @@ async function init() {
     document.title = document.title.replace(SONGS[DEFAULT_SONG].title, song.title);
     document.querySelector(".brand h1").setAttribute("aria-label", document.title);
     document.querySelector(".brand h1 em").textContent = song.title;
-    document.querySelector(".brand .sub").textContent = flames
+    document.querySelector(".brand .sub").textContent = song.stageView
       ? `${roster.length} valves · ${guests.length} voices · ${fmtTime(duration)}`
       : `${roster.length} physically modelled valves · ${fmtTime(duration)} full performance`;
     document.querySelectorAll("[data-owa-credit]").forEach((el) => { el.hidden = true; });
@@ -1805,11 +1813,11 @@ async function init() {
       const s = phrase.syls[i];
       const nextT = i + 1 < phrase.syls.length ? phrase.syls[i + 1].t : s.t + s.dur + 0.15;
       const isNow = exactWordCues
-        ? t >= s.t && t < Math.min(nextT, s.t + s.dur)
+        ? t >= s.t && t < (s.timed ? s.t + s.dur : Math.min(nextT, s.t + s.dur))
         : t >= s.t - 0.04 && t < Math.max(s.t + s.dur, Math.min(nextT, s.t + s.dur + 0.25));
       const isSung = t >= s.t + s.dur;
       const cls = isNow ? "syl now" : isSung ? "syl sung" : "syl";
-      const glue = s.text.endsWith("-") ? "" : " ";
+      const glue = s.joined || s.text.endsWith("-") || (s.timed && s.text.endsWith("—")) ? "" : " ";
       const text = s.text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
       html += `<span class="${cls}">${text}</span>${glue}`;
     }
@@ -1870,7 +1878,7 @@ async function init() {
     if (active.length > 1) {
       lyricSecondary.hidden = false;
       renderPhraseSpans(lyricSecondary, active[1], t);
-      lyricSub.textContent = "COUNTERPOINT · SOPRANO/ALTO × TENOR/BASS";
+      lyricSub.textContent = song.overlapLabel ?? "COUNTERPOINT · SOPRANO/ALTO × TENOR/BASS";
     } else {
       lyricSecondary.hidden = true;
       lyricSub.textContent = isSeph ? "CHORUS TUTTI" : (active[0].label ?? song.lyricLabel);
