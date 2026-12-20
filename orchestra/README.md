@@ -20,6 +20,7 @@ A parody homage, non-commercial. It uses no original audio recordings. *One-Wing
 
 ## What's here
 
+- [Daisy Bell on the Sega 32X](32x/README.md) is a standalone cartridge experiment. One SH-2 sings the chorus using CHIMERA’s vowel resonances and the 68000 follows along with the lyrics.
 - `parts/`, `data/form.json`: the 24-part score, transcribed and agreed by a three-model team (Claude Opus 5.5, GPT-6.2 Sol, Gemini 4 Neon). The process and sign-off are in `team/`.
 - `songs/cant-flush-this/`: the second score, form, roster and voices. Its rendered media lives in `web/media/cant-flush-this/`.
 - `songs/thunderstruck/`: the third score, with word-timed lyrics; media in `web/media/thunderstruck/`. Its README covers the CHIMERA voices, sync, levels and camera.
